@@ -1489,6 +1489,19 @@
             oImg.style.cssText = 'display:block;width:100%;max-height:200px;object-fit:contain;background:rgba(255,255,255,.06);border-radius:10px;margin:8px 0';
             oImg.addEventListener('error', () => { if (!oImg.dataset.fb) { oImg.dataset.fb = '1'; oImg.src = '/assets/qou-logo-512.png'; } });
             oFig.append(oImg); ovCard.append(oFig);
+            /* structured summary: short headings + official links (built from the official services card) */
+            const secs = data.servicesCard && Array.isArray(data.servicesCard.sections) ? data.servicesCard.sections : [];
+            if (secs.length) {
+              const st = document.createElement('div'); st.className = 'jisr-ov-struct'; st.style.cssText = 'direction:rtl;line-height:1.9';
+              secs.forEach(sec => {
+                if (!sec || !Array.isArray(sec.items) || !sec.items.length) return;
+                const h = document.createElement('div'); h.textContent = sec.title || ''; h.style.cssText = 'font-weight:700;margin:8px 0 2px';
+                const ln = document.createElement('div');
+                sec.items.forEach((it, i) => { if (!it || !it.url || !it.name) return; if (i) ln.append(document.createTextNode(' · ')); const l = document.createElement('a'); l.href = it.url; l.target = '_blank'; l.rel = 'noopener noreferrer'; l.textContent = it.name; ln.append(l); });
+                st.append(h, ln);
+              });
+              if (st.childNodes.length) ovBody.replaceChildren(st);
+            }
           } catch {}
         }
         if (data.aiOverviewShot || data.aiOverviewQ) {
