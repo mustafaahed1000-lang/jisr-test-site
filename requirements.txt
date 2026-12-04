@@ -1,0 +1,5 @@
+nodriver>=0.38
+requests>=2.31.0
+python-docx>=1.1.0
+yt-dlp>=2025.1.15
+beautifulsoup4>=4.12.3

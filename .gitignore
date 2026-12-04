@@ -1,0 +1,48 @@
+# Environment & Secrets (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Dependencies
+node_modules/
+.cache/
+
+# Runtime & Local Profiles
+neko-profile/
+.tmp-video-frames/
+scratch/
+word-export-review/
+T2-experimental/
+.system_generated/
+
+# Logs
+*.log
+.codex-local-preview.*
+.local-dev.*
+local-news-dev.*
+agenticSeek-lab/
+audit-lab/reports/screenshots/
+audit-lab/reports/*.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS generated
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# never publish
+.env
+.env.*
+!.env.example
+tmp_uploaded_*
+*.pem
+*.key
+node_modules/
+.cache/
+backups/
+*.log

@@ -1,0 +1,26 @@
+{
+  "lastUpdated": "2026-11-12",
+  "sources": {
+    "president": "https://www.qou.edu/ar/manage/unHQ.jsp",
+    "trustees": "https://www.qou.edu/ar/aboutQOU/boardOfTrustees.jsp",
+    "vicePresidents": "https://www.qou.edu/ar/manage/vicePresid.jsp"
+  },
+  "president": {
+    "name": "الأستاذ الدكتور إبراهيم الشاعر",
+    "appointedYear": 2024,
+    "predecessor": "الأستاذ الدكتور سمير النجدي",
+    "summary": "رئيس جامعة القدس المفتوحة الحالي وفق آخر تحديث محلي للبيانات."
+  },
+  "previousPresidents": [
+    { "name": "الأستاذ الدكتور سمير النجدي", "period": "2022–2024" },
+    { "name": "الأستاذ الدكتور يونس عمرو", "period": "1993–2022", "foundingPresident": true }
+  ],
+  "trusteesChair": {
+    "name": "المهندس عدنان سمارة",
+    "summary": "رئيس مجلس أمناء جامعة القدس المفتوحة."
+  },
+  "vicePresidents": [
+    { "name": "الأستاذ الدكتور يوسف صالح أبو زر", "role": "قائم بأعمال نائب رئيس الجامعة للشؤون الأكاديمية" },
+    { "name": "الدكتور إبراهيم خضر", "role": "نائب رئيس الجامعة لشؤون قطاع غزة" }
+  ]
+}

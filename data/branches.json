@@ -1,0 +1,233 @@
+{
+  "lastVerified": "2026-11-14",
+  "sources": {
+    "contactDirectory": "https://www.qou.edu/ar/contactUs/index.jsp",
+    "branchesIndex": "https://www.qou.edu/ar/branches/index.jsp"
+  },
+  "centralAdministration": {
+    "title": "رئاسة الجامعة / الإدارة العامة (رام الله - الإرسال)",
+    "phone": "00 970 2 2964571/2/3/4",
+    "fax": "00 970 2 2964570",
+    "email": "presidentoffice@qou.edu",
+    "infoEmail": "info@qou.edu",
+    "sourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+  },
+  "branches": [
+    {
+      "key": "jenin",
+      "name": "فرع جنين",
+      "center": "01700",
+      "pSecId": "2",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01700&pSecId=2",
+      "phone": "04-2436060 , 04-2503351",
+      "fax": "04-2505010",
+      "email": "jenin@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "nablus",
+      "name": "فرع نابلس",
+      "center": "01200",
+      "pSecId": "4",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01200&pSecId=4",
+      "phone": "09-2360613 , 09-2360971",
+      "fax": "09-2361294",
+      "email": "nablus@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "tulkarm",
+      "name": "فرع طولكرم",
+      "center": "01800",
+      "pSecId": "7",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01800&pSecId=7",
+      "phone": "09-2673977 ، 09-2680977 ، 09-2677953",
+      "fax": "09-2676122",
+      "email": "tulkarm@qou.edu",
+      "address": "طولكرم / شارع جامعة القدس المفتوحة — طولكرم، ص.ب 65",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "qalqilya",
+      "name": "فرع قلقيلية",
+      "center": "01220",
+      "pSecId": "8",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01220&pSecId=8",
+      "phone": "09-2945551",
+      "fax": "09-2944377",
+      "email": "qalqilya@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "tubas",
+      "name": "فرع طوباس",
+      "center": "01240",
+      "pSecId": "9",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01240&pSecId=9",
+      "phone": "09-2573215 , 09-2573056",
+      "fax": "09-2573055",
+      "email": "tubas@qou.edu",
+      "address": "طوباس، الشارع الرئيس، المدخل الجنوبي",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "salfit",
+      "name": "فرع سلفيت",
+      "center": "01230",
+      "pSecId": "10",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01230&pSecId=10",
+      "phone": "09-2519314 ، 09-2519391",
+      "fax": "09-2519315",
+      "email": "salfeet@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "jericho",
+      "name": "فرع أريحا",
+      "center": "01310",
+      "pSecId": "11",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01310&pSecId=11",
+      "phone": "02-2321778 , 02-2327231",
+      "fax": "02-2321777",
+      "email": "jericho@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "ramallah",
+      "name": "فرع رام الله والبيرة",
+      "center": "01300",
+      "pSecId": "5",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01300&pSecId=5",
+      "phone": "02-2967113-5",
+      "fax": "02-2950244",
+      "email": "ramallah@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "jerusalem",
+      "name": "فرع القدس",
+      "center": "01110",
+      "pSecId": "22",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01110&pSecId=22",
+      "phone": "02-2791868 ، 02-2791311",
+      "fax": "02-2792312",
+      "email": "alquds@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "bethlehem",
+      "name": "فرع بيت لحم",
+      "center": "01400",
+      "pSecId": "12",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01400&pSecId=12",
+      "phone": "02-2747808",
+      "fax": "02-2747388",
+      "email": "bethlehem@qou.edu",
+      "address": "بيت جالا - الشارع الرئيسي - السهل — بيت لحم، ص.ب 489",
+      "contactSourceUrl": "https://www.qou.edu/ar/branchIndex.do?center=01400&pSecId=12"
+    },
+    {
+      "key": "hebron",
+      "name": "فرع الخليل",
+      "center": "01500",
+      "pSecId": "14",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01500&pSecId=14",
+      "phone": "02-2221590",
+      "fax": "02-2221591",
+      "email": "hebron@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "dora",
+      "name": "فرع دورا",
+      "center": "01510",
+      "pSecId": "15",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01510&pSecId=15",
+      "phone": "02-2283004",
+      "fax": "02-2283003",
+      "email": "dora@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "yatta",
+      "name": "فرع يطا",
+      "center": "01520",
+      "pSecId": "16",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01520&pSecId=16",
+      "phone": "02-2270720",
+      "fax": "02-2270721",
+      "email": "yatta@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "gaza",
+      "name": "فرع غزة",
+      "center": "01600",
+      "pSecId": "17",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01600&pSecId=17",
+      "phone": "08-2871657 ، 08-2871658 ، 08-2873057",
+      "fax": "08-2873058",
+      "email": "gaza@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "north_gaza",
+      "name": "فرع شمال غزة",
+      "center": "01950",
+      "pSecId": "21",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01950&pSecId=21",
+      "phone": "08-2474420 ، 08-2474421",
+      "fax": "08-2474422",
+      "email": "lahia@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "middle_gaza",
+      "name": "فرع الوسطى",
+      "center": "01610",
+      "pSecId": "20",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01610&pSecId=20",
+      "phone": "08-2559250 ، 08-2552270، 08-2561771",
+      "fax": "08-2559260",
+      "email": "alwosta@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "khan_yunis",
+      "name": "فرع خان يونس",
+      "center": "01900",
+      "pSecId": "18",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01900&pSecId=18",
+      "phone": "08-2031008 , 08-2031007 , 08-2031006",
+      "fax": "08-2031005",
+      "email": "khanyounis@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    },
+    {
+      "key": "rafah",
+      "name": "فرع رفح",
+      "center": "01910",
+      "pSecId": "19",
+      "branchUrl": "https://www.qou.edu/ar/branchIndex.do?center=01910&pSecId=19",
+      "phone": "08-2157772 , 08-2157773 , 08-2157774",
+      "fax": "08-2157770",
+      "email": "rafah@qou.edu",
+      "address": "",
+      "contactSourceUrl": "https://www.qou.edu/ar/contactUs/index.jsp"
+    }
+  ]
+}

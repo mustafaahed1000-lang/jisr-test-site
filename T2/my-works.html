@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>try{localStorage.setItem("jisr_intro_seen","1")}catch(e){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=20261128-transp">
+  <link rel="alternate icon" href="/favicon.ico?v=20261128-transp"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261128-transp">
+  <meta name="theme-color" content="#101913">
+  <meta name="description" content="أعمالي — سيرك الذاتية المحفوظة ونتائج تحليل ATS ومحادثاتك في مكان واحد.">
+  <title>أعمالي — جِسْر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="river-poster.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .myworks-page{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:120px 22px 90px;min-height:70vh;}
+    .myworks-head{margin-bottom:40px;}
+    .myworks-head h1{font-size:clamp(30px,5vw,44px);margin:14px 0 8px;color:#fff;}
+    .myworks-head h1 em{color:var(--lime);font-style:normal;}
+    .myworks-head p{color:#f5f5edb0;font-size:15px;max-width:560px;line-height:1.9;}
+    .myworks-section{margin-bottom:42px;--accent:#d9ee8b;}
+    .myworks-section.ats{--accent:#b7e3a8;}
+    .myworks-section.chats{--accent:#93cfae;}
+    .myworks-section>h2{display:flex;align-items:center;gap:10px;font-size:19px;color:#fff;margin:0 0 6px;font-weight:800;}
+    .myworks-section>h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);flex:0 0 auto;}
+    .myworks-section>h2 .count{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;font-size:12px;padding:2px 12px;font-weight:700;}
+    .myworks-section>.hint{color:#f5f5ed75;font-size:13px;margin:0 0 16px;}
+    .mw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+    .mw-card{position:relative;background:rgba(10,22,16,.72);border:1px solid rgba(245,245,237,.11);border-radius:18px;padding:18px;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:10px;transition:border-color .2s;}
+    .mw-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent);}
+    .mw-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+    .mw-card h3{margin:0;font-size:15.5px;color:#fff;font-weight:700;}
+    .mw-card .meta{color:#f5f5ed75;font-size:12px;line-height:1.8;}
+    .mw-chip{display:inline-block;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);border-radius:999px;font-size:11px;padding:3px 10px;font-weight:700;white-space:nowrap;}
+    .mw-score{font-size:34px;font-weight:900;color:var(--accent);line-height:1;}
+    .mw-score small{font-size:13px;color:#f5f5ed75;font-weight:400;}
+    .mw-versions{border-top:1px dashed rgba(245,245,237,.14);padding-top:8px;display:flex;flex-direction:column;}
+    .mw-version{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f5f5eda8;border-radius:10px;padding:7px 10px;gap:8px;}
+    .mw-version b{color:#fff;}
+    .mw-version:hover{background:rgba(245,245,237,.05);}
+    .mw-actions{display:flex;gap:8px;margin-top:auto;padding-top:10px;align-items:center;}
+    .mw-btn{flex:1;text-align:center;background:color-mix(in srgb,var(--accent) 13%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);color:var(--accent);border-radius:999px;padding:8px 10px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit;}
+    .mw-delete{flex:0 0 auto;background:transparent;border:1px solid rgba(245,245,237,.18);color:#f5f5ed85;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
+    .mw-delete:hover{border-color:rgba(232,163,163,.5);color:#e8a3a3;background:rgba(232,163,163,.06);}
+    .mw-delete:disabled,.mw-btn:disabled{opacity:.5;cursor:default;}
+    .mw-version .mw-del{background:none;border:none;color:#f5f5ed55;cursor:pointer;font-size:13px;padding:2px 6px;border-radius:6px;font-family:inherit;}
+    .mw-version .mw-del:hover{color:#e8a3a3;background:rgba(232,163,163,.1);}
+    .mw-reco{margin:0;padding:0 18px 0 0;color:#f5f5eda8;font-size:12.5px;line-height:1.9;}
+    .mw-details{display:none;border-top:1px dashed rgba(245,245,237,.14);padding-top:10px;flex-direction:column;gap:6px;}
+    .mw-details.open{display:flex;}
+    .mw-check{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:#f5f5eda8;background:rgba(245,245,237,.04);border-radius:8px;padding:7px 10px;}
+    .mw-check b{color:#fff;font-weight:700;}
+    .mw-check .pass{color:#b7e3a8;}
+    .mw-check .fail{color:#e8a3a3;}
+    .mw-empty{border:1px dashed rgba(245,245,237,.18);border-radius:18px;padding:26px 20px;text-align:center;color:#f5f5ed85;font-size:14px;line-height:2;}
+    .mw-empty a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);}
+    .mw-state{color:#f5f5ed85;font-size:14px;text-align:center;padding:60px 0;}
+    .mw-gate{max-width:420px;margin:40px auto;background:rgba(10,22,16,.78);border:1px solid rgba(245,245,237,.14);border-radius:20px;padding:34px 26px;text-align:center;backdrop-filter:blur(10px);}
+    .mw-gate h2{color:#fff;font-size:21px;margin:10px 0;}
+    .mw-gate p{color:#f5f5eda8;font-size:14px;line-height:1.9;margin:0 0 20px;}
+    .mw-gate a{display:inline-block;background:var(--lime);color:#101913;padding:11px 26px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px;}
+    .mw-gate .mw-gate-back{display:block;margin:14px 0 0;background:none;border:none;color:#f5f5ed75;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit;}
+    .mw-toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#101913;color:#f5f5ed;border:1px solid rgba(245,245,237,.2);border-radius:999px;padding:10px 22px;font-size:13.5px;z-index:99999;box-shadow:0 12px 40px rgba(0,0,0,.4);}
+    @media (max-width:760px){.myworks-page{padding:100px 16px 70px;}.mw-grid{grid-template-columns:1fr;}}
+  </style>
+<style>/* readability layer */.world-overlay{background:linear-gradient(rgba(8,10,10,.40),rgba(8,10,10,.50))!important}.myworks-page>*:not(:empty){background:rgba(10,12,12,.50);border-radius:18px;padding:18px 22px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(0,0,0,.35);margin-bottom:16px}</style>
+</head>
+<body>
+  <div class="video-world assistant-world">
+    <video class="world-video" autoplay muted loop playsinline preload="none" poster="river-poster.webp" aria-hidden="true"><source src="1009-background.mp4" type="video/mp4"></video>
+    <div class="world-overlay"></div>
+    <header class="site-header assistant-header">
+      <a class="brand" href="index.html#top" aria-label="جسر، الصفحة الرئيسية"><span class="brand-mark">ج</span><span>جِسْر<small>شبكة خريجي القدس المفتوحة</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="القائمة الرئيسية"><a href="index.html#about">عن جسر</a><a href="index.html#opportunities">الفرص</a><a href="index.html#community">مجتمع الخريجين</a><a href="index.html#partners">للمؤسسات</a><a href="assistant.html">مساعد جسر الذكي</a><a href="resume-studio.html" class="nav-studio-btn" style="color:var(--lime);font-weight:700;display:inline-flex;align-items:center;gap:4px;" title="استوديو السيرة الذاتية التفاعلي والقوالب">✍️ استوديو السيرة</a><a href="my-works.html" aria-current="page" style="color:var(--lime);font-weight:700;border-bottom:1px solid var(--lime);" title="سيرك الذاتية ونتائج التحليل ومحادثاتك المحفوظة">🗂️ أعمالي</a></nav>
+      <a class="header-cta" href="login.html#signup">انضم إلى الشبكة <span>↙</span></a>
+    </header>
+
+    <main class="myworks-page">
+      <div class="myworks-head">
+        <span class="eyebrow light"><i></i> مساحتك الخاصة</span>
+        <h1>أعمالي — <em>كل ما بنيته في مكان واحد.</em></h1>
+        <p>سيرك الذاتية المحفوظة ونسخها، ونتائج تحليل التوافق (ATS)، ومحادثاتك — كلها مربوطة بحسابك ومتاحة من أي جهاز.</p>
+      </div>
+
+      <div class="mw-state" id="mwLoading">جاري تحميل أعمالك…</div>
+
+      <div class="mw-gate" id="mwGate" style="display:none;">
+        <div style="font-size:32px;">🔒</div>
+        <h2>صفحة أعمالي خاصة بحسابك</h2>
+        <p>سجّل الدخول أو أنشئ حسابًا مجانيًا لتصل إلى سيرك الذاتية ونتائج التحليل ومحادثاتك المحفوظة من أي جهاز.</p>
+        <a href="login.html#signup">إنشاء حساب مجاني</a>
+        <button class="mw-gate-back" type="button" id="mwGateLogin">لدي حساب بالفعل — تسجيل الدخول</button>
+      </div>
+
+      <div id="mwContent" style="display:none;">
+        <section class="myworks-section resumes">
+          <h2>السير الذاتية المحفوظة <span class="count" id="mwResumesCount">0</span></h2>
+          <p class="hint">تُحفظ في حسابك عند الضغط على "حفظ في حسابي" داخل استوديو السيرة.</p>
+          <div class="mw-grid" id="mwResumesGrid"></div>
+        </section>
+
+        <section class="myworks-section ats">
+          <h2>نتائج تحليل التوافق (ATS) <span class="count" id="mwAtsCount">0</span></h2>
+          <p class="hint">كل فحص تجريه في الاستوديو يُحفظ هنا تلقائيًا.</p>
+          <div class="mw-grid" id="mwAtsGrid"></div>
+        </section>
+
+        <section class="myworks-section chats">
+          <h2>سجل المحادثات <span class="count" id="mwChatsCount">0</span></h2>
+          <p class="hint">تُحفظ محادثاتك مع مساعد جسر تلقائيًا، ويُحتفظ بآخر 20 محادثة فقط.</p>
+          <div class="mw-grid" id="mwChatsGrid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="auth.js"></script>
+  <script>
+  (function(){
+    'use strict';
+    /* القائمة على الجوال */
+    var toggle = document.querySelector('.menu-toggle'), nav = document.querySelector('.main-nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', function(){
+        var open = !nav.classList.contains('open');
+        nav.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+      });
+      nav.addEventListener('click', function(e){ if (e.target.closest('a')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); } });
+    }
+    /* حبّة المستخدم في الترويسة (نفس نمط الصفحة الرئيسية) */
+    try {
+      var s = JSON.parse(localStorage.getItem('jisr_session') || sessionStorage.getItem('jisr_session') || 'null');
+      if (s) {
+        var c = document.querySelector('.header-cta');
+        if (c) {
+          var firstName = (s.name || 'خريج').split(' ')[0];
+          c.className = 'header-cta header-user-pill';
+          c.innerHTML = '<span class="user-avatar-dot">🎓</span> <span></span> <span class="logout-trigger" role="button" title="تسجيل الخروج">(خروج)</span>';
+          c.children[1].textContent = firstName;
+          c.href = '#';
+          c.addEventListener('click', function(e){
+            e.preventDefault();
+            if (window.JisrAuth && JisrAuth.logout) { JisrAuth.logout().then(function(){ location.href = 'index.html'; }); return; }
+            localStorage.removeItem('jisr_session'); sessionStorage.removeItem('jisr_session');
+            location.href = 'index.html';
+          });
+        }
+      }
+    } catch(e) {}
+
+    var loadingEl = document.getElementById('mwLoading');
+    var gateEl = document.getElementById('mwGate');
+    var contentEl = document.getElementById('mwContent');
+    document.getElementById('mwGateLogin').addEventListener('click', function(){ location.href = 'login.html'; });
+
+    function toast(msg) {
+      var t = document.createElement('div');
+      t.className = 'mw-toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(function(){ t.remove(); }, 3200);
+    }
+
+    function getToken() {
+      if (!window.JisrAuth || !JisrAuth.getClient) return Promise.resolve(null);
+      return JisrAuth.getClient().then(function(c){
+        if (!c) return null;
+        return c.auth.getSession().then(function(r){
+          var sess = r && r.data && r.data.session;
+          return sess && sess.access_token ? sess.access_token : null;
+        });
+      }).catch(function(){ return null; });
+    }
+
+    var token = null;
+    function api(path, options) {
+      options = options || {};
+      options.headers = Object.assign({ 'authorization': 'Bearer ' + token }, options.headers || {});
+      return fetch(path, options).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(data){
+          if (!r.ok) throw new Error(data.error || 'تعذر تنفيذ الطلب.');
+          return data;
+        });
+      });
+    }
+
+    /* تنسيق التاريخ: اليوم/أمس أو تاريخ مطلق */
+    var MONTHS = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+    function fmtDate(iso, withTime) {
+      var d = new Date(iso);
+      if (isNaN(d)) return '';
+      var now = new Date();
+      var dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var dStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      var time = d.toLocaleTimeString('ar', { hour: 'numeric', minute: '2-digit' });
+      if (dStart === dayStart) return withTime === false ? 'اليوم' : 'اليوم ' + time;
+      if (dStart === dayStart - 86400000) return withTime === false ? 'أمس' : 'أمس ' + time;
+      return d.getDate() + ' ' + MONTHS[d.getMonth()] + (d.getFullYear() !== now.getFullYear() ? ' ' + d.getFullYear() : '');
+    }
+    var TEMPLATES = { clean: 'قالب نظيف', classic: 'قالب كلاسيكي', modern: 'قالب حديث' };
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+
+    function emptyState(html) {
+      var d = el('div', 'mw-empty');
+      d.innerHTML = html;
+      return d;
+    }
+
+    /* ---------- السير الذاتية ---------- */
+    function renderResumes(resumes, versions) {
+      var grid = document.getElementById('mwResumesGrid');
+      grid.replaceChildren();
+      document.getElementById('mwResumesCount').textContent = resumes.length;
+      if (!resumes.length) {
+        grid.appendChild(emptyState('لا توجد سير محفوظة في حسابك بعد.<br>افتح <a href="resume-studio.html">استوديو السيرة</a> واضغط "☁️ حفظ في حسابي" لتظهر هنا.'));
+        return;
+      }
+      resumes.forEach(function(r){
+        var card = el('article', 'mw-card');
+        var top = el('div', 'mw-card-top');
+        top.appendChild(el('h3', null, r.title || 'سيرتي الذاتية'));
+        top.appendChild(el('span', 'mw-chip', TEMPLATES[r.template] || 'قالب مخصص'));
+        card.appendChild(top);
+        var myVersions = (versions || []).filter(function(v){ return v.resume_id === r.id; })
+          .sort(function(a,b){ return b.version_number - a.version_number; });
+        var meta = el('div', 'meta', 'آخر تحديث: ' + fmtDate(r.updated_at) + ' · ' +
+          (myVersions.length ? (myVersions.length === 1 ? 'نسخة واحدة' : myVersions.length === 2 ? 'نسختان' : myVersions.length + ' نسخ') : 'لا نسخ محفوظة بعد'));
+        card.appendChild(meta);
+        if (myVersions.length) {
+          var list = el('div', 'mw-versions');
+          myVersions.slice(0, 5).forEach(function(v){
+            var row = el('div', 'mw-version');
+            var label = el('span');
+            label.appendChild(el('b', null, 'نسخة ' + v.version_number));
+            label.appendChild(document.createTextNode(' · ' + (v.change_summary || 'نسخة')));
+            var side = el('span', null, fmtDate(v.created_at, false) + ' ');
+            var del = el('button', 'mw-del', '🗑');
+            del.type = 'button';
+            del.title = 'حذف النسخة';
+            del.addEventListener('click', function(){
+              if (!window.confirm('حذف النسخة ' + v.version_number + ' من «' + (r.title || 'سيرتي الذاتية') + '» نهائيًا؟')) return;
+              del.disabled = true;
+              api('/api/portal-resumes?version_id=' + encodeURIComponent(v.id), { method: 'DELETE' })
+                .then(function(){ loadAll(); })
+                .catch(function(err){ del.disabled = false; toast(err.message); });
+            });
+            side.appendChild(del);
+            row.appendChild(label);
+            row.appendChild(side);
+            list.appendChild(row);
+          });
+          if (myVersions.length > 5) list.appendChild(el('div', 'mw-version', '+' + (myVersions.length - 5) + ' نسخ أقدم'));
+          card.appendChild(list);
+        }
+        var actions = el('div', 'mw-actions');
+        var open = el('a', 'mw-btn', 'فتح في الاستوديو');
+        open.href = 'resume-studio.html?resume=' + encodeURIComponent(r.id);
+        var del = el('button', 'mw-delete', '🗑 حذف');
+        del.type = 'button';
+        del.addEventListener('click', function(){
+          if (!window.confirm('حذف «' + (r.title || 'سيرتي الذاتية') + '» وكل نسخها المحفوظة نهائيًا؟ لا يمكن التراجع.')) return;
+          del.disabled = true;
+          api('/api/portal-resumes?id=' + encodeURIComponent(r.id), { method: 'DELETE' })
+            .then(function(){ loadAll(); })
+            .catch(function(err){ del.disabled = false; toast(err.message); });
+        });
+        actions.appendChild(open);
+        actions.appendChild(del);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+    }
+
+    /* ---------- نتائج ATS ---------- */
+    function renderAts(results) {
+      var grid = document.getElementById('mwAtsGrid');
+      grid.replaceChildren();
+      document.getElementById('mwAtsCount').textContent = results.length;
+      if (!results.length) {
+        grid.appendChild(emptyState('لا توجد نتائج تحليل محفوظة بعد.<br>شغّل فحص ATS من <a href="resume-studio.html">استوديو السيرة</a> وسيُحفظ هنا تلقائيًا.'));
+        return;
+      }
+      results.forEach(function(res){
+        var card = el('article', 'mw-card');
+        var top = el('div', 'mw-card-top');
+        var score = el('div', 'mw-score');
+        score.appendChild(document.createTextNode(res.score));
+        score.appendChild(el('small', null, '/100'));
+        top.appendChild(score);
+        top.appendChild(el('span', 'mw-chip', res.source === 'assistant' ? 'مساعد جسر' : 'استوديو السيرة'));
+        card.appendChild(top);
+        var metaText = fmtDate(res.created_at) + ' · ' + (res.job_description ? 'مطابقة مع وصف وظيفة' : 'فحص عام (بدون وصف وظيفة)');
+        card.appendChild(el('div', 'meta', metaText));
+        var checks = res.details && Array.isArray(res.details.checks) ? res.details.checks : [];
+        var failing = checks.filter(function(c){ return !c.pass; });
+        if (failing.length) {
+          var reco = el('ul', 'mw-reco');
+          failing.slice(0, 2).forEach(function(c){ reco.appendChild(el('li', null, c.note || c.name)); });
+          card.appendChild(reco);
+        } else if (checks.length) {
+          card.appendChild(el('div', 'meta', 'كل المعايير مكتملة.'));
+        }
+        if (checks.length) {
+          var details = el('div', 'mw-details');
+          checks.forEach(function(c){
+            var row = el('div', 'mw-check');
+            var name = el('span');
+            name.appendChild(el('b', null, c.pass ? '✓ ' : '✗ '));
+            name.className = c.pass ? 'pass' : 'fail';
+            name.appendChild(document.createTextNode(c.name || ''));
+            row.appendChild(name);
+            row.appendChild(el('span', null, c.score || ''));
+            details.appendChild(row);
+          });
+          card.appendChild(details);
+        }
+        var actions = el('div', 'mw-actions');
+        if (checks.length) {
+          var toggleBtn = el('button', 'mw-btn', 'عرض التفاصيل');
+          toggleBtn.type = 'button';
+          toggleBtn.addEventListener('click', function(){
+            var d = card.querySelector('.mw-details');
+            var open = d.classList.toggle('open');
+            toggleBtn.textContent = open ? 'إخفاء التفاصيل' : 'عرض التفاصيل';
+          });
+          actions.appendChild(toggleBtn);
+        }
+        var del = el('button', 'mw-delete', '🗑 حذف');
+        del.type = 'button';
+        del.addEventListener('click', function(){
+          if (!window.confirm('حذف نتيجة التحليل (' + res.score + '/100) نهائيًا؟')) return;
+          del.disabled = true;
+          api('/api/portal-ats-results?id=' + encodeURIComponent(res.id), { method: 'DELETE' })
+            .then(function(){ loadAll(); })
+            .catch(function(err){ del.disabled = false; toast(err.message); });
+        });
+        actions.appendChild(del);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+    }
+
+    /* ---------- المحادثات ---------- */
+    function renderChats(threads) {
+      var grid = document.getElementById('mwChatsGrid');
+      grid.replaceChildren();
+      document.getElementById('mwChatsCount').textContent = threads.length;
+      if (!threads.length) {
+        grid.appendChild(emptyState('لا توجد محادثات محفوظة بعد.<br>ابدأ محادثة مع <a href="assistant.html">مساعد جسر الذكي</a> وستُحفظ هنا تلقائيًا.'));
+        return;
+      }
+      threads.forEach(function(t){
+        var card = el('article', 'mw-card');
+        var top = el('div', 'mw-card-top');
+        top.appendChild(el('h3', null, t.title || 'محادثة'));
+        card.appendChild(top);
+        card.appendChild(el('div', 'meta', 'آخر نشاط: ' + fmtDate(t.updated_at)));
+        var actions = el('div', 'mw-actions');
+        var open = el('a', 'mw-btn', 'فتح المحادثة');
+        open.href = 'assistant.html?thread=' + encodeURIComponent(t.id);
+        var del = el('button', 'mw-delete', '🗑 حذف');
+        del.type = 'button';
+        del.addEventListener('click', function(){
+          if (!window.confirm('حذف محادثة «' + (t.title || 'محادثة') + '» نهائيًا؟')) return;
+          del.disabled = true;
+          api('/api/portal-chats?id=' + encodeURIComponent(t.id), { method: 'DELETE' })
+            .then(function(){ loadAll(); })
+            .catch(function(err){ del.disabled = false; toast(err.message); });
+        });
+        actions.appendChild(open);
+        actions.appendChild(del);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+    }
+
+    function loadAll() {
+      return Promise.all([
+        api('/api/portal-resumes'),
+        api('/api/portal-ats-results'),
+        api('/api/portal-chats')
+      ]).then(function(r){
+        renderResumes(r[0].resumes || [], r[0].versions || []);
+        renderAts(r[1].results || []);
+        renderChats(r[2].threads || []);
+      });
+    }
+
+    var mwSess = null;
+    try { mwSess = JSON.parse(localStorage.getItem('jisr_session') || sessionStorage.getItem('jisr_session') || 'null'); } catch(e) {}
+    getToken().then(function(t){
+      token = t;
+      /* الضيف يرى بوابة الدخول لا صفحة بأصفار، حتى لو بقيت جلسة Supabase قديمة في المتصفح. */
+      if (!token || (mwSess && mwSess.provider === 'guest')) {
+        token = null;
+        loadingEl.style.display = 'none';
+        gateEl.style.display = 'block';
+        /* بدل عرض البوابة فقط: تحويل مباشر إلى تسجيل الدخول ثم العودة إلى أعمالي. */
+        try { location.replace('login.html?redirect=my-works.html'); } catch(e) {}
+        return;
+      }
+      loadAll()
+        .then(function(){
+          loadingEl.style.display = 'none';
+          contentEl.style.display = 'block';
+        })
+        .catch(function(err){
+          loadingEl.textContent = err.message || 'تعذر تحميل أعمالك الآن. حاول لاحقًا.';
+        });
+    });
+  })();
+  </script>
+</body>
+</html>

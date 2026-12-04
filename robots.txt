@@ -1,0 +1,51 @@
+# Robots & AI Search Crawlers Policy — Jisr Al-Quds Open University Platform
+# https://xn--rgbkf.store (جسر.store)
+
+User-agent: *
+Allow: /
+
+# Major Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Major AI Search & LLM Crawlers (ChatGPT, Gemini, Perplexity, Claude, DeepSeek, Grok)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: xAI-Grok
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+Sitemap: https://xn--rgbkf.store/sitemap.xml

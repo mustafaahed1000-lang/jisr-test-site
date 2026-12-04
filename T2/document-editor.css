@@ -1,0 +1,101 @@
+.preview-pane { position: relative; }
+.document-editor-shell {
+  position: absolute;
+  inset: 54px 0 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: #eaf3ef;
+  background: #0c1713;
+  border: 1px solid rgba(200, 225, 210, .15);
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .34);
+}
+.document-editor-shell[hidden] { display: none; }
+.document-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 12px 16px;
+  color: #f4f8f5;
+  background: linear-gradient(120deg, #10251e, #17372b);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.document-editor-heading { display: flex; flex-direction: column; gap: 4px; min-width: 160px; }
+.document-editor-heading strong { font-size: 16px; }
+.document-editor-heading span { color: #bad0c4; font-size: 11px; line-height: 1.5; }
+.document-editor-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.document-editor-actions button {
+  min-height: 36px;
+  padding: 7px 11px;
+  color: #f3f7f4;
+  font: inherit;
+  font-size: 12px;
+  background: #1b3b2e;
+  border: 1px solid #658673;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.document-editor-actions button:hover { background: #28523d; }
+.document-editor-actions #deleteDocumentEditor { color: #ffdce2; background: #49252c; border-color: #8d5059; }
+.document-editor-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+  direction: rtl;
+}
+.document-editor-pages {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px;
+  background: #dfe5e2;
+  direction: ltr;
+  text-align: center;
+  scrollbar-color: #889992 #dfe5e2;
+}
+.document-pdf-page {
+  position: relative;
+  container-type: inline-size;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 5px 18px rgba(16, 30, 24, .22);
+}
+.document-pdf-canvas { display: block; width: 100%; height: 100%; }
+.document-pdf-text {
+  position: absolute;
+  overflow: hidden;
+  color: transparent;
+  white-space: nowrap;
+  line-height: 1.35;
+  text-align: start;
+  user-select: text;
+}
+.document-pdf-text:hover { outline: 1px dashed #e3942e; cursor: text; }
+.document-pdf-text.document-text-selected { outline: 2px solid #ed9d32; background-color: rgba(255, 227, 102, .25) !important; }
+.document-editor-pages .docx-wrapper { padding: 0 !important; background: transparent !important; }
+.document-editor-pages .docx { margin: 0 auto 18px !important; box-shadow: 0 5px 18px rgba(16, 30, 24, .22); }
+.document-editor-pages .docx span[data-unit] { cursor: text; }
+.document-editor-pages .docx span[data-unit]:hover { outline: 1px dashed #e3942e; }
+.document-editor-pages .docx span.document-text-selected { outline: 2px solid #ed9d32; background: rgba(255, 227, 102, .25); }
+
+@media (max-width: 780px) {
+  .document-editor-shell { inset: 0; border-radius: 0; }
+  .document-editor-toolbar { align-items: stretch; flex-direction: column; padding: 9px; }
+  .document-editor-heading strong { font-size: 14px; }
+  .document-editor-actions { justify-content: stretch; }
+  .document-editor-actions button { flex: 1 1 42%; min-width: 0; padding: 6px 7px; font-size: 11px; }
+  .document-editor-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .document-editor-pages { padding: 10px 6px; }
+}
+
+@media print {
+  .document-editor-shell { display: none !important; }
+}

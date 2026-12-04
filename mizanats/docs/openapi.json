@@ -1,0 +1,81 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mizan Resume Analysis API",
+    "version": "1.0.0",
+    "description": "Bilingual Arabic/English general ATS text review and resume-to-job matching. Scores are estimates, not ATS acceptance predictions. AI requests require explicit per-request consent."
+  },
+  "servers": [{ "url": "https://YOUR-MIZAN-HOST" }],
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/api/v1/health": { "get": { "security": [], "summary": "Health check", "responses": { "200": { "description": "Service is ready", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HealthResponse" } } } } } } },
+    "/api/v1/openapi.json": { "get": { "security": [], "summary": "OpenAPI specification", "responses": { "200": { "description": "OpenAPI 3.1 specification" }, "503": { "description": "Documentation temporarily unavailable", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ApiErrorResponse" } } } } } } },
+    "/api/v1/ats": {
+      "post": {
+        "summary": "General ATS readability review without a job description",
+        "description": "Deterministic review; text is not sent to an AI service. Returns checks and evidence, not a universal ATS score.",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AtsRequest" } } } },
+        "responses": { "200": { "description": "General review", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AtsSuccessResponse" } } } }, "400": { "$ref": "#/components/responses/ApiError" }, "401": { "$ref": "#/components/responses/ApiError" }, "403": { "$ref": "#/components/responses/ApiError" }, "413": { "$ref": "#/components/responses/ApiError" }, "422": { "$ref": "#/components/responses/ApiError" }, "429": { "$ref": "#/components/responses/ApiError" }, "500": { "$ref": "#/components/responses/ApiError" }, "503": { "$ref": "#/components/responses/ApiError" } }
+      }
+    },
+    "/api/v1/match": {
+      "post": {
+        "summary": "Local or AI-assisted resume-to-job comparison",
+        "description": "Use analysisMode=local for deterministic bilingual phrase matching. Use analysisMode=ai only after obtaining consent for this specific request; pass consent=true.",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MatchRequest" } } } },
+        "responses": { "200": { "description": "Local or AI-assisted match report", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MatchSuccessResponse" } } } }, "400": { "$ref": "#/components/responses/ApiError" }, "401": { "$ref": "#/components/responses/ApiError" }, "403": { "$ref": "#/components/responses/ApiError" }, "413": { "$ref": "#/components/responses/ApiError" }, "422": { "$ref": "#/components/responses/ApiError" }, "429": { "$ref": "#/components/responses/ApiError" }, "500": { "$ref": "#/components/responses/ApiError" }, "502": { "$ref": "#/components/responses/ApiError" }, "503": { "$ref": "#/components/responses/ApiError" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": { "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "API key" } },
+    "schemas": {
+      "AtsRequest": {
+        "type": "object", "additionalProperties": false,
+        "required": ["resumeText", "language"],
+        "properties": {
+          "resumeText": { "type": "string", "minLength": 30, "maxLength": 30000 },
+          "language": { "type": "string", "enum": ["ar", "en"] },
+          "documentHints": { "$ref": "#/components/schemas/DocumentHints" }
+        }
+      },
+      "DocumentHints": {
+        "type": "object", "additionalProperties": false,
+        "properties": {
+          "format": { "type": "string", "enum": ["pdf", "docx", "txt", "pasted"] },
+          "pages": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "hasTables": { "type": "boolean" },
+          "suspectedColumns": { "type": "boolean" }
+        }
+      },
+      "MatchRequest": {
+        "type": "object", "additionalProperties": false,
+        "required": ["resumeText", "jobDescription", "language"],
+        "properties": {
+          "resumeText": { "type": "string", "minLength": 30, "maxLength": 30000 },
+          "jobDescription": { "type": "string", "minLength": 30, "maxLength": 20000 },
+          "language": { "type": "string", "enum": ["ar", "en"] },
+          "analysisMode": { "type": "string", "enum": ["local", "ai"], "default": "local" },
+          "consent": { "type": "boolean", "const": true, "description": "Required for analysisMode=ai. Collect explicit consent for this request from the resume owner." }
+        }
+      },
+      "ATSCheck": { "type": "object", "additionalProperties": false, "required": ["id", "title", "status", "detail", "recommendation", "evidence"], "properties": { "id": { "type": "string", "enum": ["text-volume", "contact", "sections", "experience-dates", "education-section", "impact", "reading-order", "layout"] }, "title": { "type": "string" }, "status": { "type": "string", "enum": ["good", "attention", "neutral"] }, "detail": { "type": "string" }, "recommendation": { "type": "string" }, "evidence": { "type": "string" } } },
+      "GeneralAtsReport": { "type": "object", "additionalProperties": false, "required": ["kind", "language", "checks", "goodCount", "attentionCount", "unassessedCount", "score", "assessedCount", "wordCount", "characterCount", "limitations"], "properties": { "kind": { "type": "string", "const": "general-ats" }, "language": { "type": "string", "enum": ["ar", "en"] }, "checks": { "type": "array", "items": { "$ref": "#/components/schemas/ATSCheck" } }, "goodCount": { "type": "integer", "minimum": 0 }, "attentionCount": { "type": "integer", "minimum": 0 }, "unassessedCount": { "type": "integer", "minimum": 0 }, "score": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Clear determinate checks divided by determinate checks; neutral checks are excluded, and this is not a universal ATS score." }, "assessedCount": { "type": "integer", "minimum": 0, "maximum": 8 }, "wordCount": { "type": "integer", "minimum": 0 }, "characterCount": { "type": "integer", "minimum": 0 }, "sourceFormat": { "type": "string", "enum": ["pdf", "docx", "txt", "pasted"] }, "pages": { "type": "integer", "minimum": 1 }, "limitations": { "type": "array", "items": { "type": "string" } } } },
+      "LocalMatchItem": { "type": "object", "required": ["id", "label", "state"], "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "state": { "type": "string", "enum": ["matched", "partial", "missing"] }, "evidence": { "type": "string" } } },
+      "MatchCategory": { "type": "object", "required": ["id", "score", "weight", "count"], "properties": { "id": { "type": "string", "enum": ["skills", "keywords", "requirements", "profile"] }, "score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 }, "weight": { "type": "number", "minimum": 0, "maximum": 1 }, "count": { "type": "integer", "minimum": 0 } } },
+      "RequirementMatch": { "type": "object", "required": ["id", "text", "state", "coverage"], "properties": { "id": { "type": "string" }, "text": { "type": "string" }, "state": { "type": "string", "enum": ["matched", "partial", "missing"] }, "evidence": { "type": "string" }, "coverage": { "type": "number", "minimum": 0, "maximum": 1 } } },
+      "ProfileSignal": { "type": "object", "required": ["id", "label", "state", "detail"], "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "state": { "type": "string", "enum": ["matched", "partial", "missing"] }, "detail": { "type": "string" } } },
+      "LocalMatchReport": { "type": "object", "additionalProperties": false, "required": ["score", "band", "categories", "skills", "keywords", "requirements", "profileSignals", "strengths", "gaps", "recommendations", "resumeWordCount", "jobWordCount"], "properties": { "score": { "type": "integer", "minimum": 0, "maximum": 100 }, "band": { "type": "string", "enum": ["strong", "moderate", "low"] }, "categories": { "type": "array", "items": { "$ref": "#/components/schemas/MatchCategory" } }, "skills": { "type": "array", "items": { "$ref": "#/components/schemas/LocalMatchItem" } }, "keywords": { "type": "array", "items": { "$ref": "#/components/schemas/LocalMatchItem" } }, "requirements": { "type": "array", "items": { "$ref": "#/components/schemas/RequirementMatch" } }, "profileSignals": { "type": "array", "items": { "$ref": "#/components/schemas/ProfileSignal" } }, "strengths": { "type": "array", "items": { "type": "string" } }, "gaps": { "type": "array", "items": { "type": "string" } }, "recommendations": { "type": "array", "items": { "type": "string" } }, "resumeWordCount": { "type": "integer", "minimum": 0 }, "jobWordCount": { "type": "integer", "minimum": 0 } } },
+      "AiSkill": { "type": "object", "additionalProperties": false, "required": ["name", "status", "priority", "jobMentions", "resumeMentions", "jobEvidence", "resumeEvidence", "explanation"], "properties": { "name": { "type": "string" }, "status": { "type": "string", "enum": ["matched", "partial", "missing"] }, "priority": { "type": "string", "enum": ["required", "preferred", "unstated"] }, "jobMentions": { "type": "integer", "minimum": 0 }, "resumeMentions": { "type": "integer", "minimum": 0 }, "jobEvidence": { "type": "string" }, "resumeEvidence": { "type": "string" }, "explanation": { "type": "string" } } },
+      "AiRequirement": { "type": "object", "additionalProperties": false, "required": ["requirement", "status", "resumeEvidence", "explanation"], "properties": { "requirement": { "type": "string" }, "status": { "type": "string", "enum": ["matched", "partial", "missing"] }, "resumeEvidence": { "type": "string" }, "explanation": { "type": "string" } } },
+      "AiCheck": { "type": "object", "additionalProperties": false, "required": ["title", "status", "detail", "recommendation", "evidenceSource", "evidence"], "properties": { "title": { "type": "string" }, "status": { "type": "string", "enum": ["good", "attention", "neutral"] }, "detail": { "type": "string" }, "recommendation": { "type": "string" }, "evidenceSource": { "type": "string", "enum": ["resume", "job", "none"] }, "evidence": { "type": "string" } } },
+      "AiScoreBreakdown": { "type": "object", "additionalProperties": false, "required": ["hardSkills", "softSkills", "keywords", "requirements", "experienceEducation", "searchability"], "properties": { "hardSkills": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 }, "softSkills": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 }, "keywords": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 }, "requirements": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 }, "experienceEducation": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 }, "searchability": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 } } },
+      "AiMatchReport": { "type": "object", "additionalProperties": false, "required": ["language", "scoreBreakdown", "summary", "hardSkills", "softSkills", "keywords", "requirements", "searchability", "recruiterTips", "strengths", "gaps", "recommendations", "confidenceNotes", "overallScore", "engine"], "properties": { "language": { "type": "string", "enum": ["ar", "en"] }, "scoreBreakdown": { "$ref": "#/components/schemas/AiScoreBreakdown" }, "summary": { "type": "string" }, "hardSkills": { "type": "array", "items": { "$ref": "#/components/schemas/AiSkill" } }, "softSkills": { "type": "array", "items": { "$ref": "#/components/schemas/AiSkill" } }, "keywords": { "type": "array", "items": { "$ref": "#/components/schemas/AiSkill" } }, "requirements": { "type": "array", "items": { "$ref": "#/components/schemas/AiRequirement" } }, "searchability": { "type": "array", "items": { "$ref": "#/components/schemas/AiCheck" } }, "recruiterTips": { "type": "array", "items": { "$ref": "#/components/schemas/AiCheck" } }, "strengths": { "type": "array", "items": { "type": "string" } }, "gaps": { "type": "array", "items": { "type": "string" } }, "recommendations": { "type": "array", "items": { "type": "string" } }, "confidenceNotes": { "type": "array", "items": { "type": "string" } }, "overallScore": { "type": "integer", "minimum": 0, "maximum": 100 }, "engine": { "type": "string", "const": "ai" } } },
+      "AtsSuccessResponse": { "type": "object", "additionalProperties": false, "required": ["ok", "data"], "properties": { "ok": { "type": "boolean", "const": true }, "data": { "$ref": "#/components/schemas/GeneralAtsReport" } } },
+      "MatchSuccessResponse": { "type": "object", "additionalProperties": false, "required": ["ok", "data"], "properties": { "ok": { "type": "boolean", "const": true }, "data": { "oneOf": [{ "$ref": "#/components/schemas/LocalMatchReport" }, { "$ref": "#/components/schemas/AiMatchReport" }] } } },
+      "ApiErrorResponse": { "type": "object", "additionalProperties": false, "required": ["ok", "error"], "properties": { "ok": { "type": "boolean", "const": false }, "error": { "type": "object", "additionalProperties": false, "required": ["code", "message"], "properties": { "code": { "type": "string", "enum": ["invalid_request", "consent_required", "analysis_unavailable", "api_key_required", "unauthorized", "origin_not_allowed", "rate_limited", "request_too_large", "docs_unavailable", "internal_error"] }, "message": { "type": "string" } } } } },
+      "HealthResponse": { "type": "object", "additionalProperties": false, "required": ["ok", "version"], "properties": { "ok": { "type": "boolean", "const": true }, "version": { "type": "string" } } }
+    },
+    "responses": { "ApiError": { "description": "Structured API error", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ApiErrorResponse" } } } } }
+  }
+}

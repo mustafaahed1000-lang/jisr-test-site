@@ -1,0 +1,21 @@
+/* Jisr page transitions: subtle, fast, motion-safe. */
+html.jisr-pt body {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+html.jisr-pt.jisr-pt-in body {
+  opacity: 1;
+  transform: none;
+}
+html.jisr-pt.jisr-pt-out body {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.jisr-pt body {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

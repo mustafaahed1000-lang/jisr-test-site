@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1f17">
+  <title>مختبر جسر التجريبي — البحث الحي والنبذة بالذكاء الاصطناعي</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07110d;
+      --panel: #0e1d16;
+      --panel2: #13271e;
+      --panel3: #183226;
+      --line: #264336;
+      --line-bright: #43755c;
+      --text: #f2f7f4;
+      --muted: #9fb3a7;
+      --accent: #d5ef83;
+      --accent-soft: rgba(213, 239, 131, 0.14);
+      --cyan: #7ce8ff;
+      --danger: #ff9c8f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -15%, #1f4634 0, transparent 58%),
+        radial-gradient(circle at 10% 90%, #122920 0, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font: 15.5px/1.75 system-ui, "Segoe UI", Tahoma, sans-serif;
+    }
+    .app {
+      width: min(1100px, 100%);
+      height: 100dvh;
+      min-height: 580px;
+      margin: auto;
+      padding: 16px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 12px;
+    }
+    header, .settings, .composer, .message {
+      border: 1px solid var(--line);
+      background: rgba(14, 29, 22, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 { font-size: 21px; margin: 0; display: flex; align-items: center; gap: 8px; }
+    .sub, .note { color: var(--muted); font-size: 13px; margin: 3px 0 0; }
+    .header-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .tag {
+      border: 1px solid #557048;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag.free-badge {
+      border-color: #2f6b78;
+      color: var(--cyan);
+      background: rgba(124, 232, 255, 0.1);
+    }
+    details.settings { padding: 0 16px; }
+    summary {
+      padding: 10px 0;
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 650;
+      font-size: 14px;
+    }
+    textarea, input, button { font: inherit; }
+    textarea { resize: vertical; }
+    #systemPrompt {
+      width: 100%;
+      min-height: 84px;
+      background: #08130e;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 13.5px;
+    }
+    #messages {
+      min-height: 0;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 6px 4px;
+      scroll-behavior: smooth;
+    }
+    .empty {
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      max-width: 620px;
+      padding: 24px;
+    }
+    .empty strong { color: var(--text); font-size: 21px; display: block; margin-bottom: 8px; }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      background: var(--panel3);
+      color: var(--accent);
+    }
+    .message {
+      max-width: min(92%, 900px);
+      padding: 16px 18px;
+      overflow-wrap: anywhere;
+    }
+    .message.user {
+      align-self: flex-start;
+      background: #1a3327;
+      border-color: #2f5744;
+      white-space: pre-wrap;
+      max-width: min(80%, 680px);
+    }
+    .message.assistant {
+      align-self: stretch;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .message.error {
+      border-color: #783c35;
+      color: var(--danger);
+    }
+
+    /* AI Overview Card (نبذة باستخدام الذكاء الاصطناعي) */
+    .ai-overview-card {
+      background: linear-gradient(145deg, rgba(24, 52, 39, 0.92), rgba(14, 31, 24, 0.96));
+      border: 1px solid var(--line-bright);
+      border-radius: 16px;
+      padding: 15px 18px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(213, 239, 131, 0.18);
+    }
+    .ai-overview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ai-overview-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 750;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .ai-overview-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ai-overview-body {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    /* Detailed reply body */
+    .reply-body {
+      font-size: 15.5px;
+      line-height: 1.8;
+      padding: 2px 4px;
+    }
+    .cite-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(213, 239, 131, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(213, 239, 131, 0.4);
+      border-radius: 6px;
+      padding: 0 6px;
+      margin: 0 2px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      vertical-align: baseline;
+    }
+    .cite-badge:hover {
+      background: var(--accent);
+      color: #102015;
+    }
+
+    /* Thinking Duration Pill */
+    .thinking-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .thinking-pill, .model-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      background: rgba(213, 239, 131, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(213, 239, 131, 0.28);
+    }
+    .model-pill {
+      background: rgba(114, 214, 255, 0.1);
+      color: var(--cyan);
+      border-color: rgba(114, 214, 255, 0.28);
+      direction: ltr;
+    }
+
+    /* Search Steps Trace */
+    .search-steps {
+      background: #0a1611;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .search-steps summary {
+      padding: 2px 0;
+      font-size: 12.5px;
+      color: var(--cyan);
+    }
+    .search-steps ul {
+      margin: 6px 0 2px;
+      padding-right: 18px;
+    }
+
+    /* Section Titles for Media, Files, Sources */
+    .bundle-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .bundle-heading {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Images Grid */
+    .images-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 10px;
+    }
+    .image-card {
+      display: flex;
+      flex-direction: column;
+      background: #0a1611;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .image-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .image-card img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      background: #060d0a;
+    }
+    .image-card-caption {
+      padding: 7px 9px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .image-card-source {
+      padding: 0 9px 7px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* PDF & Files Grid */
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .file-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0c1b14;
+      border: 1px solid #305845;
+      border-radius: 12px;
+      padding: 11px 13px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+    .file-card:hover { border-color: var(--accent); }
+    .file-badge {
+      display: inline-block;
+      background: rgba(255, 156, 143, 0.15);
+      color: #ffb3a7;
+      border: 1px solid rgba(255, 156, 143, 0.35);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .file-title { font-weight: 650; font-size: 13.5px; line-height: 1.45; }
+    .file-snippet { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .file-action {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    /* Sources Grid */
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
+    }
+    .source-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #0a1611;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .source-card:hover {
+      border-color: var(--accent);
+      background: #0f2119;
+    }
+    .source-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .source-num {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(213, 239, 131, 0.35);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-weight: 700;
+    }
+    .source-title {
+      font-weight: 650;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .source-snippet {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Composer */
+    .composer {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+    .composer textarea {
+      min-height: 52px;
+      max-height: 150px;
+      background: #08130e;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      outline: none;
+    }
+    .composer textarea:focus, #systemPrompt:focus { border-color: #a7c66a; }
+    .actions { display: flex; gap: 8px; align-items: stretch; }
+    .send {
+      background: var(--accent);
+      color: #14200b;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 750;
+      padding: 0 22px;
+      cursor: pointer;
+    }
+    .send:disabled { opacity: 0.55; cursor: wait; }
+    .stop {
+      display: none;
+      border: 1px solid #783c35;
+      background: #241210;
+      color: var(--danger);
+      border-radius: 12px;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+    .foot {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 0 4px;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .clear-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      .app { padding: 10px; gap: 10px; min-height: 0; }
+      header { padding: 12px; border-radius: 16px; }
+      h1 { font-size: 18px; }
+      .composer { grid-template-columns: 1fr; }
+      .actions { justify-content: flex-end; }
+      .send { min-height: 42px; }
+    }
+
+    /* Prestigious Structured HTML Presentation */
+    .qou-rich-answer {
+      display: grid;
+      gap: 10px;
+      color: #edf4ea;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+    .qou-rich-answer .ans-p {
+      margin: 0;
+      color: #eaf2e7;
+    }
+    .qou-rich-answer .ans-strong {
+      color: #f4fbe8;
+      font-weight: 700;
+    }
+    .qou-rich-answer .ans-h {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 8px 0 2px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: linear-gradient(90deg, rgba(217, 238, 139, 0.03), rgba(217, 238, 139, 0.11));
+      border-right: 3px solid var(--accent);
+      color: var(--accent);
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+    .qou-rich-answer .ans-h-bar { display: none; }
+    .qou-rich-answer .ans-list,
+    .qou-rich-answer .ans-olist {
+      margin: 2px 0 4px;
+      padding: 10px 26px 10px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      gap: 8px;
+    }
+    .qou-rich-answer .ans-list li::marker,
+    .qou-rich-answer .ans-olist li::marker {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .qou-rich-answer .ans-kv-key {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .qou-rich-answer .ans-year-badge {
+      display: inline-block;
+      margin-inline-end: 8px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(217, 238, 139, 0.14);
+      border: 1px solid rgba(217, 238, 139, 0.35);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .qou-rich-answer .ans-callout {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(217, 238, 139, 0.07));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #eaf5ff;
+      font-size: 14px;
+    }
+    .qou-rich-answer .ans-table-wrap {
+      overflow-x: auto;
+      border-radius: 13px;
+      border: 1px solid rgba(217, 238, 139, 0.2);
+      background: rgba(6, 15, 11, 0.72);
+    }
+    .qou-rich-answer .ans-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: right;
+    }
+    .qou-rich-answer .ans-table th {
+      background: rgba(217, 238, 139, 0.12);
+      color: var(--accent);
+      font-weight: 800;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(217, 238, 139, 0.22);
+    }
+    .qou-rich-answer .ans-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      color: #e4ede2;
+    }
+    .qou-rich-answer .ans-table tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .qou-rich-answer .ans-link,
+    .reply-body a.ans-link,
+    .ai-overview-body a.ans-link {
+      color: #60a5fa !important;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+      transition: color 0.18s ease;
+    }
+    .qou-rich-answer .ans-link:hover,
+    .reply-body a.ans-link:hover {
+      color: #93c5fd !important;
+    }
+    .qou-rich-answer .ans-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin: 4px 0;
+    }
+    /* Rich News Cards With Embedded Photos */
+    .ans-news-group {
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .ans-news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .ans-news-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px;
+      border-radius: 15px;
+      background: linear-gradient(155deg, rgba(16, 40, 29, 0.92), rgba(8, 20, 14, 0.96));
+      border: 1px solid rgba(217, 238, 139, 0.22);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .ans-news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .ans-date-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(217, 238, 139, 0.12);
+      border: 1px solid rgba(217, 238, 139, 0.28);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .ans-source-pill {
+      color: #a9baa6;
+      font-size: 11px;
+    }
+    .ans-news-card-title {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #f4f8f1;
+      font-weight: 700;
+    }
+    .ans-news-media {
+      display: grid;
+      gap: 8px;
+    }
+    .ans-news-img-link {
+      display: block;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #06100b;
+    }
+    .ans-news-img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+    .ans-news-img-link:hover .ans-news-img {
+      transform: scale(1.02);
+    }
+    .source-card .source-title {
+      color: #60a5fa;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .ans-news-excerpt {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #c9d6c6;
+      flex: 1;
+    }
+    .ans-news-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+    }
+    .ans-cache-note {
+      font-size: 11.5px;
+      color: #fbbf24;
+    }
+    .exp-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(3, 9, 6, 0.88);
+      backdrop-filter: blur(8px);
+    }
+    .exp-lightbox[hidden] { display: none; }
+    .exp-lightbox-box {
+      max-width: min(92vw, 900px);
+      max-height: 90vh;
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #0b1912;
+      border: 1px solid rgba(217, 238, 139, 0.32);
+    }
+    .exp-lightbox-box img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .exp-lightbox-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #e4ede2;
+    }
+    .exp-lightbox-close {
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>✨ مختبر جسر الذكي · البحث الحي والنبذة الذكية</h1>
+        <p class="sub">يبحث تلقائياً في الويب، ويكيبيديا، الأخبار، الصور، وملفات PDF ويولّد «نبذة باستخدام الذكاء الاصطناعي» مجاناً وبشكل دائم.</p>
+      </div>
+      <div class="header-badges">
+        <span class="tag free-badge">بحث حي مجاني ودائم 100%</span>
+        <span class="tag" id="modelTag">DeepSeek-V4.1-Flash</span>
+      </div>
+    </header>
+
+    <details class="settings">
+      <summary>⚙️ تعليمات النموذج وإعدادات التوليد</summary>
+      <textarea id="systemPrompt" aria-label="تعليمات النظام"></textarea>
+      <p class="note">يقوم النظام تلقائياً بالبحث وجمع المصادر والصور وملفات الـ PDF ثم يولّد «نبذة باستخدام الذكاء الاصطناعي» متبوعة بالشرح المفصل.</p>
+    </details>
+
+    <section id="messages" aria-live="polite" aria-label="المحادثة">
+      <div class="empty">
+        <strong>ابحث عن أي معلومة، جامعة، شخصية، صور، أو ملفات PDF</strong>
+        سيقوم الذكاء الاصطناعي بالبحث في الويب والموسوعات والأخبار والوثائق المفتوحة وتوليد «نبذة باستخدام الذكاء الاصطناعي» مدعومة بالروابط والصور والملفات.
+        <div class="quick-chips">
+          <button type="button" class="chip" data-q="أعطني معلومات شاملة وصور وملفات PDF عن جامعة القدس المفتوحة">جامعة القدس المفتوحة + ملفات وصور</button>
+          <button type="button" class="chip" data-q="مين مؤسس جامعة فلسطين التقنية خضوري وما تاريخ نشأتها؟">مؤسس وتاريخ جامعة خضوري</button>
+          <button type="button" class="chip" data-q="مين مؤسس جامعة بوليتكنك فلسطين في الخليل ومتى تأسست؟">مؤسس جامعة بوليتكنك فلسطين</button>
+          <button type="button" class="chip" data-q="ما هي أحدث أخبار جامعة القدس المفتوحة ومشاريعها؟">أحدث أخبار جامعة القدس المفتوحة</button>
+        </div>
+      </div>
+    </section>
+
+    <form class="composer" id="chatForm">
+      <textarea id="prompt" placeholder="اكتب سؤالك هنا… (مثال: ابحث عن جامعة القدس المفتوحة مع المصادر والصور وملفات PDF)" aria-label="رسالتك" required></textarea>
+      <div class="actions">
+        <button type="button" class="stop" id="stopBtn">إيقاف</button>
+        <button class="send" id="sendBtn" type="submit">بحث وإرسال</button>
+      </div>
+      <div class="foot">
+        <label class="toggle-label">
+          <input type="checkbox" id="enableSearchToggle" checked>
+          <span>تفعيل البحث الحي في الويب + النبذة بالذكاء الاصطناعي + الصور والملفات</span>
+        </label>
+        <button type="button" class="clear-btn" id="clearBtn">مسح المحادثة</button>
+      </div>
+    </form>
+  </main>
+  <div class="exp-lightbox" id="expLightbox" hidden>
+    <div class="exp-lightbox-box">
+      <img id="expLightboxImg" alt="معاينة الصورة">
+      <div class="exp-lightbox-foot">
+        <span id="expLightboxCaption"></span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="expLightboxLink" class="ans-link" style="color:#60a5fa;" target="_blank" rel="noopener noreferrer">فتح الأصل ↗</a>
+          <button type="button" class="exp-lightbox-close" id="expLightboxClose">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/T2/rich-answer.js?v=20261113-v3" defer></script>
+  <script src="/T2/experimental.js?v=20261113-v3" defer></script>
+</body>
+</html>

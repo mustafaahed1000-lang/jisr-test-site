@@ -1,0 +1,27 @@
+{
+  "name": "jisr-qou-career-portal",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:db": "supabase test db",
+    "dev": "node scripts/local-dev.mjs",
+    "dev:local": "node scripts/local-dev.mjs",
+    "dev:experimental": "node scripts/local-dev-experimental.mjs",
+    "setup:research-browser": "node scripts/setup-research-browser.mjs",
+    "smoke:ai": "node scripts/live-phase1-smoke.mjs",
+    "audit:smoke": "node audit-lab/run-audit.mjs --suite=smoke",
+    "audit:quality": "node audit-lab/run-audit.mjs --suite=quality",
+    "audit:redteam": "node audit-lab/run-audit.mjs --suite=redteam",
+    "audit:ui": "node audit-lab/run-audit.mjs --suite=ui",
+    "audit:full": "node audit-lab/run-audit.mjs --suite=full"
+  },
+  "dependencies": {
+    "@shyang1012/docx-convert": "^2.1.2",
+    "jszip": "^3.10.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.0"
+  }
+}

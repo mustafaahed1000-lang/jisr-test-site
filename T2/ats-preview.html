@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معاينة تجريبية: فاحص مرشّح — جِسْر</title>
+<style>
+  :root { --lime: #d9ee8b; --bg: #0d1512; --card: #16211c; --line: #ffffff1f; --txt: #f2f5f0; --muted: #b8c4ba; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--txt); min-height: 100svh; padding: 24px 16px 60px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .banner { background: #3a2f10; border: 1px solid #8a7420; color: #ffe9a8; border-radius: 12px; padding: 12px 16px; font-size: 13px; line-height: 1.7; margin-bottom: 18px; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; line-height: 1.7; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+  textarea { width: 100%; min-height: 150px; background: var(--card); color: var(--txt); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 13.5px; line-height: 1.8; resize: vertical; }
+  textarea.jd { min-height: 90px; }
+  button.go { margin-top: 16px; width: 100%; padding: 14px; font: inherit; font-weight: 700; font-size: 15px; color: #12210c; background: var(--lime); border: 0; border-radius: 99px; cursor: pointer; }
+  button.go:disabled { opacity: .5; cursor: wait; }
+  .result { margin-top: 24px; display: none; }
+  .score-box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 14px; }
+  .score-num { font-size: 40px; font-weight: 700; color: var(--lime); }
+  .score-label { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.7; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; font-size: 13px; line-height: 1.8; }
+  .item b { color: var(--lime); display: block; margin-bottom: 2px; font-size: 13px; }
+  .warn { border-color: #8a7420; }
+  .err { background: #3a1616; border: 1px solid #8a2020; color: #ffb3b3; border-radius: 12px; padding: 12px 16px; font-size: 13px; margin-top: 16px; display: none; }
+  .ltr { direction: ltr; unicode-bidi: embed; display: inline-block; text-align: left; }
+  .meta { font-size: 11.5px; color: var(--muted); margin-top: 10px; text-align: center; }
+  a.back { color: var(--lime); font-size: 13px; text-decoration: none; display: inline-block; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    صفحة اختبار داخلية على النسخة التجريبية فقط. هذه معاينة لفاحص مرشّح قيد التقييم (ats-engine) وليست الفاحص المعتمد في الاستوديو.
+    الدرجة أدناه مؤشر داخلي لجاهزية السيرة حسب قواعد معلنة، وليست نتيجة نظام تتبّع متقدمين خارجي ولا ضمان قبول.
+  </div>
+  <h1>معاينة فاحص السيرة المرشّح</h1>
+  <p class="sub">ألصق نص سيرة (عربي أو إنجليزي). لا تُحفظ البيانات ولا تُرسل لأي جهة خارجية: الفحص يعمل محليًا على الخادم التجريبي.</p>
+  <label for="cv">نص السيرة الذاتية</label>
+  <textarea id="cv" placeholder="ألصق نص السيرة هنا..."></textarea>
+  <label for="jd">وصف وظيفة (اختياري — لإظهار درجة المطابقة)</label>
+  <textarea id="jd" class="jd" placeholder="ألصق وصف الوظيفة هنا إن رغبت بمطابقة..."></textarea>
+  <button class="go" id="go">افحص المعاينة</button>
+  <div class="err" id="err"></div>
+  <div class="result" id="result">
+    <div class="score-box">
+      <div class="score-num" id="score">—</div>
+      <div class="score-label" id="scoreLabel"></div>
+    </div>
+    <div id="lists"></div>
+    <div class="meta" id="meta"></div>
+  </div>
+  <a class="back" href="resume-studio.html">→ العودة إلى الاستوديو</a>
+</div>
+<script src="ats-engine-labels.js?v=20261124"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+
+// Arabic labels come from ats-engine-labels.js (shared with the studio).
+const RULE_AR = window.ATS_ENGINE_LABELS.RULE_AR;
+const arText = window.ATS_ENGINE_LABELS.arText;
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function itemHtml(kind, title, body, isAr) {
+  const bodyHtml = isAr ? esc(body) : '<span class="ltr">' + esc(body) + '</span>';
+  return '<div class="item ' + kind + '"><b>' + esc(title) + '</b>' + bodyHtml + '</div>';
+}
+
+function sessionToken() {
+  try {
+    const s = JSON.parse(localStorage.getItem('jisr_session') || sessionStorage.getItem('jisr_session') || 'null');
+    return s && s.token;
+  } catch (e) { return null; }
+}
+
+$('go').addEventListener('click', async () => {
+  const text = $('cv').value.trim();
+  const err = $('err'); err.style.display = 'none'; $('result').style.display = 'none';
+  if (!text) { err.textContent = 'ألصق نص السيرة أولًا.'; err.style.display = 'block'; return; }
+  const token = sessionToken();
+  if (!token) { err.innerHTML = 'هذه المعاينة تتطلب تسجيل الدخول. <a href="login.html?redirect=ats-preview.html" style="color:#ffb3b3;text-decoration:underline">سجّل الدخول من هنا</a>.'; err.style.display = 'block'; return; }
+  $('go').disabled = true; $('go').textContent = 'جارٍ الفحص...';
+  try {
+    const res = await fetch('/api/ats-engine-preview', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + token },
+      body: JSON.stringify({ text, jobDescription: $('jd').value.trim() || undefined })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      err.innerHTML = res.status === 401
+        ? 'الجلسة غير صالحة. <a href="login.html?redirect=ats-preview.html" style="color:#ffb3b3;text-decoration:underline">سجّل الدخول من جديد</a>.'
+        : esc(data.error || 'تعذر تشغيل الفاحص التجريبي.');
+      err.style.display = 'block'; return;
+    }
+    const r = data.report;
+    $('score').textContent = r.readinessScore + '/100';
+    let label = 'درجة جاهزية مؤشرية — اجتاز ' + r.checksPassed + ' من ' + r.checksTotal + ' فحصًا';
+    if (r.jobMatchScore != null) label += ' · مطابقة الوصف: ' + r.jobMatchScore + '/100';
+    $('scoreLabel').textContent = label;
+    let html = '';
+    (r.parsingWarnings || []).forEach((w) => {
+      const ar = arText(w);
+      html += itemHtml('warn', 'تنبيه قراءة', ar || w, !!ar);
+    });
+    (r.failedChecks || []).forEach((c) => {
+      const ar = RULE_AR[c.id];
+      html += ar ? itemHtml('', ar[0], ar[1], true) : itemHtml('', c.title || c.id, c.fix || '', false);
+    });
+    (r.strengths || []).forEach((st) => {
+      const ar = arText(st);
+      html += itemHtml('', 'نقطة قوة', ar || st, !!ar);
+    });
+    $('lists').innerHTML = html || '<div class="item">لا ملاحظات.</div>';
+    $('meta').textContent = 'المحرك: ' + data.engine + ' · اللغة المكتشفة: ' + ((r.locale.languages || []).join(', ') || 'غير عربية') + ' · الكلمات: ' + r.wordCount;
+    $('result').style.display = 'block';
+  } catch (e) {
+    err.textContent = 'تعذر الاتصال بالخادم.'; err.style.display = 'block';
+  } finally {
+    $('go').disabled = false; $('go').textContent = 'افحص المعاينة';
+  }
+});
+</script>
+</body>
+</html>

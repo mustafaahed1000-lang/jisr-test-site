@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <script>
+    (function() {
+      try {
+        var s = JSON.parse(localStorage.getItem('jisr_session') || sessionStorage.getItem('jisr_session') || 'null');
+        if (!s || s.type !== 'grad') {
+          window.location.replace('login.html?redirect=assistant.html#signup');
+        }
+      } catch (e) {
+        window.location.replace('login.html?redirect=assistant.html#signup');
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=20261123">
+  <link rel="alternate icon" href="/favicon.ico?v=20261123"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261123">
+  <meta name="theme-color" content="#101913">
+  <meta name="description" content="مساعد جسر الذكي — أدوات عملية للسيرة الذاتية وATS وLinkedIn والبحث عن الوظائف.">
+  <title>مساعد جسر الذكي — جسر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="river-poster.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="page-transition.css?v=20261124b">
+</head>
+<body>
+  <script src="page-transition.js?v=20261124b" defer></script>
+  <div class="video-world assistant-world">
+    <video class="world-video" autoplay muted loop playsinline preload="none" poster="river-poster.webp" aria-hidden="true"><source src="1009-background.mp4" type="video/mp4"></video>
+    <div class="world-overlay"></div>
+    <header class="site-header assistant-header">
+      <a class="brand" href="index.html#top" aria-label="جسر، الصفحة الرئيسية"><span class="brand-mark">ج</span><span>جِسْر<small>شبكة خريجي القدس المفتوحة</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="القائمة الرئيسية"><a href="index.html#about">عن جسر</a><a href="index.html#opportunities">الفرص</a><a href="index.html#community">مجتمع الخريجين</a><a href="index.html#partners">للمؤسسات</a><a class="assistant-nav-current" href="assistant.html" aria-current="page">مساعد جسر الذكي</a><a href="resume-studio.html" class="nav-studio-btn" style="color:var(--lime);font-weight:700;display:inline-flex;align-items:center;gap:4px;" title="استوديو السيرة الذاتية التفاعلي والقوالب">✍️ استوديو السيرة</a></nav>
+      <div class="assistant-user-profile" id="assistantUserProfile">
+        <span class="user-badge-icon">🎓</span>
+        <span class="user-badge-name" id="assistantUserName">خريج معتمد</span>
+        <button type="button" class="user-logout-link" id="assistantLogoutBtn" title="تسجيل الخروج">تسجيل خروج ↩</button>
+      </div>
+    </header>
+
+    <main class="assistant-page">
+      <div class="assistant-container">
+        <div class="assistant-breadcrumb"><a href="index.html#about">الرئيسية</a><span>←</span><span>مساعد جسر الذكي</span></div>
+        <section class="assistant-intro">
+          <div class="assistant-intro-copy">
+            <span class="eyebrow light"><i></i> خطوتك المهنية القادمة</span>
+            <h1>خبرتك تستحق<br><em>فرصة تليق بها.</em></h1>
+            <p>مساحة واحدة تساعدك على تجهيز سيرتك، فهم توافقها مع الوظائف، وبناء حضور مهني والبحث عن فرص مناسبة.</p>
+          </div>
+          <div class="assistant-status"><span></span><div><strong>مساعد جسر الذكي</strong><small>مساندة مهنية باللغة العربية والإنجليزية</small></div><b aria-hidden="true">✳</b></div>
+        </section>
+
+        <div class="assistant-ai-auth-banner">
+          <span class="ai-banner-icon">🛡️</span>
+          <div class="ai-banner-info">
+            <strong>تفويض التقديم التلقائي مفعّل:</strong>
+            <span>مساعد جسر الذكي يمتلك صلاحية التقديم على الوظائف الشاغرة والتسجيل في بوابات العمل المعتمدة بالنيابة عنك وفق ملفك الشخصي وسيرتك الذاتية.</span>
+          </div>
+          <span class="ai-banner-status">✓ معتمد رسمياً</span>
+        </div>
+
+        <nav class="assistant-view-nav" aria-label="أقسام المساعد المهني">
+          <button type="button" class="assistant-view-tab active" id="tabChatView">
+            <span>💬 محادثة المساعد المهني</span>
+          </button>
+          <button type="button" class="assistant-view-tab" id="tabPortfolioView">
+            <span>📁 ملف الطالب وسجل التقديمات والسير المحسنة</span>
+            <span class="tab-badge" id="portfolioAppCountBadge">3 وظائف</span>
+          </button>
+        </nav>
+
+        <section class="assistant-workspace" id="assistantChatWorkspace" aria-label="مساحة المساعد المهني">
+          <aside class="assistant-tools">
+            <div class="assistant-tools-heading"><span class="eyebrow"><i></i> أدواتك المهنية</span><h2>من وين نبدأ؟</h2><p>اختر هدفك، والمساعد يرشدك خطوة بخطوة.</p></div>
+            <button class="assistant-tool" type="button" data-task="resume"><span class="tool-icon">01</span><span><strong>إنشاء سيرة ذاتية</strong><small>سيرة مرتبة وواضحة حسب خبرتك</small></span><b>←</b></button>
+            <button class="assistant-tool" type="button" onclick="window.location.href='resume-studio.html'"><span class="tool-icon">✍️</span><span><strong>استوديو السيرة الذاتية</strong><small>محرر تفاعلي كامل + 6 قوالب احترافية</small></span><b>↗</b></button>
+            <button class="assistant-tool" type="button" data-task="ats"><span class="tool-icon">02</span><span><strong>فحص توافق ATS</strong><small>تحليل السيرة مقابل وصف وظيفة</small></span><b>←</b></button>
+            <button class="assistant-tool" type="button" data-task="linkedin"><span class="tool-icon">03</span><span><strong>ملف LinkedIn احترافي</strong><small>عنوان ونبذة وخبرات ومهارات</small></span><b>←</b></button>
+            <button class="assistant-tool" type="button" data-task="jobs"><span class="tool-icon">04</span><span><strong>ابحث عن وظائف</strong><small>فرص وروابط متاحة حسب طلبك</small></span><b>←</b></button>
+            <button class="assistant-tool" type="button" data-task="portfolio"><span class="tool-icon" style="color:#d9ee8b;border-color:#d9ee8b">05</span><span><strong>ملف الطالب والتقديم الذكي</strong><small>السيرتان المحفوظتان وسجل الوظائف</small></span><b>←</b></button>
+            <div class="assistant-tools-note"><span aria-hidden="true">✳</span><p>تقييم ATS استرشادي؛ تختلف الأنظمة بين الشركات. المساعد يجهز مسودات تراجعها قبل استخدامها أو إرسالها.</p></div>
+          </aside>
+
+          <section class="assistant-chat-panel" aria-label="المحادثة مع المساعد">
+            <header class="assistant-chat-head">
+              <div class="assistant-chat-identity"><span class="assistant-chat-mark">ج</span><span><strong>محادثتك المهنية</strong><small><i></i> جاهز لمساعدتك</small></span></div>
+              <button class="assistant-clear" type="button" aria-label="بدء محادثة جديدة">محادثة جديدة <span>↺</span></button>
+            </header>
+            <div class="assistant-messages" aria-live="polite" aria-relevant="additions text">
+              <article class="assistant-message assistant-reply"><span class="assistant-message-name">مساعد جسر</span><p>أهلًا بك. احكي لي شو هدفك المهني، أو اختار أداة من القائمة. رح أساعدك بمعلومات دقيقة ومن دون اختلاق خبرات أو مهارات.</p></article>
+            </div>
+            <div class="assistant-chat-hints" aria-label="طلبات مقترحة">
+              <button type="button" data-task="resume">جهز لي سيرة ذاتية</button>
+              <button type="button" data-task="ats">راجع توافق سيرتي</button>
+              <button type="button" data-task="linkedin">حسّن ملفي المهني</button>
+            </div>
+            <div class="assistant-attachment-row"><label class="assistant-file-button" for="assistant-file"><span>＋</span> أرفق سيرة PDF أو DOCX</label><input id="assistant-file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><span class="assistant-file-status" role="status" aria-live="polite"></span></div>
+            <!-- كرت إكمال المهمة مع مصغرة المتصفح (Manus Completion Chip) -->
+            <div class="browser-completed-banner" id="browserCompletedBanner" style="display:none;" title="انقر لإعادة فتح شاشة المتصفح">
+              <div class="completed-content">
+                <span class="completed-check">✓ تم إكمال المهمة</span>
+                <span class="completed-desc" id="completedTaskDesc">فحص توافق ATS على متصفح Chromium المباشر</span>
+              </div>
+              <div class="completed-thumb-box" id="completedThumbBox">
+                <div class="thumb-mini-screen">
+                  <div class="mini-bar"></div>
+                  <div class="mini-body">97% ATS</div>
+                </div>
+              </div>
+            </div>
+            <form class="assistant-composer">
+              <label class="sr-only" for="assistant-input">اكتب طلبك لمساعد جسر الذكي</label>
+              <textarea id="assistant-input" rows="2" maxlength="12000" placeholder="اكتب طلبك أو الصق وصف الوظيفة…"></textarea>
+              <button class="voice-input-button" type="button" data-voice-input="#assistant-input" aria-label="إملاء صوتي" title="إملاء صوتي" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg></button>
+              <button class="assistant-send" type="submit" aria-label="إرسال الطلب">↑</button>
+            </form>
+            <p class="assistant-privacy">إذا أرفقت سيرة، لن يُرسل نصها إلى خدمة الذكاء الاصطناعي إلا عند إرسال رسالتك. لا ترفق رقم الهوية أو بيانات حساسة.</p>
+          </section>
+        </section>
+
+        <!-- لوحة ملف الطالب وتتبع التقديمات الذكية والسير المحسنة -->
+        <section class="assistant-portfolio-panel" id="assistantPortfolioPanel" style="display:none;" aria-label="ملف الطالب وسجل التقديمات الذكية">
+          <header class="portfolio-head">
+            <div class="portfolio-student-card">
+              <div class="student-avatar-box" id="portfolioAvatarBox">
+                <span class="student-avatar-fallback">🎓</span>
+              </div>
+              <div class="student-info">
+                <div class="student-name-row">
+                  <h2 id="portfolioStudentName">خريج جامعة القدس المفتوحة</h2>
+                  <span class="student-tag">خريج معتمد</span>
+                  <span class="ai-active-pill"><i></i> التقديم الذكي نشط ومفوّض</span>
+                </div>
+                <p class="student-details" id="portfolioStudentDetails">
+                  <span>الجامعة: جامعة القدس المفتوحة</span> • 
+                  <span id="portfolioStudentSpecialty">أنظمة المعلومات الحاسوبية (CIS)</span> • 
+                  <span id="portfolioStudentEmail">graduate@qou.edu</span>
+                </p>
+              </div>
+            </div>
+            <div class="portfolio-stats-row">
+              <div class="p-stat"><strong id="statMasterCvCount">0 / 2</strong><span>السيرتان الأصليتان (عربي / EN)</span></div>
+              <div class="p-stat"><strong id="statAppCount">0</strong><span>تقديمات بالذكاء الاصطناعي</span></div>
+              <div class="p-stat highlight"><strong id="statAtsScore">—</strong><span>اكتمال أقسام السيرة (مؤشر داخلي)</span></div>
+            </div>
+          </header>
+
+          <!-- القسم 1: السيرتان الذاتيتان الأساسيتان الأصليتان (Master Baseline CVs) -->
+          <section class="portfolio-section">
+            <div class="portfolio-section-title flex-between">
+              <div>
+                <span class="sec-badge">المرجع الأصلي المعتمد</span>
+                <h3>السيرتان الذاتيتان الأساسيتان الأصليتان (Master Baseline CVs — عربي وإنجليزي)</h3>
+                <p>يحفظ بيانات السيرة العربية والإنجليزية في ملف الطالب، مع مراجعة اكتمال الأقسام واقتراح تحسينات. النسبة مؤشر داخلي وليست نتيجة من نظام ATS خارجي أو ضمان قبول.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="apply-new-job-btn" id="btnOpenGenerateDualCvModal">✨ إنشاء وتحديث السيرتين الأصليتين</button>
+                <a href="resume-studio.html" class="apply-new-job-btn" style="background:rgba(217,238,139,0.15);border:1px solid var(--lime);color:var(--lime);text-decoration:none;display:inline-flex;align-items:center;gap:6px;">✍️ فتح استوديو السيرة والقوالب</a>
+              </div>
+            </div>
+
+            <div class="dual-master-grid" id="dualMasterGrid">
+              <!-- يتم توليد البطاقتين الأصلية العربية والإنجليزية ديناميكياً بواسطة JavaScript -->
+            </div>
+          </section>
+
+          <!-- القسم 2: سجل الوظائف ومسودات التخصيص -->
+          <section class="portfolio-section">
+            <div class="portfolio-section-title flex-between">
+              <div>
+                <span class="sec-badge green">التقديمات التلقائية والسير المخصصة</span>
+                <h3>سجل الوظائف ومسودات التخصيص</h3>
+                <p>يمكن حفظ الوظائف التي تراجعها ومسودات تخصيص السيرة لها. السجل التجريبي لا يرسل طلبات توظيف إلى مواقع خارجية.</p>
+              </div>
+              <button type="button" class="apply-new-job-btn" id="btnOpenNewJobModal">⚡ تجربة تقديم ذكي جديد الآن (محاكاة حية)</button>
+            </div>
+
+            <div class="applications-grid" id="applicationsGrid">
+              <!-- يتم ملؤها ديناميكياً بواسطة JavaScript بناءً على السجل الحقيقي للطالب أو عرض بطاقة الصفر -->
+            </div>
+          </section>
+        </section>
+
+        <!-- نافذة المقارنة التفاعلية (Before / After) -->
+        <div class="cv-compare-modal-backdrop" id="compareModal" style="display:none;">
+          <div class="cv-compare-modal" role="dialog" aria-modal="true">
+            <header class="compare-modal-head">
+              <div>
+                <h3 id="compareModalTitle">مقارنة السيرة الأصلية مع النسخة المحسنة للوظيفة</h3>
+                <p id="compareModalSubtitle">راجع بيانات السيرة والمسودة المخصصة للوظيفة، وتأكد من صحة كل تعديل قبل استخدامه.</p>
+              
+                <div class="scanner-links-row" style="margin-top:8px;">
+                  <strong>فحص التوافق المعتمد:</strong>
+                  <a href="https://owlapply.com/ar/adawat-aldhakaa-alistinai/mudaqiq-alsira-althatiya" target="_blank" rel="noopener noreferrer" class="scanner-link-btn">مدقق OwlApply العربي ↗</a>
+                  <a href="https://www.atshiring.com/ar/ats-resume-checker" target="_blank" rel="noopener noreferrer" class="scanner-link-btn">ATSHiring ↗</a>
+                  <a href="https://www.jobscan.co/" target="_blank" rel="noopener noreferrer" class="scanner-link-btn">Jobscan ↗</a>
+                  <a href="https://resumeworded.com/resume-scanner" target="_blank" rel="noopener noreferrer" class="scanner-link-btn">Resume Worded ↗</a>
+                </div>
+              </div>
+              <button type="button" class="close-modal-btn" id="btnCloseCompareModal" aria-label="إغلاق النافذة">✕</button>
+            </header>
+            <div class="compare-grid">
+              <div class="compare-col original-col">
+                <div class="col-head">
+                  <span class="sec-badge">النسخة الأساسية الأصلية</span>
+                  <h4>السيرة الذاتية الأم (Master CV)</h4>
+                  <span class="score">التوافق الأولي مع الإعلان: 70%</span>
+                </div>
+                <div class="col-content" id="compareOriginalContent"></div>
+              </div>
+              <div class="compare-col optimized-col">
+                <div class="col-head">
+                  <span class="sec-badge green">النسخة المحسنة بالذكاء الاصطناعي</span>
+                  <h4 id="compareOptimizedTitle">السيرة المخصصة لإعلان الوظيفة</h4>
+                  <span class="score highlight">مسودة للمراجعة — لا تمثل نتيجة ATS خارجية</span>
+                </div>
+                <div class="col-content" id="compareOptimizedContent"></div>
+              </div>
+            </div>
+            <div style="padding:14px 24px;border-top:1px solid #dbe8d515;display:flex;justify-content:flex-end;gap:10px;">
+              <button type="button" class="cv-btn download-cv-btn" id="btnDownloadCompareOptimizedWord" style="background:var(--lime);color:#101913;font-weight:700;">تحميل السيرة المحسنة Word (DOCX) 📥</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- نافذة محاكاة التقديم الذكي الجديد -->
+        <div class="cv-compare-modal-backdrop" id="newJobModal" style="display:none;">
+          <div class="simulation-modal" role="dialog" aria-modal="true">
+            <header class="compare-modal-head" style="padding:0 0 16px;">
+              <div>
+                <h3 style="margin:0 0 4px;font-size:18px;">⚡ تقديم ذكي جديد بالذكاء الاصطناعي</h3>
+                <p style="margin:0;font-size:12px;color:#aebcad;">أدخل بيانات وظيفة لتسجيل محاكاة ومراجعة السيرة. لن يُرسل طلب توظيف إلى LinkedIn أو أي موقع خارجي.</p>
+              </div>
+              <button type="button" class="close-modal-btn" id="btnCloseNewJobModal" aria-label="إغلاق النافذة">✕</button>
+            </header>
+            <form id="newJobForm" style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <label style="display:block;font-size:12px;margin-bottom:4px;color:#d9ee8b;">المنصة المستهدفة:</label>
+                <select id="simPlatform" style="width:100%;padding:10px 14px;border-radius:12px;background:#152219;color:#fff;border:1px solid #dbe8d533;font:inherit;font-size:13px;">
+                  <option value="LinkedIn">منصة LinkedIn (لينكد إن)</option>
+                  <option value="Jobs.ps">بوابة Jobs.ps (جوبس فلسطين)</option>
+                  <option value="Bayt.com">بوابة Bayt.com (بيت.كوم)</option>
+                  <option value="Google Careers">Google Careers</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block;font-size:12px;margin-bottom:4px;color:#d9ee8b;">المسمى الوظيفي والشركة:</label>
+                <input id="simJobTitle" type="text" value="مهندس برمجيات وتطبيقات سحابية — شركة حلول المستقبل للتقنية" style="width:100%;padding:10px 14px;border-radius:12px;background:#152219;color:#fff;border:1px solid #dbe8d533;font:inherit;font-size:13px;" required>
+              </div>
+              <div>
+                <label style="display:block;font-size:12px;margin-bottom:4px;color:#d9ee8b;">شروط ومتطلبات الوظيفة:</label>
+                <textarea id="simJobDesc" rows="3" style="width:100%;padding:10px 14px;border-radius:12px;background:#152219;color:#fff;border:1px solid #dbe8d533;font:inherit;font-size:12px;line-height:1.7;">مطلوب خريج جامعي من تخصصات تكنولوجيا المعلومات أو هندسة الحاسوب، يمتلك مهارات في تطوير الويب، السحابة، Git، وقواعد البيانات، ولديه شغف بالتعلم السريع والعمل بروح الفريق.</textarea>
+              </div>
+
+              <div class="simulation-steps" id="simStepsBox" style="display:none;">
+                <div class="sim-step" id="step1">🔍 1. فحص مواصفات الوظيفة واستخراج الكلمات المفتاحية...</div>
+                <div class="sim-step" id="step2">📄 2. استدعاء السيرة الذاتية الأصلية من ملف الطالب...</div>
+              <div class="sim-step" id="step3">⚡ 3. تجهيز مسودة تخصيص لمراجعتها...</div>
+                <div class="sim-step" id="step4">🚀 4. إرسال الطلب وإضافة السيرة المحسنة إلى ملف الطالب...</div>
+              </div>
+
+              <button type="submit" class="apply-new-job-btn" id="btnSubmitSim" style="margin-top:6px;width:100%;padding:12px;font-size:13px;">حفظ محاكاة الوظيفة للمراجعة</button>
+            </form>
+          </div>
+        </div>
+
+        
+        <!-- نافذة معالج المقابلة الذكية لإنشاء السيرتين الأصليتين (12-Step AI Interview Wizard) -->
+        <div class="cv-compare-modal-backdrop" id="generateCvModal" style="display:none;">
+          <div class="wizard-modal-box" role="dialog" aria-modal="true">
+            <header class="wizard-head">
+              <div class="wizard-head-row">
+                <div class="wizard-title">
+                  <h3>🤖 المقابلة المهنية الذكية — بناء السيرة الذاتية المعتمدة</h3>
+                </div>
+                <button type="button" class="close-modal-btn" id="btnCloseGenerateCvModal" aria-label="إغلاق النافذة">✕</button>
+              </div>
+              <div class="wizard-progress-track">
+                <div class="wizard-progress-fill" id="wizardProgressFill" style="width: 8.33%;"></div>
+              </div>
+              <div class="wizard-step-indicator">
+                <span id="wizardStepTitleText">الخطوة 1 من 12: الهدف المهني والمسمى المستهدف</span>
+                <strong id="wizardStepPercentText">8%</strong>
+              </div>
+            </header>
+
+            <form id="generateCvForm" class="wizard-body">
+              <!-- الخطوة 1: الهدف من السيرة الذاتية -->
+              <div class="wizard-step active" data-step="1">
+                <div class="wizard-step-header">
+                  <h4>🎯 1. ما هو الهدف الأساسي من هذه السيرة الذاتية؟</h4>
+                  <p>حدد نوع الفرصة التي تسعى إليها حالياً والمسمى الوظيفي أو المجال المستهدف، ليركز الذكاء الاصطناعي على الكلمات المفتاحية الأنسب.</p>
+                </div>
+                <div class="wizard-field-group">
+                  <label>نوع الفرصة المستهدفة:</label>
+                  <div class="wizard-chips-grid" id="chipTargetGoal">
+                    <button type="button" class="wizard-chip selected" data-val="وظيفة بدوام كامل">وظيفة بدوام كامل 💼</button>
+                    <button type="button" class="wizard-chip" data-val="تدريب ميداني (Internship)">تدريب ميداني / عملي 🎓</button>
+                    <button type="button" class="wizard-chip" data-val="عمل جزئي أو مرن">عمل جزئي ⏱️</button>
+                    <button type="button" class="wizard-chip" data-val="منحة دراسية / دراسات عليا">منحة دراسية 🏛️</button>
+                    <button type="button" class="wizard-chip" data-val="برنامج تدريبي أو مسرعة">برنامج تدريبي 🚀</button>
+                    <button type="button" class="wizard-chip" data-val="سيرة ذاتية شاملة عامة">سيرة عامة شاملة 📑</button>
+                  </div>
+                  <input type="hidden" id="wizGoalType" value="وظيفة بدوام كامل">
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizJobTitle">المسمى الوظيفي أو المجال المهني المستهدف:</label>
+                  <input type="text" id="wizJobTitle" placeholder="مثلاً: مطور برمجيات وواجهات ويب، أخصائي نظم معلومات، محاسب مالي..." required>
+                  <span class="wizard-field-hint">سيتم استخدامه في الترويسة القياسية للنسختين العربية والإنجليزية.</span>
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizPreferredTemplate">القالب المفضل من الاستوديو:</label>
+                  <select id="wizPreferredTemplate">
+                    <option value="harvard">هارفارد Harvard — عمود واحد مناسب للـ ATS</option>
+                    <option value="minimalist">بسيط ATS Pure</option>
+                    <option value="modern">معاصر Modern</option>
+                    <option value="geneva">جنيف Geneva</option>
+                    <option value="academic">أكاديمي القدس QOU</option>
+                    <option value="tech">تقني Tech</option>
+                    <option value="executive">تنفيذي Executive</option>
+                    <option value="leaflet">مدمج Leaflet</option>
+                  </select>
+                  <span class="wizard-field-hint">سيعرض المساعد اقتراحات أخرى بعد مراجعة التخصص والهدف.</span>
+                </div>
+              </div>
+
+              <!-- الخطوة 2: المعلومات الشخصية والروابط المهنية -->
+              <div class="wizard-step" data-step="2">
+                <div class="wizard-step-header">
+                  <h4>👤 2. معلوماتك الشخصية وروابطك المهنية</h4>
+                  <p>اجمع بيانات الاتصال الأساسية المعتمدة في أنظمة الفرز الآلي (ATS).</p>
+                </div>
+                <div class="wizard-notice-box security">
+                  <span>🛡️</span>
+                  <div>
+                    <strong>تنبيه خصوصية وأمان:</strong>
+                    يرجى عدم إدخال رقم الهوية الوطنية أو جواز السفر أو كلمات المرور. أنظمة ATS العالمية لا تتطلبها نهائياً.
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizFullName">الاسم الكامل:</label>
+                    <input type="text" id="wizFullName" placeholder="الاسم الثلاثي أو الرباعي" required>
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizFullNameEn">الاسم بالإنجليزية (إن توفر):</label>
+                    <input type="text" id="wizFullNameEn" placeholder="English full name">
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizLocation">المدينة والدولة:</label>
+                    <input type="text" id="wizLocation" placeholder="المدينة، الدولة">
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizEmail">البريد الإلكتروني:</label>
+                    <input type="email" id="wizEmail" placeholder="student@example.com">
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizPhone">رقم الهاتف أو WhatsApp:</label>
+                    <input type="tel" id="wizPhone" placeholder="رقم الهاتف">
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizLinkedIn">رابط حساب LinkedIn (إن توفر):</label>
+                    <input type="url" id="wizLinkedIn" placeholder="https://linkedin.com/in/your-profile">
+                    <span class="wizard-field-hint">إذا لم يتوفر لديك، لا تقلق، سيقوم المساعد الذكي بإنشاء مسودة ملف LinkedIn كامل لك لاحقاً.</span>
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizPortfolio">رابط إضافي (GitHub / معرض أعمال / Portfolio / Behance):</label>
+                    <input type="url" id="wizPortfolio" placeholder="https://github.com/username أو رابط المعرض">
+                    <span class="wizard-field-hint">اختياري لدعم مؤهلاتك بالأعمال التطبيقية.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- الخطوة 3: المؤهل الجامعي -->
+              <div class="wizard-step" data-step="3">
+                <div class="wizard-step-header">
+                  <h4>🎓 3. ما هو مؤهلك الجامعي الأكاديمي؟</h4>
+                  <p>بيانات تعليمك في جامعة القدس المفتوحة، لتوثيق الشهادة والتخصص رسمياً.</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizUnivName">اسم الجامعة:</label>
+                    <input type="text" id="wizUnivName" value="جامعة القدس المفتوحة — Al-Quds Open University" required>
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizCollege">الكلية والفرع:</label>
+                    <input type="text" id="wizCollege" placeholder="الكلية والفرع">
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizDegreeSpec">الدرجة والتخصص:</label>
+                    <input type="text" id="wizDegreeSpec" placeholder="مثلاً: بكالوريوس المحاسبة">
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizGradYears">سنوات الدراسة وسنة التخرج (أو المتوقع):</label>
+                    <input type="text" id="wizGradYears" placeholder="مثلاً: 2022–2026 أو متوقع 2027">
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:0.8fr 1.2fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizGpa">المعدل التراكمي أو التقدير (اختياري):</label>
+                    <input type="text" id="wizGpa" placeholder="مثلاً: 3.4 / 4 أو جيد جداً (اختياري تماماً)">
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizKeyCourses">أهم المساقات التخصصية المرتبطة بالمجال:</label>
+                    <input type="text" id="wizKeyCourses" placeholder="المساقات الداعمة">
+                  </div>
+                </div>
+              </div>
+
+              <!-- الخطوة 4: الخبرات العملية أو التدريبية -->
+              <div class="wizard-step" data-step="4">
+                <div class="wizard-step-header">
+                  <h4>💼 4. ما هي خبراتك العملية أو التدريبية؟</h4>
+                  <p>سواء كانت وظيفة، تدريب ميداني، عملاً حراً (Freelance)، تطوعاً، عملاً عائلياً، أو مساعدة في مؤسسة.</p>
+                </div>
+                <div class="wizard-field-group">
+                  <label>نوع التجربة الأبرز:</label>
+                  <div class="wizard-chips-grid" id="chipExpType">
+                    <button type="button" class="wizard-chip selected" data-val="تدريب ميداني جامعي">تدريب ميداني 🎓</button>
+                    <button type="button" class="wizard-chip" data-val="وظيفة سابقة أو حالية">وظيفة 💼</button>
+                    <button type="button" class="wizard-chip" data-val="عمل حر ومشاريع تعاقدية">عمل حر (Freelance) 💻</button>
+                    <button type="button" class="wizard-chip" data-val="تطوع ومساعدة مجتمعية">تطوع 🤝</button>
+                    <button type="button" class="wizard-chip" data-val="عمل عائلي أو تجاري">عمل عائلي 🏪</button>
+                    <button type="button" class="wizard-chip" data-val="لا توجد خبرات سابقة حالياً">خريج جديد بدون خبرة سابقة ⭐</button>
+                  </div>
+                  <input type="hidden" id="wizExpType" value="تدريب ميداني جامعي">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizExpOrg">اسم الشركة أو الجهة:</label>
+                    <input type="text" id="wizExpOrg" placeholder="مثلاً: شركة مسار للتقنية، أو مركز الحاسوب بالجامعة...">
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizExpRole">المسمى أو الدور:</label>
+                    <input type="text" id="wizExpRole" placeholder="متدرب أنظمة ومعلومات، مساعد تقني...">
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="wizard-field-group"><label for="wizExpDates">الفترة:</label><input type="text" id="wizExpDates" placeholder="مثلاً: 06/2025–09/2025"></div>
+                  <div class="wizard-field-group"><label for="wizExpLocation">المدينة / الدولة:</label><input type="text" id="wizExpLocation" placeholder="المدينة، الدولة"></div>
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizExpTasks">أهم المسؤوليات والأدوات المستخدمة والنتيجة المحققة:</label>
+                  <textarea id="wizExpTasks" rows="3" placeholder="المشاركة في فحص النظم، توثيق متطلبات المستخدم، استخدام أدوات التحليل، والمساهمة في تسليم مهام الفريق في الموعد المحدد..."></textarea>
+                  <span class="wizard-field-hint">إذا كنت خريجاً جديداً دون خبرة سابقة، يمكنك الضغط على «تخطي هذه الخطوة» للانتقال للمشاريع.</span>
+                </div>
+              </div>
+
+              <!-- الخطوة 5: المشاريع أو الأعمال التطبيقية -->
+              <div class="wizard-step" data-step="5">
+                <div class="wizard-step-header">
+                  <h4>🚀 5. ما هي المشاريع أو الأعمال التطبيقية التي نفذتها؟</h4>
+                  <p>مشروع التخرج، أبحاث تطبيقية، خطط تسويقية، دراسات جدوى، تحليلات مالية، حملات، أو تصاميم هندسية.</p>
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizProjName">اسم المشروع أو العمل التطبيقي:</label>
+                  <input type="text" id="wizProjName" placeholder="اسم المشروع">
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizProjGoal">الهدف من المشروع والمشكلة التي يعالجها:</label>
+                  <input type="text" id="wizProjGoal" placeholder="المشكلة أو الهدف الذي عالجه المشروع">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizProjRole">دورك في المشروع والخطوات المنفذة:</label>
+                    <input type="text" id="wizProjRole" placeholder="دورك الفعلي">
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizProjTools">الأدوات أو البرامج والتقنيات المستخدمة:</label>
+                    <input type="text" id="wizProjTools" placeholder="البرامج والتقنيات التي استخدمتها">
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizProjResult">النتيجة أو المخرج النهائي:</label>
+                  <input type="text" id="wizProjResult" placeholder="المخرج أو النتيجة الفعلية، إن وجدت">
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizProjType">طبيعة العمل:</label>
+                    <select id="wizProjType">
+                      <option value="مشروع جماعي (فريق عمل متكامل)">مشروع جماعي (ضمن فريق)</option>
+                      <option value="مشروع فردي مستقل">مشروع فردي مستقل</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- الخطوة 6: المهارات التخصصية والعملية -->
+              <div class="wizard-step" data-step="6">
+                <div class="wizard-step-header">
+                  <h4>🛠️ 6. ما هي مهاراتك التخصصية والعملية؟</h4>
+                  <p>يقسمها النظام إلى مهارات تخصصية، أدوات وبرامج، مهارات تقنية، ومهارات إدارية مع أمثلة عملية.</p>
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizSkillsCore">المهارات التخصصية والتقنية (مرتبطة بالتخصص):</label>
+                  <input type="text" id="wizSkillsCore" placeholder="اكتب المهارات التي تستطيع إثباتها">
+                  <span class="wizard-field-hint">اكتب المهارات الأساسية مفصولة بفواصل.</span>
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizSkillsTools">البرامج والأدوات والمنصات (Tools & Software):</label>
+                  <input type="text" id="wizSkillsTools" placeholder="أدوات استخدمتها فعلًا">
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizSkillsSoft">المهارات الإدارية والعملية (Soft & Professional Skills):</label>
+                  <input type="text" id="wizSkillsSoft" placeholder="مهارات شخصية لديك أمثلة تثبتها">
+                  <span class="wizard-field-hint">يربطها الذكاء الاصطناعي بمواقف حقيقية من مشاريعك وتدريبك لرفع تقييم ATS.</span>
+                </div>
+              </div>
+
+              <!-- الخطوة 7: الدورات والشهادات -->
+              <div class="wizard-step" data-step="7">
+                <div class="wizard-step-header">
+                  <h4>📜 7. ما الدورات التدريبية والشهادات المهنية التي حصلت عليها؟</h4>
+                  <p>توثيق التدريبات التخصصية والشهادات المعتمدة التي تبرز رغبتك في التطوير المستمر.</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizCertName">اسم الدورة أو الشهادة:</label>
+                    <input type="text" id="wizCertName" placeholder="مثلاً: تطوير الويب الشامل، تحليل البيانات، إدارة المشاريع...">
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizCertOrg">الجهة المانحة وتاريخها:</label>
+                    <input type="text" id="wizCertOrg" placeholder="مثلاً: Coursera / مركز التعليم المستمر — 2025">
+                  </div>
+                  <div class="wizard-field-group"><label for="wizCertYear">سنة الحصول عليها:</label><input type="text" id="wizCertYear" placeholder="السنة إن كانت معروفة"></div>
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizCertSkills">أهم المهارات المكتسبة من الدورة:</label>
+                  <input type="text" id="wizCertSkills" placeholder="بناء التطبيقات، التعامل مع واجهات API، ممارسات البرمجة النظيفة...">
+                </div>
+                <div class="wizard-notice-box security">
+                  <span>ℹ️</span>
+                  <div>
+                    <strong>ملاحظة:</strong>
+                    إرفاق وثائق الشهادات اختياري تماماً. يكفي ذكر بياناتها للتحقق في السيرة.
+                  </div>
+                </div>
+              </div>
+
+              <!-- الخطوة 8: اللغات ومستوى الإتقان -->
+              <div class="wizard-step" data-step="8">
+                <div class="wizard-step-header">
+                  <h4>🌐 8. ما اللغات التي تتقنها ومستوى استخدامها العملي؟</h4>
+                  <p>تحديد اللغات يساعد في تهيئة السيرة للوظائف المحلية والإقليمية والدولية.</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="wizard-field-group">
+                    <label for="wizLangNative">اللغة الأم:</label>
+                    <input type="text" id="wizLangNative" placeholder="اللغة ومستوى استخدامها الفعلي">
+                  </div>
+                  <div class="wizard-field-group">
+                    <label for="wizLangSecond">اللغة الثانية (الإنجليزية):</label>
+                    <select id="wizLangSecond">
+                      <option value="" selected>اختر المستوى الفعلي إن أردت إدراجه</option>
+                      <option value="الإنجليزية (مستوى مهني ومتقدم في قراءة وكتابة الوثائق التقنية والتواصل)">الإنجليزية (متقدم مهنياً — Professional Working)</option>
+                      <option value="الإنجليزية (مستوى متوسط — قادرة على القراءة والكتابة التقنية اليومية)">الإنجليزية (متوسط — Intermediate)</option>
+                      <option value="الإنجليزية (مستوى طلاقة كامل وتواصل دولي)">الإنجليزية (طلاقة كاملة — Fluent / Bilingual)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizLangExtra">لغات أخرى إضافية (إن وجدت):</label>
+                  <input type="text" id="wizLangExtra" placeholder="مثلاً: الفرنسية، الألمانية، التركية (اختياري)">
+                </div>
+              </div>
+
+              <!-- الخطوة 9: الإنجازات والأنشطة الإضافية -->
+              <div class="wizard-step" data-step="9">
+                <div class="wizard-step-header">
+                  <h4>🏆 9. ما هي أبرز إنجازاتك أو أنشطتك الأكاديمية والمجتمعية؟</h4>
+                  <p>جوائز، مسابقات، تنظيم فعاليات، أندية طلابية، تمثيل الجامعة، نشر بحث، قيادة فريق، أو مبادرات تطوعية.</p>
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizAchievements">أبرز الإنجازات والأنشطة المتميزة:</label>
+                  <textarea id="wizAchievements" rows="3" placeholder="جوائز أو أنشطة أو إنجازات حقيقية تريد ذكرها..."></textarea>
+                  <span class="wizard-field-hint">تعطي هذه الإنجازات وزناً كبيراً للخريجين الجدد وتزيد من جاذبية السيرة لأصحاب العمل.</span>
+                </div>
+              </div>
+
+              <!-- الخطوة 10: الأدلة والنتائج بالأرقام الحقيقية -->
+              <div class="wizard-step" data-step="10">
+                <div class="wizard-step-header">
+                  <h4>📊 10. هل لديك أرقام أو مقاييس حقيقية تدعم أعمالك؟</h4>
+                  <p>مثل: عدد المستفيدين، عدد صفحات أو تقارير، دقة النظام، ساعات تطوع، عدد مستخدمين، أو نسبة سرعة معينة.</p>
+                </div>
+                <div class="wizard-notice-box strict-numbers">
+                  <span>⚖️</span>
+                  <div>
+                    <strong>قاعدة صارمة للمصداقية:</strong>
+                    إذا لم تكن هناك أرقام محددة لديك، فالذكاء الاصطناعي لا يخترع أي رقم أبداً! بل يركز بدقة عالية على جودة الوصف ومخرجات العمل الحقيقية لتجنب أي حرج في المقابلات.
+                  </div>
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizRealNumbers">الأرقام والمقاييس الحقيقية (إن توفرت):</label>
+                  <input type="text" id="wizRealNumbers" placeholder="مثلاً: تطوير 8 شاشات تفاعلية، تدريب 25 زميلاً، 40 ساعة تطوع مجتمعي... (اتركه فارغاً إن لم يتوفر)">
+                  <span class="wizard-field-hint">إذا لم تتوفر لديك أرقام، اضغط ببساطة على «تخطي هذه الخطوة».</span>
+                </div>
+              </div>
+
+              <!-- الخطوة 11: الظروف الخاصة والمعلومات التي يجب مراعاتها -->
+              <div class="wizard-step" data-step="11">
+                <div class="wizard-step-header">
+                  <h4>💡 11. هل هناك ظروف خاصة تود أن يراعيها الذكاء الاصطناعي في صياغته؟</h4>
+                  <p>لضمان تقديمك بأفضل صورة ممكنة تناسب وضعك الحالي تماماً.</p>
+                </div>
+                <div class="wizard-field-group">
+                  <label>اختر ما ينطبق عليك (يمكن اختيار أكثر من خيار):</label>
+                  <div class="wizard-chips-grid" id="chipCircumstances">
+                    <button type="button" class="wizard-chip selected" data-val="خريج جديد متوقع تخرجه في 2026">طالب متوقع تخرجه قريباً 🎓</button>
+                    <button type="button" class="wizard-chip" data-val="أبحث عن فرص عمل عن بعد (Remote)">أفضل العمل عن بعد 🌐</button>
+                    <button type="button" class="wizard-chip" data-val="أركز على المهارات التطبيقية أكثر من سنوات الخبرة">التركيز على المهارات والمشاريع 🛠️</button>
+                    <button type="button" class="wizard-chip" data-val="مستعد للتدريب العملي المبدئي">مستعد لتدريب عملي مبدئي 🚀</button>
+                  </div>
+                </div>
+                <div class="wizard-field-group">
+                  <label for="wizSpecialNotes">أي ملاحظة أو ظرف إضافي خاص:</label>
+                  <input type="text" id="wizSpecialNotes" placeholder="مثلاً: رغبة في العمل في رام الله أو نابلس، الاستعداد للسفر، تغيير مسار تخصص...">
+                </div>
+              </div>
+
+              <!-- الخطوة 12: عرض الملخص المنظم الشامل والموافقة قبل التوليد -->
+              <div class="wizard-step" data-step="12">
+                <div class="wizard-step-header">
+                  <h4>📋 12. مراجعة ملخص بياناتك المنظم واعتماد التوليد</h4>
+                  <p>راجع الملخص الكامل الموثق أدناه قبل أن يبدأ الذكاء الاصطناعي في صياغة النسختين الأصلية العربية والأصلية الإنجليزية.</p>
+                </div>
+
+                <div class="wizard-summary-card" id="wizardSummaryCard">
+                  <!-- يتم ملؤها ديناميكياً بواسطة JavaScript -->
+                </div>
+
+                <div class="wizard-confirmation-question">
+                  <p>💬 هل جميع المعلومات صحيحة ويمكنك إثباتها؟ وهل تسمح لي بإعادة صياغتها بطريقة احترافية وفق معايير ATS وميزان دون اختلاق أو إضافة أي معلومة غير حقيقية؟</p>
+                </div>
+              </div>
+
+              <!-- صندوق خطوات توليد السيرتين الحية -->
+              <div class="simulation-steps" id="genCvStepsBox" style="display:none;margin-top:14px;">
+                <div class="sim-step" id="gStep1">📑 1. هيكلة البيانات واستخراج الكلمات المفتاحية وفق معايير JSON Resume...</div>
+                <div class="sim-step" id="gStep2">🇸🇦 2. إنشاء مسودة عربية من البيانات التي أكدها الطالب...</div>
+                <div class="sim-step" id="gStep3">🌐 3. إنشاء مسودة إنجليزية من البيانات نفسها...</div>
+                <div class="sim-step" id="gStep4">💾 4. حفظ واعتماد السيرتين في ملف الطالب وحساب درجات الفحص المحلي...</div>
+              </div>
+            </form>
+
+            <footer class="wizard-footer">
+              <button type="button" class="wizard-btn secondary" id="wizBtnPrev" style="visibility:hidden;">← السابق</button>
+              <button type="button" class="wizard-btn skip" id="wizBtnSkip" style="display:none;">تخطي هذه الخطوة (لا تتوفر بيانات) ↷</button>
+              <div style="display:flex;gap:8px;margin-right:auto;">
+                <button type="button" class="wizard-btn primary" id="wizBtnNext">التالي →</button>
+                <button type="button" class="wizard-btn secondary" id="wizBtnEdit" style="display:none;">✏️ تعديل المعلومات</button>
+                <button type="button" class="wizard-btn primary" id="wizBtnConfirm" style="display:none;background:var(--lime);color:#101913;font-weight:700;">تأكيد وإنشاء السيرة (عربي + إنجليزي) ✨</button>
+              </div>
+            </footer>
+          </div>
+        </div>
+
+        <!-- نافذة الاختيار: كيف تود إنشاء سيرتك الذاتية؟ (Option 1 vs Option 2) -->
+        <div class="cv-compare-modal-backdrop" id="cvCreationChoiceModal" style="display:none;">
+          <div class="simulation-modal" role="dialog" aria-modal="true" style="max-width:760px;">
+            <header class="compare-modal-head" style="padding:0 0 16px;">
+              <div>
+                <h3 style="margin:0 0 4px;font-size:18px;">✨ اختر مسار إنشاء سيرتك الذاتية المعتمدة</h3>
+                <p style="margin:0;font-size:12px;color:#aebcad;">نوفر لك خيارين متقدمين: إما بناؤها خطوة بخطوة مع المحرر ومساعد الذكاء الاصطناعي المدمج، أو التوليد الشامل والتلقائي بالكامل.</p>
+              </div>
+              <button type="button" class="close-modal-btn" id="btnCloseChoiceModal" aria-label="إغلاق النافذة">✕</button>
+            </header>
+            
+            <div class="choice-cards-grid">
+              <!-- الخيار 1: البناء التفاعلي -->
+              <div class="choice-card" id="cardChoiceManual">
+                <div class="choice-card-head">
+                  <span class="choice-icon">✍️</span>
+                  <span class="sec-badge">محرر تفاعلي + Copilot</span>
+                </div>
+                <h4>أنشئها بنفسي مع المساعد الذكي</h4>
+                <p>محرر متكامل مستوحى من Resume-Matcher و reactive-resume يتيح لك كتابة سيرتك قسمًا بقسم مع دردشة ذكاء اصطناعي مدمجة في الشاشة لمساعدتك في كل سطر.</p>
+                <ul class="choice-features">
+                  <li>محرر أقسام تفاعلي (البيانات، التعليم، المهارات، المشروع)</li>
+                  <li>دردشة ذكاء اصطناعي مدمجة للمساعدة والصياغة اللحظية</li>
+                  <li>مؤشر داخلي لاكتمال الأقسام وسهولة قراءة السيرة؛ لا يضمن نتيجة نظام توظيف خارجي</li>
+                  <li>تصدير Word (DOCX) + تصدير PDF رسمي</li>
+                </ul>
+                <button type="button" class="apply-new-job-btn" id="btnLaunchManualBuilder" style="margin-top:auto;">دخول استوديو البناء التفاعلي ✍️</button>
+              </div>
+
+              <!-- الخيار 2: التوليد الآلي الشامل -->
+              <div class="choice-card featured" id="cardChoiceAuto">
+                <div class="choice-card-head">
+                  <span class="choice-icon">🤖</span>
+                  <span class="sec-badge green">نسختان من معلوماتك المؤكدة</span>
+                </div>
+                <h4>الذكاء الاصطناعي ينشئها بالكامل تلقائياً</h4>
+                <p>ينشئ المساعد مسودتين عربية وإنجليزية من إجابات الطالب، ثم يقترح تحسينات ويرشح قالبًا من الاستوديو. لا يستخدم فحصًا خارجيًا أو يضمن نتيجة ATS.</p>
+                <ul class="choice-features">
+                  <li>صياغة السيرتين (العربية والإنجليزية) معاً في ثوانٍ</li>
+                  <li>صياغة منظمة ومراجعة فجوات ATS دون اختلاق معلومات أو ضمان نتيجة</li>
+                  <li>تصدير Word (DOCX) + تصدير PDF للنسختين</li>
+                  <li>مؤشر داخلي لاكتمال أقسام السيرة ومراجعة البيانات الناقصة</li>
+                </ul>
+                <button type="button" class="apply-new-job-btn" id="btnLaunchAutoBuilder" style="margin-top:auto;background:var(--lime);color:#101913;">توليد شامل بالذكاء الاصطناعي 🚀</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- نافذة استوديو بناء السيرة التفاعلي مع المساعد الذكي المدمج (Interactive Resume Builder Studio) -->
+        <div class="cv-compare-modal-backdrop" id="resumeBuilderModal" style="display:none;">
+          <div class="builder-studio-modal" role="dialog" aria-modal="true">
+            <header class="builder-studio-head">
+              <div class="builder-head-title">
+                <h3>✍️ استوديو بناء السيرة الذاتية التفاعلي (Interactive Resume Studio)</h3>
+                <small>مبني وفق معايير JSON Resume و Resume-Matcher • متوافق مع كافة أنظمة الفرز الآلي</small>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div class="builder-ats-gauge-box">
+                  <span>اكتمال بنية السيرة:</span>
+                  <strong id="builderAtsScore">—</strong>
+                  <span style="color:#acd17b;">(مؤشر داخلي، وليس نتيجة ATS خارجية)</span>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="cv-btn download-cv-btn" id="btnBuilderDownloadWord">تحميل Word 📥</button>
+                  <button type="button" class="cv-btn" id="btnBuilderPrintPdf" style="background:#38bdf820;border-color:#38bdf860;color:#38bdf8;">تصدير PDF 📄</button>
+                  <button type="button" class="apply-new-job-btn" id="btnBuilderSaveMaster" style="padding:6px 14px;font-size:11px;">💾 اعتماد وحفظ</button>
+                </div>
+                <button type="button" class="close-modal-btn" id="btnCloseBuilderModal" aria-label="إغلاق">✕</button>
+              </div>
+            </header>
+
+            <div class="builder-studio-body">
+              <!-- عمود المحرر وتعبئة الأقسام -->
+              <div class="builder-editor-pane">
+                <div class="builder-section-block">
+                  <div class="builder-section-block-head">
+                    <h5>👤 1. المعلومات الشخصية والتواصل</h5>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div class="builder-input-group">
+                      <label>الاسم الكامل:</label>
+                      <input id="bInputName" type="text" placeholder="اسمك الكامل">
+                    </div>
+                    <div class="builder-input-group">
+                      <label>المسمى المهني المستهدف:</label>
+                      <input id="bInputTitle" type="text" placeholder="مثلاً: مطور برمجيات / أخصائي نظم معلومات">
+                    </div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+                    <div class="builder-input-group">
+                      <label>البريد الإلكتروني:</label>
+                      <input id="bInputEmail" type="email" placeholder="student@qou.edu">
+                    </div>
+                    <div class="builder-input-group">
+                      <label>رقم الهاتف:</label>
+                      <input id="bInputPhone" type="text" placeholder="+970 59-XXXXXXX">
+                    </div>
+                    <div class="builder-input-group">
+                      <label>المدينة / العنوان:</label>
+                      <input id="bInputCity" type="text" placeholder="رام الله، فلسطين">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="builder-section-block">
+                  <div class="builder-section-block-head">
+                    <h5>📝 2. الملخص المهني (Professional Summary)</h5>
+                    <button type="button" class="ai-suggest-chip" id="btnAiSuggestSummary">✨ صياغة ملخص بالـ AI</button>
+                  </div>
+                  <div class="builder-input-group">
+                    <textarea id="bInputSummary" rows="3" placeholder="اكتب ملخصاً موجزاً يركز على مؤهلاتك الأكاديمية وطموحك وأهم نقاط قوتك..."></textarea>
+                  </div>
+                </div>
+
+                <div class="builder-section-block">
+                  <div class="builder-section-block-head">
+                    <h5>🎓 3. التعليم والمؤهلات الأكاديمية</h5>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div class="builder-input-group">
+                      <label>الجامعة:</label>
+                      <input id="bInputUniv" type="text" value="جامعة القدس المفتوحة — فلسطين">
+                    </div>
+                    <div class="builder-input-group">
+                      <label>الدرجة والتخصص:</label>
+                      <input id="bInputDegree" type="text" placeholder="بكالوريوس أنظمة المعلومات الحاسوبية">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="builder-section-block">
+                  <div class="builder-section-block-head">
+                    <h5>🛠️ 4. المهارات والكفاءات (Skills & ATS Keywords)</h5>
+                    <button type="button" class="ai-suggest-chip" id="btnAiSuggestSkills">🎯 اقتراح مهارات ATS</button>
+                  </div>
+                  <div class="builder-input-group">
+                    <textarea id="bInputSkills" rows="2" placeholder="اكتب المهارات مفصولة بفواصل: تطوير الويب، Python، SQL، حل المشكلات، العمل الجماعي..."></textarea>
+                  </div>
+                </div>
+
+                <div class="builder-section-block">
+                  <div class="builder-section-block-head">
+                    <h5>🚀 5. مشروع التخرج والتدريب الميداني</h5>
+                    <button type="button" class="ai-suggest-chip" id="btnAiSuggestProject">⚡ تحسين الصياغة بالأرقام</button>
+                  </div>
+                  <div class="builder-input-group">
+                    <textarea id="bInputProjects" rows="3" placeholder="مشروع التخرج: عنوان المشروع وأهم الإنجازات والتقنيات المستخدمة والأثر المحقق..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- عمود مساعد الذكاء الاصطناعي المدمج (AI Copilot Chat) -->
+              <div class="builder-copilot-pane">
+                <div class="copilot-head">
+                  <span style="font-size:16px;">🤖</span>
+                  <div>
+                    <h5>مساعد الصياغة الذكي المدمج (AI Resume Copilot)</h5>
+                    <small style="color:#aebcad;font-size:10.5px;">مدعوم بمفتاح Together AI المخصص • صياغة وتحسين فوري</small>
+                  </div>
+                </div>
+
+                <div class="copilot-messages" id="builderCopilotMessages">
+                  <div class="copilot-msg ai">
+                    مرحباً بك في استوديو بناء السيرة. املأ بياناتك أو اطلب صياغة قسم، وسألتزم بالمعلومات التي قدمتها دون ضمان نتيجة ATS.
+                  </div>
+                </div>
+
+                <div class="copilot-quick-prompts">
+                  <button type="button" data-cp-prompt="صيغ لي ملخصاً مهنياً قوياً ومبهراً لتخصصي يحقق أعلى توافق في ATS">✨ صياغة ملخص مهني</button>
+                  <button type="button" data-cp-prompt="اقترح كلمات مفتاحية مناسبة لوصف الوظيفة، وميّز بوضوح المهارات التي تحتاج إلى تأكيدي قبل إضافتها">🎯 مهارات ATS مناسبة</button>
+                  <button type="button" data-cp-prompt="حسن صياغة مشروع التخرج بأسلوب إنجازات كمية وأرقام قابلة للقياس">⚡ صياغة مشروع التخرج</button>
+                  <button type="button" data-cp-prompt="ترجم وصغ هذا المحتوى لنسخة إنجليزية احترافية متوافقة مع Jobscan">🌐 ترجمة إنجليزية ATS</button>
+                </div>
+
+                <form class="copilot-composer" id="builderCopilotForm">
+                  <input id="builderCopilotInput" type="text" placeholder="اطلب مساعدة الذكاء الاصطناعي في صياغة أي قسم...">
+                  <button type="submit">إرسال ↑</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- نافذة فحص اكتمال بيانات السيرة داخليًا -->
+        <div class="cv-compare-modal-backdrop" id="browserUseAgentModal" style="display:none;">
+          <div class="browser-agent-modal" role="dialog" aria-modal="true">
+            <header class="browser-chrome-bar">
+              <div class="browser-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+              <div class="browser-url-bar">
+                <span>🔒</span>
+                <span id="agentActiveUrl">https://owlapply.com/ar/adawat-aldhakaa-alistinai/mudaqiq-alsira-althatiya</span>
+              </div>
+              <div class="agent-live-badge">
+                <span style="width:7px;height:7px;border-radius:50%;background:#10b981;"></span>
+                <span>مراجع اكتمال السيرة داخل جسر</span>
+              </div>
+              <button type="button" class="close-modal-btn" id="btnCloseBrowserAgentModal" style="margin-right:auto;" aria-label="إغلاق">✕</button>
+            </header>
+
+            <div class="browser-agent-body">
+              <!-- نافذة العرض والمحاكاة التفاعلية للمتصفح -->
+              <div class="browser-viewport" id="agentViewport">
+                <div class="viewport-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <h5>🦉 قائمة تحقق للسيرة العربية</h5>
+                    <span class="ats-match-score" id="agentArScoreBadge">لم يبدأ الفحص</span>
+                  </div>
+                  <p>يعرض هذا القسم قائمة تحقق داخلية لبنية السيرة ووضوح الأقسام. لا يتصل بمواقع Jobscan أو OwlApply، لذلك لا يقدّم نتيجة من تلك الخدمات.</p>
+                </div>
+
+                <div class="viewport-card" style="margin-top:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <h5>🌐 قائمة تحقق للسيرة الإنجليزية</h5>
+                    <span class="ats-match-score" id="agentEnScoreBadge">مراجعة بنية السيرة</span>
+                  </div>
+                  <p>يعرض هذا القسم قائمة تحقق داخلية لبنية السيرة. لا يتصل بخدمات Jobscan أو Resume Worded ولا يقدم نتيجة منها.</p>
+                </div>
+
+                <div style="margin-top:auto;padding-top:14px;border-top:1px solid rgba(219,232,213,0.12);display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="apply-new-job-btn" id="btnRunAgentLiveScan" style="font-size:12px;padding:8px 16px;">▶️ فحص داخلي لبنية السيرة</button>
+                  <a href="https://owlapply.com/ar/adawat-aldhakaa-alistinai/mudaqiq-alsira-althatiya" target="_blank" rel="noopener noreferrer" class="cv-btn" style="text-decoration:none;">فتح OwlApply ↗</a>
+                  <a href="https://www.jobscan.co/" target="_blank" rel="noopener noreferrer" class="cv-btn" style="text-decoration:none;">فتح Jobscan ↗</a>
+                </div>
+              </div>
+
+              <!-- سجل فحص الاكتمال الداخلي -->
+              <div class="browser-terminal" id="agentTerminal">
+                <div class="terminal-line info">[Resume Review] يتحقق من اكتمال الحقول المحفوظة في ملف الطالب.</div>
+                <div class="terminal-line">[Source] لا يتم فتح بوابة ATS خارجية من هذا الفحص.</div>
+                <div class="terminal-line">[Languages] يمكن مراجعة النسختين العربية والإنجليزية بعد إنشائهما.</div>
+                <div class="terminal-line success">[Ready] الفحص الداخلي جاهز.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="assistant-footer"><span>جِسْر — من الجامعة إلى مستقبلك</span><a href="index.html#about">العودة إلى جسر ↑</a></footer>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js" defer></script>
+  <script src="assistant.js?v=20261124-incomplete-guard1" defer></script>
+  <script src="voice-input.js" defer></script>
+</body>
+</html>

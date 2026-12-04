@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script id="origEarly">try{if(localStorage.getItem("jisr_orig_marker")){var st=document.createElement("style");st.id="origPendCss";st.textContent="html.orig-pending #resumePaper,html.orig-pending .preview-topbar,body.orig-pending #resumePaper,body.orig-pending .preview-topbar{display:none!important}";document.head.appendChild(st);document.documentElement.classList.add("orig-pending")}}catch(e){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=20261123">
+  <link rel="alternate icon" href="/favicon.ico?v=20261123"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261123">
+  <meta name="theme-color" content="#07110e">
+  <meta name="description" content="استوديو بناء السيرة الذاتية التفاعلي — جِسْر جامعة القدس المفتوحة. 45 تصميماً قابلاً للتخصيص، مع محرر ذكي ومساعد صياغة فوري.">
+  <title>استوديو بناء السيرة الذاتية التفاعلي ✍️ — جِسْر</title>
+
+  <!-- خطوط الويب المعتمدة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Gelasio:wght@400;700&family=Tinos:wght@400;700&family=Arimo:wght@400;700&family=EB+Garamond:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Tajawal:wght@400;500;700;800&family=Fredoka+One&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="resume-studio.css?v=route440">
+<link rel="stylesheet" href="document-editor.css">
+<link rel="stylesheet" href="photo-templates.css?v=flow263">
+  <link rel="stylesheet" href="page-transition.css?v=20261124b">
+</head>
+<body>
+  <script src="page-transition.js?v=20261124b" defer></script>
+
+  <!-- شريط التنقل العلوي الرئيسي -->
+  <header class="studio-navbar">
+    <div class="studio-brand-group">
+      <a class="brand-badge" href="index.html#top">
+        <div class="brand-logo-circle">ج</div>
+        <div class="brand-text">
+          <h1>جِسْر <small>استوديو السيرة الذاتية</small></h1>
+        </div>
+      </a>
+      <div class="nav-back-btns">
+        <a href="assistant.html" class="nav-link-btn highlight" title="الرجوع إلى صفحة المساعد والدردشة">
+          <span>←</span> المساعد الذكي
+        </a>
+        <a href="index.html" class="nav-link-btn" title="الرجوع للصفحة الرئيسية">
+          <span>🏠</span> الرئيسية
+        </a>
+      </div>
+    </div>
+
+    <!-- التحكم بتوزيع الأعمدة ومؤشر الـ ATS -->
+    <div class="studio-center-toolbar">
+      <!-- تحكم في عرض وتقسيم الشاشة -->
+      <div class="layout-presets-bar" title="التحكم في عرض وتقسيم الأعمدة">
+        <button type="button" class="btn-layout-preset active" data-preset="balanced" title="تقسيم متوازن">متوازن 50%</button>
+        <button type="button" class="btn-layout-preset" data-preset="preview-wide" title="تكبير مساحة المعاينة">تكبير المعاينة 🔍</button>
+        <button type="button" class="btn-layout-preset" data-preset="editor-wide" title="تركيز على التحرير">المحرر 📝</button>
+      </div>
+
+      <!-- مؤشر ATS الحي -->
+      <div class="ats-live-pill" id="btnOpenAtsAudit" style="cursor:pointer;" title="مؤشر اكتمال البنية الداخلي (ليس نتيجة أنظمة تتبع خارجية) — انقر لعرض الفحص التفصيلي">
+        <span class="ats-pulse-dot"></span>
+        <span>اكتمال البنية:</span>
+        <strong id="atsScoreDisplay">—</strong>
+        <span style="font-size:10px;color:#6ee7b7;">🔍 فحص</span>
+      </div>
+    </div>
+
+    <!-- أزرار الإجراءات السريعة (لغة، حفظ واعتماد، وورد، بي دي إف، وسجل النسخ) -->
+    <div class="studio-actions-group">
+      <!-- زر لغة السيرة (عربي / إنجليزي) متاح دائماً على الديسكتوب والجوال -->
+      <button type="button" class="lang-toggle-btn" id="btnLangToggle" title="تبديل لغة واتجاه السيرة الذاتية بين العربية والإنجليزية">
+        <span id="langFlagIcon">🇸🇦</span>
+        <span id="langLabelText">العربية (RTL)</span>
+      </button>
+
+      <!-- زر استيراد سيرة Word / PDF لتعديلها مباشرة في الاستوديو -->
+      <button type="button" class="btn-action btn-upload" id="btnUploadResumeTop" title="تحميل واستيراد سيرة ذاتية Word (DOCX) أو PDF وتعديلها مباشرة في الاستوديو التفاعلي">
+        <span>📂</span> استيراد سيرة (Word / PDF)
+      </button>
+      <input type="file" id="inpResumeFileInput" accept=".docx,.pdf" style="display:none;" aria-label="تحميل ملف السيرة الذاتية">
+
+      <!-- زر الحفظ والاعتماد البارز -->
+      <button type="button" class="btn-action btn-save" id="btnSaveTop" title="حفظ واعتماد السيرة في ملفك مع فحص ATS">
+        <span>💾</span> حفظ واعتماد
+      </button>
+      <button type="button" class="btn-action btn-word" id="btnDownloadWordTop" title="تنزيل Word قابل للتحرير وفق القالب المختار">
+        <span>📥</span> تحميل Word
+      </button>
+      <button type="button" class="btn-action btn-pdf" id="btnPrintPdfTop" title="تنزيل PDF">
+        <span>📄</span> تنزيل PDF
+      </button>
+      <button type="button" class="btn-action btn-history" id="btnHistoryTop" title="عرض واسترجاع سجل النسخ المحفوظة">
+        <span>📋</span> سجل السير
+      </button>
+    </div>
+  </header>
+
+  <!-- شريط التبديل السريع للجوال (Mobile View Tabs) -->
+  <nav class="mobile-view-tabs" aria-label="أوضاع عرض الجوال">
+    <button type="button" class="mobile-tab-btn active" data-view="editor">
+      <span>✏️</span> المحرر
+    </button>
+    <button type="button" class="mobile-tab-btn" data-view="preview">
+      <span>👁️</span> المعاينة الحية
+    </button>
+    <button type="button" class="mobile-tab-btn" data-view="templates">
+      <span>🎨</span> <span data-tpl-count>45</span> تصميماً
+    </button>
+    <button type="button" class="mobile-tab-btn" data-view="copilot">
+      <span>🤖</span> المساعد المتصل
+    </button>
+  </nav>
+
+  <!-- مساحة العمل الرئيسية -->
+  <main class="studio-layout" id="studioLayout">
+
+    <!-- العمود 1: محرر الأقسام والبيانات -->
+    <section class="editor-pane" id="editorPane" aria-label="محرر بيانات السيرة">
+      <header class="editor-head">
+        <h2><span>📝</span> محرر بيانات السيرة الذاتية</h2>
+        <div class="editor-head-actions">
+          <button type="button" class="btn-mini-action" id="btnUploadResumeEditor" title="استيراد سيرة ذاتية Word أو PDF وتعديلها">📂 استيراد سيرة</button>
+          <button type="button" class="btn-mini-action" id="btnExpandAllSections">توسيع الكل</button>
+        </div>
+      </header>
+
+      <div class="editor-scroll-body">
+
+        <!-- بطاقة استيراد سيرة ذاتية جاهزة للتعديل المباشر -->
+        <div class="resume-import-banner" id="resumeImportBanner">
+          <div class="resume-import-info">
+            <span class="import-icon">📂</span>
+            <div class="import-text">
+              <strong>استيراد سيرة ذاتية (Word / PDF) وتعديلها</strong>
+            <p>ارفع ملف Word أو PDF لاستخراج بياناته إلى الحقول، ثم تابع تعديل سيرتك في المعاينة التفاعلية بأقرب تصميم لملفك.</p>
+            </div>
+          </div>
+          <div class="resume-import-actions">
+          <button type="button" class="btn-import-trigger" id="btnTriggerUploadBanner" title="انقر لاختيار ملف سيرة ذاتية Word أو PDF">
+            <span>⚡</span> اختيار ملف (.docx / .pdf)
+          </button>
+          <button type="button" class="btn-import-trigger btn-download-original" id="btnDownloadOriginalResume" hidden disabled>
+            <span>📥</span> تنزيل الملف الأصلي
+          </button>
+          <button type="button" class="btn-import-trigger btn-clear-import" id="btnClearImportedResume" hidden disabled>مسح السيرة المستوردة</button>
+          </div>
+        </div>
+
+        <!-- شريط اختيار تخصص جامعة القدس المفتوحة لتحميل نموذج وبيانات واقعية فورية -->
+        <div class="major-template-picker-banner">
+          <div class="major-picker-label">
+            <span>🎓</span>
+            <span>تخصصات جامعة القدس المفتوحة (35 تخصصاً — سيرة مثال كاملة لكل تخصص):</span>
+          </div>
+          <select id="selectQouMajorTemplate" class="qou-major-select" aria-label="اختر تخصصك الأكاديمي لتحميل نموذج واقعي فوري">
+            <optgroup label="كلية التكنولوجيا والعلوم التطبيقية">
+              <option value="cis" selected>أنظمة المعلومات والتطبيقات الحاسوبية</option>
+              <option value="cs_ai">الذكاء الاصطناعي وتطبيقاته</option>
+              <option value="cyber">أمن المعلومات (تخصص فرعي)</option>
+              <option value="ict">تكنولوجيا المعلومات والاتصالات</option>
+              <option value="math">الرياضيات</option>
+              <option value="cs">علم الحاسوب</option>
+            </optgroup>
+            <optgroup label="كلية العلوم الإدارية والاقتصادية">
+              <option value="accounting">المحاسبة</option>
+              <option value="digital_biz">إدارة الأعمال الرقمية</option>
+              <option value="business_admin">إدارة الأعمال</option>
+              <option value="banking_finance">العلوم المالية والمصرفية</option>
+              <option value="digital_marketing">التسويق الرقمي</option>
+              <option value="health_mgmt">الإدارة الصحية</option>
+              <option value="tourism">الإدارة السياحية التطبيقية</option>
+              <option value="insurance">علوم التأمين</option>
+              <option value="public_admin">الإدارة والسياسات العامة</option>
+            </optgroup>
+            <optgroup label="كلية العلوم التربوية">
+              <option value="elementary_edu">المرحلة الأساسية الأولى</option>
+              <option value="edtech">مصادر التعلم وتكنولوجيا التعليم</option>
+              <option value="islamic_edu">تعليم التربية الإسلامية</option>
+              <option value="social_studies">تعليم الاجتماعيات</option>
+              <option value="special_edu">التربية الخاصة</option>
+              <option value="sharia_judiciary">القضاء والسياسة الشرعية</option>
+              <option value="counseling">الإرشاد والصحة النفسية</option>
+            </optgroup>
+            <optgroup label="كلية التنمية الاجتماعية والأسرية">
+              <option value="social_work">الخدمة الاجتماعية</option>
+              <option value="community_dev">تنمية المجتمع المحلي</option>
+              <option value="childcare">رعاية الطفل</option>
+            </optgroup>
+            <optgroup label="كلية الإعلام">
+              <option value="new_media">الإعلام الجديد</option>
+              <option value="pr_ads">العلاقات العامة والإعلان</option>
+            </optgroup>
+            <optgroup label="كلية الآداب">
+              <option value="english_trans">اللغة الإنجليزية وآدابها</option>
+              <option value="turkish">اللغة التركية وآدابها</option>
+              <option value="arabic_lang">اللغة العربية وآدابها</option>
+              <option value="hebrew">اللغة العبرية وآدابها</option>
+              <option value="digital_diplomacy">الدبلوماسية الرقمية والعلاقات الدولية</option>
+            </optgroup>
+            <optgroup label="كلية الزراعة">
+              <option value="plant_prod">الإنتاج النباتي والوقاية</option>
+              <option value="animal_prod">الإنتاج الحيواني</option>
+              <option value="nutrition">التغذية والتصنيع الغذائي</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- القسم 1: المعلومات الشخصية -->
+        <article class="editor-section-card active">
+          <div class="section-card-head">
+            <div class="section-card-title">
+              <span>👤</span>
+              <span>1. المعلومات الشخصية والتواصل</span>
+            </div>
+            <span class="section-toggle-icon">▼</span>
+          </div>
+          <div class="section-card-content">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inpName">الاسم الكامل:</label>
+                <input id="inpName" type="text" placeholder="اسمك الثلاثي أو الرباعي">
+              </div>
+              <div class="form-group">
+                <label for="inpTitle">المسمى المهني المستهدف:</label>
+                <input id="inpTitle" type="text" placeholder="مثال: مطور برمجيات / أخصائي نظم معلومات">
+              </div>
+            </div>
+            <div class="form-row three-cols">
+              <div class="form-group">
+                <label for="inpEmail">البريد الإلكتروني:</label>
+                <input id="inpEmail" type="email" placeholder="example@qou.edu">
+              </div>
+              <div class="form-group">
+                <label for="inpPhone">رقم الهاتف:</label>
+                <input id="inpPhone" type="text" placeholder="+970 59-XXXXXXX">
+              </div>
+              <div class="form-group">
+                <label for="inpCity">المدينة والدولة:</label>
+                <input id="inpCity" type="text" placeholder="الخليل، فلسطين">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inpLinkedin">رابط LinkedIn:</label>
+                <input id="inpLinkedin" type="text" placeholder="linkedin.com/in/username">
+              </div>
+              <div class="form-group">
+                <label for="inpGithub">رابط GitHub / Portfolio:</label>
+                <input id="inpGithub" type="text" placeholder="github.com/username">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="grid-column:1 / -1;">
+                <label for="inpPhotoFile">صورة شخصية اختيارية (تظهر في قوالب الصورة الخمسة فقط):</label>
+                <input id="inpPhotoFile" type="file" accept="image/jpeg,image/png">
+                <button type="button" id="btnPhotoRemove" class="btn btn-sm" style="display:none;margin-top:6px;">إزالة الصورة</button>
+                <small id="photoNote" style="display:block;color:#94a3b8;margin-top:4px;">الصورة الافتراضية وجه خيالي مولّد بالذكاء الاصطناعي للتوضيح فقط، وليست صورة صاحب السيرة؛ استبدلها بصورتك ثم اضغط «حفظ». تبقى في هذا المتصفح فقط ولا تُرسل للمساعد ولا تُحفظ مع بيانات السيرة. تدخل بتصميمها الكامل في PDF المطبوع من المعاينة؛ أما ملف Word القابل للتحرير فبتنسيق مبسّط مع الصورة.</small>
+                <label for="inpTagline" style="margin-top:10px;">عبارة ختامية اختيارية (تظهر في الشريط السفلي لقوالب الصورة الخمسة، وإذا تُركت فارغة يظهر اسمك):</label>
+                <input id="inpTagline" type="text" maxlength="80" placeholder="اكتب عبارتك أنت، أو اتركها فارغة">
+                <label for="inpSkillLevels" style="margin-top:10px;">مستوى المهارات اختياري (قوالب الصورة): سطر لكل مهارة. لا يظهر شريط إلا لمهارة كتبت مستواها أنت. (المثال داخل الحقل)</label>
+                <textarea id="inpSkillLevels" rows="4" placeholder="Canva = 80&#10;Excel = 70"></textarea>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- القسم 2: الملخص المهني -->
+        <article class="editor-section-card active">
+          <div class="section-card-head">
+            <div class="section-card-title">
+              <span>📝</span>
+              <span>2. الملخص المهني (Professional Summary)</span>
+            </div>
+            <span class="section-toggle-icon">▼</span>
+          </div>
+          <div class="section-card-content">
+            <div class="form-group">
+              <label for="inpSummary">
+                <span>ملخصك المهني والأكاديمي (2 إلى 3 جمل):</span>
+              </label>
+              <textarea id="inpSummary" rows="4" placeholder="اكتب ملخصاً موجزاً ومخصصاً (2-3 جمل) يعبر عن كفاءتك دون مبالغة..."></textarea>
+              <div class="ai-field-action-bar">
+                <button type="button" class="btn-ai-assist" id="btnAiSuggestSummary">
+                  <span>✨</span> صياغة ملخص احترافي (الذكاء الاصطناعي)
+                </button>
+                <button type="button" class="btn-field-clear" id="btnAiClearSummary" title="مسح الحقل لإعادة الصياغة من جديد">
+                  <span>🗑️</span> مسح وإعادة توليد
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- القسم 3: التعليم والمؤهلات الأكاديمية -->
+        <article class="editor-section-card active">
+          <div class="section-card-head">
+            <div class="section-card-title">
+              <span>🎓</span>
+              <span>3. التعليم والمؤهلات الأكاديمية</span>
+            </div>
+            <span class="section-toggle-icon">▼</span>
+          </div>
+          <div class="section-card-content">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inpSchool">الجامعة أو المؤسسة التعليمية:</label>
+                <input id="inpSchool" type="text" value="جامعة القدس المفتوحة — فلسطين">
+              </div>
+              <div class="form-group">
+                <label for="inpDegree">الدرجة والتخصص:</label>
+                <input id="inpDegree" type="text" placeholder="بكالوريوس أنظمة المعلومات الحاسوبية">
+              </div>
+            </div>
+            <div class="form-row three-cols">
+              <div class="form-group">
+                <label for="inpMajor">الكلية / الفرع:</label>
+                <input id="inpMajor" type="text" placeholder="التكنولوجيا والعلوم التطبيقية">
+              </div>
+              <div class="form-group">
+                <label for="inpEduYear">سنة التخرج / الفترة:</label>
+                <input id="inpEduYear" type="text" placeholder="2022 - 2026">
+              </div>
+              <div class="form-group">
+                <label for="inpGpa">المعدل أو التقدير (اختياري):</label>
+                <input id="inpGpa" type="text" placeholder="جيد جداً">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inpEduLoc">مدينة / بلد المؤسسة التعليمية (اختياري):</label>
+              <input id="inpEduLoc" type="text" placeholder="New Brunswick, NJ">
+            </div>
+            <div class="form-group">
+              <label for="inpCourses">أهم المساقات الأكاديمية المرتبطة بالوظيفة:</label>
+              <input id="inpCourses" type="text" placeholder="هندسة البرمجيات، قواعد البيانات، أمن المعلومات...">
+            </div>
+            <div class="repeater-list" id="eduRepeater"></div>
+            <button type="button" class="btn-add-repeater" id="btnAddEdu">
+              <span>➕</span> إضافة مؤهل تعليمي آخر
+            </button>
+          </div>
+        </article>
+
+        <!-- القسم 4: الخبرات العملية والتدريب الميداني -->
+        <article class="editor-section-card active">
+          <div class="section-card-head">
+            <div class="section-card-title">
+              <span>💼</span>
+              <span>4. الخبرات المهنية والتدريب الميداني</span>
+            </div>
+            <span class="section-toggle-icon">▼</span>
+          </div>
+          <div class="section-card-content">
+            <div class="repeater-list" id="experienceRepeater">
+              <!-- Dynamically populated -->
+            </div>
+            <button type="button" class="btn-add-repeater" id="btnAddExperience">
+              <span>➕</span> إضافة خبرة أو تدريب جديد
+            </button>
+          </div>
+        </article>
+
+        <!-- القسم 5: المشاريع التطبيقية ومشروع التخرج -->
+        <article class="editor-section-card active">
+          <div class="section-card-head">
+            <div class="section-card-title">
+              <span>🚀</span>
+              <span>5. المشاريع التطبيقية ومشروع التخرج</span>
+            </div>
+            <span class="section-toggle-icon">▼</span>
+          </div>
+          <div class="section-card-content">
+            <div class="repeater-list" id="projectRepeater">
+              <!-- Dynamically populated -->
+            </div>
+            <button type="button" class="btn-add-repeater" id="btnAddProject">
+              <span>➕</span> إضافة مشروع تطبيقي جديد
+            </button>
+          </div>
+        </article>
+
+        <!-- القسم 6: المهارات والكفاءات -->
+        <article class="editor-section-card active">
+          <div class="section-card-head">
+            <div class="section-card-title">
+              <span>🛠️</span>
+              <span>6. المهارات والكفاءات (Skills & ATS Keywords)</span>
+            </div>
+            <span class="section-toggle-icon">▼</span>
+          </div>
+          <div class="section-card-content">
+            <div class="form-group">
+              <label for="inpTechSkills">المهارات التقنية والتخصصية:</label>
+              <textarea id="inpTechSkills" rows="2" placeholder="JavaScript, Python, SQL, تطوير الويب..."></textarea>
+              <div class="ai-field-action-bar">
+                <button type="button" class="btn-ai-assist" id="btnAiSuggestSkills">
+                  <span>🎯</span> اقتراح مهارات ATS تخصصية
+                </button>
+                <button type="button" class="btn-field-clear" id="btnAiClearSkills" title="مسح المهارات">
+                  <span>🗑️</span> مسح
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inpTools">الأدوات والبرمجيات:</label>
+              <input id="inpTools" type="text" placeholder="VS Code, Git, Figma, Excel, Office 365...">
+            </div>
+            <div class="form-group">
+              <label for="inpSoftSkills">المهارات الشخصية والقيادية:</label>
+              <input id="inpSoftSkills" type="text" placeholder="حل المشكلات، التواصل الفعال، العمل الجماعي، إدارة الوقت...">
+            </div>
+            <div class="form-group">
+              <label for="inpLanguages">اللغات:</label>
+              <input id="inpLanguages" type="text" placeholder="العربية (اللغة الأم)، الإنجليزية (مهني متقدم)">
+            </div>
+          </div>
+        </article>
+
+        <!-- القسم 7: الشهادات والدورات التدريبية -->
+        <article class="editor-section-card collapsed">
+          <div class="section-card-head">
+            <div class="section-card-title">
+              <span>📜</span>
+              <span>7. الشهادات والدورات المعتمدة</span>
+            </div>
+            <span class="section-toggle-icon">▼</span>
+          </div>
+          <div class="section-card-content">
+            <div class="repeater-list" id="certRepeater">
+              <!-- Dynamically populated -->
+            </div>
+            <button type="button" class="btn-add-repeater" id="btnAddCert">
+              <span>➕</span> إضافة شهادة أو دورة تدريبية
+            </button>
+          </div>
+        </article>
+
+        <article class="editor-section-card collapsed">
+          <div class="section-card-head">
+            <div class="section-card-title">
+              <span>🏆</span>
+              <span>8. الإنجازات والأنشطة</span>
+            </div>
+            <span class="section-toggle-icon">▼</span>
+          </div>
+          <div class="section-card-content">
+            <div class="form-group">
+              <label for="inpAchievements">إنجازات أو أنشطة موثقة (كل سطر نقطة):</label>
+              <textarea id="inpAchievements" rows="4" placeholder="أضف الإنجازات التي تستطيع توثيقها"></textarea>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- مقبض السحب لتغيير حجم المحرر والمعاينة (Draggable Splitter 1) -->
+    <div class="splitter-handle" id="splitterEditor" title="اسحب لتغيير عرض المحرر والمعاينة"></div>
+
+    <!-- العمود 2: المعاينة الحية المباشرة (A4 Paper Live Preview) -->
+    <section class="preview-pane" id="previewPane" aria-label="المعاينة الحية للسيرة الذاتية">
+      <header class="preview-topbar">
+        <div class="preview-meta">
+          <span id="previewPaperLabel">📄 ورقة A4 (210 × 297 مم)</span>
+          <span>•</span>
+          <span id="previewLangBadge" style="color:var(--lime);font-weight:700;">نسخة عربية</span>
+          <span>•</span>
+          <span id="previewTemplateBadge" style="color:#93c5fd;">قالب معاصر</span>
+        </div>
+        <div class="preview-zoom-controls">
+          <button type="button" class="btn-zoom" id="btnZoomOut" title="تصغير المعاينة">−</button>
+          <span class="zoom-level-label" id="zoomLevelLabel">100%</span>
+          <button type="button" class="btn-zoom" id="btnZoomIn" title="تكبير المعاينة">+</button>
+          <button type="button" class="btn-zoom" id="btnZoomFit" title="إعادة ضبط الحجم">⟲</button>
+        </div>
+      </header>
+
+      <div class="preview-scroll-viewport" id="previewScrollViewport">
+        <div class="preview-scale-wrapper" id="previewScaleWrapper">
+          <!-- ورقة السيرة الذاتية الحقيقية -->
+          <article class="resume-paper template-modern" id="resumePaper" dir="rtl">
+            <!-- Dynamically populated by JS renderers -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- مقبض السحب لتغيير حجم لوحة التحكم والقوالب (Draggable Splitter 2) -->
+    <div class="splitter-handle" id="splitterControls" title="اسحب لتغيير عرض لوحة القوالب"></div>
+
+    <!-- العمود 3: لوحة التحكم بالقوالب، الألوان، والمساعد الذكي -->
+    <aside class="controls-pane" id="controlsPane" aria-label="خيارات التصميم والمساعد الذكي">
+      <div class="controls-tab-header">
+        <button type="button" class="ctrl-tab-btn active" data-ctrl-tab="templates">
+          <span>🎨</span> <span data-tpl-count>45</span> تصميماً
+        </button>
+        <button type="button" class="ctrl-tab-btn" data-ctrl-tab="styles">
+          <span>✨</span> التخصيص
+        </button>
+        <button type="button" class="ctrl-tab-btn" data-ctrl-tab="copilot">
+          <span>🤖</span> المساعد
+        </button>
+      </div>
+
+      <div class="controls-content-body">
+
+        <!-- تبويب القوالب: عشرة أصلية وثلاثون متنوعة وخمسة مستوحاة من ملفات Word -->
+        <div class="ctrl-tab-content" id="tabContent_templates" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-size:11px;color:var(--muted);line-height:1.5;">
+            <span data-tpl-count>45</span> تصميماً قابلاً للتخصيص. توافق ATS يعتمد على بنية الملف ومتطلبات جهة التوظيف ولا يمكن ضمان نسبة ثابتة:
+          </div>
+
+          <div class="templates-grid">
+            <!-- 1. معاصر -->
+            <div class="template-card active" data-template="modern">
+              <div class="template-thumbnail">
+                <div class="thumb-line" style="width:70%;background:#10b981;"></div>
+                <div class="thumb-line" style="width:40%;"></div>
+                <div class="thumb-line" style="width:90%;margin-top:4px;"></div>
+                <div class="thumb-line" style="width:75%;"></div>
+              </div>
+              <div class="template-card-name">1. معاصر Modern</div>
+              <div class="template-card-desc">Reactive Resume</div>
+            </div>
+
+            <!-- 2. بسيط كلاسيكي -->
+            <div class="template-card" data-template="minimalist">
+              <div class="template-thumbnail" style="font-family:serif;">
+                <div class="thumb-line" style="width:60%;margin:0 auto 3px;background:#000;"></div>
+                <div class="thumb-line" style="width:100%;height:1px;background:#000;"></div>
+                <div class="thumb-line" style="width:85%;margin-top:3px;"></div>
+                <div class="thumb-line" style="width:70%;"></div>
+              </div>
+              <div class="template-card-name">2. بسيط ATS Pure</div>
+              <div class="template-card-desc">تنسيق خطي بسيط مناسب للقراءة الآلية</div>
+            </div>
+
+            <!-- 3. تنفيذي -->
+            <div class="template-card" data-template="executive">
+              <div class="template-thumbnail" style="padding:0;">
+                <div style="background:#15803d;height:16px;margin-bottom:3px;padding:2px;">
+                  <div class="thumb-line" style="width:50%;background:#fff;"></div>
+                </div>
+                <div style="padding:2px;">
+                  <div class="thumb-line" style="width:80%;"></div>
+                  <div class="thumb-line" style="width:90%;"></div>
+                </div>
+              </div>
+              <div class="template-card-name">3. تنفيذي Executive</div>
+              <div class="template-card-desc">شريط علوي بارز</div>
+            </div>
+
+            <!-- 4. تقني وهندسي -->
+            <div class="template-card" data-template="tech">
+              <div class="template-thumbnail" style="display:flex;gap:3px;padding:2px;">
+                <div style="flex:2;">
+                  <div class="thumb-line" style="width:70%;background:#0284c7;"></div>
+                  <div class="thumb-line" style="width:90%;"></div>
+                  <div class="thumb-line" style="width:80%;"></div>
+                </div>
+                <div style="flex:1;background:#f1f5f9;border-radius:2px;padding:2px;">
+                  <div class="thumb-line" style="width:90%;background:#475569;"></div>
+                  <div class="thumb-line" style="width:70%;"></div>
+                </div>
+              </div>
+              <div class="template-card-name">4. تقني Tech Sidebar</div>
+              <div class="template-card-desc">مهارات جانبية نظيفة</div>
+            </div>
+
+            <!-- 5. هارفارد / Ivy League -->
+            <div class="template-card" data-template="harvard">
+              <div class="template-thumbnail" style="padding:3px;text-align:center;">
+                <div class="thumb-line" style="width:65%;margin:0 auto 2px;background:#000;"></div>
+                <div class="thumb-line" style="width:40%;margin:0 auto 3px;"></div>
+                <div class="thumb-line" style="width:100%;height:1px;background:#000;"></div>
+                <div style="display:flex;justify-content:space-between;margin-top:2px;">
+                  <div class="thumb-line" style="width:45%;"></div>
+                  <div class="thumb-line" style="width:25%;"></div>
+                </div>
+              </div>
+              <div class="template-card-name">5. هارفارد Harvard</div>
+              <div class="template-card-desc">تنسيق أكاديمي تقليدي واضح</div>
+            </div>
+
+            <!-- 6. جنيف السويسري -->
+            <div class="template-card" data-template="geneva">
+              <div class="template-thumbnail" style="padding:3px;">
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid #0f172a;padding-bottom:2px;margin-bottom:2px;">
+                  <div class="thumb-line" style="width:50%;background:#0f172a;"></div>
+                  <div class="thumb-line" style="width:30%;"></div>
+                </div>
+                <div class="thumb-line" style="width:85%;"></div>
+                <div class="thumb-line" style="width:70%;"></div>
+              </div>
+              <div class="template-card-name">6. جنيف Geneva</div>
+              <div class="template-card-desc">تخطيط أوروبي أنيق ومتوازن</div>
+            </div>
+
+            <!-- 7. إبداعي -->
+            <div class="template-card" data-template="creative">
+              <div class="template-thumbnail" style="border-inline-start:3px solid #7c3aed;padding:2px;">
+                <div class="thumb-line" style="width:65%;background:#7c3aed;"></div>
+                <div class="thumb-line" style="width:85%;"></div>
+                <div class="thumb-line" style="width:40%;border-radius:99px;background:#ddd;"></div>
+              </div>
+              <div class="template-card-name">7. إبداعي Creative</div>
+              <div class="template-card-desc">شريط ملون متوازن</div>
+            </div>
+
+            <!-- 8. أكاديمي جامعة القدس -->
+            <div class="template-card" data-template="academic">
+              <div class="template-thumbnail" style="border:1px solid #155e38;padding:2px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:2px;">
+                  <div class="thumb-line" style="width:50%;background:#155e38;"></div>
+                  <div style="width:10px;height:7px;border:1px solid #155e38;border-radius:1px;"></div>
+                </div>
+                <div class="thumb-line" style="width:90%;"></div>
+                <div class="thumb-line" style="width:75%;"></div>
+              </div>
+              <div class="template-card-name">8. أكاديمي القدس QOU</div>
+              <div class="template-card-desc">تنسيق أكاديمي بطابع الجامعة</div>
+            </div>
+
+            <!-- 9. أخضر مدمج Leaflet -->
+            <div class="template-card" data-template="leaflet">
+              <div class="template-thumbnail" style="padding:2px;">
+                <div style="border-bottom:1.5px solid #15803d;padding-bottom:1px;margin-bottom:2px;">
+                  <div class="thumb-line" style="width:60%;background:#15803d;"></div>
+                </div>
+                <div class="thumb-line" style="width:95%;"></div>
+                <div class="thumb-line" style="width:85%;"></div>
+                <div class="thumb-line" style="width:75%;"></div>
+              </div>
+              <div class="template-card-name">9. مدمج Leaflet</div>
+              <div class="template-card-desc">صفحة واحدة مكثفة</div>
+            </div>
+
+            <!-- 10. إطار زمردي -->
+            <div class="template-card" data-template="emerald-frame">
+              <div class="template-thumbnail" style="border:1.5px solid #15803d;padding:0;">
+                <div style="background:rgba(21,128,61,0.15);padding:2px;border-bottom:1px solid #15803d;">
+                  <div class="thumb-line" style="width:55%;background:#15803d;"></div>
+                </div>
+                <div style="padding:2px;">
+                  <div class="thumb-line" style="width:85%;"></div>
+                  <div class="thumb-line" style="width:70%;"></div>
+                </div>
+              </div>
+              <div class="template-card-name">10. إطار زمردي Frame</div>
+              <div class="template-card-desc">مظهر مؤسسي راقٍ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب النمط والألوان -->
+        <div class="ctrl-tab-content" id="tabContent_styles" style="display:none;flex-direction:column;gap:14px;">
+          <div>
+            <label style="font-size:11.5px;font-weight:700;color:#e2e8f0;display:block;margin-bottom:6px;">لون التمييز (Accent Color):</label>
+            <div class="theme-colors-palette">
+              <button type="button" class="color-swatch-btn active" data-color="#15803d" style="background:#15803d;" title="أخضر زمردي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#065f46" style="background:#065f46;" title="أخضر غابي عميق"></button>
+              <button type="button" class="color-swatch-btn" data-color="#365314" style="background:#365314;" title="زيتي كلاسيكي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#2563eb" style="background:#2563eb;" title="أزرق ملكي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#1e3a8a" style="background:#1e3a8a;" title="كحلي رسمي (Navy)"></button>
+              <button type="button" class="color-swatch-btn" data-color="#0284c7" style="background:#0284c7;" title="أزرق تقني حديث"></button>
+              <button type="button" class="color-swatch-btn" data-color="#0f766e" style="background:#0f766e;" title="أزرق تركواز داكن"></button>
+              <button type="button" class="color-swatch-btn" data-color="#0891b2" style="background:#0891b2;" title="أكوا / سيان"></button>
+              <button type="button" class="color-swatch-btn" data-color="#4338ca" style="background:#4338ca;" title="نيلي أنديجو"></button>
+              <button type="button" class="color-swatch-btn" data-color="#6b21a8" style="background:#6b21a8;" title="بنفسجي ملكي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#831843" style="background:#831843;" title="عنابي / بوردو"></button>
+              <button type="button" class="color-swatch-btn" data-color="#be123c" style="background:#be123c;" title="وردي قرمزي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#b91c1c" style="background:#b91c1c;" title="أحمر داكن"></button>
+              <button type="button" class="color-swatch-btn" data-color="#c2410c" style="background:#c2410c;" title="برتقالي مرجاني"></button>
+              <button type="button" class="color-swatch-btn" data-color="#b45309" style="background:#b45309;" title="عنبري كلاسيكي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#a16207" style="background:#a16207;" title="ذهبي دافئ"></button>
+              <button type="button" class="color-swatch-btn" data-color="#475569" style="background:#475569;" title="رمادي أردوازي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#334155" style="background:#334155;" title="رمادي فحمي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#0f172a" style="background:#0f172a;" title="أسود كحلي (Onyx)"></button>
+              <button type="button" class="color-swatch-btn" data-color="#0a0f0d" style="background:#0a0f0d;" title="أسود قاتم كلاسيكي"></button>
+              <div class="color-picker-wrap" title="اختيار لون مخصص">
+                <input type="color" id="customColorPicker" value="#15803d" class="input-color-picker">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:11.5px;font-weight:700;color:#e2e8f0;display:block;margin-bottom:6px;">خط السيرة الذاتية (عربي وإنجليزي):</label>
+            <div class="font-select-list">
+              <button type="button" class="font-select-btn" data-font="'Simplified Arabic', 'Arabic Typesetting', Arial, sans-serif">Simplified Arabic</button>
+              <button type="button" class="font-select-btn" data-font="'Times New Roman', Tinos, Times, serif">Times New Roman</button>
+              <button type="button" class="font-select-btn" data-font="Arial, Arimo, Helvetica, sans-serif">Arial</button>
+              <button type="button" class="font-select-btn" data-font="Calibri, 'Segoe UI', Candara, sans-serif">Calibri</button>
+              <button type="button" class="font-select-btn" data-font="Tahoma, Arial, sans-serif">Tahoma</button>
+              <button type="button" class="font-select-btn" data-font="'Noto Naskh Arabic', serif" title="ملف PDF بهذا الخط يُستخرج نصه مفككًا في الفحص الآلي (ATS)؛ اختر خطًا آخر إن كان ملفك سيُقرأ آليًا">Noto Naskh Arabic ⚠ نص PDF غير موثوق للـATS</button>
+              <button type="button" class="font-select-btn" data-font="'Amiri', serif">Amiri (أميري)</button>
+              <button type="button" class="font-select-btn" data-font="'Almarai', sans-serif">Almarai (المراعي)</button>
+              <button type="button" class="font-select-btn active" data-font="'IBM Plex Sans Arabic', sans-serif">IBM Plex Sans</button>
+              <button type="button" class="font-select-btn" data-font="'Cairo', sans-serif">Cairo</button>
+              <button type="button" class="font-select-btn" data-font="'Tajawal', sans-serif">Tajawal</button>
+              <button type="button" class="font-select-btn" data-font="'Readex Pro', sans-serif">Readex Pro</button>
+              <button type="button" class="font-select-btn" data-font="Georgia, Gelasio, serif">Georgia</button>
+              <button type="button" class="font-select-btn" data-font="Garamond, 'EB Garamond', serif">Garamond</button>
+              <button type="button" class="font-select-btn" data-font="'Segoe UI', Tahoma, sans-serif">Segoe UI</button>
+            </div>
+<div id="fontSubstNote" style="font-size:11px;line-height:1.6;color:#94a3b8;margin-top:6px;">ملف Word يحمل اسم الخط الذي اخترته. ملف PDF يُنشأ على الخادم: Georgia وTimes New Roman وArial وGaramond تُرسم فيه بخطوط مفتوحة قريبة المقاس (Gelasio وTinos وArimo وEB Garamond) وليست الخطوط نفسها؛ وCalibri وTahoma وSegoe UI وSimplified Arabic تُرسم بخط الخادم الافتراضي DejaVu Sans حتى تُضاف بدائل لها.</div>
+          </div>
+
+          <div>
+            <label style="font-size:11.5px;font-weight:700;color:#e2e8f0;display:block;margin-bottom:6px;">📏 حجم خط العناوين (Heading Size):</label>
+            <div class="size-select-list" id="headingSizeButtons">
+              <button type="button" class="size-select-btn" data-heading-size="14px">صغير (10.5pt)</button>
+              <button type="button" class="size-select-btn active" data-heading-size="16px">متوسط (12pt)</button>
+              <button type="button" class="size-select-btn" data-heading-size="18px">كبير (13.5pt)</button>
+              <button type="button" class="size-select-btn" data-heading-size="20px">كبير جداً (15pt)</button>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:11.5px;font-weight:700;color:#e2e8f0;display:block;margin-bottom:6px;">📝 حجم خط النصوص والفقرات (Body Size):</label>
+            <div class="size-select-list" id="bodySizeButtons">
+              <button type="button" class="size-select-btn" data-body-size="9.5px">مدمج (8.5pt)</button>
+              <button type="button" class="size-select-btn active" data-body-size="11px">عادي (9.5pt)</button>
+              <button type="button" class="size-select-btn" data-body-size="12px">مريح (10.5pt)</button>
+              <button type="button" class="size-select-btn" data-body-size="13px">كبير (11.5pt)</button>
+            </div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:4px;">حجم النص الأساسي. النقاط والملخص والأسطر الفرعية أصغر منه بمقدار 1pt عمداً، في المعاينة وWord. في قالب «قوس شخصي Arch Portrait» تعمل الأحجام كنسبة تكبير/تصغير للتصميم المرجعي، فالحجم الفعلي أكبر من الرقم المكتوب (عند «متوسط» و«عادي»: العناوين 18pt والنص 11pt).</div>
+          </div>
+        </div>
+
+        <!-- تبويب مساعد الذكاء الاصطناعي المدمج والمتصل بالسيرة الحية -->
+        <div class="ctrl-tab-content copilot-tab-container" id="tabContent_copilot" style="display:none;">
+          <div class="copilot-header-bar">
+            <div class="copilot-status-badge">
+              <span class="status-dot-pulse"></span>
+              <span>متصل بحقوق السيرة وبنص الملف المحفوظ في المحرر</span>
+            </div>
+            <button type="button" class="btn-clear-chat" id="btnClearCopilotChat" title="بدء محادثة جديدة ومسح الرسائل">🗑️ مسح</button>
+          </div>
+
+          <div class="copilot-quick-prompts-grid">
+            <button type="button" class="copilot-quick-btn" data-prompt="حلل نقاط القوة والضعف في سيرتي الحالية واقترح تحسينات فورية" data-prompt-en="Analyze the strengths and weaknesses of my current resume and suggest immediate improvements">
+              🔍 تحليل نقاط القوة والضعف في سيرتي
+            </button>
+            <button type="button" class="copilot-quick-btn" data-prompt="افحص سيرتي الحالية من ناحية ATS: اذكر نقاط الضعف الفعلية واقترح نصوصاً قصيرة قابلة للنسخ، ولا تخترع أي معلومات" data-prompt-en="Check my current resume for ATS: list the real weak points and suggest short copy-ready text, and do not invent any information">
+              🧾 افحص ATS واقترح حلولاً للنسخ
+            </button>
+            <button type="button" class="copilot-quick-btn" data-prompt="صيغ لي ملخصاً مهنياً دقيقاً من 2 إلى 3 جمل بناءً على بياناتي فقط وبدون اختلاق" data-prompt-en="Write me a precise professional summary of 2 to 3 sentences based only on my data, without making anything up">
+              ✨ تحسين الملخص المهني (2-3 جمل)
+            </button>
+            <button type="button" class="copilot-quick-btn" data-prompt="اقترح أقوى مهارات ATS تخصصية بالإنجليزية والعربية تناسب مساري ومشروعي" data-prompt-en="Suggest the strongest specialized ATS skills in English and Arabic that fit my path and my project">
+              🎯 مهارات ATS تخصصية لمساري
+            </button>
+            <button type="button" class="copilot-quick-btn" data-prompt="أعد صياغة مشروع التخرج بنقاط احترافية واضحة دون أي أرقام وهمية" data-prompt-en="Rewrite the graduation project as clear professional bullet points without any invented numbers">
+              ⚡ تحسين صياغة مشروع التخرج
+            </button>
+            <button type="button" class="copilot-quick-btn" data-prompt="كيف أحسن توافق سيرتي مع ATS لوظيفة أستهدفها؟ اشرح ما يحتاجه الفحص وما المعلومات التي أضيفها فعلاً" data-prompt-en="How do I improve my resume's ATS match for a job I am targeting? Explain what the check needs and what information I should actually add">
+              💡 كيف أحسن توافق ATS؟
+            </button>
+          </div>
+
+          <div class="copilot-chat-feed" id="copilotChatFeed">
+            <div class="copilot-bubble ai">
+              <div style="font-weight:700;color:var(--lime);margin-bottom:4px;">🤖 مستشار استوديو جسر المتصل:</div>
+              <div>أهلاً بك! أراجع حقول السيرة والنص المحفوظ من الملف المفتوح في محرر المستندات. اسألني عن اسم صاحب السيرة أو محتواها، أو اطلب فحص ATS واقتراح نصوص قابلة للنسخ.</div>
+            </div>
+          </div>
+
+          <form class="copilot-input-form" id="copilotForm">
+            <input type="text" id="copilotInput" placeholder="اسأل المساعد عن أي نقطة في سيرتك المفتوحة..." autocomplete="off">
+            <button type="submit" id="btnCopilotSend">إرسال</button>
+          </form>
+        </div>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- نافذة فحص السيرة الحقيقي (حفظ + تحليل داخلي + مراجعة مساعد) -->
+  <div class="studio-modal-backdrop" id="modalAtsVerification" style="display:none;">
+    <div class="studio-modal-box ats-verification-box" style="max-width:580px;" role="dialog" aria-modal="true">
+      <div class="verification-header">
+        <div class="verification-spinner-ring"></div>
+        <div>
+          <h3 style="margin:0;font-size:16px;color:#fff;display:flex;align-items:center;gap:8px;">
+            <span>🛡️</span> جاري حفظ السيرة وفحصها
+          </h3>
+          <p style="margin:4px 0 0;font-size:11.5px;color:var(--muted);">
+            حفظ النسخة + تحليل داخلي للبنية وقابلية القراءة الآلية + مراجعة بالمساعد الذكي
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Animated Progress Track -->
+      <div class="verification-progress-track">
+        <div class="verification-progress-fill" id="atsVerifProgressFill" style="width:0%;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;">
+        <span id="atsVerifStatusText">بدء الفحص الحقيقي...</span>
+        <span id="atsVerifPercentText" style="font-weight:700;color:var(--lime);">0%</span>
+      </div>
+
+      <!-- Live Step-by-Step Terminal / Checklist -->
+      <div class="verification-steps-list" id="atsVerifStepsList">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- نافذة الفحص الشامل للـ ATS (ATS Audit Modal) -->
+  <div class="studio-modal-backdrop" id="atsAuditModal" style="display:none;">
+    <div class="studio-modal" role="dialog" aria-modal="true">
+      <header class="studio-modal-head">
+        <h3><span>🎯</span> تقرير فحص السيرة الداخلي</h3>
+        <button type="button" class="close-modal-btn" id="btnCloseAtsModal">✕</button>
+      </header>
+      <div class="studio-modal-body" id="atsAuditBody">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة سجل النسخ السابقة (Resume Versions History Modal) -->
+  <div class="studio-modal-backdrop" id="resumeHistoryModal" style="display:none;">
+    <div class="studio-modal" role="dialog" aria-modal="true">
+      <header class="studio-modal-head">
+        <h3><span>📋</span> سجل نسخ السير الذاتية المحفوظة</h3>
+        <button type="button" class="close-modal-btn" id="btnCloseHistoryModal">✕</button>
+      </header>
+      <div class="studio-modal-body" id="historyModalBody">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+  </div>
+
+  <script src="qou-majors-catalog.js?v=20261125-flow49"></script>
+  <script src="document-editor.js?v=appr1"></script>
+  <script src="ats-engine-labels.js?v=20261124"></script>
+  <script src="resume-studio-e464.js?v=e464"></script>
+  <script src="srcenrich-p3.js?v=enr1"></script>
+<script src="page-guide.js?v=flow336"></script>
+  <script src="orig-docx-p79.js?v=docx79"></script>
+  <script src="orig-pdf-p81f.js?v=pdf81f"></script>
+  <script src="orig-ctl-lock.js?v=ctl3"></script>
+</body>
+</html>

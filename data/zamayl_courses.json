@@ -1,0 +1,3897 @@
+[
+  {
+    "courseID": "427c46b5-da3b-4913-a4ee-0001251df865",
+    "courseName": "التأمين الصحي والضمان الاجتماعي",
+    "courseNo": 4324
+  },
+  {
+    "courseID": "b1c4b085-7dce-4d0e-9f14-0096716b8526",
+    "courseName": "الرقابة الادارية في المؤسسات الصحية",
+    "courseNo": 4429
+  },
+  {
+    "courseID": "f2b2623b-4b74-488f-abfb-00a88c8b44ab",
+    "courseName": "فيزياء عامة (1)",
+    "courseNo": 1124
+  },
+  {
+    "courseID": "088c167c-09c7-4933-81e5-012f0c93d3e7",
+    "courseName": "مشروع التخرج",
+    "courseNo": 4845
+  },
+  {
+    "courseID": "de4cb3e8-5cfc-4cf2-bdde-0134e51952b0",
+    "courseName": "المشاتل وإكثار النباتات",
+    "courseNo": 2434
+  },
+  {
+    "courseID": "460ac468-60be-46de-bc75-014421fde5b0",
+    "courseName": "مؤسسات ومراكز المعلومات المتخصصة",
+    "courseNo": 1433
+  },
+  {
+    "courseID": "1d540727-bc62-48a4-a943-023af23475fd",
+    "courseName": "التصوير الصحفي الرقمي",
+    "courseNo": 7208
+  },
+  {
+    "courseID": "13603d65-bbd5-4445-9804-02e7c35fc434",
+    "courseName": "الزراعة المحمية",
+    "courseNo": 2433
+  },
+  {
+    "courseID": "e0685c1f-214b-4387-9b02-05ab5767f9b0",
+    "courseName": "تصميم الأنماط",
+    "courseNo": 1353
+  },
+  {
+    "courseID": "2ffcdabe-ae50-499d-b3c3-064aa79463c2",
+    "courseName": "تقنيات الواقع الافتراضي",
+    "courseNo": 1468
+  },
+  {
+    "courseID": "207db3c4-c055-427e-8a00-06636e12fc50",
+    "courseName": "نظم حجز الطيران",
+    "courseNo": 4290
+  },
+  {
+    "courseID": "9251bec6-e268-49e3-9a6a-0679e17ed023",
+    "courseName": "النوع الاجتماعي وقضايا البيئة",
+    "courseNo": 3401
+  },
+  {
+    "courseID": "454fb266-b8c4-4a19-a33c-07078bcf6b6b",
+    "courseName": "التطوير التنظيمي",
+    "courseNo": 4203
+  },
+  {
+    "courseID": "2f9cf497-f0ea-4177-984a-071e479e9aa1",
+    "courseName": "مناهج واساليب التدريس في التربية الخاصة (1)",
+    "courseNo": 5363
+  },
+  {
+    "courseID": "755db03f-68b6-4dbf-9812-0763c5645e9a",
+    "courseName": "الحاسوب في التعليم",
+    "courseNo": 5288
+  },
+  {
+    "courseID": "bddd5496-c522-449f-a7d5-07b2caceeb37",
+    "courseName": "اللغة العربية (1)",
+    "courseNo": 111
+  },
+  {
+    "courseID": "bae31683-fc95-48a2-9e9e-07bd01d16c0d",
+    "courseName": "فيزياء عامة عملية (2)",
+    "courseNo": 1127
+  },
+  {
+    "courseID": "897d5d31-da37-4373-bb23-0808d7a7359c",
+    "courseName": "الاحياء الدقيقة في الأغذية",
+    "courseNo": 2220
+  },
+  {
+    "courseID": "147fcd8b-bc12-4a37-bd52-082d8d472cdf",
+    "courseName": "تاريخ القضاء في الإسلام",
+    "courseNo": 5101
+  },
+  {
+    "courseID": "f8513507-c4bf-4a7b-b332-0877897e4499",
+    "courseName": "جغرافية الوطن العربي",
+    "courseNo": 5435
+  },
+  {
+    "courseID": "d70440b6-e75d-47ee-9dcf-08943a430f17",
+    "courseName": "هندسة اقليدية",
+    "courseNo": 1301
+  },
+  {
+    "courseID": "09bc4396-4e20-496e-bec2-08b10df40f58",
+    "courseName": "نظم المعلومات الإدارية والحكومة الالكترونية",
+    "courseNo": 4623
+  },
+  {
+    "courseID": "7bef2049-bacc-44f2-9737-0907b248cba7",
+    "courseName": "مشكلات الطفولة والمراهقة",
+    "courseNo": 5271
+  },
+  {
+    "courseID": "b46b5b3d-ae41-4dda-966a-096326818c78",
+    "courseName": "التجارة الدولية",
+    "courseNo": 4424
+  },
+  {
+    "courseID": "ba724907-309b-42a7-83e7-0963db7f816d",
+    "courseName": "الجغرافيا السياحية في فلسطين",
+    "courseNo": 4183
+  },
+  {
+    "courseID": "e4a39b94-248b-4ad4-a342-09c0b09bc253",
+    "courseName": "تصميم ومعالجة الفيديو الرقمي",
+    "courseNo": 1465
+  },
+  {
+    "courseID": "ff9b85be-e389-4128-90ff-0b1bc9ab86f5",
+    "courseName": "المدخل الى التخطيط والتنمية",
+    "courseNo": 3311
+  },
+  {
+    "courseID": "1ffe7960-43ed-49d2-8a1e-0c12a559be96",
+    "courseName": "الكتابة للعلاقات العامة",
+    "courseNo": 7212
+  },
+  {
+    "courseID": "f5599fd0-a18f-4359-b048-0c30d8edc23d",
+    "courseName": "مبادئ علم النفس",
+    "courseNo": 3110
+  },
+  {
+    "courseID": "bc410f1d-6276-4e76-bc87-0c55545ff4a4",
+    "courseName": "التشريعات التنظيمية والتنمية الريفية",
+    "courseNo": 2465
+  },
+  {
+    "courseID": "bfdb3cfe-ae64-4bd4-ad91-0cc3046bb481",
+    "courseName": "إدارة سلاسل التوريد الرقمية",
+    "courseNo": 4847
+  },
+  {
+    "courseID": "fc764e48-940a-4b8c-9883-0cc63edf5084",
+    "courseName": "Auditing (2)",
+    "courseNo": 4855
+  },
+  {
+    "courseID": "626d9498-dd87-423c-854c-0d370f6e5a1a",
+    "courseName": "اللغة الفرنسية السياحية (1)",
+    "courseNo": 4387
+  },
+  {
+    "courseID": "0a57f6ad-34ea-45f5-aa85-0d3bfe4485c1",
+    "courseName": "التقنيات الحيوية",
+    "courseNo": 2453
+  },
+  {
+    "courseID": "8a883e1a-2285-47d2-8e38-0e3082a9875e",
+    "courseName": "العلوم والصحة وطرائق تدريسها(2)",
+    "courseNo": 5310
+  },
+  {
+    "courseID": "214b5eea-4bbd-4a3f-ac77-0eb233996372",
+    "courseName": "اللغة الانجليزية السياحية (2)",
+    "courseNo": 4385
+  },
+  {
+    "courseID": "8ddf3722-7ac5-4c94-99da-0f47b0c03c54",
+    "courseName": "بيئات التعلم الافتراضي",
+    "courseNo": 5383
+  },
+  {
+    "courseID": "b905416a-18ae-4192-b8a9-10c911b1e296",
+    "courseName": "العلاقات الأسرية و الاسرة الفلسطينية",
+    "courseNo": 3231
+  },
+  {
+    "courseID": "54388496-0474-41fc-b162-10e5a777c0d4",
+    "courseName": "التنشئة الاجتماعية في ميدان الطفولة",
+    "courseNo": 3334
+  },
+  {
+    "courseID": "b79afc7d-3b57-4447-a11b-119f28753d2f",
+    "courseName": "موضوع خاص",
+    "courseNo": 7428
+  },
+  {
+    "courseID": "d1bbfa36-5499-4d2f-8faf-11c2c12887f0",
+    "courseName": "المحاصيل الحقلية",
+    "courseNo": 2323
+  },
+  {
+    "courseID": "8b2656a9-c88f-43ac-8731-11e71ba1ff9e",
+    "courseName": "نصوص شعرية (2)(حتى مطلع النهضة)",
+    "courseNo": 8241
+  },
+  {
+    "courseID": "629eb900-f4de-4df1-bc53-121aa9d122e6",
+    "courseName": "ترجمة عبرية (1)",
+    "courseNo": 8284
+  },
+  {
+    "courseID": "00b46c54-eec5-4c4e-985e-1220fb8553c5",
+    "courseName": "حقوق الطفل",
+    "courseNo": 3226
+  },
+  {
+    "courseID": "7545680d-1e94-4e99-8db8-12531249c761",
+    "courseName": "الإتجاهات الحديثة في تربية الطفل",
+    "courseNo": 3344
+  },
+  {
+    "courseID": "0247b55e-aebb-4a41-9438-12d2a291b6c9",
+    "courseName": "الاعاقة العقلية",
+    "courseNo": 5267
+  },
+  {
+    "courseID": "fcda4dd5-40d5-4d6a-853a-130ba60d4795",
+    "courseName": "المأثورات الشعبية",
+    "courseNo": 8246
+  },
+  {
+    "courseID": "50c23096-aa8d-41d0-b915-13517a5489b2",
+    "courseName": "تسويق الخدمات المالية",
+    "courseNo": 4361
+  },
+  {
+    "courseID": "099dcfcf-6838-4e98-8a4e-13cb30c36ee2",
+    "courseName": "تاريخ الشرق القديم",
+    "courseNo": 5130
+  },
+  {
+    "courseID": "16eee21f-ded9-4c64-9424-14056aa9eb81",
+    "courseName": "إدارة الموارد البشرية في القطاع العام",
+    "courseNo": 4521
+  },
+  {
+    "courseID": "fcf70d96-e160-4718-918f-14425a46c204",
+    "courseName": "تاريخ العرب المعاصر",
+    "courseNo": 5434
+  },
+  {
+    "courseID": "1c29489a-ba03-407b-b567-1450a5d89233",
+    "courseName": "English Proficiency (2)",
+    "courseNo": 8353
+  },
+  {
+    "courseID": "f92faaef-8ed8-4539-ae35-1521e5e918d3",
+    "courseName": "السلوك التنظيمي في المنظمات العامة",
+    "courseNo": 4520
+  },
+  {
+    "courseID": "d4dfc44c-7dd5-4714-9d55-153541d63936",
+    "courseName": "تسويق الخدمات",
+    "courseNo": 4260
+  },
+  {
+    "courseID": "e87add17-ab45-4478-bb28-154825fd9c3c",
+    "courseName": "فقه احوال شخصية(1)",
+    "courseNo": 5226
+  },
+  {
+    "courseID": "e82043ae-1f79-46f2-96b2-15da17b5e517",
+    "courseName": "أساسيات الحاسوب والبرمجة",
+    "courseNo": 5285
+  },
+  {
+    "courseID": "322e39ea-efe6-4071-8c00-17015486d8c4",
+    "courseName": "تاريخ فلسطين المعاصر والقديم",
+    "courseNo": 4184
+  },
+  {
+    "courseID": "9f3156e9-e628-4271-b1cc-17ab8e61a0d1",
+    "courseName": "Principles of Management",
+    "courseNo": 4501
+  },
+  {
+    "courseID": "d760e547-53b6-4304-8586-17e5965acad5",
+    "courseName": "برمجة (1)",
+    "courseNo": 1291
+  },
+  {
+    "courseID": "371da874-d1f8-4ee4-a46f-18cc1727b657",
+    "courseName": "رياضيات عامة",
+    "courseNo": 1101
+  },
+  {
+    "courseID": "da0f9284-251f-4d73-8288-19664d6b05a0",
+    "courseName": "خدمة الجماعة",
+    "courseNo": 3219
+  },
+  {
+    "courseID": "3490101c-fd9f-49ca-a99c-19e0b89cf1e5",
+    "courseName": "علم نفس النمو",
+    "courseNo": 3449
+  },
+  {
+    "courseID": "3bf8d060-7c84-4eab-baf5-1a51190ad23a",
+    "courseName": "مقارنة أديان",
+    "courseNo": 5426
+  },
+  {
+    "courseID": "1c99a970-b393-42a6-87f4-1a6a018ae120",
+    "courseName": "تحليل متجهات",
+    "courseNo": 1303
+  },
+  {
+    "courseID": "b26160d1-27ac-4391-981d-1b0fd210158f",
+    "courseName": "العلوم الأجتماعية وطرائق تدريسها(2)",
+    "courseNo": 5308
+  },
+  {
+    "courseID": "d6f89b43-bb92-4ba5-abf3-1b120aa6c946",
+    "courseName": "الحضانة ورياض الأطفال",
+    "courseNo": 3445
+  },
+  {
+    "courseID": "9d83764b-c54c-43da-8288-1b42b1d8f108",
+    "courseName": "إحصاءالاعمال التطبيقي",
+    "courseNo": 4541
+  },
+  {
+    "courseID": "26fb6573-0f8d-4a95-a281-1bc3ace8e142",
+    "courseName": "مهارات إعلامية باللغة الانجليزية",
+    "courseNo": 7211
+  },
+  {
+    "courseID": "7a447c49-fb33-4df3-a95d-1c90bc7c55e4",
+    "courseName": "الإرشاد الجمعي وفنياته",
+    "courseNo": 5471
+  },
+  {
+    "courseID": "2ad85363-3086-42eb-a5e1-1cce9503b08f",
+    "courseName": "المجتمع العربي",
+    "courseNo": 3210
+  },
+  {
+    "courseID": "d4693f60-deca-4bf7-bbf9-1cf9ec52c2e5",
+    "courseName": "الإدارة الإستراتيجية في القطاع العام",
+    "courseNo": 4721
+  },
+  {
+    "courseID": "2ab29f96-d302-4642-bb40-1d872b443f4a",
+    "courseName": "كيمياء تحليل الأغذية",
+    "courseNo": 2222
+  },
+  {
+    "courseID": "0c876129-ba76-40a6-9721-1dcb9d01b3fa",
+    "courseName": "جبر مجرد",
+    "courseNo": 1402
+  },
+  {
+    "courseID": "cfd6e96c-5fc6-4b7b-a947-1e44afacfa1e",
+    "courseName": "التربية السكانية",
+    "courseNo": 3106
+  },
+  {
+    "courseID": "0ed848cd-c076-4317-9900-1e959e019a9f",
+    "courseName": "التشريعات الاجتماعية",
+    "courseNo": 3215
+  },
+  {
+    "courseID": "1d486c61-9c74-4816-8708-1ecb657bccdf",
+    "courseName": "التصميم التفاعلي والجرافيكي",
+    "courseNo": 1356
+  },
+  {
+    "courseID": "8aab5be8-b8a5-4c8e-b790-1ee45f50ae90",
+    "courseName": "الاطفال ذوي الاعاقة",
+    "courseNo": 3238
+  },
+  {
+    "courseID": "120207f5-1f0c-4be9-9bf1-1eeeb3760c71",
+    "courseName": "محادثة بالعبرية (2)",
+    "courseNo": 8280
+  },
+  {
+    "courseID": "9f891ecb-fcd8-4147-a4c6-1f73d06da4b8",
+    "courseName": "ممارسة الخدمة الاجتماعية مع الافراد والعائلات(1)",
+    "courseNo": 3227
+  },
+  {
+    "courseID": "a8b91892-94ea-45ac-aead-1f9967e765ab",
+    "courseName": "الخدمات السياحية والفندقية",
+    "courseNo": 4281
+  },
+  {
+    "courseID": "79d8ee2e-991b-4c3e-bbee-1fa7c412d137",
+    "courseName": "أساسيات العمل الحر",
+    "courseNo": 1371
+  },
+  {
+    "courseID": "5ec2ad92-1e4e-420d-bb5b-1fb4d45a5c81",
+    "courseName": "الاشجار الحرجية",
+    "courseNo": 2435
+  },
+  {
+    "courseID": "fad72eb2-4256-4258-8bfd-206f335937ba",
+    "courseName": "استصلاح الأراضي",
+    "courseNo": 2411
+  },
+  {
+    "courseID": "a62e33e5-f4a8-431f-ae92-20f7f1f9a727",
+    "courseName": "التمويل والاستثمار في شركات التامين",
+    "courseNo": 4412
+  },
+  {
+    "courseID": "55b0f275-0a71-4e9f-88a0-211593792931",
+    "courseName": "الديمقراطية والتنمية",
+    "courseNo": 3305
+  },
+  {
+    "courseID": "630a2b9d-a2fd-40f3-9c9a-2157024a0feb",
+    "courseName": "Financial Statements Analysis",
+    "courseNo": 4851
+  },
+  {
+    "courseID": "e7c0c813-2bac-48d9-8f56-217196e1ff09",
+    "courseName": "Literature(I):Literary Appreciation",
+    "courseNo": 8352
+  },
+  {
+    "courseID": "a469431e-16f7-408e-95cc-217332e53060",
+    "courseName": "محاسبة شركات التامين",
+    "courseNo": 4262
+  },
+  {
+    "courseID": "413b7e43-1f8a-406a-81ef-21cd0a7e3058",
+    "courseName": "الثقافة الاسلامية وطرائق تدريسها (1)",
+    "courseNo": 5207
+  },
+  {
+    "courseID": "685f1505-0269-4b13-8891-2256a872c25c",
+    "courseName": "بحوث العمليات",
+    "courseNo": 1284
+  },
+  {
+    "courseID": "6caebce1-5270-4265-a3ac-2259b43381e2",
+    "courseName": "المبيدات والسمية",
+    "courseNo": 2439
+  },
+  {
+    "courseID": "a4342c3c-47d5-4998-b7b1-225c1a1797ef",
+    "courseName": "Structure(II)",
+    "courseNo": 8354
+  },
+  {
+    "courseID": "fc602731-d7f8-4662-b516-22a051a882b7",
+    "courseName": "حفظ وتصنيع الاغذية",
+    "courseNo": 2218
+  },
+  {
+    "courseID": "6bacafe9-4cf5-4e49-9dbe-2336737d67bf",
+    "courseName": "سلوك المستهلك",
+    "courseNo": 4464
+  },
+  {
+    "courseID": "8a4e5cbc-22d4-4df0-b20a-23563df4ff5b",
+    "courseName": "الذكاء الاصطناعي وتطبيقاته",
+    "courseNo": 1117
+  },
+  {
+    "courseID": "0b6d789d-a6fe-4969-b87c-237c6cafda7b",
+    "courseName": "كيمياء عامة",
+    "courseNo": 2124
+  },
+  {
+    "courseID": "f8c309e4-d789-400b-b15d-237f5a6e95cd",
+    "courseName": "الأحياء الدقيقة",
+    "courseNo": 2204
+  },
+  {
+    "courseID": "67039039-e44e-4afc-b5f7-23ac7533cb3c",
+    "courseName": "التدخل المبكر",
+    "courseNo": 5269
+  },
+  {
+    "courseID": "f60abccf-2fcb-4598-abac-23c47b6385d0",
+    "courseName": "أساسيات التصميم الجرافيكي",
+    "courseNo": 1274
+  },
+  {
+    "courseID": "cd1d5e47-5f27-4423-9430-23e2e3ac828b",
+    "courseName": "مبادىء التحليل العددي",
+    "courseNo": 1281
+  },
+  {
+    "courseID": "64902100-fb6e-415b-9781-24634501952e",
+    "courseName": "اساليب تدريس العلوم الاجتماعية",
+    "courseNo": 5438
+  },
+  {
+    "courseID": "fc838cf5-bc9b-47e0-9c39-24ada1b65dd3",
+    "courseName": "العمل مع الاطفال في الظروف الصعبة",
+    "courseNo": 3237
+  },
+  {
+    "courseID": "64af5c1a-65d3-45ab-befd-24b193817745",
+    "courseName": "إدارة الشراء والتخزين في المؤسسات السياحية",
+    "courseNo": 4382
+  },
+  {
+    "courseID": "ce08cbed-f2fd-495a-8eb3-24d61a671f3b",
+    "courseName": "أمن الشبكات اللاسلكية",
+    "courseNo": 1376
+  },
+  {
+    "courseID": "e72893cc-ca61-48bf-88e0-24da30e0c604",
+    "courseName": "أساسيات إدراة الاعمال الرقمية",
+    "courseNo": 4540
+  },
+  {
+    "courseID": "ddafa10f-2490-45e6-b3d8-24e55944cc57",
+    "courseName": "التصميم ثنائي وثلاثي الأبعاد",
+    "courseNo": 1273
+  },
+  {
+    "courseID": "816601c4-4b04-416c-8e17-254e9ab04542",
+    "courseName": "المستودعات الرقمية",
+    "courseNo": 1438
+  },
+  {
+    "courseID": "67633d8f-d5bf-4884-b4c3-25906e685f7c",
+    "courseName": "المحاماة في الإسلام",
+    "courseNo": 5314
+  },
+  {
+    "courseID": "692a49bc-dff6-4894-a143-25a4ab8fa118",
+    "courseName": "تنظيم المجتمع وأجهزته",
+    "courseNo": 3312
+  },
+  {
+    "courseID": "2c219b49-4d55-4757-949c-25c5b91ed955",
+    "courseName": "التوحد",
+    "courseNo": 5330
+  },
+  {
+    "courseID": "45f153a6-be69-43eb-9ec8-263b30985b7a",
+    "courseName": "الشكل والتركيب للكائنات الحية / حيوان",
+    "courseNo": 1227
+  },
+  {
+    "courseID": "240a04a7-7d67-4698-809e-264814848132",
+    "courseName": "إدارة المخاطر الرقمية",
+    "courseNo": 4846
+  },
+  {
+    "courseID": "c5a8740e-25dc-4416-bcf2-269989ce0633",
+    "courseName": "فنون النثر العربي الحديث",
+    "courseNo": 8347
+  },
+  {
+    "courseID": "5a6c9c3e-08e1-4e64-a647-269a36ba6a72",
+    "courseName": "اعداد القصة التلفزيونية",
+    "courseNo": 7430
+  },
+  {
+    "courseID": "cecafd93-216b-48ab-9eb1-27cad71e6aaa",
+    "courseName": "العمل الجماعي التطوعي",
+    "courseNo": 3408
+  },
+  {
+    "courseID": "bfbe669f-1d4d-4366-bf0d-27f420de2071",
+    "courseName": "استراتيجيات التسويق الالكتروني",
+    "courseNo": 4403
+  },
+  {
+    "courseID": "d747833e-2541-4653-8ee6-27f45b09dc7e",
+    "courseName": "الرياضيات وطرائق تدريسها(2)",
+    "courseNo": 5309
+  },
+  {
+    "courseID": "9162d619-711c-4e1c-b575-28dad0c0b2d3",
+    "courseName": "الريادة وادارة المشروعات الصغيرة",
+    "courseNo": 4302
+  },
+  {
+    "courseID": "09459156-f6af-4410-a547-28eeb36ccead",
+    "courseName": "إعادة التامين",
+    "courseNo": 4460
+  },
+  {
+    "courseID": "a6cfe1ca-12bd-4025-9689-294d36ac40c0",
+    "courseName": "تطبيقات النقد الأدبي الحديث",
+    "courseNo": 8446
+  },
+  {
+    "courseID": "66b84665-aebf-403b-b982-297bb5e754f8",
+    "courseName": "القوانين والأنظمة السياحية",
+    "courseNo": 4182
+  },
+  {
+    "courseID": "32973794-4544-48e9-8836-2a063b20be7e",
+    "courseName": "ادارة التأمين",
+    "courseNo": 4343
+  },
+  {
+    "courseID": "2c03cffa-ad5e-439f-9c76-2a72dd00101c",
+    "courseName": "أمن نظم الحاسوب وقواعد البيانات",
+    "courseNo": 1466
+  },
+  {
+    "courseID": "57691e74-49e7-4e4b-be0f-2a8915ff40a0",
+    "courseName": "سياسات التسعير",
+    "courseNo": 4267
+  },
+  {
+    "courseID": "1b02e69c-a044-4ea8-a974-2aa7161f1e0a",
+    "courseName": "Applied Linguistics",
+    "courseNo": 8458
+  },
+  {
+    "courseID": "38d4fade-8f50-44f0-8b29-2ab21d30b800",
+    "courseName": "علم البلاغة",
+    "courseNo": 8243
+  },
+  {
+    "courseID": "98b3e23f-92a2-44e2-b36d-2c4b747655da",
+    "courseName": "إدارة المنظمات الأهلية",
+    "courseNo": 4622
+  },
+  {
+    "courseID": "3033e715-daf7-40f0-8908-2c6b5528e485",
+    "courseName": "أساسيات إدراة الاعمال الرقمية",
+    "courseNo": 4540
+  },
+  {
+    "courseID": "5b084806-c48a-4433-bca7-2cf5a49779b7",
+    "courseName": "تصميم التعليم التكاملي",
+    "courseNo": 5484
+  },
+  {
+    "courseID": "4bce749a-aff4-4cf1-a0ff-2ddd61fcae58",
+    "courseName": "إنتاج الرسوم المتحركة للمواقع الالكترونية",
+    "courseNo": 7329
+  },
+  {
+    "courseID": "748ce8b6-ec6f-4e6b-be82-2ea21c5a494c",
+    "courseName": "Reading (I)",
+    "courseNo": 8150
+  },
+  {
+    "courseID": "2f3c55bc-4433-402d-b7a0-2ec3d4dfc57c",
+    "courseName": "علوم حياتية عامة (2)",
+    "courseNo": 1134
+  },
+  {
+    "courseID": "ed50d83c-ef77-4464-b043-2eef79151aeb",
+    "courseName": "الصحافة الاستقصائية",
+    "courseNo": 7322
+  },
+  {
+    "courseID": "65213a57-3aaa-4322-b4ab-302e0ba77e10",
+    "courseName": "التسويق الدولي الالكتروني",
+    "courseNo": 4357
+  },
+  {
+    "courseID": "356bc73d-061e-40c4-af70-304cb0c9dd38",
+    "courseName": "إدارة سلاسل التوريد الرقمية",
+    "courseNo": 4847
+  },
+  {
+    "courseID": "7fbc6b08-eb54-4d8a-8d10-305f17eb5aad",
+    "courseName": "ميادين ممارسة الخدمة الاجتماعية",
+    "courseNo": 3409
+  },
+  {
+    "courseID": "704ae983-66c4-4b9d-b437-31214908b61b",
+    "courseName": "علم الدلالة",
+    "courseNo": 8481
+  },
+  {
+    "courseID": "fda4e61c-db56-43b2-8e37-31bb529b3be0",
+    "courseName": "مناهج البحث الأدبي واللغوي",
+    "courseNo": 8340
+  },
+  {
+    "courseID": "1a40da2d-97b3-41c2-88ca-32e357d10800",
+    "courseName": "مبادىء علم التربة",
+    "courseNo": 2110
+  },
+  {
+    "courseID": "a43117e2-9cdb-4b93-b979-330ad9d401f6",
+    "courseName": "الاتصالات التسويقية الالكترونية المتكاملة",
+    "courseNo": 4368
+  },
+  {
+    "courseID": "0af7bdda-9570-4a58-8828-336f0b6de85e",
+    "courseName": "مصادر التعلم لذوي الاحتياجات الخاصة",
+    "courseNo": 5284
+  },
+  {
+    "courseID": "e2312b0d-494f-481b-8270-33d8d1006144",
+    "courseName": "علم الحشرات",
+    "courseNo": 2321
+  },
+  {
+    "courseID": "f95dd46e-4aac-45ac-b149-343ab3fd6a11",
+    "courseName": "برمجة ويب متقدمة",
+    "courseNo": 1390
+  },
+  {
+    "courseID": "bb23df08-07c7-4825-8229-343c29b57c76",
+    "courseName": "الإعاقة البصرية",
+    "courseNo": 5249
+  },
+  {
+    "courseID": "685a184e-44db-4dae-b8ba-355ecaa0ce54",
+    "courseName": "المشكلات الاجتماعية",
+    "courseNo": 3314
+  },
+  {
+    "courseID": "5934aedd-62cf-4fae-8537-35615146a1b3",
+    "courseName": "English Proficiency (1)",
+    "courseNo": 8256
+  },
+  {
+    "courseID": "bc87a17e-03f1-4a39-8af8-35998e3c6932",
+    "courseName": "رسم السياسات واتخاذ القرارات",
+    "courseNo": 4620
+  },
+  {
+    "courseID": "cef8c630-258b-477e-a059-3642b7fb2e8f",
+    "courseName": "أدب العصور المتأخرة (المماليك والحروب الصليبية والعثماني)",
+    "courseNo": 8249
+  },
+  {
+    "courseID": "82f8ea54-408e-4c78-b660-364df9adf4c9",
+    "courseName": "إحصاء رياضي",
+    "courseNo": 1404
+  },
+  {
+    "courseID": "78129353-c8ad-4e2d-94b6-366a67305b63",
+    "courseName": "تأمين الحريق والحوادث المتحالفة",
+    "courseNo": 4369
+  },
+  {
+    "courseID": "023dbccc-a8df-4f04-97b1-371cf290bbfb",
+    "courseName": "الجغرافيا السياسية",
+    "courseNo": 5432
+  },
+  {
+    "courseID": "adbc346c-4d06-4c11-a2bd-372fa7fed1dc",
+    "courseName": "تفاضل وتكامل (2)",
+    "courseNo": 1200
+  },
+  {
+    "courseID": "6cd9e022-3c8e-44d8-b2d8-3732e70c0765",
+    "courseName": "أنظمة المعلومات الإدارية",
+    "courseNo": 1481
+  },
+  {
+    "courseID": "80c359e8-5ad7-4a21-9467-37b93dcf8505",
+    "courseName": "نظام التشكيل في اللغة العبرية",
+    "courseNo": 8281
+  },
+  {
+    "courseID": "8365b286-b249-4c4f-8f9e-37ddaa500f2f",
+    "courseName": "مناهج البحث العلمي",
+    "courseNo": 5303
+  },
+  {
+    "courseID": "29080434-eaaf-4943-bf86-3813c1016f43",
+    "courseName": "اضطرابات السلوك",
+    "courseNo": 5349
+  },
+  {
+    "courseID": "3367df11-9f14-45d3-8864-3887dbb726c7",
+    "courseName": "الوسائط المتعددة",
+    "courseNo": 1265
+  },
+  {
+    "courseID": "18d57fc2-ed1e-46cd-8a1c-38a695744674",
+    "courseName": "الأنظمة الموزعة",
+    "courseNo": 1479
+  },
+  {
+    "courseID": "49d15755-3a79-495f-aac9-38dde497c948",
+    "courseName": "التخطيط الإقليمي والتنمية الريفية",
+    "courseNo": 2463
+  },
+  {
+    "courseID": "f89b65d6-7665-40d0-ab66-38fd2d2659c8",
+    "courseName": "الإدارة الدولية",
+    "courseNo": 4304
+  },
+  {
+    "courseID": "81a40155-5d07-4979-a6a0-3939f065fca8",
+    "courseName": "الارشاد والتوجيه في مراحل العمر",
+    "courseNo": 3407
+  },
+  {
+    "courseID": "05267579-1159-4ae9-a5c6-398421c029e7",
+    "courseName": "اللغة الانجليزية (2)",
+    "courseNo": 114
+  },
+  {
+    "courseID": "9c4b7c88-a4ca-444f-ae16-39c9553e7c28",
+    "courseName": "فقه العقوبات",
+    "courseNo": 5423
+  },
+  {
+    "courseID": "6d581a72-55bb-4762-b04c-3a93461a46b6",
+    "courseName": "نظرية الدعوى",
+    "courseNo": 5414
+  },
+  {
+    "courseID": "f6f916d4-cd36-4606-a746-3b162b37c366",
+    "courseName": "التأمينات العامة",
+    "courseNo": 4269
+  },
+  {
+    "courseID": "dc8edede-3632-44f9-8fab-3b21f5a4ccbe",
+    "courseName": "الاضطرابات النفسية",
+    "courseNo": 5472
+  },
+  {
+    "courseID": "d9d5be10-1af2-4508-b1a6-3b3bf59e29ec",
+    "courseName": "المحاسبة الحكومية",
+    "courseNo": 4236
+  },
+  {
+    "courseID": "9e9e5e02-2b2e-4b01-b92b-3b62795e8a8d",
+    "courseName": "المدخل إلى علم الاتصال",
+    "courseNo": 7100
+  },
+  {
+    "courseID": "0b164f4c-dc03-4b54-8be1-3b6e895ab5dd",
+    "courseName": "كيمياء تحليلية",
+    "courseNo": 1330
+  },
+  {
+    "courseID": "d59060db-4a63-470d-bcb4-3b7e34fdb852",
+    "courseName": "الادارة الاستراتيجية",
+    "courseNo": 6214
+  },
+  {
+    "courseID": "3f753973-eda2-4da1-8fa9-3c0fafb247bf",
+    "courseName": "تعديل السلوك",
+    "courseNo": 5412
+  },
+  {
+    "courseID": "085723f3-fc99-4fa7-915e-3c3c62a61c85",
+    "courseName": "Introduction to Linguistics",
+    "courseNo": 8351
+  },
+  {
+    "courseID": "cbfdb913-d7c1-430f-b55b-3c673106ad61",
+    "courseName": "إعجاز القرآن",
+    "courseNo": 5323
+  },
+  {
+    "courseID": "473fb40c-2542-43ea-9c26-3ca8e1465a50",
+    "courseName": "اسس الاستثمار",
+    "courseNo": 4444
+  },
+  {
+    "courseID": "eb951c38-8f12-4a6a-856a-3cf38e7a2ba9",
+    "courseName": "حقوق الإنسان في الإسلام",
+    "courseNo": 5413
+  },
+  {
+    "courseID": "166e8182-785d-4819-956a-3dbc7ec8482a",
+    "courseName": "التحليل المركب",
+    "courseNo": 1410
+  },
+  {
+    "courseID": "2fdd713e-32fa-40ec-a52a-3de49a080785",
+    "courseName": "مدخل إلى صناعة السياحة",
+    "courseNo": 4180
+  },
+  {
+    "courseID": "9d561257-1e29-4945-a78d-3e088ea5fc1c",
+    "courseName": "الجغرافيا الأقتصادية",
+    "courseNo": 5332
+  },
+  {
+    "courseID": "f505ae07-2f13-4405-b04e-3e77c85758e2",
+    "courseName": "فسيولوجيا الحيوان",
+    "courseNo": 2328
+  },
+  {
+    "courseID": "bea065da-8cbe-4bdd-80f4-3f545ee12dc3",
+    "courseName": "اساليب تدريس العلوم",
+    "courseNo": 5498
+  },
+  {
+    "courseID": "c0ac6fed-c40d-4e0c-ad57-3f79d1f3dd89",
+    "courseName": "ترجمة عبرية متقدمة",
+    "courseNo": 8385
+  },
+  {
+    "courseID": "6bbf8753-7d06-4a69-9e88-4044eea01480",
+    "courseName": "فن الكتابة والتعبير",
+    "courseNo": 8245
+  },
+  {
+    "courseID": "edee745d-5013-431d-9671-40c78245b0ce",
+    "courseName": "تحليل حقيقي (1)",
+    "courseNo": 1304
+  },
+  {
+    "courseID": "37e82dd7-7555-43a6-8c78-40f17f28cba3",
+    "courseName": "برمجيات وتطبيقات أمن المعلومات",
+    "courseNo": 1272
+  },
+  {
+    "courseID": "760d9115-fc15-495b-ba60-412fae3c266b",
+    "courseName": "النوع الاجتماعي والعمل",
+    "courseNo": 3228
+  },
+  {
+    "courseID": "d574f7f3-c868-4b93-9b51-413eada348bf",
+    "courseName": "قواعد اللغة العبرية (1)",
+    "courseNo": 8282
+  },
+  {
+    "courseID": "9abacea3-c0b6-4f10-a683-416fc16b72df",
+    "courseName": "التفسير",
+    "courseNo": 5224
+  },
+  {
+    "courseID": "441955d4-4bba-4556-a932-4170662acba9",
+    "courseName": "ادارة المشاريع",
+    "courseNo": 4451
+  },
+  {
+    "courseID": "7a802cc9-ef7b-4294-9ac6-41b6fd888138",
+    "courseName": "المجتمع المحلي الفلسطيني",
+    "courseNo": 3216
+  },
+  {
+    "courseID": "60535d83-326d-4112-8817-41bdfb4edfa3",
+    "courseName": "مبادئ التامين وادارة المخاطر",
+    "courseNo": 4261
+  },
+  {
+    "courseID": "b47eef2a-c6db-415d-8358-41ededa1d5f9",
+    "courseName": "قضايا أخلاقية وقانونية في الإرشاد والصحة النفسية",
+    "courseNo": 5370
+  },
+  {
+    "courseID": "8066b75a-4af6-458a-aea1-41f434bc7d8a",
+    "courseName": "نصوص شعرية(1)(حتى نهاية العصر الاموي)",
+    "courseNo": 8144
+  },
+  {
+    "courseID": "088c119a-97a1-474e-92ad-42040467ef11",
+    "courseName": "فقه عبادات(1)",
+    "courseNo": 5124
+  },
+  {
+    "courseID": "53170c93-3311-45db-9054-420424445774",
+    "courseName": "شبكات التعليم والتعلم",
+    "courseNo": 5482
+  },
+  {
+    "courseID": "056cdd8a-8fbc-4dfa-ba16-4389a80dcb58",
+    "courseName": "تركيب البيانات وتصميم الخوارزميات",
+    "courseNo": 1296
+  },
+  {
+    "courseID": "57b46a02-db9b-49ed-9d84-43b1e970a54e",
+    "courseName": "الإدارة المحلية والحكم المحلي",
+    "courseNo": 4401
+  },
+  {
+    "courseID": "a122c728-af05-415c-802c-441e111c558e",
+    "courseName": "انتاج القصص الاذاعية",
+    "courseNo": 7319
+  },
+  {
+    "courseID": "82eb2293-d705-4f5a-af5a-4425d9b451b9",
+    "courseName": "مناهج واساليب التدريس في التربية الخاصة (2)",
+    "courseNo": 5368
+  },
+  {
+    "courseID": "8555b9b4-2254-40f5-b9f4-4469c6ae22d9",
+    "courseName": "برمجيات الحاسوب الشخصي",
+    "courseNo": 1382
+  },
+  {
+    "courseID": "acd151d3-6d26-4c78-ba75-446b31c24c3a",
+    "courseName": "الحاسوب في تعليم اللغة العبرية",
+    "courseNo": 8389
+  },
+  {
+    "courseID": "9af92930-18b8-45db-826c-44a03f7a4bbb",
+    "courseName": "تصميم وإنتاج الوسائط الرقمية التعليمية",
+    "courseNo": 5381
+  },
+  {
+    "courseID": "ee18abe3-2055-4bba-a906-44e6da023cdc",
+    "courseName": "تحليل الدارات الكهربائية والالكترونية",
+    "courseNo": 1262
+  },
+  {
+    "courseID": "6a3083fa-bddf-4a02-987a-466dd095ed06",
+    "courseName": "Accounting Theory",
+    "courseNo": 4852
+  },
+  {
+    "courseID": "4aa61718-f5ea-43af-8bd7-469fcd7d6838",
+    "courseName": "الرياضيات وطرائق تدريسها(1)",
+    "courseNo": 5209
+  },
+  {
+    "courseID": "ccba6fd0-aae9-4527-b570-46e83d9e4c54",
+    "courseName": "علم البيانات في إدارة الأعمال",
+    "courseNo": 4840
+  },
+  {
+    "courseID": "b70d52b8-69da-474a-86f1-471f5d872cd4",
+    "courseName": "المراسلات التجارية وإدارة المكاتب",
+    "courseNo": 4210
+  },
+  {
+    "courseID": "eb4ef5d9-e241-4fe9-a1d7-4816ebdbf48c",
+    "courseName": "علم الحيوان",
+    "courseNo": 2102
+  },
+  {
+    "courseID": "b7ee4390-02b2-4239-a26b-48475a59a4a4",
+    "courseName": "الإدارة المالية",
+    "courseNo": 4341
+  },
+  {
+    "courseID": "c7bd0780-51ff-4f20-ab59-48911d985a1c",
+    "courseName": "الاقتصاد الفلسطيني",
+    "courseNo": 4421
+  },
+  {
+    "courseID": "ce374d3e-9121-48d7-8190-489623be13ba",
+    "courseName": "تصميم الوسائط التفاعلية",
+    "courseNo": 7328
+  },
+  {
+    "courseID": "e4256153-ebfa-46b9-839a-4962bb441942",
+    "courseName": "الريادة وادارة المشروعات الصغيرة",
+    "courseNo": 4302
+  },
+  {
+    "courseID": "bebbe4f0-9b8b-451b-8ec3-49692d8d2015",
+    "courseName": "المالية العامة",
+    "courseNo": 4342
+  },
+  {
+    "courseID": "9088b04f-6980-4ad1-a6bd-49c5a22cdb87",
+    "courseName": "الشعر العبري المعاصر",
+    "courseNo": 8484
+  },
+  {
+    "courseID": "32751085-a1fe-4172-be1a-4a565dbd204b",
+    "courseName": "تصنيع الأغذية المنزلية",
+    "courseNo": 2335
+  },
+  {
+    "courseID": "54d56274-36ab-4b5d-a4c8-4a78e6773bab",
+    "courseName": "إدارة الموارد البشرية الرقمية",
+    "courseNo": 4641
+  },
+  {
+    "courseID": "b263b3dc-8d71-44e0-b843-4b27e1256b38",
+    "courseName": "إدارة الإنتاج والعمليات",
+    "courseNo": 4351
+  },
+  {
+    "courseID": "655227a6-d943-4f70-ac87-4bc654c2bac7",
+    "courseName": "الأرشفة الإلكترونية",
+    "courseNo": 1431
+  },
+  {
+    "courseID": "73daa791-c54f-4349-8649-4cc66698e36e",
+    "courseName": "التنمية الاقتصادية",
+    "courseNo": 4325
+  },
+  {
+    "courseID": "60f2b237-e616-449f-a249-4ce6396ea6d1",
+    "courseName": "الرياضيات في الادارة",
+    "courseNo": 4237
+  },
+  {
+    "courseID": "4e5a8bf5-677f-4788-993a-4d217b3c3cf4",
+    "courseName": "المصادر التربوية المفتوحة",
+    "courseNo": 5481
+  },
+  {
+    "courseID": "ea4c26f6-8b74-4bb8-94ee-4d360660fa25",
+    "courseName": "تفريد التعليم وتقنياته",
+    "courseNo": 5289
+  },
+  {
+    "courseID": "f2c20b65-f12b-4a90-9de5-4d968b6ac962",
+    "courseName": "المرأة والتنمية",
+    "courseNo": 3306
+  },
+  {
+    "courseID": "6f06bf2c-5a95-4062-9fc8-4e302683d25f",
+    "courseName": "ضبط أنظمة المعلومات وأمنها",
+    "courseNo": 1485
+  },
+  {
+    "courseID": "e86c1f65-a80d-45f6-b797-4e57a2c10c6e",
+    "courseName": "اضطرابات النطق واللغة",
+    "courseNo": 5360
+  },
+  {
+    "courseID": "25405ad0-82df-44fd-a14d-4ed82654f689",
+    "courseName": "تسويق الخدمات التأمينية",
+    "courseNo": 4266
+  },
+  {
+    "courseID": "5c9c524f-8c14-4f87-a6f1-4f5dcce9cdfc",
+    "courseName": "علم المعاجم والمصطلحات",
+    "courseNo": 8387
+  },
+  {
+    "courseID": "b15ecf5a-d0fe-4006-ba47-4f628bf4775d",
+    "courseName": "العروض والايقاع",
+    "courseNo": 8343
+  },
+  {
+    "courseID": "c3f14c09-6681-4622-80a7-4f765e83ee98",
+    "courseName": "مبادىء اللغة التركية",
+    "courseNo": 116
+  },
+  {
+    "courseID": "c913875a-b6ea-424a-b58f-50668d08b79d",
+    "courseName": "مجموعات الكائنات الحية",
+    "courseNo": 1226
+  },
+  {
+    "courseID": "e07dc71c-85eb-4bea-81fb-50b717e6f1d1",
+    "courseName": "مقدمة الى الخدمات الموجهة وخدمات الويب",
+    "courseNo": 1252
+  },
+  {
+    "courseID": "5058572b-118b-4a11-9f9f-50c607b607b7",
+    "courseName": "E.L.T Methodology(I)",
+    "courseNo": 5353
+  },
+  {
+    "courseID": "ae11b0dc-38dc-4d4e-be81-50f7e4560098",
+    "courseName": "الاحصاء التطبيقي",
+    "courseNo": 1204
+  },
+  {
+    "courseID": "98696c0c-71d5-4570-a497-51ad136dd5f8",
+    "courseName": "معادلات تفاضلية",
+    "courseNo": 1205
+  },
+  {
+    "courseID": "c4c284ff-b324-4910-910c-525c2f09840b",
+    "courseName": "نظرية المحاسبة",
+    "courseNo": 4435
+  },
+  {
+    "courseID": "85c6f60c-d48c-46bd-84fa-527b331c4434",
+    "courseName": "الاعاقة السمعية",
+    "courseNo": 5265
+  },
+  {
+    "courseID": "779b0abf-d2df-4c79-a5b1-52d9e572955c",
+    "courseName": "التسويق الرقمي",
+    "courseNo": 4647
+  },
+  {
+    "courseID": "deb523f9-a034-4e34-8748-536b2180f910",
+    "courseName": "تحقيق النصوص والمخطوطات",
+    "courseNo": 8348
+  },
+  {
+    "courseID": "ea6d6062-8974-4798-a2d6-5376a1cda4b4",
+    "courseName": "الإدارة المالية المتقدمة",
+    "courseNo": 4468
+  },
+  {
+    "courseID": "64be45d9-279e-4525-b9b3-537a20a1113f",
+    "courseName": "علم النفس التطوري",
+    "courseNo": 5111
+  },
+  {
+    "courseID": "42d36c4f-51f7-4dfc-af0a-540c8cfc5f27",
+    "courseName": "فيزياء عامة عملية (1)",
+    "courseNo": 1125
+  },
+  {
+    "courseID": "c3b0429d-6b4b-44c7-898e-54147dd3280a",
+    "courseName": "إدارة المكتبات في العصر الرقمي",
+    "courseNo": 5281
+  },
+  {
+    "courseID": "961f88ef-9cf7-4cba-9299-5446205c6d6e",
+    "courseName": "التحليل والتخطيط المالي",
+    "courseNo": 4442
+  },
+  {
+    "courseID": "f6b0d0a5-3e9d-47fd-b3c6-5525959f0a1a",
+    "courseName": "تاريخ العرب الحديث",
+    "courseNo": 5431
+  },
+  {
+    "courseID": "38979fd5-d040-4f4f-85a0-559dcef94028",
+    "courseName": "الرقابة الإدارية",
+    "courseNo": 4820
+  },
+  {
+    "courseID": "ae334467-7f2e-4f0e-95d8-55ec9f643072",
+    "courseName": "إدارة المخاطر (1)",
+    "courseNo": 4109
+  },
+  {
+    "courseID": "f645d94e-9aca-44fc-bccf-560fa48e06b4",
+    "courseName": "مبادئ التسويق",
+    "courseNo": 4161
+  },
+  {
+    "courseID": "afdd0c65-4aa0-4dca-baa1-56448d64ad6d",
+    "courseName": "الأعمال الالكترونية",
+    "courseNo": 4215
+  },
+  {
+    "courseID": "12aea526-82b7-4941-b838-580aeefeba46",
+    "courseName": "فسيولوجيا الإنسان",
+    "courseNo": 2206
+  },
+  {
+    "courseID": "fef08331-878c-4321-9170-5827f91cbfc7",
+    "courseName": "قوانين وأخلاقيات الاعلام",
+    "courseNo": 7218
+  },
+  {
+    "courseID": "4fc922b1-b378-40c0-84b1-58934a76cefd",
+    "courseName": "فقه معاملات(1)",
+    "courseNo": 5324
+  },
+  {
+    "courseID": "0d0cdc22-7590-4915-b03a-59213b9f238f",
+    "courseName": "فقه اللغات السامية",
+    "courseNo": 8483
+  },
+  {
+    "courseID": "c1723d69-e05c-484c-9a9b-59c5444cc664",
+    "courseName": "مصادر المعلومات المجانية",
+    "courseNo": 1238
+  },
+  {
+    "courseID": "9ef1b45c-9ff4-4ede-9204-59e6f99f0803",
+    "courseName": "رياضيات التامين",
+    "courseNo": 4339
+  },
+  {
+    "courseID": "ef82ca40-4a50-471b-8e2f-59f9f266f291",
+    "courseName": "النوع الاجتماعي والاعلام",
+    "courseNo": 3242
+  },
+  {
+    "courseID": "6b67035b-fd4c-4155-8c0c-5a1525c8e9fc",
+    "courseName": "تطبيقات معالجة الصور الرقمية",
+    "courseNo": 1369
+  },
+  {
+    "courseID": "75189a22-567a-4d72-9a1a-5a22317fa3dd",
+    "courseName": "مناهج النقد الأدبي عند العرب",
+    "courseNo": 8342
+  },
+  {
+    "courseID": "5a2228b6-7589-45d7-b59f-5a570a8e7ec3",
+    "courseName": "تطبيقات حاسوبية في الأعمال",
+    "courseNo": 4646
+  },
+  {
+    "courseID": "b6bfc26e-4775-4d0d-b5ff-5aa5beb610db",
+    "courseName": "الصحة العامة وحماية البيئة",
+    "courseNo": 3211
+  },
+  {
+    "courseID": "8de290d5-31e3-489a-8120-5b05da6fb096",
+    "courseName": "سيكولوجية اللعب",
+    "courseNo": 5311
+  },
+  {
+    "courseID": "53b4ba86-72d8-45d8-85f4-5b17a6346e33",
+    "courseName": "مبادىء القانون وتشريعات التامين في فلسطين",
+    "courseNo": 4362
+  },
+  {
+    "courseID": "96eb4410-13c1-4dc9-9cbe-5bb5ee1e2358",
+    "courseName": "تطوير تطبيقات الهاتف المحمول",
+    "courseNo": 4841
+  },
+  {
+    "courseID": "47d601f3-eb1c-44b3-aab6-5c02f7f913bd",
+    "courseName": "النقد الأدبي الحديث في العبرية",
+    "courseNo": 8486
+  },
+  {
+    "courseID": "115b550f-94e5-4bc9-821c-5c1299231c99",
+    "courseName": "المجتمع الريفي والحضري والبدوي",
+    "courseNo": 3212
+  },
+  {
+    "courseID": "d8573c91-0889-4a80-ae42-5c272a562275",
+    "courseName": "إدارة مراكز المعلومات والمكتبات",
+    "courseNo": 1225
+  },
+  {
+    "courseID": "5122682b-d359-4022-bf8f-5d82fb435767",
+    "courseName": "ادارة الصف وتنظيمه",
+    "courseNo": 5301
+  },
+  {
+    "courseID": "a1f41efe-7f11-466b-9779-5df93e670270",
+    "courseName": "ادارة المؤسسات المالية",
+    "courseNo": 4108
+  },
+  {
+    "courseID": "068cf668-0eed-4e29-b4d0-5e2c6885bb82",
+    "courseName": "مقدمة في علم المكتبات والمعلومات",
+    "courseNo": 1120
+  },
+  {
+    "courseID": "375a9f91-97dd-43a5-b321-5e4203acdd81",
+    "courseName": "علم البيئة والعلاقات الحيوية",
+    "courseNo": 1423
+  },
+  {
+    "courseID": "1d89a24e-ef54-4fd7-8031-5e4279ae5eca",
+    "courseName": "تربية عملية (1)",
+    "courseNo": 5420
+  },
+  {
+    "courseID": "f163fdcb-d4cf-4688-ab0c-5e4724880a7d",
+    "courseName": "سيكولوجية اللعب و الدراما",
+    "courseNo": 3444
+  },
+  {
+    "courseID": "2b91059b-5a50-4b8d-a7a1-5e79a6c48fa0",
+    "courseName": "اقتصاديات الموارد والبيئة",
+    "courseNo": 4311
+  },
+  {
+    "courseID": "b833fa39-9949-467c-9c58-5e8bc2015488",
+    "courseName": "",
+    "courseNo": 4847
+  },
+  {
+    "courseID": "9ecd57c8-67ea-4b1b-8a76-5f574c3044d7",
+    "courseName": "العلوم والصحة وطرائق تدريسها (1)",
+    "courseNo": 5210
+  },
+  {
+    "courseID": "43f13e93-4196-40eb-a1c9-5f76e2063c17",
+    "courseName": "مبادئ التصميم الداخلي",
+    "courseNo": 5483
+  },
+  {
+    "courseID": "7ed67fd0-ff66-496d-b15c-5f7f0d689da3",
+    "courseName": "علم النبات",
+    "courseNo": 2101
+  },
+  {
+    "courseID": "2cb9aee8-3569-4e56-869a-5f94983f548a",
+    "courseName": "تنظيم التعاونيات",
+    "courseNo": 3414
+  },
+  {
+    "courseID": "92dcc43f-e281-47ed-a51b-6019cb90128e",
+    "courseName": "أعمال شركات السياحة والطيران",
+    "courseNo": 4288
+  },
+  {
+    "courseID": "5bd9da54-5bb3-4540-ba58-6030ca9b9c09",
+    "courseName": "تاريخ الفكر الاقتصادي",
+    "courseNo": 4221
+  },
+  {
+    "courseID": "f1bb2bbc-015f-4e22-bf19-60317b08f879",
+    "courseName": "إدارة المشاريع في المؤسسات العامة",
+    "courseNo": 4724
+  },
+  {
+    "courseID": "2f88b189-e1a9-4ef3-be9d-60d39b82b236",
+    "courseName": "نظريات الإرشاد والعلاج النفسي وتطبيقاتها",
+    "courseNo": 5117
+  },
+  {
+    "courseID": "7ca417de-24b1-43ef-949b-612f374c0bb6",
+    "courseName": "التجارة الإلكترونية",
+    "courseNo": 4743
+  },
+  {
+    "courseID": "46f5bb67-2a9b-4254-9d80-614e8d888c07",
+    "courseName": "التلاوة والتجويد",
+    "courseNo": 5298
+  },
+  {
+    "courseID": "0ee2e558-8412-4ebb-9d6c-61c2f93cc84b",
+    "courseName": "تطوير تطبيقات الهاتف المحمول",
+    "courseNo": 4841
+  },
+  {
+    "courseID": "1060f777-24c3-4823-8560-61d18c753d13",
+    "courseName": "نمو الطفل ورعايته",
+    "courseNo": 3230
+  },
+  {
+    "courseID": "8e83cfe9-c9b0-44ef-aad7-62246dd7d2fb",
+    "courseName": "الفكر الإداري الحديث",
+    "courseNo": 4628
+  },
+  {
+    "courseID": "d0469663-36fd-478c-83d3-623cf1c23a52",
+    "courseName": "تطبيقات حاسوبية في التسويق",
+    "courseNo": 4265
+  },
+  {
+    "courseID": "e4d082c5-26ee-4cc7-a5ad-628f6375dd0a",
+    "courseName": "الإرشاد باللعب",
+    "courseNo": 5215
+  },
+  {
+    "courseID": "7d6f9f2d-8785-40a2-92d5-62a8c4d667f6",
+    "courseName": "نظم الشحن والتخليص الجمركي cargo",
+    "courseNo": 4283
+  },
+  {
+    "courseID": "7e078b8f-6af2-4aa3-8c78-62fa1db89809",
+    "courseName": "التسويق السياحي والفندقي الرقمي",
+    "courseNo": 4358
+  },
+  {
+    "courseID": "8d53a0dd-3c7f-42bd-a9ab-634db6fc9b6c",
+    "courseName": "مبادىء اللغة الصينية",
+    "courseNo": 115
+  },
+  {
+    "courseID": "423b6c1e-8788-4916-b967-63704d780189",
+    "courseName": "الذكاء الإصطناعي والأنظمة الخبيرة",
+    "courseNo": 1484
+  },
+  {
+    "courseID": "b1a479bb-210e-457c-8f17-6396cb96c18f",
+    "courseName": "اللغة العبرية للسياحة",
+    "courseNo": 4386
+  },
+  {
+    "courseID": "3079110b-57a1-437d-8df3-63a8d410a74e",
+    "courseName": "الاقتصاد التحليلي الكلي",
+    "courseNo": 4217
+  },
+  {
+    "courseID": "107569b4-4326-4b9a-97c5-63f4f03ae7a2",
+    "courseName": "الاتصال التربوي : النظريات والتطبيق",
+    "courseNo": 5180
+  },
+  {
+    "courseID": "15716b22-a46b-4703-b69c-63fa29b7bd40",
+    "courseName": "التطوير التنظيمي في القطاع العام",
+    "courseNo": 4621
+  },
+  {
+    "courseID": "062f0d3d-9b90-4835-a92b-6429bbf431a0",
+    "courseName": "تكشيف واستخلاص",
+    "courseNo": 1342
+  },
+  {
+    "courseID": "f3be5063-10bf-473c-be71-6456ad2aa99b",
+    "courseName": "فسيولوجيا النبات",
+    "courseNo": 2352
+  },
+  {
+    "courseID": "668e83d8-a4ff-40d0-bbb7-64630e0a9a0f",
+    "courseName": "مقاصد الشريعة الإسلامية",
+    "courseNo": 5294
+  },
+  {
+    "courseID": "db807ed9-dc46-4a93-8e7b-649f5012b8f8",
+    "courseName": "إدارة الأزمات",
+    "courseNo": 4426
+  },
+  {
+    "courseID": "fa938a5a-4136-4030-a860-64c548709326",
+    "courseName": "هندسة البرمجيات",
+    "courseNo": 1494
+  },
+  {
+    "courseID": "5ad846c4-37de-4abb-bb63-64d9383bc708",
+    "courseName": "التكيف ورعاية الصحة النفسية",
+    "courseNo": 5216
+  },
+  {
+    "courseID": "3070846b-1953-46fc-9e10-65433659622a",
+    "courseName": "الإدارة المالية العامة",
+    "courseNo": 4722
+  },
+  {
+    "courseID": "6e800e35-fbcc-49ff-ac54-65d98934bc15",
+    "courseName": "تطور اللغة والتفكير لدى الطفل",
+    "courseNo": 3442
+  },
+  {
+    "courseID": "76236606-aec8-45ff-84ed-65eac616a0fc",
+    "courseName": "الإرشاد المهني",
+    "courseNo": 9104
+  },
+  {
+    "courseID": "d2576151-0b77-4651-9ca0-65fe9d8378f1",
+    "courseName": "تغذية ذوي الاحتياجات الخاصة",
+    "courseNo": 2207
+  },
+  {
+    "courseID": "b233e215-ab8f-4008-93db-6630742412c2",
+    "courseName": "أساسيات أمن المعلومات",
+    "courseNo": 1171
+  },
+  {
+    "courseID": "eb7dfb2d-ae53-4594-8d34-666e79310aae",
+    "courseName": "الدبلوماسية الرقمية والاتصال السياسي",
+    "courseNo": 7223
+  },
+  {
+    "courseID": "84526bde-8563-46ed-b60d-6693b37ac0d9",
+    "courseName": "السلوك التنظيمي",
+    "courseNo": 4202
+  },
+  {
+    "courseID": "5e2478eb-726a-4a64-ab48-66a4930c66e6",
+    "courseName": "الوصايا والوقف في الفقه الإسلامي",
+    "courseNo": 5400
+  },
+  {
+    "courseID": "23e1d076-4fdc-4239-a9cf-6748a3642eb1",
+    "courseName": "إدارة الجودة الشاملة في المؤسسات الصحية",
+    "courseNo": 4427
+  },
+  {
+    "courseID": "44d62ecc-f8df-4eb0-8514-679ff3a0b828",
+    "courseName": "غرفة التحرير",
+    "courseNo": 7441
+  },
+  {
+    "courseID": "39e6127b-adea-43df-a451-68120e47e88c",
+    "courseName": "الفيروسات النباتية",
+    "courseNo": 2443
+  },
+  {
+    "courseID": "4e166793-2c3f-4ca5-966c-683726385fe4",
+    "courseName": "الشبكات وتقنيات الويب",
+    "courseNo": 7222
+  },
+  {
+    "courseID": "42bf5586-2800-4d8a-bded-6970e3e42f2f",
+    "courseName": "مراكز مصادر التعلم",
+    "courseNo": 5280
+  },
+  {
+    "courseID": "e6b374b3-29ce-48c6-90c9-69b867bc8035",
+    "courseName": "قاعدة البيانات وادارتها",
+    "courseNo": 1383
+  },
+  {
+    "courseID": "f4e5bea8-4487-428a-902b-6a7e71e500d2",
+    "courseName": "النوع الاجتماعي والدولة وحقوق المواطنة",
+    "courseNo": 3229
+  },
+  {
+    "courseID": "487b2742-c9f2-4bca-9b7f-6a8abcf1e5f6",
+    "courseName": "أساسيات في نظريات الشخصية",
+    "courseNo": 5275
+  },
+  {
+    "courseID": "fd2ba6b0-6dd3-4362-ae7a-6ab37ebe6657",
+    "courseName": "مبادئ ومفاهيم النوع الاجتماعي",
+    "courseNo": 3112
+  },
+  {
+    "courseID": "15c35a60-e3c9-441c-b39a-6b2df102e3c4",
+    "courseName": "صكوك وتوثيقات",
+    "courseNo": 5401
+  },
+  {
+    "courseID": "1bcad96a-87bc-4352-9cf6-6b36fbdefdb2",
+    "courseName": "اصول فقه(1)",
+    "courseNo": 5223
+  },
+  {
+    "courseID": "f06ed872-258b-4120-843d-6b63bb141809",
+    "courseName": "بحوث التسويق",
+    "courseNo": 4465
+  },
+  {
+    "courseID": "ebf0e6af-fd33-4c2b-b364-6bc9fa748198",
+    "courseName": "نظم المعلومات المحاسبية",
+    "courseNo": 4854
+  },
+  {
+    "courseID": "5469d872-2cc7-474c-9ee8-6c2316ec7586",
+    "courseName": "تاريخ ومقومات فلسطين",
+    "courseNo": 4181
+  },
+  {
+    "courseID": "31ce20b4-8d9f-4beb-a7e4-6c919e2df743",
+    "courseName": "الأسمدة وخصوبة التربة",
+    "courseNo": 2214
+  },
+  {
+    "courseID": "045fdbfa-5d90-4f52-b58a-6ca5f69954a8",
+    "courseName": "الاحتمالات",
+    "courseNo": 1302
+  },
+  {
+    "courseID": "4b930d37-cd50-42e2-8ec0-6d24c9d20b08",
+    "courseName": "نظريات العلاج وتطبيقاتها",
+    "courseNo": 3309
+  },
+  {
+    "courseID": "ea7aebac-337a-4e32-89c0-6d9842af689c",
+    "courseName": "Writing(II)",
+    "courseNo": 8356
+  },
+  {
+    "courseID": "a34329ff-7de1-4c1b-a0cb-6e748c264602",
+    "courseName": "المهارات الحياتية",
+    "courseNo": 106
+  },
+  {
+    "courseID": "0c3d7f7c-471f-40a8-becd-6e7f8eb1a060",
+    "courseName": "اللغة الانجليزية (1)",
+    "courseNo": 113
+  },
+  {
+    "courseID": "17efc9ef-cb32-4514-b8e8-6e8b9acfb92a",
+    "courseName": "الادارة الاستراتيجية",
+    "courseNo": 4306
+  },
+  {
+    "courseID": "9c02f4dc-f93e-4e9c-bbf1-6ebc3d254890",
+    "courseName": "مبادىء الانتاج النباتي",
+    "courseNo": 2215
+  },
+  {
+    "courseID": "9fdca66c-0e03-42d2-89e8-6f05687f4e13",
+    "courseName": "انظمة المعلومات المالية والمصرفية",
+    "courseNo": 4438
+  },
+  {
+    "courseID": "7d9cdb65-e5ec-40ad-944f-6f37cf2db91b",
+    "courseName": "المرأة في اللغة والأدب",
+    "courseNo": 3243
+  },
+  {
+    "courseID": "b9237995-7bde-4dbe-8ec7-6f97b01797a0",
+    "courseName": "التربية الفنية وطرائق تدريسها",
+    "courseNo": 5407
+  },
+  {
+    "courseID": "304c9994-1ef9-4b2b-9d61-6ffa0740a516",
+    "courseName": "صحافة اقتصادية",
+    "courseNo": 7224
+  },
+  {
+    "courseID": "2d1ced19-eebc-46e2-b96e-70dd23a28885",
+    "courseName": "Structure(I)",
+    "courseNo": 8252
+  },
+  {
+    "courseID": "a02cd22b-4602-44ae-8813-7122e00f4714",
+    "courseName": "محاسبة الشركات (2)",
+    "courseNo": 4332
+  },
+  {
+    "courseID": "cf548b81-7f70-40d4-afde-713df4e92faf",
+    "courseName": "علم الأوبئة",
+    "courseNo": 4430
+  },
+  {
+    "courseID": "fbe45fbc-4e12-4fc0-800e-716123f2986f",
+    "courseName": "فيزياء عامة (2)",
+    "courseNo": 1126
+  },
+  {
+    "courseID": "e3c78de9-837e-4e53-a918-721051bd270f",
+    "courseName": "الاسواق المالية",
+    "courseNo": 4345
+  },
+  {
+    "courseID": "279adda2-cd14-4612-bf51-72dacbfadfb3",
+    "courseName": "المدخل إلى السياسة الشرعية",
+    "courseNo": 5100
+  },
+  {
+    "courseID": "472b1314-00bc-49ac-96f9-7352fc20197c",
+    "courseName": "النشر الإلكتروني",
+    "courseNo": 1434
+  },
+  {
+    "courseID": "6e426d8d-9aec-4247-8370-73686c625ceb",
+    "courseName": "الفهرسة الوصفية",
+    "courseNo": 1229
+  },
+  {
+    "courseID": "22b229af-2b1f-4d26-a8f8-737d6bdd1c66",
+    "courseName": "دراسات الجدوى في صناعة السياحة",
+    "courseNo": 4383
+  },
+  {
+    "courseID": "a079dd1d-9c74-44c4-8db5-743533e25f5e",
+    "courseName": "النزاهة و الشفافية والمساءلة لمكافحة الفساد",
+    "courseNo": 4232
+  },
+  {
+    "courseID": "b064eaad-09ca-4424-98a9-759fd7f1d5ed",
+    "courseName": "تطبيقات حاسوبية في العلوم المالية والمصرفية",
+    "courseNo": 4346
+  },
+  {
+    "courseID": "e9fecbe0-d74d-42d1-b0c2-76573cc0c014",
+    "courseName": "نباتات الزينة وتنسيق الحدائق",
+    "courseNo": 2217
+  },
+  {
+    "courseID": "c4c4ae7d-582d-4221-a94f-76c27a5e61cb",
+    "courseName": "العلاقات الدولية في الاسلام",
+    "courseNo": 5421
+  },
+  {
+    "courseID": "c6680043-4a9b-482f-96b6-77373012ff79",
+    "courseName": "تعلم كيف تتعلم",
+    "courseNo": 101
+  },
+  {
+    "courseID": "3a257188-624c-4c7a-adc0-77a18850dc66",
+    "courseName": "تصنيف (1)",
+    "courseNo": 1231
+  },
+  {
+    "courseID": "96752ebf-77f5-4eab-a930-77cf7c92ef80",
+    "courseName": "مؤسسات المجتمع المدني وقضايا المرأة",
+    "courseNo": 3402
+  },
+  {
+    "courseID": "d840c2fa-9991-440e-881a-78063f05a6b6",
+    "courseName": "ادارة المصارف",
+    "courseNo": 4254
+  },
+  {
+    "courseID": "4db8a565-960a-4aa2-9dd1-782e884a0d7b",
+    "courseName": "إدارة الموارد البشرية",
+    "courseNo": 4201
+  },
+  {
+    "courseID": "afc39959-ddaf-4bc0-be19-7881f7163457",
+    "courseName": "الموسيقى والاناشيد وطرائق تدريسها",
+    "courseNo": 5408
+  },
+  {
+    "courseID": "388f7f43-e054-4a5e-a411-78b367510fac",
+    "courseName": "نظريات في التنمية",
+    "courseNo": 3114
+  },
+  {
+    "courseID": "bd48c435-e60e-4225-9f66-78d18d12ffe3",
+    "courseName": "برمجة الشبكات",
+    "courseNo": 1473
+  },
+  {
+    "courseID": "b42bfb22-4e00-4517-917a-7981c5bad193",
+    "courseName": "هندسة احداثية",
+    "courseNo": 1201
+  },
+  {
+    "courseID": "a01343e3-be16-4b45-8f31-7a13937c1027",
+    "courseName": "تخطيط وتطوير المنتجات",
+    "courseNo": 4233
+  },
+  {
+    "courseID": "79100ce1-7081-4341-82df-7a1e4f706649",
+    "courseName": "النوع الاجتماعي والعنف",
+    "courseNo": 3302
+  },
+  {
+    "courseID": "6589e75b-ec65-4f32-ab13-7a38d8e1e676",
+    "courseName": "علم اصوات العربية",
+    "courseNo": 8247
+  },
+  {
+    "courseID": "4fcaec21-70cc-4a6c-9425-7a8596f9ecc2",
+    "courseName": "الكتابة الإعلامية",
+    "courseNo": 7206
+  },
+  {
+    "courseID": "aeb73a31-eac4-4acf-aca4-7b06e04df03a",
+    "courseName": "إدارة الموارد البشرية في المؤسسات السياحية",
+    "courseNo": 4286
+  },
+  {
+    "courseID": "9f493033-a06b-4fc8-b056-7b1904bcc6d7",
+    "courseName": "أتمتة المكاتب",
+    "courseNo": 1387
+  },
+  {
+    "courseID": "f5abf2f8-b233-4858-8bd7-7b2b38971709",
+    "courseName": "تصميم وبرمجة الألعاب",
+    "courseNo": 1467
+  },
+  {
+    "courseID": "f8896f51-6e0d-4494-8dae-7b4ba83ddcd3",
+    "courseName": "إدارة شبكات الاتصال وأمنها",
+    "courseNo": 1475
+  },
+  {
+    "courseID": "40685483-d9dd-41ae-ac02-7b73dab9ca5c",
+    "courseName": "مبادئ التغذية",
+    "courseNo": 2320
+  },
+  {
+    "courseID": "25f4295d-eebf-4bc3-874c-7b7f04012800",
+    "courseName": "أشجار الفاكهة",
+    "courseNo": 2324
+  },
+  {
+    "courseID": "a196e4fd-79f0-4fe1-9bd8-7b95f8187dbc",
+    "courseName": "التقييم والتشخيص في التربية الخاصة",
+    "courseNo": 5238
+  },
+  {
+    "courseID": "bd2352f6-fd00-4ef4-bfbb-7c47fa6abef7",
+    "courseName": "مبادئ المحاسبة (2)",
+    "courseNo": 4132
+  },
+  {
+    "courseID": "16a3ce4b-b9a6-4d67-8d76-7c9957c74dde",
+    "courseName": "مشكلات إدارة التنمية",
+    "courseNo": 3413
+  },
+  {
+    "courseID": "ec446f9e-bca7-4006-bb84-7db8e1114b30",
+    "courseName": "ادارة المشاريع",
+    "courseNo": 4451
+  },
+  {
+    "courseID": "3d7d7ffb-3115-42d2-a597-7e0f1f34ade4",
+    "courseName": "تربية النحل",
+    "courseNo": 2452
+  },
+  {
+    "courseID": "fed13bc5-2fb0-460a-b475-7e13be247ef9",
+    "courseName": "الوسائط الرقمية",
+    "courseNo": 5286
+  },
+  {
+    "courseID": "f1d62b46-f0ed-4307-8917-7e44b192fc8b",
+    "courseName": "تامينات النقل البري والبحري والجوي",
+    "courseNo": 4319
+  },
+  {
+    "courseID": "11e9dcff-f52b-4b30-bd31-7ee730601800",
+    "courseName": "الإحصاء الحيوي",
+    "courseNo": 4309
+  },
+  {
+    "courseID": "773089d8-b9bf-4832-a612-7f8a17e7390b",
+    "courseName": "النوع الاجتماعي والأمن الانساني والتنمية",
+    "courseNo": 3222
+  },
+  {
+    "courseID": "07f66b01-5570-4a46-95e0-7ff22dc21923",
+    "courseName": "الاقتصاد الصحي",
+    "courseNo": 4205
+  },
+  {
+    "courseID": "dec78ed0-5a57-4ce5-a0b8-80256be3d7d3",
+    "courseName": "تفاضل وتكامل (1)",
+    "courseNo": 1100
+  },
+  {
+    "courseID": "a55e4610-2098-40cc-8b47-8159789a8e5f",
+    "courseName": "فلسطين والقضية الفلسطينية",
+    "courseNo": 205
+  },
+  {
+    "courseID": "1d7a7394-6cb4-4fc2-ab4e-8172db27a97a",
+    "courseName": "علم النحو(1)(نظام الجملة العربية)",
+    "courseNo": 8337
+  },
+  {
+    "courseID": "155557b7-7182-4f51-b658-8184a8893770",
+    "courseName": "ادارة المزارع",
+    "courseNo": 2431
+  },
+  {
+    "courseID": "8cb72ccc-9e21-41b2-8b70-820cdc960252",
+    "courseName": "مبادئ القانون الدستوري والإداري",
+    "courseNo": 4723
+  },
+  {
+    "courseID": "76dda6cf-2e9a-4e70-aee4-82417027bf4b",
+    "courseName": "مبادئ المحاسبة ( 1 )",
+    "courseNo": 4131
+  },
+  {
+    "courseID": "dce5ddc7-1667-45fc-a092-8256403e0b50",
+    "courseName": "اتصالات (2)",
+    "courseNo": 1370
+  },
+  {
+    "courseID": "9738d885-ee04-4e85-8674-827e710ed114",
+    "courseName": "الموهبة والتفوق",
+    "courseNo": 5358
+  },
+  {
+    "courseID": "719e4a11-8ece-443a-abd5-8289ab523032",
+    "courseName": "استيعاب وتعبير كتابي (1)",
+    "courseNo": 8104
+  },
+  {
+    "courseID": "c010106b-d383-4b7b-b18e-82ef6461aa05",
+    "courseName": "الاقتصاد التحليلي الجزئي",
+    "courseNo": 4216
+  },
+  {
+    "courseID": "19d214d5-5f8a-46c7-a9eb-830d8d3bf7b9",
+    "courseName": "Financial Accounting",
+    "courseNo": 4259
+  },
+  {
+    "courseID": "33edb2be-e81f-4f70-ad83-830f9504b943",
+    "courseName": "فساد وتسمم الأغذية",
+    "courseNo": 2330
+  },
+  {
+    "courseID": "a1b124f6-e836-44af-a68c-831e5f6da2a6",
+    "courseName": "تدقيق الحسابات (1)",
+    "courseNo": 4372
+  },
+  {
+    "courseID": "e88c4474-b034-41d7-adee-83492f2e4753",
+    "courseName": "حوكمة الشركات",
+    "courseNo": 4268
+  },
+  {
+    "courseID": "5d3163a5-8679-4b5f-9510-835161bfd59a",
+    "courseName": "هيكلية المعلومات",
+    "courseNo": 1250
+  },
+  {
+    "courseID": "eb12e6fb-cd60-409f-a48c-83519c334fb6",
+    "courseName": "تفاعل الإنسان مع الحاسوب",
+    "courseNo": 1367
+  },
+  {
+    "courseID": "ff8823d1-3ca8-4e58-ba73-839c812bd6df",
+    "courseName": "الارشاد التغذوي والعادات الغذائية",
+    "courseNo": 2342
+  },
+  {
+    "courseID": "392fb251-78a8-495a-bb0c-84cbe6e2d5e5",
+    "courseName": "هندسة معامل الأغذية",
+    "courseNo": 2466
+  },
+  {
+    "courseID": "fa07cd4e-8cab-4833-8004-84ce190ce48b",
+    "courseName": "السياسات الاجتماعية والتنموية",
+    "courseNo": 3205
+  },
+  {
+    "courseID": "b1886ce0-8d80-4e5c-be6a-850b1e6c9ffc",
+    "courseName": "حفظ التربة",
+    "courseNo": 2319
+  },
+  {
+    "courseID": "a346bc03-c4bd-41dc-a199-851bc20640f3",
+    "courseName": "English for Business",
+    "courseNo": 4376
+  },
+  {
+    "courseID": "87792c0c-24e1-41e4-afe1-852623ac8686",
+    "courseName": "التغير الإجتماعي",
+    "courseNo": 3214
+  },
+  {
+    "courseID": "81f6d956-fc37-4f92-8a52-853a1d0fe21c",
+    "courseName": "Vocabulary",
+    "courseNo": 8254
+  },
+  {
+    "courseID": "07a7d059-e918-4f6b-b2b5-856689fc30b4",
+    "courseName": "الاقتصاد الاداري",
+    "courseNo": 4323
+  },
+  {
+    "courseID": "4a56a203-fdd3-42b9-854f-85ca8d754481",
+    "courseName": "هندسة الصوت وتطبيقاتها",
+    "courseNo": 1368
+  },
+  {
+    "courseID": "be8c0936-713a-4f67-964e-85cc07d12acd",
+    "courseName": "تكنولوجيا التعليم",
+    "courseNo": 5300
+  },
+  {
+    "courseID": "fb6294bd-55aa-4f58-b66f-85d71377c1df",
+    "courseName": "أنظمة إدارة المحتوى",
+    "courseNo": 7326
+  },
+  {
+    "courseID": "6223de72-87f7-4bf2-9c7e-8684b79e1736",
+    "courseName": "لغة الإعلام العبري",
+    "courseNo": 8287
+  },
+  {
+    "courseID": "f15141aa-d5fa-4749-b555-87610e69d28d",
+    "courseName": "معالجة البيانات",
+    "courseNo": 1187
+  },
+  {
+    "courseID": "bd183a42-0acd-4c1a-9c6a-8776e3ef5e35",
+    "courseName": "نظم المعلومات والتحول الرقمي",
+    "courseNo": 4842
+  },
+  {
+    "courseID": "58bf4c35-3ed2-4e67-933a-87845a4007c9",
+    "courseName": "تصميم التدريس",
+    "courseNo": 5302
+  },
+  {
+    "courseID": "ad647fde-f69c-43bc-bbdd-87e008bea4f8",
+    "courseName": "العلاقات العامة",
+    "courseNo": 4624
+  },
+  {
+    "courseID": "6f6a594a-f04c-4df0-a12e-8909b5ff188a",
+    "courseName": "الخضروات",
+    "courseNo": 2427
+  },
+  {
+    "courseID": "694187f7-129a-4859-aa6b-8977e9b711fa",
+    "courseName": "مقدمة في الإعلان",
+    "courseNo": 7205
+  },
+  {
+    "courseID": "3315f3b9-a2c7-4ee5-ba3f-89b57a8e2a94",
+    "courseName": "الاستثمار السياحي",
+    "courseNo": 4285
+  },
+  {
+    "courseID": "0d7b14cc-c749-4a7f-8b68-8a890c739d2c",
+    "courseName": "مبادئ الادارة",
+    "courseNo": 4101
+  },
+  {
+    "courseID": "51d67640-a7d6-4988-9698-8aa131420a55",
+    "courseName": "مقدمة في قضايا المرأة",
+    "courseNo": 3113
+  },
+  {
+    "courseID": "72a4ffd7-9b22-4f67-91d2-8af3bebb657a",
+    "courseName": "قضايا في اللغة الإنجليزية",
+    "courseNo": 110
+  },
+  {
+    "courseID": "93c3fa32-c920-463f-9c6b-8b3ce0262f69",
+    "courseName": "رعاية ذوي الحاجات الخاصة",
+    "courseNo": 5304
+  },
+  {
+    "courseID": "60c8457b-d1e6-4d14-ac5f-8b69a215728f",
+    "courseName": "الأدب المقارن",
+    "courseNo": 8440
+  },
+  {
+    "courseID": "3c465ca4-35d1-4f78-be19-8c2d60b51af0",
+    "courseName": "مدخل إلى العلاقات العامة",
+    "courseNo": 7204
+  },
+  {
+    "courseID": "1a9c9bd6-9dc0-409e-8a82-8c34c0e1b8e4",
+    "courseName": "المحاسبة الادارية",
+    "courseNo": 4331
+  },
+  {
+    "courseID": "73d166e4-78d6-4704-9ccd-8c7a79568996",
+    "courseName": "تصميم بيئات التعلم الفعالة",
+    "courseNo": 5480
+  },
+  {
+    "courseID": "53c8cf3f-de80-48ac-a3c9-8db32af2ebd1",
+    "courseName": "حقوق الاشخاص ذوي الاعاقة",
+    "courseNo": 5268
+  },
+  {
+    "courseID": "4a84eefe-1899-4026-b979-8e3114b88999",
+    "courseName": "أنظمة الجودة السياحية",
+    "courseNo": 4381
+  },
+  {
+    "courseID": "5395a83b-d38c-416c-b505-8e32a9c75aa2",
+    "courseName": "التامين الهندسي",
+    "courseNo": 4366
+  },
+  {
+    "courseID": "fabacce7-5ad3-4e93-8e84-8e927604940d",
+    "courseName": "مدخل الى الجغرافيا الطبيعية",
+    "courseNo": 5132
+  },
+  {
+    "courseID": "38070235-be9a-4986-977e-8e99e9abd5b7",
+    "courseName": "صحة المرأة النفسية والجسدية",
+    "courseNo": 3111
+  },
+  {
+    "courseID": "05f5ead4-6208-4fa6-80e5-8f3c6909b043",
+    "courseName": "تطوير الويب",
+    "courseNo": 4742
+  },
+  {
+    "courseID": "de2e4caa-d288-4df4-b695-9042fe3973f1",
+    "courseName": "Translation(I)",
+    "courseNo": 8452
+  },
+  {
+    "courseID": "5532513f-e094-4e75-846a-90b963897e62",
+    "courseName": "أحكام الحسبة في الإسلام",
+    "courseNo": 5295
+  },
+  {
+    "courseID": "91aa3153-1786-4b87-bf36-9131007d4ece",
+    "courseName": "الاتصال والعلاقات العامة",
+    "courseNo": 3213
+  },
+  {
+    "courseID": "a76add9b-d716-4db8-905e-913ed715716c",
+    "courseName": "علم اللسان العربي",
+    "courseNo": 8445
+  },
+  {
+    "courseID": "40b287c0-07c4-4437-aa92-91a211078502",
+    "courseName": "البيئة والتنمية",
+    "courseNo": 2469
+  },
+  {
+    "courseID": "8cd7a677-521a-45e5-ae0e-93e7bd70bf65",
+    "courseName": "أخلاقيات الوظيفة العامة",
+    "courseNo": 4720
+  },
+  {
+    "courseID": "28b319a7-a081-4359-ba9c-9413d9d40d2e",
+    "courseName": "فقه القضاء وطرق الإثبات",
+    "courseNo": 5403
+  },
+  {
+    "courseID": "b99c7900-5cfe-4bf9-97fd-94ef4a700b7f",
+    "courseName": "التسويق العقاري",
+    "courseNo": 4234
+  },
+  {
+    "courseID": "d3cbdb58-057e-47b6-8825-954c4c7bfe05",
+    "courseName": "تلاوة وتجويد (1)",
+    "courseNo": 5220
+  },
+  {
+    "courseID": "0ab01f83-6106-4474-80c7-95d145bd601a",
+    "courseName": "علوم حياتية عامة (1)",
+    "courseNo": 1133
+  },
+  {
+    "courseID": "3b65b998-cbf2-4140-bd3a-95db31deb226",
+    "courseName": "تقنية تصميم صفحات الويب",
+    "courseNo": 1266
+  },
+  {
+    "courseID": "9a81171d-38ef-4f5b-95ee-96055f6ed085",
+    "courseName": "Introduction to Translation",
+    "courseNo": 8260
+  },
+  {
+    "courseID": "a522b7fa-a478-4f22-9a38-9652597b13f4",
+    "courseName": "علم النفس الإجتماعي",
+    "courseNo": 3105
+  },
+  {
+    "courseID": "93ef3db3-c2d8-46be-a3a5-96f6e8253f93",
+    "courseName": "تحليل رياضي",
+    "courseNo": 1403
+  },
+  {
+    "courseID": "055988a2-a406-48f6-8866-9771181097f5",
+    "courseName": "التامين على الحياة",
+    "courseNo": 4364
+  },
+  {
+    "courseID": "4aeeed4f-26dd-46a9-97d4-97bbb4873586",
+    "courseName": "مهارات التواصل في تكنولوجيا المعلومات",
+    "courseNo": 1150
+  },
+  {
+    "courseID": "67cf5d17-37f5-43fa-a513-97db741c43c3",
+    "courseName": "كيمياء عامة (1)",
+    "courseNo": 1128
+  },
+  {
+    "courseID": "6778e224-cc9c-4571-96ae-981a2061291c",
+    "courseName": "التدخل في حالات الازمات والطوارئ",
+    "courseNo": 3422
+  },
+  {
+    "courseID": "97d16a9c-d968-4047-a052-983bd8b82ef3",
+    "courseName": "تحديات الحماية والأمن في العالم الرقمي",
+    "courseNo": 4843
+  },
+  {
+    "courseID": "251eab71-675c-413f-8ed0-98fb26273f01",
+    "courseName": "كيمياء حيوية",
+    "courseNo": 1331
+  },
+  {
+    "courseID": "a6516793-014a-4e18-acd7-9979a9eb0bdc",
+    "courseName": "English for Specific Purposes",
+    "courseNo": 8357
+  },
+  {
+    "courseID": "736fc6aa-ba69-4cc8-8617-99915b37124b",
+    "courseName": "المصارف الأسلامية",
+    "courseNo": 4230
+  },
+  {
+    "courseID": "d621e0d3-30b7-418a-b8bc-99bc3c41660e",
+    "courseName": "ادارة المؤسسات الاجتماعية",
+    "courseNo": 3313
+  },
+  {
+    "courseID": "28d9f595-33b6-43e4-814d-99ef7f09501b",
+    "courseName": "قواعد الكتابة العربية والترقيم",
+    "courseNo": 8242
+  },
+  {
+    "courseID": "559745ec-dca7-4922-b008-9af44655f5b2",
+    "courseName": "تاريخ صدر الاسلام",
+    "courseNo": 5131
+  },
+  {
+    "courseID": "8598823f-45ce-4fc7-a55c-9bdec2dfcdea",
+    "courseName": "تاريخ الأيوبيين والمماليك",
+    "courseNo": 5335
+  },
+  {
+    "courseID": "41d00e50-3fdb-49b5-9fe1-9c7530059bfd",
+    "courseName": "المراجع ومصادر المعلومات",
+    "courseNo": 1236
+  },
+  {
+    "courseID": "995b9fae-4aa1-4ca9-9253-9c7e09aee890",
+    "courseName": "التفكير الأبداعي",
+    "courseNo": 5316
+  },
+  {
+    "courseID": "73d609c1-212e-4cd4-9991-9db45ceeb208",
+    "courseName": "محاسبة تكاليف الخدمات الصحية",
+    "courseNo": 4425
+  },
+  {
+    "courseID": "873d2057-3af2-499f-8fe4-9dbb069e1402",
+    "courseName": "علم النحو (3)",
+    "courseNo": 8442
+  },
+  {
+    "courseID": "c1a74226-6ca9-47f8-aec9-9df4d25b6659",
+    "courseName": "علم الدلالة السيمائية",
+    "courseNo": 8112
+  },
+  {
+    "courseID": "01e54487-4105-4a79-8c79-9e121735b1bd",
+    "courseName": "القيادة والريادة في المؤسسات التربوية",
+    "courseNo": 5384
+  },
+  {
+    "courseID": "e49ff09d-7ea1-47d8-b5cd-9e38ba6b4ee2",
+    "courseName": "Business Essentials",
+    "courseNo": 4102
+  },
+  {
+    "courseID": "f8fd963d-9e21-4ea9-be37-9f3d4814e2f3",
+    "courseName": "الاتصالات التسويقية",
+    "courseNo": 4263
+  },
+  {
+    "courseID": "c14ec5d9-7c16-4c05-85a3-9f77e030f728",
+    "courseName": "عبري (1)",
+    "courseNo": 8180
+  },
+  {
+    "courseID": "388a2284-51f3-44b6-93a7-9f9c1be5cae7",
+    "courseName": "مدخل الى الصحة العامة",
+    "courseNo": 4123
+  },
+  {
+    "courseID": "649697be-822c-407e-b2be-9ffb90d30de0",
+    "courseName": "مكافحة الفساد : التحديات والحلول",
+    "courseNo": 208
+  },
+  {
+    "courseID": "8464fa10-268b-4396-b5a5-a0abd3a16e59",
+    "courseName": "كيمياء عضوية",
+    "courseNo": 1329
+  },
+  {
+    "courseID": "570e3b6d-327b-4eb7-ba7d-a154dda8521a",
+    "courseName": "أساسيات في العلوم الاكتوارية",
+    "courseNo": 4318
+  },
+  {
+    "courseID": "496d13fb-a573-4d5d-ba11-a16394641180",
+    "courseName": "ممارسة الخدمة الاجتماعية مع الافراد والعائلات(2)",
+    "courseNo": 3326
+  },
+  {
+    "courseID": "f6720b2d-e3a7-4add-9fb2-a193d14a4346",
+    "courseName": "علم النحو(2)(نظام الاعراب)",
+    "courseNo": 8339
+  },
+  {
+    "courseID": "6ee9661d-27b6-44b5-ab7b-a31d2a53e5ef",
+    "courseName": "الإدارة العامة في فلسطين",
+    "courseNo": 4728
+  },
+  {
+    "courseID": "fe35585d-e3bd-4ca0-9541-a321f863178c",
+    "courseName": "مبادىء اللغة الروسية",
+    "courseNo": 117
+  },
+  {
+    "courseID": "8cb3b6b9-7a6f-4b17-9c6b-a32f70cf25b0",
+    "courseName": "إدارة المؤسسات السياحية",
+    "courseNo": 4280
+  },
+  {
+    "courseID": "89dcea1f-b975-4405-882f-a35423ad3a45",
+    "courseName": "استيعاب وتعبير كتابي (2)",
+    "courseNo": 8204
+  },
+  {
+    "courseID": "1daa0fa3-e21c-4825-b26a-a3577b7268af",
+    "courseName": "جيولوجيا عامة",
+    "courseNo": 1132
+  },
+  {
+    "courseID": "591f42bb-5cdd-4693-85c6-a3ee7889a99e",
+    "courseName": "التامين الاسلامي",
+    "courseNo": 4264
+  },
+  {
+    "courseID": "8b99705b-f1c4-43a6-8cfa-a4487533725c",
+    "courseName": "القانون التجاري",
+    "courseNo": 4371
+  },
+  {
+    "courseID": "5cc53f36-2b05-40a3-9daf-a4692ec0bf7b",
+    "courseName": "النظام السياسي الفلسطيني",
+    "courseNo": 4522
+  },
+  {
+    "courseID": "e5884b61-cdc1-4d8c-a6fb-a47dc5dd294a",
+    "courseName": "ترجمة عبرية (2)",
+    "courseNo": 8285
+  },
+  {
+    "courseID": "2a0540a8-b7f5-47c8-b9a5-a4c5f1cc7884",
+    "courseName": "جغرافية فلسطين",
+    "courseNo": 5234
+  },
+  {
+    "courseID": "37839549-79ec-4ec7-8b16-a4c97a03ad39",
+    "courseName": "النحو في اللغة العبرية",
+    "courseNo": 8382
+  },
+  {
+    "courseID": "998ae9b2-4117-4954-a2af-a4d97c2b23ca",
+    "courseName": "طرائق التدريس والتدريب العامة",
+    "courseNo": 5204
+  },
+  {
+    "courseID": "29505fb4-81ba-4c0e-96e1-a5326601e4de",
+    "courseName": "عقيدة إسلامية(2)",
+    "courseNo": 5127
+  },
+  {
+    "courseID": "2176270c-c704-4361-8c33-a573c12ece41",
+    "courseName": "المنهاج التربوي",
+    "courseNo": 5103
+  },
+  {
+    "courseID": "6f45920a-13df-4026-9067-a5ab351bb8ae",
+    "courseName": "أصول المحاكمات الشرعية والتطبيقات القضائية",
+    "courseNo": 5306
+  },
+  {
+    "courseID": "6ea7171a-b727-490e-87d1-a5c725e5ecf4",
+    "courseName": "Reading (II)",
+    "courseNo": 8251
+  },
+  {
+    "courseID": "b35a0fbc-0033-4efd-a7db-a5c741715091",
+    "courseName": "شبكات الاتصال الرقمية",
+    "courseNo": 1375
+  },
+  {
+    "courseID": "2b6a1fb2-2691-41da-8556-a5c7f1f81517",
+    "courseName": "أنظمة التشغيل",
+    "courseNo": 1385
+  },
+  {
+    "courseID": "0a71eeb9-c5fc-4f7c-a310-a661f7880d18",
+    "courseName": "كيمياء عامة (2)",
+    "courseNo": 1129
+  },
+  {
+    "courseID": "e6b549c2-153f-4a27-a9f8-a6a092843fb5",
+    "courseName": "Writing(1)",
+    "courseNo": 8253
+  },
+  {
+    "courseID": "05963343-1589-47d7-a53a-a710ab90f196",
+    "courseName": "تحليل البيانات واتخاذ القرارات",
+    "courseNo": 4744
+  },
+  {
+    "courseID": "451a0843-a631-4ab2-9a1b-a79ac2c39523",
+    "courseName": "النثر العبري المعاصر",
+    "courseNo": 8485
+  },
+  {
+    "courseID": "0119665d-56bd-41a8-b573-a7ae6dc80d2c",
+    "courseName": "مبادىء التوبولوجيا العامة",
+    "courseNo": 1405
+  },
+  {
+    "courseID": "0eccde4d-0279-4031-9e36-a8a25ed25c67",
+    "courseName": "تدقيق الحسابات (2)",
+    "courseNo": 4471
+  },
+  {
+    "courseID": "7119693b-c8aa-42fb-ba9d-a8ab276c5b1b",
+    "courseName": "مناهج النقد الأدبي الحديث",
+    "courseNo": 8344
+  },
+  {
+    "courseID": "b3aa2cfd-d8c8-4d62-92c3-a8fc8996fd5d",
+    "courseName": "المكانز والفهرسة الموضوعية",
+    "courseNo": 1338
+  },
+  {
+    "courseID": "74ebe3e9-7e39-47ba-a0f0-a9998030125a",
+    "courseName": "E.L.T. Methodology(II)",
+    "courseNo": 5450
+  },
+  {
+    "courseID": "2ee59b24-8261-43ce-a266-a9c73c7a6507",
+    "courseName": "تأمين السيارات والحوادث",
+    "courseNo": 4365
+  },
+  {
+    "courseID": "edf80308-ea0a-4b5a-8895-a9fc4c325965",
+    "courseName": "محاسبة المنشآت المالية",
+    "courseNo": 4239
+  },
+  {
+    "courseID": "f86fe803-ed38-4eb6-931c-a9fe58cc9eb2",
+    "courseName": "الاقتصاد القياسي",
+    "courseNo": 6609
+  },
+  {
+    "courseID": "a24fcd15-19a4-46ad-84b3-aa61ff929c5f",
+    "courseName": "انتاج ابقار الحليب",
+    "courseNo": 2448
+  },
+  {
+    "courseID": "524ca831-97c2-4b91-bf58-ab153d09b6fc",
+    "courseName": "أساليب تدريس الرياضيات",
+    "courseNo": 5469
+  },
+  {
+    "courseID": "1c6c352e-9fbb-482c-a5d8-ab379f096ac5",
+    "courseName": "التأمين الصحي",
+    "courseNo": 4360
+  },
+  {
+    "courseID": "d19da13a-3a6c-447f-8670-abdd5de99d55",
+    "courseName": "مدخل الى العلوم السياسية",
+    "courseNo": 5235
+  },
+  {
+    "courseID": "6501532a-df41-45af-8722-ac210e69ff17",
+    "courseName": "إدارة الجودة الشاملة",
+    "courseNo": 4308
+  },
+  {
+    "courseID": "08f70da9-2376-4554-b478-ac2c3c252071",
+    "courseName": "قوانين التجارة الإلكترونية والإنترنت",
+    "courseNo": 4270
+  },
+  {
+    "courseID": "5ac69394-c750-4d75-a6e7-ac646931b116",
+    "courseName": "أساليب تدريس التكنولوجيا",
+    "courseNo": 5382
+  },
+  {
+    "courseID": "f2197612-ac6b-438a-91f4-ae3274503ced",
+    "courseName": "فقه معاملات(2)",
+    "courseNo": 5327
+  },
+  {
+    "courseID": "e1613f40-dd9b-4856-968d-aea3800461a1",
+    "courseName": "تصنيع الجبن والمتخمرات اللبنية",
+    "courseNo": 2336
+  },
+  {
+    "courseID": "e0571637-46cc-4387-aed1-aeb1e1fb7689",
+    "courseName": "الثقافة الاسلامية",
+    "courseNo": 206
+  },
+  {
+    "courseID": "15377176-6580-4bf9-bf31-af2261457973",
+    "courseName": "الفطريات",
+    "courseNo": 2442
+  },
+  {
+    "courseID": "d5d461a2-21b5-4499-a357-b020c4c7098c",
+    "courseName": "Literature (IV) :Drama",
+    "courseNo": 8454
+  },
+  {
+    "courseID": "bfded2b2-3a5e-4e56-97f9-b032d50fba6a",
+    "courseName": "التصوير ومونتاج الفيديو",
+    "courseNo": 7217
+  },
+  {
+    "courseID": "0d0b6d47-96e1-4942-9942-b086bd9a4de1",
+    "courseName": "الادارة المالية في المؤسسات المالية وشركات التأمين",
+    "courseNo": 4338
+  },
+  {
+    "courseID": "91c833c3-a7c0-4d24-b4ae-b086fbc0b0f0",
+    "courseName": "تقييم حسي للأغذية",
+    "courseNo": 2462
+  },
+  {
+    "courseID": "d2eed9e6-ac1e-4a49-8b46-b08aae065a67",
+    "courseName": "مبادئ الاقتصاد ( 1 )",
+    "courseNo": 4121
+  },
+  {
+    "courseID": "ea983793-4b1f-4d39-848d-b0f9a8da7e3b",
+    "courseName": "السلوك التنظيمي",
+    "courseNo": 4202
+  },
+  {
+    "courseID": "c0c62c6e-adee-4096-bdba-b193f3893eb1",
+    "courseName": "إدارة المخاطر (2)",
+    "courseNo": 4241
+  },
+  {
+    "courseID": "64774e95-f714-4188-9849-b230d7f4f5b8",
+    "courseName": "تصميم منطق الحاسوب",
+    "courseNo": 1290
+  },
+  {
+    "courseID": "9c94d494-35f2-4081-8ca5-b26a7efa47d7",
+    "courseName": "تغذية الإنسان",
+    "courseNo": 1232
+  },
+  {
+    "courseID": "9cee66c9-2fc0-4c63-b297-b279d9f90c65",
+    "courseName": "اللغة العربية وطرائق تدريسها(1)",
+    "courseNo": 5200
+  },
+  {
+    "courseID": "ffdfc49a-a88c-45a3-a770-b27bc4baf65e",
+    "courseName": "العملية الإرشادية وبرامجها",
+    "courseNo": 5270
+  },
+  {
+    "courseID": "6ebf15e1-3bd2-4c6e-8308-b27e0ef4d8a3",
+    "courseName": "تعبئة وتغليف الأغذية",
+    "courseNo": 2332
+  },
+  {
+    "courseID": "7a3b034c-c7d4-4fa0-a863-b2846383ec81",
+    "courseName": "الأدب الأندلسي",
+    "courseNo": 8349
+  },
+  {
+    "courseID": "f6a4fe9b-6117-4137-ade1-b2afae4a3d0e",
+    "courseName": "القواعد الفقهية وتطبيقاتها",
+    "courseNo": 5404
+  },
+  {
+    "courseID": "13694cc5-affc-4456-9f41-b2b2a2352da3",
+    "courseName": "جغرافيا السكان",
+    "courseNo": 5333
+  },
+  {
+    "courseID": "bc6d0783-dcb6-467a-ac50-b3220d04daf8",
+    "courseName": "فن الحديث والالقاء",
+    "courseNo": 7207
+  },
+  {
+    "courseID": "1453db42-83b9-4cf2-b80f-b6a3e239f638",
+    "courseName": "الأدب العبري الحديث",
+    "courseNo": 8480
+  },
+  {
+    "courseID": "a38bc2d3-e95a-4596-910d-b72aa3e71c97",
+    "courseName": "مدخل الى الاعلام الجديد",
+    "courseNo": 7105
+  },
+  {
+    "courseID": "e1676cb1-caab-43e9-afd4-b823734e4236",
+    "courseName": "أنظمة قواعد البيانات",
+    "courseNo": 4643
+  },
+  {
+    "courseID": "a181b795-593c-4ae4-9b4b-b84acf7e49a3",
+    "courseName": "إحصاء الاعمال التطبيقي",
+    "courseNo": 4541
+  },
+  {
+    "courseID": "107c1cf1-bbb4-43aa-94c2-b92b9eaf0d14",
+    "courseName": "النظام المالي والاقتصادي في الإسلام",
+    "courseNo": 5313
+  },
+  {
+    "courseID": "6feca07f-fdcd-445c-a818-b9441f2a980f",
+    "courseName": "العلاقات العامة المتخصصة",
+    "courseNo": 7432
+  },
+  {
+    "courseID": "6f64c129-b3bf-404b-9716-b99def6c52a1",
+    "courseName": "وسائل الإعلام والمجتمع",
+    "courseNo": 7102
+  },
+  {
+    "courseID": "5f56b8ec-1ba3-4025-b4b9-b9aa4d63c9bb",
+    "courseName": "الهاتف المحمول والقصة الرقمية",
+    "courseNo": 7333
+  },
+  {
+    "courseID": "47b6adc1-020d-4f41-85ad-b9b3f1ca692c",
+    "courseName": "تحليل الانظمة وتصميمها",
+    "courseNo": 1380
+  },
+  {
+    "courseID": "5381a77b-d70e-49b2-856b-b9bee1a555c7",
+    "courseName": "ضبط الجودة للأغذية",
+    "courseNo": 2331
+  },
+  {
+    "courseID": "e7e351c3-b9b2-4f36-8266-b9feb5958e98",
+    "courseName": "علم الصرف في اللغة العبرية",
+    "courseNo": 8383
+  },
+  {
+    "courseID": "9996624c-5374-443b-9b01-ba11c17e39e4",
+    "courseName": "تطبيقات حاسوبية في التامين وادارة المخاطر",
+    "courseNo": 4333
+  },
+  {
+    "courseID": "460253d5-f209-40b2-ab57-ba8f6d3a9fec",
+    "courseName": "Communication Skills",
+    "courseNo": 8259
+  },
+  {
+    "courseID": "b2619821-8272-493f-858f-bab9b8fb1a4e",
+    "courseName": "تاريخ القدس",
+    "courseNo": 104
+  },
+  {
+    "courseID": "970d10b7-b26c-40db-af8d-bb022a6f1f03",
+    "courseName": "العلاقات العامة في المؤسسات الصحية",
+    "courseNo": 4226
+  },
+  {
+    "courseID": "cb7b8561-e9f4-4f55-b8d9-bb1a5a21fe40",
+    "courseName": "مبادئ اللغة التركية (1)",
+    "courseNo": 8100
+  },
+  {
+    "courseID": "07ca9882-adc9-4028-81d0-bb7cb2ff5a18",
+    "courseName": "تسويق الخدمات الصحية",
+    "courseNo": 4313
+  },
+  {
+    "courseID": "ab90d34b-882d-44ec-8839-bb8c39ddc344",
+    "courseName": "سياسات ومداخل تمكين النوع الاجتماعي",
+    "courseNo": 3301
+  },
+  {
+    "courseID": "9ec4a9d1-c106-4797-971f-bc21949bf0bf",
+    "courseName": "التجارة الالكترونية",
+    "courseNo": 1477
+  },
+  {
+    "courseID": "6f58f7da-a0ce-4af6-a523-bc2b91536c6d",
+    "courseName": "مبادئ الاقتصاد ( 2 )",
+    "courseNo": 4122
+  },
+  {
+    "courseID": "4ce94231-2c96-4d30-a0da-bc8b55c273dc",
+    "courseName": "فنون النثر العربي القديم",
+    "courseNo": 8240
+  },
+  {
+    "courseID": "1af07aad-e854-4543-ba7c-bc917dd65137",
+    "courseName": "الادارة الدولية",
+    "courseNo": 4304
+  },
+  {
+    "courseID": "8866d81c-5d38-439e-8a77-bcc3505335cf",
+    "courseName": "تغذية الرياضيين",
+    "courseNo": 2307
+  },
+  {
+    "courseID": "8058d09e-b76d-4604-9e6b-bcd20c303289",
+    "courseName": "مبادىء الري والصرف",
+    "courseNo": 2213
+  },
+  {
+    "courseID": "12678cce-bfa0-479f-9f5a-bd3034d496ef",
+    "courseName": "علم الفلك",
+    "courseNo": 1228
+  },
+  {
+    "courseID": "86783df1-c326-41ef-8a53-bd9cd7c78e3c",
+    "courseName": "انظمة المعلومات المحاسبية",
+    "courseNo": 4447
+  },
+  {
+    "courseID": "a9370dca-a096-4a31-bf73-bdc3ab9f34aa",
+    "courseName": "أخلاقيات المهن الصحية",
+    "courseNo": 4208
+  },
+  {
+    "courseID": "456d231b-c1ab-4d24-a4d4-bdd00f77f89c",
+    "courseName": "مبادىء القانون وحقوق الأنسان",
+    "courseNo": 4171
+  },
+  {
+    "courseID": "9b856cf3-a8ce-4a82-85ba-be14b5b17c58",
+    "courseName": "الاقتصاد الدولي",
+    "courseNo": 4466
+  },
+  {
+    "courseID": "b44f6476-6a65-4d76-97fc-bec1cf722935",
+    "courseName": "التربية المقارنة",
+    "courseNo": 5292
+  },
+  {
+    "courseID": "2b6d308d-149a-4a4e-8d50-bf5474dedf0a",
+    "courseName": "التعاون والاقراض الزراعي",
+    "courseNo": 2429
+  },
+  {
+    "courseID": "2cb67360-cf20-49af-8ac5-bf6419e71706",
+    "courseName": "إدارة المشتريات واللوازم الحكومية",
+    "courseNo": 4725
+  },
+  {
+    "courseID": "98b78e76-fb24-455c-9c8b-bf6c0078333d",
+    "courseName": "قضايا و أحكام",
+    "courseNo": 5325
+  },
+  {
+    "courseID": "cf203c62-13f6-47d8-9a79-bfe243a470e0",
+    "courseName": "جغرافيا العمران",
+    "courseNo": 5433
+  },
+  {
+    "courseID": "4fab0419-d9af-4472-ad61-c0942ab0cd8d",
+    "courseName": "اللغة الانجليزية للتكنولوجيا",
+    "courseNo": 1210
+  },
+  {
+    "courseID": "310762c4-386f-49e7-be76-c0ae691e4c6d",
+    "courseName": "الأعلاف وتغذية الحيوان",
+    "courseNo": 2422
+  },
+  {
+    "courseID": "8dc7a56f-9ed2-42ac-bf29-c0d78de67e10",
+    "courseName": "إدارة الإنتاج والعمليات",
+    "courseNo": 4351
+  },
+  {
+    "courseID": "b72ddc2d-8ee3-4939-b0e9-c0fe61797d43",
+    "courseName": "إدارة الفنادق",
+    "courseNo": 4282
+  },
+  {
+    "courseID": "a90567ff-6041-415d-81d6-c10b3d566866",
+    "courseName": "إدارة المجموعات السياحية",
+    "courseNo": 4291
+  },
+  {
+    "courseID": "f8cb631f-5ad2-4395-bb2e-c1fafb04aa04",
+    "courseName": "تصميم تطبيقات الويب",
+    "courseNo": 1251
+  },
+  {
+    "courseID": "36a3cd8c-a4df-405a-b75a-c2432f1d9bc1",
+    "courseName": "المسؤولية المجتمعية",
+    "courseNo": 306
+  },
+  {
+    "courseID": "830def2e-7b82-46c3-bc29-c2e6facd5c7a",
+    "courseName": "إدارة المحافظ الاستثمارية",
+    "courseNo": 4317
+  },
+  {
+    "courseID": "0dc5fddb-d101-4673-ab2a-c3158babd973",
+    "courseName": "فقه السيرة",
+    "courseNo": 5221
+  },
+  {
+    "courseID": "ece19dee-19e4-4b54-b83c-c3573168b656",
+    "courseName": "تراسل المعطيات",
+    "courseNo": 1470
+  },
+  {
+    "courseID": "24118ced-f157-4dc2-a2e4-c3a77bca4ac7",
+    "courseName": "أمن شبكات الحاسوب والويب",
+    "courseNo": 1379
+  },
+  {
+    "courseID": "fbd6b9d2-bac0-480d-bc87-c3fc6d22b77c",
+    "courseName": "استخدامات الحاسب الآلي في الإرشاد والصحة النفسية",
+    "courseNo": 5373
+  },
+  {
+    "courseID": "5df2f1d6-2131-41e6-b1f7-c4264ab2e4bc",
+    "courseName": "اللغة الانجليزية السياحية (3)",
+    "courseNo": 4481
+  },
+  {
+    "courseID": "9d857c32-7272-4785-99ba-c4421bcbfd9d",
+    "courseName": "مهارات إعلامية متقدمة باللغة الإنجليزية",
+    "courseNo": 7335
+  },
+  {
+    "courseID": "7746ccae-d89c-4eac-b3ab-c495bc24202a",
+    "courseName": "المحاسبة الاسلامية",
+    "courseNo": 4235
+  },
+  {
+    "courseID": "9769443f-02f0-49cc-a8f8-c4aeb72f9344",
+    "courseName": "مبادىء علم الاجتماع",
+    "courseNo": 3100
+  },
+  {
+    "courseID": "c5e7098b-bb5c-4cdd-bc41-c4be37d63e4a",
+    "courseName": "أحكام الاجتهاد في الإسلام",
+    "courseNo": 5312
+  },
+  {
+    "courseID": "cae59f22-4ad3-4740-a028-c504388edb0f",
+    "courseName": "أساليب تدريس اللغة العبرية",
+    "courseNo": 8388
+  },
+  {
+    "courseID": "96d6af82-90ab-4321-b49d-c5107a71ac02",
+    "courseName": "المحاسبة الضريبية",
+    "courseNo": 4434
+  },
+  {
+    "courseID": "e8d353ae-2c0c-42df-bca5-c57a2a2631f0",
+    "courseName": "مقدمة الى الخدمات الموجهة وخدمات الويب",
+    "courseNo": 1252
+  },
+  {
+    "courseID": "601f35c3-5eb8-45b8-a598-c5828f0d5082",
+    "courseName": "اللغة الفرنسية السياحية (2)",
+    "courseNo": 4388
+  },
+  {
+    "courseID": "bf216d7d-d08c-4f73-a040-c588215881da",
+    "courseName": "الاقتصاد الرياضي",
+    "courseNo": 4229
+  },
+  {
+    "courseID": "21cc5a36-99d0-463c-8bd8-c6678e317934",
+    "courseName": "مبادئ التصنيع الغذائي",
+    "courseNo": 2120
+  },
+  {
+    "courseID": "14c99aec-1b3a-40db-a37f-c66ca3fbf1ae",
+    "courseName": "مدخل الى الإنتاج السينمائي",
+    "courseNo": 7334
+  },
+  {
+    "courseID": "7ac3a326-7c14-48bf-b4c6-c71ec9b42829",
+    "courseName": "فقه عبادات(2)",
+    "courseNo": 5126
+  },
+  {
+    "courseID": "16caa8fe-ada1-4c05-83c5-c74fa63ebff3",
+    "courseName": "رياضيات (3)",
+    "courseNo": 1103
+  },
+  {
+    "courseID": "aa852d6d-e8cb-4eae-b90a-c7b1e6ae1757",
+    "courseName": "التخطيط والتنمية السياحية",
+    "courseNo": 4287
+  },
+  {
+    "courseID": "3f2b3637-322b-41e0-80cc-c7f451739997",
+    "courseName": "التحقيقات والأدلة الرقمية",
+    "courseNo": 1462
+  },
+  {
+    "courseID": "3bed7421-4d18-4d41-b947-c864cfb1dbf5",
+    "courseName": "أدب الأطفال وثقافة الطفل",
+    "courseNo": 3443
+  },
+  {
+    "courseID": "c594dbbf-fddf-417c-9533-c9849302c9d3",
+    "courseName": "إدارة التنمية",
+    "courseNo": 4821
+  },
+  {
+    "courseID": "5411997c-1dc6-4ace-aa2c-c9895a1d4255",
+    "courseName": "الذكاء الإصطناعي في الأعمال الرقمية",
+    "courseNo": 4644
+  },
+  {
+    "courseID": "633c1f1f-061b-42b4-ab4b-c99579b99625",
+    "courseName": "الانترنت وسلوك المستهلك",
+    "courseNo": 4404
+  },
+  {
+    "courseID": "2dc08fde-9470-4c1b-a5f3-c9cc3499958e",
+    "courseName": "تاريخ العالم الحديث والمعاصر",
+    "courseNo": 5334
+  },
+  {
+    "courseID": "47464c44-5ec3-446f-beae-c9ead1ef9070",
+    "courseName": "أدب الأطفال عند العرب",
+    "courseNo": 8345
+  },
+  {
+    "courseID": "6f7bc9cf-3145-49be-a2d1-ca8274acd80b",
+    "courseName": "تاريخ المغرب والاندلس",
+    "courseNo": 5233
+  },
+  {
+    "courseID": "3231ca2e-6775-44f1-8557-cae89a2e2903",
+    "courseName": "التنمية المستدامة",
+    "courseNo": 2311
+  },
+  {
+    "courseID": "8da913af-45a7-4549-9be9-cb139fee9138",
+    "courseName": "برمجة (2)",
+    "courseNo": 1295
+  },
+  {
+    "courseID": "4379536b-1b7b-4bd4-aef1-cb721aaf61fd",
+    "courseName": "تقييم الأثر للسياسات العامة",
+    "courseNo": 4625
+  },
+  {
+    "courseID": "10038b66-bf9e-4c91-92c6-cba036f8ec37",
+    "courseName": "مبادئ علم التشفير",
+    "courseNo": 1374
+  },
+  {
+    "courseID": "8ff488cf-687a-4d7d-a99d-cbc0de2b73b4",
+    "courseName": "اقتصاديات الاراضي واستعمالاتها",
+    "courseNo": 2464
+  },
+  {
+    "courseID": "d052a984-86d4-4e47-86dc-cbd7084bad06",
+    "courseName": "نظرية الأعداد",
+    "courseNo": 1203
+  },
+  {
+    "courseID": "b38b28e8-dea9-4bd2-afb6-cbfa1869861d",
+    "courseName": "تكنولوجيا المعلومات في المكتبات",
+    "courseNo": 1122
+  },
+  {
+    "courseID": "72691e36-ddae-45fc-b07a-cc28d1603b5c",
+    "courseName": "النوع الاجتماعي والأسرة والمجتمع",
+    "courseNo": 3244
+  },
+  {
+    "courseID": "3ef16647-5b16-4e52-8f02-cc75f37de91a",
+    "courseName": "قواعد اللغة العبرية (2)",
+    "courseNo": 8283
+  },
+  {
+    "courseID": "f116d2f3-fc5e-4b6d-9a5d-cc7d012bdc9b",
+    "courseName": "شبكات الحاسوب",
+    "courseNo": 1307
+  },
+  {
+    "courseID": "b732674c-d8f5-4f6d-a8f1-cc9dc9bba5a1",
+    "courseName": "أساسيات الدارات الكهربائية",
+    "courseNo": 1160
+  },
+  {
+    "courseID": "3ff5625d-7ffb-4317-9e87-cd1285cf4623",
+    "courseName": "الرسم بالحاسوب",
+    "courseNo": 1495
+  },
+  {
+    "courseID": "a6227a26-f277-4919-9c92-cd23b834293a",
+    "courseName": "إدارة المستشفيات والمراكز الصحية",
+    "courseNo": 4225
+  },
+  {
+    "courseID": "0ee1683b-e67f-44ab-adbb-cd5b546809a9",
+    "courseName": "الإدارة البيئية",
+    "courseNo": 4824
+  },
+  {
+    "courseID": "ff488289-ee5d-427f-b434-cd7d4f10a19e",
+    "courseName": "مبادئ جمع الاخبار وتحريرها",
+    "courseNo": 7101
+  },
+  {
+    "courseID": "2dbac839-3446-4d9d-a650-cd9a6bb95b98",
+    "courseName": "الصحة النفسية",
+    "courseNo": 3339
+  },
+  {
+    "courseID": "41d25037-6240-43c3-8ef2-cdc682be9b60",
+    "courseName": "برامج العلاقات العامة",
+    "courseNo": 7433
+  },
+  {
+    "courseID": "3f6c418f-4efa-412c-84b6-ce16497531ad",
+    "courseName": "مدخل الى الخدمة الإجتماعية",
+    "courseNo": 3109
+  },
+  {
+    "courseID": "bd81f4ed-69d6-4e9a-bf35-ce19f9a05cb8",
+    "courseName": "العنف ضد الاطفال",
+    "courseNo": 3239
+  },
+  {
+    "courseID": "fcdfebf1-0e83-429b-ad19-ce395a0b1e8c",
+    "courseName": "Literature(2):A Survey of English Lit.",
+    "courseNo": 8355
+  },
+  {
+    "courseID": "4c175ceb-ea6a-4641-93b9-ce61243a1c42",
+    "courseName": "الإضافات الغذائية",
+    "courseNo": 2343
+  },
+  {
+    "courseID": "293bee35-25b2-4b35-b6a8-ceb3c4e43d43",
+    "courseName": "Romantic Literature",
+    "courseNo": 8358
+  },
+  {
+    "courseID": "8c8ca4e9-482e-4356-a8c7-cecbb5d401da",
+    "courseName": "الرياضيات لنظم المعلومات",
+    "courseNo": 1206
+  },
+  {
+    "courseID": "aa1dfa6b-fd48-4315-a6f5-cf612d0c4250",
+    "courseName": "تطبيقات حاسوبية في العلوم الادارية",
+    "courseNo": 4307
+  },
+  {
+    "courseID": "50d047e0-89b4-4ee7-a995-cfae10fc8a0c",
+    "courseName": "المواضيع الخاصة",
+    "courseNo": 1391
+  },
+  {
+    "courseID": "80c5c282-aedd-45c2-9c46-d01f21e5d616",
+    "courseName": "قوانين التجارة الإلكترونية والانترنت",
+    "courseNo": 4270
+  },
+  {
+    "courseID": "5ec2fcc1-2e5e-423b-a8ce-d042b35550b3",
+    "courseName": "تطبيقات حاسوبية في المؤسسات السياحية",
+    "courseNo": 4289
+  },
+  {
+    "courseID": "57b55848-7813-489e-8a2b-d08c994978d9",
+    "courseName": "تصميم الاعلان",
+    "courseNo": 7324
+  },
+  {
+    "courseID": "cd8012e4-90aa-4afe-957e-d08ce91e1de0",
+    "courseName": "علم النفس التربوي",
+    "courseNo": 5114
+  },
+  {
+    "courseID": "b1aed2c3-67bf-4e35-acf4-d0acba0acccc",
+    "courseName": "عقيدة إسلامية(1)",
+    "courseNo": 5123
+  },
+  {
+    "courseID": "cbe71270-eda8-49b7-8e59-d0e059e5a1d1",
+    "courseName": "Accounting Principles(2)",
+    "courseNo": 4504
+  },
+  {
+    "courseID": "115bed97-df3c-4ca1-b353-d1140c07292f",
+    "courseName": "تكنولوجيا إنتاج وتصنيع التمور",
+    "courseNo": 2344
+  },
+  {
+    "courseID": "bb4946eb-7946-4e4c-88b8-d16f6d485b62",
+    "courseName": "القياس والتقويم في التعلم والتعليم",
+    "courseNo": 5320
+  },
+  {
+    "courseID": "6f5e7d2d-9953-45a9-ae16-d22143376aad",
+    "courseName": "التخطيط وإدارة الحملات",
+    "courseNo": 7431
+  },
+  {
+    "courseID": "4ea9afa5-cf51-4567-9511-d227c9601361",
+    "courseName": "تحليل القوائم المالية",
+    "courseNo": 4433
+  },
+  {
+    "courseID": "e45ec911-f789-4a6e-8834-d24469ffdca2",
+    "courseName": "التشريعات الاجتماعية وحماية الطفل",
+    "courseNo": 3223
+  },
+  {
+    "courseID": "237df5d2-118b-4a4b-a09a-d27006d6184b",
+    "courseName": "أساسيات برمجة الأعمال",
+    "courseNo": 4542
+  },
+  {
+    "courseID": "e6955493-9943-41a7-bbcc-d2e6a121df28",
+    "courseName": "الزراعة في فلسطين",
+    "courseNo": 2428
+  },
+  {
+    "courseID": "ada1bf85-c24d-4319-9205-d30693b64c8e",
+    "courseName": "أساسيات برمجة الأعمال",
+    "courseNo": 4542
+  },
+  {
+    "courseID": "badcf761-5b14-45fc-b0b4-d33d19600c50",
+    "courseName": "Advanced Accounting",
+    "courseNo": 4853
+  },
+  {
+    "courseID": "26690343-6408-4ee1-8ada-d3be261f1045",
+    "courseName": "التربية الوطنية",
+    "courseNo": 5336
+  },
+  {
+    "courseID": "6deb044d-6c45-43c5-97bc-d428523d3a3f",
+    "courseName": "اساليب تدريس التربية الأسلامية",
+    "courseNo": 5424
+  },
+  {
+    "courseID": "cbd91491-6ac5-45b1-aeba-d4543df523c3",
+    "courseName": "الحوسبة السحابية وإدارة الأعمال",
+    "courseNo": 4649
+  },
+  {
+    "courseID": "04e45886-de03-4b9d-be41-d496f3f8461e",
+    "courseName": "إدارة المشتريات والمخازن الصحية",
+    "courseNo": 4328
+  },
+  {
+    "courseID": "afc253a3-f101-4297-94da-d4e314a8c330",
+    "courseName": "الرياضيات المالية",
+    "courseNo": 4240
+  },
+  {
+    "courseID": "61bc7929-54fc-4a20-899b-d5438b8191f1",
+    "courseName": "النوع الاجتماعي والاقتصاد والعولمة",
+    "courseNo": 3450
+  },
+  {
+    "courseID": "1cd8c4b9-2505-4485-8532-d5cae6318865",
+    "courseName": "تطبيقات حاسوبية في المحاسبة",
+    "courseNo": 4337
+  },
+  {
+    "courseID": "ab26b560-ec06-40a8-b5e4-d5d8eab43969",
+    "courseName": "عبري (2)",
+    "courseNo": 8181
+  },
+  {
+    "courseID": "3dae1cf7-52b6-4eb3-bdf4-d6efe4d1f57e",
+    "courseName": "تكنولوجيا الخضار والفواكه",
+    "courseNo": 2334
+  },
+  {
+    "courseID": "8eb284df-a56d-492a-93a0-d793d1357f8a",
+    "courseName": "مبادىء الإنتاج الحيواني",
+    "courseNo": 2216
+  },
+  {
+    "courseID": "38bcb1e8-8cc8-466f-a034-d7ce1f352d4b",
+    "courseName": "ادارة الشراء والتخزين",
+    "courseNo": 4454
+  },
+  {
+    "courseID": "55ddbce4-2834-460d-b0a9-d843f3279554",
+    "courseName": "مبادئ الاقتصاد الزراعي",
+    "courseNo": 4223
+  },
+  {
+    "courseID": "5f95f0d4-4424-4e01-bfe3-d8568ae2bb7e",
+    "courseName": "اللغة العربية وطرائق تدريسها(2)",
+    "courseNo": 5205
+  },
+  {
+    "courseID": "a6b3fc77-7068-4876-9edf-d879cfe7d1dc",
+    "courseName": "قواعد الطب الشرعي",
+    "courseNo": 5297
+  },
+  {
+    "courseID": "b27e52c1-37b3-462a-abf8-da828f68f13b",
+    "courseName": "التشريعات الصحية",
+    "courseNo": 4228
+  },
+  {
+    "courseID": "58308a5a-4659-4c2b-b9fc-daa57161d3c7",
+    "courseName": "Translation(II)",
+    "courseNo": 8453
+  },
+  {
+    "courseID": "93346740-380c-4820-85d2-dab14a00394f",
+    "courseName": "الوسائل الالكترونية الحديثة في قنوات التوزيع",
+    "courseNo": 4400
+  },
+  {
+    "courseID": "9f3947d7-e790-40ec-9655-dac4111b0c98",
+    "courseName": "تجارب تنموية",
+    "courseNo": 3206
+  },
+  {
+    "courseID": "8a7fe9fb-2a85-4a2e-bac3-dafa2129acf7",
+    "courseName": "التسويق الالكتروني عبر الانترنت",
+    "courseNo": 4356
+  },
+  {
+    "courseID": "0a9ee0f7-3461-458e-9459-dbb13f2dc3e6",
+    "courseName": "تاريخ الحروب الصليبية(غزو الفرنجة)",
+    "courseNo": 5331
+  },
+  {
+    "courseID": "c620dd1c-1127-45e9-afdf-dbe851e9dcf9",
+    "courseName": "تقنيات التسويق الرقمي والعلامات التجارية",
+    "courseNo": 1366
+  },
+  {
+    "courseID": "23700d0d-772b-42d9-b9fa-dc0bbfe524e9",
+    "courseName": "تسويق خدمات المعلومات",
+    "courseNo": 1344
+  },
+  {
+    "courseID": "9df71d12-7017-47a6-88b0-dc351cc5575b",
+    "courseName": "استراتيجيات التسويق",
+    "courseNo": 6284
+  },
+  {
+    "courseID": "6a8d11df-5262-45db-9531-dc4acc50ac3a",
+    "courseName": "المعايير المحاسبية الدولية",
+    "courseNo": 4336
+  },
+  {
+    "courseID": "b52fd850-4453-4035-aaa5-dcf44a9d30cf",
+    "courseName": "تاريخ الأدب العربي",
+    "courseNo": 8244
+  },
+  {
+    "courseID": "e2b5e992-d810-441b-90ca-dd1ac0af9865",
+    "courseName": "اللغة العربية (2)",
+    "courseNo": 112
+  },
+  {
+    "courseID": "7b6607dd-ae5c-4745-9d71-dd46600c4126",
+    "courseName": "نظم استرجاع المعلومات",
+    "courseNo": 1452
+  },
+  {
+    "courseID": "171745ff-6eea-4832-8d92-dd7133ab2c33",
+    "courseName": "Modern Short Fiction",
+    "courseNo": 8359
+  },
+  {
+    "courseID": "f265a779-a08d-40db-a207-ddb113a14393",
+    "courseName": "التأهيل الشامل",
+    "courseNo": 3421
+  },
+  {
+    "courseID": "b41afcdd-8007-461b-ba70-ddb6969492fb",
+    "courseName": "الإرشاد المهني",
+    "courseNo": 5219
+  },
+  {
+    "courseID": "6636477f-34d1-4873-ba6a-df09c886da44",
+    "courseName": "الأخلاقيات والتشريعات الحاسوبية",
+    "courseNo": 1277
+  },
+  {
+    "courseID": "2163c06f-aba6-40ab-a13e-df390c596759",
+    "courseName": "صورة العربي في الأدب العبري الحديث",
+    "courseNo": 8482
+  },
+  {
+    "courseID": "7ffa5397-1f99-4bc7-8b99-df75f483432b",
+    "courseName": "الإرشاد التأهيلي",
+    "courseNo": 5374
+  },
+  {
+    "courseID": "be3dbeb5-c619-4cb8-b0b9-df8af7a9b54c",
+    "courseName": "فحص ومراقبة جودة اللحوم",
+    "courseNo": 2340
+  },
+  {
+    "courseID": "284a95ee-9436-40c4-8484-e073d2f08148",
+    "courseName": "English Language Study Skills",
+    "courseNo": 8250
+  },
+  {
+    "courseID": "ac00d61c-a5bd-4931-9fd2-e22359ab94b1",
+    "courseName": "المرأة في القوانين الفلسطينية والمواثيق الدولية",
+    "courseNo": 3404
+  },
+  {
+    "courseID": "96811594-f7b5-4181-9027-e260d472b096",
+    "courseName": "صعوبات التعلم",
+    "courseNo": 5266
+  },
+  {
+    "courseID": "bad5eb5c-054e-41ea-a418-e2660e056c81",
+    "courseName": "الإدارة المالية",
+    "courseNo": 4341
+  },
+  {
+    "courseID": "c39027b8-2bec-43c1-98c5-e2d9fe3545f4",
+    "courseName": "تأمينات المسؤولية",
+    "courseNo": 4344
+  },
+  {
+    "courseID": "06cf089a-ba0d-4691-97e4-e2dcb9615085",
+    "courseName": "نظم المعلومات والسجلات الطبية",
+    "courseNo": 4222
+  },
+  {
+    "courseID": "6f0588e3-9b09-4f04-b851-e316eb4d3863",
+    "courseName": "تصميم الشبكات الداخلية وصيانتها",
+    "courseNo": 5380
+  },
+  {
+    "courseID": "54819c60-566a-4545-8129-e3505170f3aa",
+    "courseName": "تحليل وتقييم المشاريع",
+    "courseNo": 4441
+  },
+  {
+    "courseID": "b536f0b6-8bbd-4e8a-be4e-e398b76fedbf",
+    "courseName": "اساليب تدريس اللغة العربية",
+    "courseNo": 5449
+  },
+  {
+    "courseID": "7dafb03b-fa41-493b-87cb-e3ec7f4921af",
+    "courseName": "محادثة بالعبرية (1)",
+    "courseNo": 8182
+  },
+  {
+    "courseID": "3ef7b04d-3b71-4bea-8f0f-e449041d7f5e",
+    "courseName": "مبادئ الإرشاد الزواجي والأسري",
+    "courseNo": 5470
+  },
+  {
+    "courseID": "feb4c31a-1b02-46c9-9cc3-e472d89c75b5",
+    "courseName": "مشكلات الاطفال وطرق العلاج",
+    "courseNo": 3335
+  },
+  {
+    "courseID": "c5216228-6a51-4465-acc9-e513d9c01f15",
+    "courseName": "اللغة الانجليزية السياحية (1)",
+    "courseNo": 4384
+  },
+  {
+    "courseID": "de9a91ee-9608-401a-a3af-e54719a69ff8",
+    "courseName": "إدارة المطالبات",
+    "courseNo": 4469
+  },
+  {
+    "courseID": "cee2b9eb-565f-4ec0-94ad-e54c3c1b8b52",
+    "courseName": "الهندسة المالية",
+    "courseNo": 4312
+  },
+  {
+    "courseID": "8507938a-4bde-40f8-ae63-e69524d4fc35",
+    "courseName": "تكنولوجيا الإعلان الرقمي",
+    "courseNo": 4359
+  },
+  {
+    "courseID": "4b1f08b8-bc5c-441d-875f-e69619850642",
+    "courseName": "العلاقة بين القطاعين العام والخاص",
+    "courseNo": 4626
+  },
+  {
+    "courseID": "3efa346e-eb74-411b-a206-e6d37ee9163d",
+    "courseName": "Accounting Principles(1)",
+    "courseNo": 4502
+  },
+  {
+    "courseID": "983eb176-243b-472a-a598-e71abfafb4ab",
+    "courseName": "اتصالات (1)",
+    "courseNo": 1264
+  },
+  {
+    "courseID": "389d91dc-6384-42a1-95fe-e723c27d4d2d",
+    "courseName": "أدوات القرصنة وإدارة الثغرات",
+    "courseNo": 1372
+  },
+  {
+    "courseID": "23bde93b-48c1-4756-abc6-e7469e915c0b",
+    "courseName": "التربية الرياضية وطرائق تدريسها",
+    "courseNo": 5406
+  },
+  {
+    "courseID": "4368aa7f-7a4f-44d2-a83b-e7505d8ebdc8",
+    "courseName": "رياضيات منفصلة",
+    "courseNo": 1280
+  },
+  {
+    "courseID": "0fe0c99d-0f02-4fed-a081-e75f18eb047c",
+    "courseName": "علوم القرآن",
+    "courseNo": 5121
+  },
+  {
+    "courseID": "e4f305e8-1be0-41a1-8e24-e770fdff7c75",
+    "courseName": "مبادىء الاحصاء",
+    "courseNo": 103
+  },
+  {
+    "courseID": "4646f2e5-6215-4d81-b5b9-e7bd298ab713",
+    "courseName": "العلاقات العامة في شركات التامين",
+    "courseNo": 4411
+  },
+  {
+    "courseID": "8e0671e8-0639-4dc9-918a-e8021b4dfb98",
+    "courseName": "فيزياء حديثة",
+    "courseNo": 1221
+  },
+  {
+    "courseID": "e341f1b3-1649-47ea-98f2-e81848fae780",
+    "courseName": "التغذية العلاجية",
+    "courseNo": 2306
+  },
+  {
+    "courseID": "12b76160-13b2-4031-b760-e8242d509c4d",
+    "courseName": "Literature(III):The English Novel",
+    "courseNo": 8451
+  },
+  {
+    "courseID": "cc7dd5c5-1409-427a-9822-e8271c4abe5d",
+    "courseName": "مدخل الى التربية الخاصة",
+    "courseNo": 5145
+  },
+  {
+    "courseID": "eae48792-41dc-4565-8f34-e889e3467c75",
+    "courseName": "اللغة الفرنسية السياحية (3)",
+    "courseNo": 4482
+  },
+  {
+    "courseID": "35bec603-f6e6-4398-83dd-e8bf1e222670",
+    "courseName": "تاريخ الدولة العباسية",
+    "courseNo": 5231
+  },
+  {
+    "courseID": "7db8428f-e026-433a-90f3-e8cacd41167d",
+    "courseName": "ادارة مخاطر الائتمان",
+    "courseNo": 4349
+  },
+  {
+    "courseID": "670427fd-5281-4421-a579-e91e25fba3e1",
+    "courseName": "ارشاد ذوي الحاجات الخاصة واسرهم",
+    "courseNo": 5448
+  },
+  {
+    "courseID": "2a8ceb37-38ad-434f-bba8-ea1b8b6c3c5f",
+    "courseName": "دراسات في الادب الفلسطيني",
+    "courseNo": 8346
+  },
+  {
+    "courseID": "e973dd6c-c8ab-4fc6-9b7a-ea2dc6d3fdd4",
+    "courseName": "النقود والمصارف",
+    "courseNo": 4423
+  },
+  {
+    "courseID": "a52f9b11-063c-4195-b19c-ea471b06f6ab",
+    "courseName": "تطبيقات حاسوبية في الاقتصاد",
+    "courseNo": 4327
+  },
+  {
+    "courseID": "62c5df8b-2fb6-4205-ada5-ea7c6190a530",
+    "courseName": "الحضارات البشرية ومنجزاتها",
+    "courseNo": 300
+  },
+  {
+    "courseID": "e24b3fa7-6081-4964-b17c-ea9e4732f9bf",
+    "courseName": "إدارة الإيواء والتغذية",
+    "courseNo": 4220
+  },
+  {
+    "courseID": "756fd46c-6cba-4b5c-9bd7-ea9ed7fefc7c",
+    "courseName": "الحاسوب",
+    "courseNo": 102
+  },
+  {
+    "courseID": "235f906c-381d-4bb9-a1f6-eb1724a09a4d",
+    "courseName": "البرمجة المرئية",
+    "courseNo": 1377
+  },
+  {
+    "courseID": "17511e90-82dc-45db-a366-eb9281ed7408",
+    "courseName": "الرياضيات في الادارة",
+    "courseNo": 4237
+  },
+  {
+    "courseID": "6e1f0923-ff98-4fd2-b3da-ebb9045786d4",
+    "courseName": "المعالجة بالأغذية",
+    "courseNo": 2468
+  },
+  {
+    "courseID": "fccd2062-6c23-4caa-aaec-ebd05d34d274",
+    "courseName": "النوع الاجتماعي والثقافة والتغير",
+    "courseNo": 3426
+  },
+  {
+    "courseID": "ae885766-9418-4b08-975e-ec3aed3f1daf",
+    "courseName": "برمجة الويب بلغة PHP",
+    "courseNo": 1393
+  },
+  {
+    "courseID": "d1276073-0bf2-40c3-9c5b-ec8dcb7ff535",
+    "courseName": "الثقافة الاسلامية وطرائق تدريسها ( 2 )",
+    "courseNo": 5307
+  },
+  {
+    "courseID": "22213e87-8c3a-4a22-9392-ed16c9c2c80d",
+    "courseName": "المكتبات الرقمية",
+    "courseNo": 1341
+  },
+  {
+    "courseID": "f408c0d1-847b-4b60-aeb2-ed22248b1443",
+    "courseName": "أساسيات الرياضيات",
+    "courseNo": 1202
+  },
+  {
+    "courseID": "3f555825-fa95-466d-ad7d-ed296b1fba74",
+    "courseName": "البيئة والموارد والسكان في الوطن العربي",
+    "courseNo": 5232
+  },
+  {
+    "courseID": "3a109e0f-0e7a-491c-838a-ed38884e910f",
+    "courseName": "الادب العربي وفنونه",
+    "courseNo": 5206
+  },
+  {
+    "courseID": "bb10acc2-49f6-48d7-be72-ed738e697344",
+    "courseName": "علوم الحديث",
+    "courseNo": 5228
+  },
+  {
+    "courseID": "459d0ca3-d51d-4f14-a75d-edcd4b2b54c6",
+    "courseName": "الاقتصاد الاسلامي",
+    "courseNo": 4326
+  },
+  {
+    "courseID": "3f0c25fc-697d-48d5-8ed9-eea5d1ef3c9f",
+    "courseName": "نظريات التنمية والنوع الاجتماعي",
+    "courseNo": 3208
+  },
+  {
+    "courseID": "c870b352-13ce-40c3-bd1b-eefa68a7fc1a",
+    "courseName": "المحاكاة",
+    "courseNo": 1378
+  },
+  {
+    "courseID": "eeaa94e8-9e84-444e-a83c-ef7dfae03971",
+    "courseName": "الآلات الزراعية",
+    "courseNo": 2318
+  },
+  {
+    "courseID": "9ba45b52-7549-4726-88ae-efe5e8f7f6dc",
+    "courseName": "انتاج الدواجن",
+    "courseNo": 2445
+  },
+  {
+    "courseID": "4071fe0e-1e28-4b8a-8065-f03037c60bd3",
+    "courseName": "التحكيم في الفقه الإسلامي",
+    "courseNo": 5276
+  },
+  {
+    "courseID": "dc675078-9581-4dc6-9a3b-f037f81dda52",
+    "courseName": "التقييم والتشخيص في الإرشاد والصحة النفسية",
+    "courseNo": 5371
+  },
+  {
+    "courseID": "fe719d2c-9148-4bc4-b2e0-f0385bb1c183",
+    "courseName": "إدارة قواعد البيانات التعليمية",
+    "courseNo": 5287
+  },
+  {
+    "courseID": "4f025c04-f336-4cba-b3c8-f18b731c1979",
+    "courseName": "الأدب العبري القديم",
+    "courseNo": 8380
+  },
+  {
+    "courseID": "53257802-12cd-44d3-ae4e-f1a6e1cbf853",
+    "courseName": "السياحة البيئية",
+    "courseNo": 4284
+  },
+  {
+    "courseID": "ff703a64-57fc-4bfb-a9e2-f1b5a5a2b0df",
+    "courseName": "ادارة المبيعات",
+    "courseNo": 4461
+  },
+  {
+    "courseID": "a2c6a6bb-9980-4eed-8fee-f1fd859fbaa6",
+    "courseName": "الحركة الأسيرة",
+    "courseNo": 207
+  },
+  {
+    "courseID": "13231bcd-4e41-405b-93b1-f20430e0c3d4",
+    "courseName": "الاعاقة الجسمية والصحية",
+    "courseNo": 5239
+  },
+  {
+    "courseID": "3113813d-8c5b-45ff-8a00-f2077f5d0b3c",
+    "courseName": "النباتات الطبية والعطرية",
+    "courseNo": 2438
+  },
+  {
+    "courseID": "28130d38-e3bc-4d63-a26b-f217630d6f8d",
+    "courseName": "محاسبة الشركات (1)",
+    "courseNo": 4330
+  },
+  {
+    "courseID": "d4acb553-22c4-4996-8b05-f2563f8ada61",
+    "courseName": "فقه أحوال شخصية(2)",
+    "courseNo": 5326
+  },
+  {
+    "courseID": "f119daaf-c8d0-47f3-8b98-f2799b23ca51",
+    "courseName": "الضوء الفيزيائي",
+    "courseNo": 1220
+  },
+  {
+    "courseID": "a94c7ac9-c390-4116-b410-f2c044ded6ac",
+    "courseName": "الفهرسة الإلكترونية",
+    "courseNo": 1339
+  },
+  {
+    "courseID": "eede1926-18a6-4266-93d2-f33c987e0c78",
+    "courseName": "الكتابة للإذاعة والتلفزيون",
+    "courseNo": 7216
+  },
+  {
+    "courseID": "7ae01a26-cf39-470c-b762-f39603002f21",
+    "courseName": "الأمراض النباتية",
+    "courseNo": 2317
+  },
+  {
+    "courseID": "550eeae3-60fb-43e9-bfb8-f3e79e4ce7b9",
+    "courseName": "تكنولوجيا النباتات الطبية",
+    "courseNo": 2460
+  },
+  {
+    "courseID": "6d1e86b4-05c8-425b-adca-f51f1a382530",
+    "courseName": "الأخلاق وحق المؤلف",
+    "courseNo": 1235
+  },
+  {
+    "courseID": "45281c81-5d4e-46d5-a0b2-f5a5f534c020",
+    "courseName": "النحو الوظيفي",
+    "courseNo": 8109
+  },
+  {
+    "courseID": "99e90307-a8e9-43b8-9b1c-f5bb88d2ba99",
+    "courseName": "اصول فقه (2)",
+    "courseNo": 5227
+  },
+  {
+    "courseID": "865eeec3-1b54-4318-9f8f-f622a612a7dd",
+    "courseName": "Twentieth Century American Literature",
+    "courseNo": 8455
+  },
+  {
+    "courseID": "ad4edb96-425a-4831-b8e8-f692f7ecd0da",
+    "courseName": "Listening Skills",
+    "courseNo": 8255
+  },
+  {
+    "courseID": "c48a42b7-e04a-4aca-ad88-f6980a8ca81d",
+    "courseName": "مصادر الدراسة الادبية واللغوية",
+    "courseNo": 8141
+  },
+  {
+    "courseID": "f7903ef1-c3ba-414d-9bdc-f6b03ed836fb",
+    "courseName": "تلاوة وتجويد (2)",
+    "courseNo": 5225
+  },
+  {
+    "courseID": "b90b0be6-8c01-44c7-b600-f6df53dd0cd1",
+    "courseName": "مقدمة في الالكترونيات",
+    "courseNo": 1163
+  },
+  {
+    "courseID": "44ffd114-6d66-4d34-9a6d-f74142150f04",
+    "courseName": "حوسبة المكتبات ومراكز المعلومات",
+    "courseNo": 1398
+  },
+  {
+    "courseID": "4eba5722-e257-4303-bdd5-f75b1067f6f9",
+    "courseName": "انتاج الاغنام والماعز",
+    "courseNo": 2446
+  },
+  {
+    "courseID": "0d4df5af-9bfa-4cef-b480-f79569cd10c9",
+    "courseName": "Modern Literary Criticism",
+    "courseNo": 8457
+  },
+  {
+    "courseID": "1a84eba2-d32e-4e9c-a2af-f7e31538077d",
+    "courseName": "الكتابة لوسائل الإعلام الحديثة",
+    "courseNo": 7323
+  },
+  {
+    "courseID": "95560bea-346d-4464-83b1-f82fdd5e4cc4",
+    "courseName": "اساسيات تصميم المواقع الإلكترونية التجارية",
+    "courseNo": 4354
+  },
+  {
+    "courseID": "63a1e6d4-4ef4-4845-954f-f8593a45e296",
+    "courseName": "قواعد لغة اعلام متقدم",
+    "courseNo": 7106
+  },
+  {
+    "courseID": "9813aa78-08ca-4214-9ae1-f873b424488c",
+    "courseName": "Language Use",
+    "courseNo": 8153
+  },
+  {
+    "courseID": "988246de-9086-4e50-acfc-f8927b88f5d2",
+    "courseName": "التسويق الأخضر",
+    "courseNo": 4231
+  },
+  {
+    "courseID": "d4aeda2b-387c-43d4-a044-f8980c3dd0e3",
+    "courseName": "العلوم الاجتماعية وطرائق تدريسها (1 )",
+    "courseNo": 5208
+  },
+  {
+    "courseID": "3d8454c0-f260-40ee-a83d-f8d8e95c8517",
+    "courseName": "نصوص شعرية (3)(العصر الحديث)",
+    "courseNo": 8444
+  },
+  {
+    "courseID": "6ae61368-c757-4f25-b4db-f9ae3a4a6fb7",
+    "courseName": "مقدمة في التصميم الجرافيكي",
+    "courseNo": 1437
+  },
+  {
+    "courseID": "bf52502a-7276-4d56-b53b-fa69a0327d1f",
+    "courseName": "اللغة الفرنسية (1)",
+    "courseNo": 211
+  },
+  {
+    "courseID": "330b0043-0dfd-44a9-af12-fa6b96fe9b42",
+    "courseName": "محاسبة التكاليف",
+    "courseNo": 4431
+  },
+  {
+    "courseID": "3cfe29f8-de38-4e4e-872a-fa7684b7f3a4",
+    "courseName": "استراتيجيات الذكاء الاصطناعي والحوكمة",
+    "courseNo": 4848
+  },
+  {
+    "courseID": "3698d694-51d5-408f-bef1-faa3c5e2b9b1",
+    "courseName": "بناء وتنمية مصادر المعلومات",
+    "courseNo": 1224
+  },
+  {
+    "courseID": "a42cd4a1-efdd-48bc-be95-fae539f3811a",
+    "courseName": "نظريات في علم الاجتماع",
+    "courseNo": 3115
+  },
+  {
+    "courseID": "c6dbdb0c-e951-472f-af43-fb50be91b743",
+    "courseName": "مبادئ الإرشاد والصحة النفسية",
+    "courseNo": 5170
+  },
+  {
+    "courseID": "6bbc44c2-3e55-483e-8359-fb5eea2ee33a",
+    "courseName": "قواعد لغة الإعلام",
+    "courseNo": 7104
+  },
+  {
+    "courseID": "e31bde3b-fd2e-4453-b3fd-fb6e061ebd5b",
+    "courseName": "نظام الحكم في الاسلام",
+    "courseNo": 5321
+  },
+  {
+    "courseID": "0857c254-acf4-4d9e-9830-fba6f6e13632",
+    "courseName": "التغذية وصحة الطفل",
+    "courseNo": 3240
+  },
+  {
+    "courseID": "496ebddb-f2f1-4c7f-babb-fc5bec8abeeb",
+    "courseName": "Discourse Analysis",
+    "courseNo": 8459
+  },
+  {
+    "courseID": "1c055b0d-9614-46bb-bdce-fc623d7e4d55",
+    "courseName": "إنتاج المواد للعلاقات العامة",
+    "courseNo": 7436
+  },
+  {
+    "courseID": "59f5fb5d-26f2-42c6-ba8d-fc74d8df63fc",
+    "courseName": "تحضير الوجبات الغذائية",
+    "courseNo": 2221
+  },
+  {
+    "courseID": "6a1a9336-04ed-40a2-888c-fd5341b00965",
+    "courseName": "المحاسبة المتقدمة",
+    "courseNo": 4446
+  },
+  {
+    "courseID": "d38b1c07-2157-417f-b2b9-fd62cb4347da",
+    "courseName": "المالية الدولية",
+    "courseNo": 4445
+  },
+  {
+    "courseID": "73ff9978-ea12-438f-bd2d-fdcd120354a3",
+    "courseName": "مبادئ التأمين وإدارة المخاطر",
+    "courseNo": 4261
+  },
+  {
+    "courseID": "1527a6bb-a310-41ab-a4fa-fdda2cdc9df6",
+    "courseName": "هيكلية الحاسوب ولغة أسمبلي",
+    "courseNo": 1381
+  },
+  {
+    "courseID": "f23acd6c-9ddb-416c-b14d-fdfc96d90c4b",
+    "courseName": "علم الانسان (الانثروبولوجيا)",
+    "courseNo": 5436
+  },
+  {
+    "courseID": "e49fd267-2977-4764-8d5d-fe1197682785",
+    "courseName": "فيزياء عامة",
+    "courseNo": 2114
+  },
+  {
+    "courseID": "92006421-d0fb-407f-a27f-fe1557e53c72",
+    "courseName": "تطبيقات حاسوبية في المؤسسات الصحية",
+    "courseNo": 4322
+  },
+  {
+    "courseID": "a4d48229-002d-4b96-a52d-fe492915be69",
+    "courseName": "علم الصرف",
+    "courseNo": 8248
+  },
+  {
+    "courseID": "b9ebd797-6980-4064-9994-ff1e592ec169",
+    "courseName": "Phonetics & Pronunciation",
+    "courseNo": 8258
+  },
+  {
+    "courseID": "d18304f1-efc4-453a-8df7-ffc43a2aba02",
+    "courseName": "جبر خطي",
+    "courseNo": 1276
+  }
+]

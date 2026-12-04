@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=20261123"><link rel="alternate icon" href="/favicon.ico?v=20261123"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261123">
+<title>الدخول — جِسْر</title>
+<link rel="preload" as="image" href="river-poster.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+body[data-m=in] .up,body[data-m=up] .in,body[data-t=org] .g,body:not([data-t=org]) .o{display:none}
+main{min-height:calc(100svh - 77px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:20px clamp(20px,6vw,92px) 40px}
+.card{box-sizing:border-box;width:100%;max-width:450px;min-width:0;margin-inline:auto;padding:34px;border:1px solid #fff3;border-radius:28px;background:rgba(16,25,19,.78);backdrop-filter:blur(22px)}
+h1{margin:0 0 18px;font-size:30px;font-weight:600}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:18px;border:1px solid #fff3;border-radius:99px}
+.tabs button{font:inherit;font-size:14px;color:var(--muted);background:0;border:0;border-radius:99px;padding:9px;cursor:pointer}
+.tabs [aria-selected=true]{background:var(--lime);color:#142008;font-weight:600}
+.google-auth-box{margin-bottom:16px}
+.google-btn-wrapper{display:flex;justify-content:center;margin-bottom:6px;min-height:44px}
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px;font:inherit;font-size:13.5px;font-weight:600;color:#1f1f1f;background:#fff;border:1px solid #ffffff55;border-radius:99px;cursor:pointer;transition:background .2s,box-shadow .2s,transform .1s}
+.google-btn:hover{background:#f4f6f8;box-shadow:0 4px 16px rgba(0,0,0,.25);transform:translateY(-1px)}
+.google-btn:active{transform:translateY(0)}
+.google-btn svg{flex-shrink:0}
+.auth-divider{display:flex;align-items:center;margin:16px 0 10px;color:var(--muted);font-size:12px}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;border-bottom:1px solid rgba(255,255,255,.15)}
+.auth-divider span{padding:0 10px}
+.f{margin-bottom:14px}label{display:block;margin-bottom:5px;font-size:13px}
+input{width:100%;font:inherit;color:#fff;background:#ffffff10;border:1px solid #fff3;border-radius:14px;padding:12px 16px}
+input:focus{outline:0;border-color:var(--lime)}
+.e{margin-top:4px;color:#ff9d8a;font-size:12px}.e:empty{display:none}
+.chk{display:flex;gap:8px;align-items:center;color:var(--muted)}.chk input{width:16px}
+.go{width:100%;margin-top:6px;padding:14px;font:inherit;font-weight:600;color:#142008;background:var(--lime);border:0;border-radius:99px;cursor:pointer}
+.st{min-height:22px;margin-top:10px;text-align:center;font-size:13px;color:#ff9d8a}
+.alt{margin:14px 0 0;text-align:center;font-size:14px;color:var(--muted)}.alt a,.card a{color:var(--lime)}
+.mobile-return{display:none;margin:14px auto 0;padding:10px 16px;width:100%;border:1px solid #d9ee8b66;border-radius:999px;color:var(--lime)!important;font-size:13px;font-weight:600;text-align:center;transition:background .2s,border-color .2s}.mobile-return:hover{background:#d9ee8b12;border-color:#d9ee8b}
+.story h2{max-width:12em;margin:0;font-size:clamp(34px,4.4vw,64px);line-height:1.3;font-weight:500}
+.story em{font-family:var(--serif);font-weight:400;color:var(--lime)}
+.story p{max-width:28em;color:var(--muted)}.stats{display:flex;gap:32px;margin-top:40px;font-size:13px}.stats b{display:block;font:600 26px "DM Sans"}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:0;padding:16px 20px 28px}.story{display:none}.mobile-return{display:block}}
+@media(max-width:600px){html,body{width:100%;overflow-x:hidden}.site-header{min-height:68px;gap:10px;padding:12px 16px}.site-header .brand{min-width:0;gap:8px;font-size:15px}.site-header .brand small{font-size:10px}.site-header .header-cta{margin:0 0 0 auto;white-space:nowrap}.site-header .main-nav{display:none}main{min-height:calc(100svh - 68px);align-items:start;padding:12px 12px max(24px,env(safe-area-inset-bottom))}.card{width:100%;max-width:450px;padding:22px 18px 24px;border-radius:22px}.card h1{font-size:clamp(25px,7vw,30px);line-height:1.35}.tabs{margin-bottom:15px}.tabs button{min-height:42px;padding:8px 6px;font-size:13px}.google-btn{min-height:48px;padding:10px 12px;font-size:12.5px}.f{margin-bottom:12px}.f input{min-height:48px;padding:11px 13px}.go{min-height:48px}.story,.stats{display:none}}
+
+
+/* تحسين نموذج التسجيل على الهاتف فقط */
+@media (max-width: 600px) {
+  .card form .f {
+    margin-bottom: 18px;
+  }
+
+  .card form .f > label:not(.chk) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+
+  .card form .f > label:not(.chk) > input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .card form .f > label.chk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .card form .f .chk input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    min-height: 16px;
+    flex: 0 0 16px;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+  
+
+
+</style>
+  <link rel="stylesheet" href="page-transition.css?v=20261124b">
+</head>
+<body data-m="in" data-t="grad">
+  <script src="page-transition.js?v=20261124b" defer></script>
+<div class="video-world">
+  <video class="world-video" autoplay muted loop playsinline preload="none" poster="river-poster.webp"><source src="1009-background.mp4" type="video/mp4"></video>
+  <div class="world-overlay"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">ج</span><span>جِسْر<small>شبكة خريجي القدس المفتوحة</small></span></a>
+    <nav class="main-nav"><a href="index.html#about">عن جسر</a><a href="index.html#opportunities">الفرص</a><a href="index.html#community">مجتمع الخريجين</a><a href="login.html#signup-org">للمؤسسات</a></nav>
+    <a class="header-cta in" href="#signup" data-go="signup">انضم إلى الشبكة <span>↙</span></a>
+    <a class="header-cta up" href="#login" data-go="login">تسجيل الدخول <span>↙</span></a>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1><span class="in">تسجيل الدخول</span><span class="up">إنشاء حساب</span></h1>
+      <div class="tabs"><button data-t="grad">خريج / خريجة</button><button data-t="org">مؤسسة</button></div>
+      
+      <!-- منطقة المتابعة والتسجيل الرسمي بحساب Google للخريجين -->
+      <div class="google-auth-box g">
+        <div id="googleBtnWrapper" class="google-btn-wrapper"></div>
+        <div id="googleFallbackWrapper">
+          <button type="button" class="google-btn" id="googleDirectBtn">
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <span class="in">تسجيل الدخول السريع بحساب Google</span>
+            <span class="up">المتابعة والتسجيل بحساب Google</span>
+          </button>
+        </div>
+        <div class="auth-divider">
+          <span>أو بالبريد وكلمة المرور</span>
+        </div>
+      </div>
+
+      <form novalidate>
+        <div class="f up"><label><span class="g">الاسم الكامل</span><span class="o">اسم المؤسسة</span><input name="fullname" autocomplete="name" required></label><div class="e"></div></div>
+        <div class="f up"><label><span class="g">التخصص</span><span class="o">مجال عمل المؤسسة</span><input name="extra" required></label><div class="e"></div></div>
+        <div class="f"><label>البريد الإلكتروني<input name="email" type="email" dir="ltr" autocomplete="username" required></label><div class="e"></div></div>
+        <div class="f"><label>كلمة المرور<input name="password" type="password" dir="ltr" autocomplete="current-password" required></label><div class="e"></div></div>
+        <div class="f up"><label>تأكيد كلمة المرور<input name="password2" type="password" dir="ltr" autocomplete="new-password" required></label><div class="e"></div></div>
+        <div class="f up"><label class="chk"><input type="checkbox" name="terms" required> أوافق على الشروط وسياسة الخصوصية</label><div class="e"></div></div>
+        <div class="f in"><label class="chk"><input type="checkbox" name="remember"> تذكّرني</label></div>
+        <button class="go"><span class="in">دخول</span><span class="up">إنشاء الحساب</span></button>
+        <div class="st" role="status"></div>
+      </form>
+      <p class="alt in">ليس لديك حساب؟ <a href="#signup" data-go="signup">أنشئ حسابًا</a></p>
+      <p class="alt up">لديك حساب؟ <a href="#login" data-go="login">سجّل دخولك</a><a class="mobile-return" href="index.html#about">العودة إلى صفحة عن جسر　↗</a></p>
+    </section>
+    <section class="story">
+      <h2>رحلتك لا تنتهي<br>عند التخرّج، <em>بل تتّسع.</em></h2>
+      <p>تواصل مع خريجين يشاركونك طموحك، وصل إلى المؤسسات التي تبحث عنك.</p>
+      <div class="stats"><div><b>+150,000</b>خريج وخريجة</div><div><b>+35</b>سنة من التعليم المرن</div></div>
+    </section>
+  </main>
+</div>
+<script>
+const b=document.body,f=document.forms[0],K='jisr_users',S='jisr_session';
+const sync=()=>{
+  b.dataset.m=/signup/.test(location.hash)?'up':'in';
+  b.dataset.t=/org/.test(location.hash)?'org':'grad';
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t==b.dataset.t));
+};
+addEventListener('hashchange',sync);sync();
+b.addEventListener('click',e=>{
+  const x=e.target.closest('[data-go],.tabs button');
+  if(!x)return;
+  e.preventDefault();
+  location.hash=(x.dataset.go||(b.dataset.m=='up'?'signup':'login'))+((x.dataset.t||b.dataset.t)=='org'?'-org':'');
+});
+
+const sha=async s=>crypto.subtle?[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('jisr:'+s)))].map(n=>n.toString(16).padStart(2,'0')).join(''):btoa(unescape(encodeURIComponent(s)));
+
+const getRedirectTarget = () => {
+  const params = new URLSearchParams(location.search);
+  const target = params.get('redirect');
+  if (target && !/^(?:https?:|\/\/)/i.test(target)) return target;
+  return b.dataset.t === 'grad' ? 'assistant.html' : 'index.html';
+};
+
+f.onsubmit=async e=>{
+  e.preventDefault();
+  const up=b.dataset.m=='up',st=f.querySelector('.st');
+  let bad;
+  st.textContent='';
+  f.querySelectorAll('[required]').forEach(i=>{
+    if(!i.offsetParent)return;
+    const v=i.value.trim();
+    const m=i.type=='checkbox'?(i.checked?'':'يلزم الموافقة للمتابعة'):!v?'هذا الحقل مطلوب':
+      i.type=='email'&&!/^\S+@\S+\.\S+$/.test(v)?'اكتب بريدًا صحيحًا مثل name@example.com':
+      up&&i.name=='password'&&v.length<8?'كلمة المرور 8 أحرف على الأقل':
+      i.name=='password2'&&i.value!=f.password.value?'كلمتا المرور غير متطابقتين':'';
+    i.closest('.f').querySelector('.e').textContent=m;
+    bad=bad||(m&&i);
+  });
+  if(bad)return bad.focus();
+  const k=f.email.value.trim().toLowerCase();
+  st.textContent='جارٍ التحقق من الخادم...';
+  let result;
+  try {
+    const res = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(up
+        ? { action: 'signup', email: k, password: f.password.value, name: f.fullname.value.trim() }
+        : { action: 'login', email: k, password: f.password.value })
+    });
+    result = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      st.textContent = result.error || 'تعذر إكمال العملية. حاول مجددًا.';
+      return;
+    }
+  } catch (err) {
+    st.textContent = 'تعذر الاتصال بالخادم. تحقق من الشبكة وحاول مجددًا.';
+    return;
+  }
+  const sessionUser = {
+    email: result.user.email,
+    name: result.user.name,
+    specialty: f.extra?.value?.trim() || '',
+    type: b.dataset.t,
+    provider: result.user.provider || 'local',
+    token: result.token
+  };
+  (up||f.remember.checked?localStorage:sessionStorage)[S]=JSON.stringify(sessionUser);
+  location.href = getRedirectTarget();
+};
+
+function parseJwt(token) {
+  try {
+    const base64Url = token.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+    return JSON.parse(jsonPayload);
+  } catch (e) {
+    return null;
+  }
+}
+
+async function onGoogleCredential(response) {
+  // The Google ID token is verified server-side against this app's client ID.
+  const st = f.querySelector('.st');
+  if (st) st.textContent = 'جارٍ التحقق من جلسة Google...';
+  try {
+    const res = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ action: 'google', idToken: response.credential })
+    });
+    const result = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if (st) st.textContent = result.error || 'تعذر تسجيل الدخول عبر Google.';
+      return;
+    }
+    localStorage[S] = JSON.stringify({
+      email: result.user.email,
+      name: result.user.name,
+      specialty: '',
+      type: 'grad',
+      provider: 'google',
+      token: result.token
+    });
+    location.href = getRedirectTarget();
+  } catch (err) {
+    if (st) st.textContent = 'تعذر الاتصال بالخادم. تحقق من الشبكة وحاول مجددًا.';
+  }
+}
+
+async function initGoogleAuth() {
+  let clientId = '';
+  try {
+    const res = await fetch('/api/google-auth-config');
+    const data = await res.json();
+    clientId = data.clientId || '';
+  } catch {}
+  if (!clientId) {
+    clientId = localStorage.getItem('jisr_google_client_id') || '252774727497-ma03dbdodlbrdjbsj2944btkj9o0kdfi.apps.googleusercontent.com';
+  }
+
+  if (clientId) {
+    if (!window.google || !google.accounts || !google.accounts.id) {
+      setTimeout(initGoogleAuth, 250);
+      return;
+    }
+    try {
+      google.accounts.id.initialize({
+        client_id: clientId,
+        callback: onGoogleCredential,
+        auto_select: false,
+        cancel_on_tap_outside: true
+      });
+      const wrapper = document.getElementById('googleBtnWrapper');
+      if (wrapper) {
+        wrapper.innerHTML = '';
+        google.accounts.id.renderButton(wrapper, {
+          type: 'standard',
+          theme: 'outline',
+          size: 'large',
+          text: 'continue_with',
+          shape: 'pill',
+          logo_alignment: 'left',
+         width: Math.max(200, Math.min(380, Math.floor(wrapper.getBoundingClientRect().width) - 8)),
+          locale: 'ar'
+        });
+        const fallback = document.getElementById('googleFallbackWrapper');
+        if (fallback) fallback.style.display = 'none';
+      }
+      // No automatic One Tap prompt on load: it fired FedCM abort errors and
+      // unsolicited account prompts. The rendered Google button and the
+      // fallback button (which calls prompt() on explicit click) remain.
+      return;
+    } catch (e) {
+      console.warn('Google GIS warning:', e);
+    }
+  }
+}
+
+window.addEventListener('load', () => {
+  initGoogleAuth();
+});
+
+const googleDirectBtn = document.getElementById('googleDirectBtn');
+if (googleDirectBtn) {
+  googleDirectBtn.addEventListener('click', () => {
+    // No self-asserted email login: identity must come from Google or the server.
+    if (window.google && google.accounts && google.accounts.id) {
+      try { google.accounts.id.prompt(); return; } catch (e) {}
+    }
+    const st = f.querySelector('.st');
+    if (st) st.textContent = 'زر Google الرسمي غير جاهز بعد. استخدم نموذج البريد وكلمة المرور أدناه.';
+  });
+}
+</script>
+</body>
+</html>

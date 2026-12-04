@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">ميزان</title>
+  <rect width="256" height="256" rx="64" fill="#146a5a"/>
+  <path d="M76 70h104M128 70v31m-56 3v44m112-44v44M72 104 45 152h54l-27-48Zm112 0-27 48h54l-27-48ZM99 191h58M111 177h34" fill="none" stroke="#f6f7f4" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+  <circle cx="128" cy="70" r="11" fill="#dfb45a"/>
+</svg>
