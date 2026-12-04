@@ -1469,6 +1469,28 @@
           ovBody.textContent = data.aiOverview;
         }
         ovCard.append(ovHead);
+        /* JISR_OV_OFFICIAL: official-sources overview = button, then image, then summary (test only). Not used for Google/wiki overviews. */
+        if (!data.aiOverviewTitle && !data.aiOverviewShot && !data.aiOverviewQ) {
+          try {
+            const isQou = u => { try { const h = new URL(u).hostname; return h === 'qou.edu' || h.endsWith('.qou.edu'); } catch { return false; } };
+            const srcs = Array.isArray(data.sources) ? data.sources : [];
+            const offSrc = srcs.find(x => x && x.url && isQou(x.url)) || null;
+            if (offSrc) {
+              const oRow = document.createElement('div'); oRow.className = 'public-chat-file-actions jisr-ov-official-btn';
+              const oBtn = document.createElement('a'); oBtn.className = 'public-chat-file-btn'; oBtn.href = offSrc.url; oBtn.target = '_blank'; oBtn.rel = 'noopener noreferrer'; oBtn.textContent = 'فتح الصفحة الرسمية ↗';
+              oRow.append(oBtn); ovCard.append(oRow);
+            }
+            const mImgs = data.aiOverviewMedia && Array.isArray(data.aiOverviewMedia.imgs) ? data.aiOverviewMedia.imgs : [];
+            const atts = Array.isArray(data.attachments) ? data.attachments : [];
+            const pick = (mImgs.find(m => m && m.src && isQou(m.src)) || {}).src || (atts.find(a => a && a.kind === 'image' && a.url && isQou(a.url)) || {}).url || '';
+            const oSrc = pick ? (window.JisrRichAnswer && window.JisrRichAnswer.proxiedImageUrl ? window.JisrRichAnswer.proxiedImageUrl(pick) : pick) : '/assets/qou-logo-512.png';
+            const oFig = document.createElement('div'); oFig.className = 'jisr-ov-official-img';
+            const oImg = document.createElement('img'); oImg.src = oSrc; oImg.alt = 'جامعة القدس المفتوحة'; oImg.loading = 'lazy'; oImg.referrerPolicy = 'no-referrer';
+            oImg.style.cssText = 'display:block;width:100%;max-height:200px;object-fit:contain;background:rgba(255,255,255,.06);border-radius:10px;margin:8px 0';
+            oImg.addEventListener('error', () => { if (!oImg.dataset.fb) { oImg.dataset.fb = '1'; oImg.src = '/assets/qou-logo-512.png'; } });
+            oFig.append(oImg); ovCard.append(oFig);
+          } catch {}
+        }
         if (data.aiOverviewShot || data.aiOverviewQ) {
           const gSearchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(data.aiOverviewQ || '');
           const gBtnRow = document.createElement('div');
