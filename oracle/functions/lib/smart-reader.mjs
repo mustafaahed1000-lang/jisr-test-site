@@ -47,7 +47,15 @@ async function readViaJreader(targetUrl, timeout = 9000) {
   return '';
 }
 
-async function searchIndexedWeb(searchQuery, categories = 'general', engines = '') {
+const hostInDomain = (u, d) => { try { const h = new URL(/^https?:\/\//i.test(u) ? u : 'https://' + u).hostname.toLowerCase().replace(/^www\./, ''); const dd = String(d).toLowerCase().replace(/^www\./, ''); return h === dd || h.endsWith('.' + dd); } catch { return false; } };
+export async function searchIndexedWeb(searchQuery, categories = 'general', engines = '') {
+  const r0 = await searchIndexedWeb0(searchQuery, categories, engines);
+  const sm = String(searchQuery).match(/(?:^|\s)site:(?:https?:\/\/)?([a-z0-9.-]+\.[a-z]{2,})/i);
+  if (!sm) return r0;
+  const keep = []; r0.cards.forEach((c, i) => { if (hostInDomain(c.url, sm[1])) keep.push(i); });
+  return { lines: keep.map(i => r0.lines[i]).filter(Boolean), cards: keep.map(i => r0.cards[i]) };
+}
+async function searchIndexedWeb0(searchQuery, categories = 'general', engines = '') {
   const lines = [];
   const cards = [];
   try {
@@ -114,7 +122,7 @@ async function fetchRssHubItems(routePath, platformLabel) {
 
 export async function smartReadSocialMedia(dom, q, fullQuestion = '') {
   const analyzed = await analyzeUserQuery(fullQuestion || q).catch(() => ({ handle: '', cleanQuery: q }));
-  const handle = analyzed.handle || '';
+  let handle = analyzed.handle || '';
   const cleanQ = analyzed.cleanQuery || q || '';
 
   if (/x\.com|twitter\.com/i.test(dom)) {
@@ -249,4 +257,17 @@ export async function smartReadFallback(url, dom, q, fullQuestion = '') {
   const idx = await searchIndexedWeb(searchQuery);
   if (idx.lines.length) return `نتائج حية ومفهرسة لموقع ${dom}:\n${idx.lines.join("\n")}`;
   return await readViaJreader(url, 8000);
+}
+
+// Rich read through the local zendriver service (port 8005): text + top real images + main menu links. Public pages only.
+export const hostOk = hostInDomain;
+export async function zdRich(url, ms = 25000) {
+  const base = process.env.JISR_ZDRICH_URL || 'http://127.0.0.1:8005', tok = process.env.JISR_ZDRICH_TOKEN || '';
+  if (!tok) return null;
+  try {
+    const r = await fetch(base.replace(/\/+$/, '') + '/fetch', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok }, body: JSON.stringify({ url }), signal: AbortSignal.timeout(ms) });
+    if (!r.ok) return null; const d = await r.json();
+    if (!d || d.status !== 'success') return null;
+    return { text: String(d.text || ''), title: String(d.title || ''), images: Array.isArray(d.images) ? d.images : [], links: Array.isArray(d.links) ? d.links : [] };
+  } catch { return null; }
 }
