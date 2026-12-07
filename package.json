@@ -18,8 +18,12 @@
     "audit:full": "node audit-lab/run-audit.mjs --suite=full"
   },
   "dependencies": {
+    "@nlpjs/basic": "^5.0.0-alpha.5",
+    "@nlpjs/lang-ar": "^5.0.0-alpha.5",
     "@shyang1012/docx-convert": "^2.1.2",
-    "jszip": "^3.10.2"
+    "duck-duck-scrape": "^2.2.7",
+    "jszip": "^3.10.2",
+    "rss-parser": "^3.13.0"
   },
   "devDependencies": {
     "playwright-core": "^1.65.0"

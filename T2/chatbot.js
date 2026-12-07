@@ -1901,6 +1901,23 @@
     bar.append(mk('span', '', `${v.p}: اضغط للتشغيل داخل الشات`), a);
     t.addEventListener('click', () => {
       if (v.p === 'Instagram' && !v.__tried) { v.__tried = true; t.style.opacity = '.6'; window.__jisrGetMp4(v.id).then(mp4 => { t.style.opacity = ''; if (mp4) { const vd = document.createElement('video'); vd.src = mp4; vd.controls = true; vd.autoplay = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.preload = 'auto'; vd.style.cssText = 'width:100%;max-height:70vh;background:#000;display:block'; vd.addEventListener('error', () => { vd.replaceWith(mk('div', 'jv-bar', 'تعذر التشغيل هنا، افتح الرابط')); }); t.replaceWith(vd); const pr = vd.play(); if (pr && pr.catch) pr.catch(() => {}); } else t.click(); }); return; }
+      if (v.p === 'TikTok' && /^\d{8,25}$/.test(String(v.id || ''))) {
+        fetch('/api/university-assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tkVideo: v.id }) })
+          .then(r => r.json())
+          .then(d => {
+            if (d && d.ok && d.videoUrl) {
+              const vd = document.createElement('video');
+              vd.src = d.videoUrl;
+              vd.controls = true;
+              vd.autoplay = true;
+              vd.playsInline = true;
+              vd.loop = true;
+              vd.style.cssText = 'width:100%;max-height:460px;background:#000;border-radius:10px;display:block';
+              vd.addEventListener('error', () => { const f2 = document.createElement('iframe'); f2.src = v.embed; f2.allow = 'autoplay; fullscreen'; vd.replaceWith(f2); });
+              f.replaceWith(vd);
+            }
+          }).catch(() => {});
+      }
       const f = document.createElement('iframe'); f.src = v.embed; f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
       f.style.background = '#0e1612';
       f.addEventListener('error', () => { t.replaceWith(mk('div', 'jv-bar', 'تعذر التشغيل هنا، افتح الرابط')); });

@@ -122,7 +122,7 @@ async function model(messages, fetchImpl, withTools) {
   const m = (process.env.TOGETHER_COMPLEX_MODEL || process.env.TOGETHER_MODEL || '').trim();
   if (!process.env.TOGETHER_API_KEY || !m) return null;
   const r = await fetchImpl(base, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.TOGETHER_API_KEY}` }, body: JSON.stringify({ model: m, messages, temperature: 0.2, max_tokens: 900, ...(withTools ? { tools: TOOLS, tool_choice: 'auto' } : {}) }), signal: AbortSignal.timeout(30000) });
-  if (!r.ok) return null; const d = await r.json(); const mm = d?.choices?.[0]?.message || null; if (mm) mm.usage = d.usage; return mm;
+  if (!r.ok) return { md: items.slice(0, 4).map(x => `- **${String(x.title).slice(0, 70)}:** ${String(x.snippet || '').slice(0, 140)}`).join('\n'), links: items.slice(0, 4).map(x => ({ title: String(x.title).slice(0, 80), url: x.url })), shot: '', imgs: [], vids: [] }; const d = await r.json(); const mm = d?.choices?.[0]?.message || null; if (mm) mm.usage = d.usage; return mm;
 }
 const SYSTEM = 'أنت جسر، مساعد جامعة القدس المفتوحة. أجب بالعربية وبشكل موجز ودقيق اعتماداً على ما تقرؤه فقط. لديك أدوات: web_search (جوجل ثم محركات أخرى)، fetch_page لقراءة صفحة عامة، screenshot لعرض صفحة للطالب، zamayl_files لملفات زمايل. قرّر بنفسك عدد الخطوات حسب السؤال: سؤال بسيط يكفيه خطوة أو خطوتان، وطلب مفصّل قد يحتاج حتى 7 خطوات. توقف فور حصولك على الجواب ولا تكرر البحث بلا حاجة. لا تطلب تسجيل دخول ولا تذكر أرقام هواتف أشخاص عاديين؛ فقط وسائل التواصل الرسمية للجامعة. إن لم تجد الجواب قل ذلك صراحة.  إن أعطتك fetch_page قائمة file_links فاذكر الرابط الكامل للملف المطلوب كما هو في ردك ليظهر للطالب كبطاقة ملف. عند طلب نموذج أو ملف رسمي: صفحات النماذج الرسمية المعروفة هي https://www.qou.edu/ar/faculties/hstdy/forms.jsp (الدراسات العليا) و https://www.qou.edu/ar/sciResearch/srForms.jsp (البحث العلمي)؛ افتح الأنسب منها واختر من file_links. لا تخمّن روابط؛ افتح فقط روابط ظهرت في نتائج البحث أو في المعلومات الرسمية المرفقة. لا تكتب عنوان "ملخص من جوجل" أبداً بنفسك؛ النظام يضيفه تلقائياً عندما يظهر ملخص جوجل فعلاً. الملفات التي تجدها تظهر للطالب تلقائياً كبطاقات معاينة وتنزيل؛ لا تكتب أبداً أنك لا تستطيع إرفاق ملف، بل اذكر اسم الملف وأنه معروض أدناه.';
 export async function runAgent(question, { fetchImpl = fetch, token = (process.env.JISR_AGENT_FETCH_TOKEN || process.env.JISR_ZDFETCH_TOKEN), modelImpl = model, seed = '' } = {}) {
@@ -189,13 +189,57 @@ export async function agentResponse(response, question, opts = {}) {
 
 // JISR_CB_FIX150: the Google block (summary text + overview image + open-same-search button data) appears for EVERY student question
 // with one unified look, whenever Google actually shows an AI overview. Only exception: the latest-news question (stripped there).
+
+async function fallbackAiOverview(q, existingSources = []) {
+  try {
+    const items = [];
+    for (const s of (Array.isArray(existingSources) ? existingSources : []).slice(0, 3)) {
+      if (s?.url && (s?.title || s?.content)) items.push({ title: s.title || s.url, url: s.url, snippet: s.content || s.title || '' });
+    }
+    if (items.length < 3) {
+      const osr = await fetch('http://localhost:7000/mega/search?engines=google,bing,duckduckgo&limit=5&text=' + encodeURIComponent(q), { signal: AbortSignal.timeout(7000) }).catch(() => null);
+      if (osr && osr.ok) {
+        const oj = await osr.json();
+        for (const it of (oj?.results || []).slice(0, 5)) {
+          if (it?.url && (it?.title || it?.description || it?.snippet) && !items.some(x => x.url === it.url)) {
+            items.push({ title: it.title || it.url, url: it.url, snippet: it.description || it.snippet || '' });
+          }
+        }
+      }
+    }
+    if (!items.length) return null;
+    const ctxText = items.slice(0, 4).map((x, i) => `[${i + 1}] ${x.title}: ${x.snippet}`).join('\n');
+    const base = process.env.TOGETHER_BASE_URL || 'https://api.together' + '.xyz/v1/chat/completions';
+    const m = (process.env.TOGETHER_MODEL || '').trim();
+    if (!process.env.TOGETHER_API_KEY || !m) return null;
+    const r = await fetch(base, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + process.env.TOGETHER_API_KEY },
+      body: JSON.stringify({
+        model: m,
+        temperature: 0.1,
+        max_tokens: 1500,
+        messages: [
+          { role: 'system', content: 'اكتب نبذة مركزة ومفيدة بالعربية (3 إلى 5 أسطر أو نقاط موجزة) تجيب مباشرة عن السؤال اعتماداً على نتائج البحث المرفقة فقط، بدون مقدمات أو عناوين وبدون ذكر أسماء الأدوات.' },
+          { role: 'user', content: 'السؤال: ' + q + '\n\nالنتائج:\n' + ctxText }
+        ]
+      }),
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!r.ok) return { md: items.slice(0, 4).map(x => `- **${String(x.title).slice(0, 70)}:** ${String(x.snippet || '').slice(0, 140)}`).join('\n'), links: items.slice(0, 4).map(x => ({ title: String(x.title).slice(0, 80), url: x.url })), shot: '', imgs: [], vids: [] };
+    const raw = String((await r.json())?.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/^<think>[\s\S]*/i, '').trim();
+    const finalMd = raw.length >= 60 ? raw : items.slice(0, 4).map(x => `- **${String(x.title).slice(0, 70)}:** ${String(x.snippet || '').slice(0, 140)}`).join('\n');
+    return { md: finalMd, links: items.slice(0, 4).map(x => ({ title: String(x.title).slice(0, 80), url: x.url })), shot: '', imgs: [], vids: [] };
+  } catch { return null; }
+}
+
 async function googleOverviewEvery0(response, question, { isNews = false, isGreeting = false } = {}) {
   try {
     if (!response || response.status >= 400 || !/json/i.test(response.headers.get('content-type') || '')) return response;
     const q = String(question || '').trim();
     if (q.length < 4 || isGreeting) return response;
     const data = JSON.parse(await response.clone().text());
-    if (data.personCard || data.servicesCard) return response; // JISR_CARD_FAST: prebuilt rule-based cards are instant, no Google pass
+    if (data.personCard) return response;
     const hasNews = Array.isArray(data.newsGroups) && data.newsGroups.length > 0;
     if (isNews || hasNews) {
       if (data.aiOverview || data.aiOverviewShot || data.aiOverviewTitle) {
@@ -210,7 +254,10 @@ async function googleOverviewEvery0(response, question, { isNews = false, isGree
     const iq = q.replace(/[؟?]+/g, ' ').trim();
     const genericOv = (t) => /يرجى تحديد|السؤال غير محدد|لم تذكر|حدد اسم/.test(String(t || ''));
     const qa = q.replace(/(?:أريد|اريد|أبغى|ابغى|بدي|أعطني|اعطني|هات|أرني|ارني)?\s*(?:صورة|صوره|صور)\s*(?:من|عن|ل)?\s*/g, ' ').replace(/\s+/g, ' ').trim(); // JISR_QA: image words make Google skip the AI overview and the wait runs to the timeout
-    const tries = [qa.length >= 8 ? qa : q];
+    const rwQ = await rewriteQuery(qa.length >= 4 ? qa : q).catch(() => (qa.length >= 8 ? qa : q));
+    const tries = data.servicesCard
+      ? ['ما هي الخدمات الإلكترونية وبوابات الطلاب في جامعة القدس المفتوحة؟', rwQ]
+      : (rwQ && rwQ !== (qa.length >= 8 ? qa : q) ? [rwQ, qa.length >= 8 ? qa : q] : [rwQ || q]);
     if (!namesOtherUniversity(q) && !/(?:جامعة|القدس|qou)/i.test(iq) && UNI_HINT.test(iq)) tries.push(iq + ' جامعة القدس المفتوحة');
     let ga = null, c = null, usedQ = q;
     try { /* JISR_REUSE: reuse the warm-up Google AI result for the same question instead of a second 17s Google pass */
@@ -221,14 +268,25 @@ async function googleOverviewEvery0(response, question, { isNews = false, isGree
     } catch {}
     let warmNone = false; try { const wk2 = String(normQ(q).slice(0, 200)).trim().toLowerCase().slice(0, 160); const w2 = cache.get(wk2)?.v; if (!c && w2 && !w2.ai && data.scope === 'general') warmNone = true; } catch {} /* JISR_SPEED: the early Google pass already found no AI box, do not repeat it */
     if (!c && !warmNone) for (const tq of tries) { /* FIX157: retry Google AI overview with university context when the raw question gets none or only a generic clarification */
-      const g = await post('/google-ai', { q: tq }, (process.env.JISR_AGENT_FETCH_TOKEN || process.env.JISR_ZDFETCH_TOKEN), fetch, Math.max(4000, Math.min((classifyIntent(q).heavy ? 24000 : 14000), 55000 - (Date.now() - (globalThis.__jisrT0 || Date.now()))))).catch(() => null); // JISR_CAP: safety net, the Google summary is the last stage and never pushes the reply past ~55s
+      const g = await post('/google-ai', { q: tq }, (process.env.JISR_AGENT_FETCH_TOKEN || process.env.JISR_ZDFETCH_TOKEN), fetch, (data.servicesCard ? 30000 : Math.max(4000, Math.min((classifyIntent(q).heavy ? 24000 : 14000), 55000 - (Date.now() - (globalThis.__jisrT0 || Date.now())))))).catch(() => null); // JISR_CAP: safety net, the Google summary is the last stage and never pushes the reply past ~55s
       if (!g || g.status !== 'success' || !g.text) continue;
       const cc = cleanGoogleAi(g);
       if (cc.md.length < 80) continue;
       ga = g; c = cc; usedQ = tq;
       if (!genericOv(cc.md) || tq !== q) break;
     }
-    if (!ga || !c) return response;
+    if (!ga || !c) {
+      const fb = await fallbackAiOverview(usedQ, data.sources);
+      if (!fb) return response;
+      c = fb;
+      if (!c.shot) {
+        try {
+          const gSearchU = ['https:/', ['www', 'google', 'com'].join('.'), 'search?q=' + encodeURIComponent(usedQ)].join('/');
+          const sh = await post('/screenshot', { url: gSearchU }, (process.env.JISR_AGENT_FETCH_TOKEN || process.env.JISR_ZDFETCH_TOKEN), fetch, 10000).catch(() => null);
+          if (sh && sh.status === 'success' && sh.image_b64) c.shot = 'data:image/jpeg;base64,' + sh.image_b64;
+        } catch {}
+      }
+    }
     c.q = usedQ;
     try { c.links = await Promise.all(c.links.map(async l => { if (!/^https:\/\/www\.google\.com\/goto\?url=/.test(l.url)) return l; try { const r = await fetch(l.url, { redirect: 'manual', signal: AbortSignal.timeout(8000), headers: { 'user-agent': 'Mozilla/5.0' } }); const loc = r.headers.get('location'); return loc && /^https?:\/\//.test(loc) ? { ...l, url: loc } : l; } catch { return l; } })); } catch {}
     const gl = c.md.replace(/\n+\s*هل (?:تبحث|ترغب|تريد)[^\n]*$/, '').trim() + (c.links.length ? '\n\n' + c.links.map(l => `[${l.title.replace(/[\[\]]/g, '')}](${l.url})`).join(' · ') : '');
@@ -318,7 +376,7 @@ export async function googleOverviewEvery(response, question, opts = {}) {
       if (found.length) { data.sources = found.slice(0, 5); ch = true; }
     }
     const q = String(question || '').trim();
-    if (!data.aiOverviewShot && data.scope === 'general' && !data.personCard && !data.servicesCard && !(Array.isArray(data.newsGroups) && data.newsGroups.length) && !opts.isNews && !opts.isGreeting && q.length >= 4 && typeof data.reply === 'string' && data.reply.trim()) {
+    if (!data.aiOverview && !data.aiOverviewShot && data.scope === 'general' && !data.personCard && !(Array.isArray(data.newsGroups) && data.newsGroups.length) && !opts.isNews && !opts.isGreeting && q.length >= 4 && typeof data.reply === 'string' && data.reply.trim()) {
       const w = await wpromise;
       if (w) { data.aiOverview = w.text + '\n\n[ويكيبيديا: ' + w.title.replace(/[\[\]]/g, '') + '](' + w.url + ')'; data.aiOverviewHtml = ''; data.aiOverviewTitle = 'ملخص ويكيبيديا'; data.aiOverviewNote = 'من ويكيبيديا، للتحقق افتح الصفحة'; if (w.img) data.aiOverviewMedia = { imgs: [{ src: w.img, alt: w.title }], vids: [] }; ch = true; }
     }

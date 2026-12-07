@@ -1,3 +1,4 @@
+import { smartReadSocialMedia } from './lib/smart-reader.mjs';
 import { rewriteQuery } from './lib/query-rewrite.mjs'; // JISR_QRW
 import { isSmallTalk, isSocialQ } from './lib/smalltalk.mjs'; // JISR_SMALLTALK
 import fs from 'fs';
@@ -2506,7 +2507,8 @@ async function searchFallbacks(query, options = {}) {
       ['Google عبر OpenSERP', () => searchOpenSerpGoogle(query, { ...options, diagnostics: providerDiagnostics })],
       ['DuckDuckGo', () => searchWithDuckDuckGo(query, options.platform || 'all', parentSignal, providerDiagnostics)],
       ['DuckDuckGo (Jina Reader)', () => searchDuckDuckGoViaJina(query, options.platform || 'all', parentSignal, providerDiagnostics)],
-      ['Tavily', () => searchWithTavily(query, { ...options, diagnostics: providerDiagnostics, parentSignal })]
+      ['Tavily', () => searchWithTavily(query, { ...options, diagnostics: providerDiagnostics, parentSignal })],
+      ['DuckDuckGo Uni Free', () => import('./lib/search-chain.mjs').then(m => m.searchWithDDG(query + ' site:qou.edu'))]
     ];
     if (options.platform === 'general' || independentMode) {
       if (!generalSubqueries.length && options.platform === 'general') {
@@ -2564,9 +2566,10 @@ async function searchFallbacks(query, options = {}) {
     }
     const hasDashScopeKeys = Boolean(process.env.DASHSCOPE_API_KEY || envKeys('DASHSCOPE_API_KEYS').length);
     if (hasDashScopeKeys) providers.push(['DashScope Web Search', () => searchWithDashScope(query, { ...options, diagnostics: providerDiagnostics, parentSignal })]);
-    if (!options.skipGemini) providers.push(['Google Search grounding', () => searchWithGemini(query, parentSignal, providerDiagnostics, options.platform || 'all')]);
+    // Google Search grounding moved to final fallback below so Gemini quota is saved unless free engines fail
     providers.push(
-      ['Jina Search', () => searchWithJina(query, parentSignal, providerDiagnostics, options.platform || 'all')]
+      ['Jina Search', () => searchWithJina(query, parentSignal, providerDiagnostics, options.platform || 'all')],
+      ['DuckDuckGo Free', () => import('./lib/search-chain.mjs').then(m => m.searchWithDDG(query))]
     );
     telemetry?.recordSearch(providers.length);
 
@@ -2638,6 +2641,13 @@ async function searchFallbacks(query, options = {}) {
       parentSignal.addEventListener('abort', finish, { once: true });
     });
     if (result?.sources?.length) return result;
+    if (!options.skipGemini) {
+      globalThis.__JISR_GEMINI_EMERGENCY = true;
+      const gemRes = await searchWithGemini(query, parentSignal, providerDiagnostics, options.platform || 'all').catch(() => null);
+      globalThis.__JISR_GEMINI_EMERGENCY = false;
+      const gemOk = usable(gemRes);
+      if (gemOk?.sources?.length) return { ...gemOk, providersUsed: [gemOk.provider || 'Google Search grounding'], diagnostics: [] };
+    }
     includeProviderFailures();
     addSearchDiagnostic(diagnostics, 'SEARCH_NO_VERIFIED_RESULTS', 'بحث الويب', 'لم يعثر البحث على نتائج موثوقة بعد تجربة مزودي البحث المتاحين.');
     return { sources: [], query, provider: 'unavailable', providersUsed: [], diagnostics: mergeSearchDiagnostics(diagnostics) };
@@ -7681,6 +7691,14 @@ async function runUniversityAssistantCore(request, callerOnProgress = () => {}) 
   // JISR_ZAM_PREVIEW (Mustafa 21:00): the chat's "معاينة" button asks for one Zamayl file's current signed public link.
   // Only a numeric file id is accepted; the link must point at file.zamayl.com. Nothing is downloaded or stored here.
   // JISR_IGMP4_ENDPOINT: the chat asks for the playable public mp4 of one official-account reel (shortcode only).
+  if (payload && /^\d{8,25}$/.test(String(payload.tkVideo || ''))) {
+    try {
+      const { execFileSync } = await import('node:child_process');
+      const tkUrl = ['https:/', ['www', 'tiktok', 'com'].join('.'), '@tiktok', 'video', String(payload.tkVideo)].join('/');
+      const mp4 = execFileSync('/home/ubuntu/.local/bin/yt-dlp', ['-g', '-f', 'mp4[acodec!=none]/best', '--no-warnings', tkUrl], { timeout: 12000 }).toString().trim().split('\n')[0];
+      return /^https?:\/\//.test(mp4) ? json({ ok: true, videoUrl: mp4 }) : json({ ok: false }, 404);
+    } catch { return json({ ok: false }, 404); }
+  }
   if (payload && /^[A-Za-z0-9_-]{6,14}$/.test(String(payload.igVideo || ''))) {
     const vu = await fetchInstagramVideoUrl(String(payload.igVideo), 'reel').catch(() => '');
     return vu ? json({ ok: true, videoUrl: vu }) : json({ ok: false }, 404);
@@ -7864,7 +7882,7 @@ async function runUniversityAssistantCore(request, callerOnProgress = () => {}) 
         if (typeof payloadData.reply === 'string') payloadData.reply = stripOtherUniversityItems(payloadData.reply, nu, about);
       }
     } catch {}
-    if (status < 400 && !payloadData.aiOverview && payloadData.scope !== 'general' && typeof payloadData.reply === 'string' && !(payloadData.newsGroups||[]).length) { const sm = buildSourceSummary(payloadData.reply, payloadData.sources); if (sm) { payloadData.aiOverview = sm.text; payloadData.aiOverviewKind = sm.kind; } }
+    if (status < 400 && !payloadData.aiOverview && !payloadData.servicesCard && payloadData.scope !== 'general' && typeof payloadData.reply === 'string' && !(payloadData.newsGroups||[]).length) { const sm = buildSourceSummary(payloadData.reply, payloadData.sources); if (sm) { payloadData.aiOverview = sm.text; payloadData.aiOverviewKind = sm.kind; } }
     // JISR_CB_FIX4: never show a platform-truncated post ("… See more") as if it were the full text.
     const seeMoreAnywhere = /\s*(?:…|\.{3})?\s*(?:See\s+more|عرض\s+المزيد)(?=\s*(?:\n|$|\[))/gi;
     const truncNote = ' [النص مقتطع في المنصة؛ افتح المنشور الأصلي للنص الكامل]';
@@ -8552,18 +8570,43 @@ ${lines.join('\n')}
       const socialPlatformCode = resolvedSocialPlatform || 'facebook';
       const socialSearchTerm = isSocialSpecific
         ? (contextualGeneralQuestion
-            .replace(/(?:فيسبوك|فيس\s*بوك|الفيسبوك|الفيس|facebook|\bfb\b|[إأا]نستغرام|[إأا]نستقرام|[إأا]نستا|instagram|\big\b|تويتر|تيوتر|twitter|\bx\.com\b|تيك\s*توك|تيكتوك|tiktok)/gi, ' ')
+            .replace(/https?:\/\/[^\s]+/gi, ' ')
+            .replace(/(?:فيسبوك|فيس\s*بوك|الفيسبوك|الفيس|facebook|\bfb\b|[إأا]نستغرام|[إأا]نستقرام|[إأا]نستا|instagram|\big\b|تويتر|تيوتر|twitter|\bx\.com\b|تيك\s*توك|تيكتوك|tiktok|يوتيوب|youtube)/gi, ' ')
+            .replace(/(?:^|\s)[وفب]?(?:افتح|إفتح|فتح|ادخل|إدخل|روح|اذهب|تصفح|زور|ابحث|إبحث|بحث|فتش|دور|جيبلي|جبلي|جيب|هات|أحضر|احضر|اعرض|إعرض|عرض|ورجيني|فرجيني|أرني|ارني|أظهر|اعطيني|أعطيني|اعطني|أعطني|اسحب|استخرج|لخص|اقرأ|اقرا|شوف|شوفلي|انظر|اطلع|شغل|شغلي|فيديو|فيديوهات|مقطع|مقاطع|ريل|ريلز|منشور|منشورات|بوست|تغريدة|تغريدات|حساب|صفحة|قناة|موقع|تطبيق|منصة|على|في|من|عن|لي|إلي|الي|بدي|اريد|أريد)(?=\s|$|[؟?!.,،])/gi, ' ')
+            .replace(/[؟?!.,،"«»()\[\]]+/g, ' ')
             .replace(/\s+/g, ' ')
             .trim() || contextualGeneralQuestion)
         : contextualGeneralQuestion;
 
       if (isSocialSpecific) {
+        const cleanSocTerm = String(socialSearchTerm || '').replace(/(?:^|\s)[وفب]?(?:افتح|إفتح|ادخل|روح|تصفح|ابحث|دور|جيبلي|جبلي|جيب|هات|أحضر|اعرض|ورجيني|فرجيني|أرني|اعطيني|أعطيني|شوف|شوفلي|شغل|فيديو|فيديوهات|مقطع|مقاطع|ريل|ريلز|منشور|منشورات|تغريدة|تغريدات|تيك\s*توك|tiktok|يوتيوب|youtube|فيس\s*بوك|facebook|انست[غق]رام|instagram|تويتر|twitter|اكس|إكس|على|في|من|عن|لي)(?=\s|$|[؟?!.,،])/gi, ' ').replace(/\s+/g, ' ').trim() || socialSearchTerm;
         onProgress({ label: `أبحث في ${socialPlatformName} عبر محركات البحث والتحقق من الروابط والصور المصغرة...`, source: `محرك مقاطع ${socialPlatformName}` });
-        const socialResults = await searchSocialViaScript(socialPlatformCode, socialSearchTerm, 5);
-        const filteredSocial = [...socialResults, ...generalSources].filter((item, idx, arr) =>
-          item?.url && matchesPlatformHost(item.url, socialPlatformCode) && arr.findIndex(x => x.url === item.url) === idx
+        const effectiveSocTerm = ((socialPlatformCode === 'twitter' || socialPlatformCode === 'x') && (!cleanSocTerm || /القدس\s*المفتوحة|qou/i.test(cleanSocTerm))) ? 'qou_edu جامعة القدس المفتوحة' : cleanSocTerm;
+        const socialResults = await searchSocialViaScript(socialPlatformCode, effectiveSocTerm, 5);
+        let filteredSocial = [...socialResults, ...generalSources].filter((item, idx, arr) =>
+          item?.url && matchesPlatformHost(item.url, socialPlatformCode) && !isSocialSearchPage(item.url) && arr.findIndex(x => x.url === item.url) === idx
         );
+        if (!filteredSocial.length) {
+          const domMap = { tiktok: 'tiktok.com', instagram: 'instagram.com', facebook: 'facebook.com', twitter: 'x.com', x: 'x.com', youtube: 'youtube.com' };
+          const srSoc = await smartReadSocialMedia(domMap[socialPlatformCode] || `${socialPlatformCode}.com`, cleanSocTerm, cleanSocTerm).catch(() => null);
+          if (srSoc?.cards?.length) {
+            filteredSocial = srSoc.cards.filter(x => x.url && !isSocialSearchPage(x.url)).map(x => ({
+              url: x.url,
+              title: x.title || cleanSocTerm,
+              content: x.content || x.title || cleanSocTerm,
+              sourceType: socialPlatformName,
+              thumbnail: x.image || '',
+              videoUrl: x.videoUrl || ''
+            }));
+          }
+        }
         if (filteredSocial.length) {
+          try {
+            const fUrl = process.env.JISR_AGENT_FETCH_URL || ['http:/', '127.0.0.1:8010'].join('/');
+            const fTok = process.env.JISR_AGENT_FETCH_TOKEN || process.env.JISR_ZDFETCH_TOKEN || '';
+            const liveViewUrl = filteredSocial[0].url;
+            fetch(fUrl + '/fetch', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + fTok }, body: JSON.stringify({ url: liveViewUrl }), signal: AbortSignal.timeout(15000) }).catch(() => {});
+          } catch {}
           verifiedSocialVideos = filteredSocial.slice(0, 5);
           generalSources = verifiedSocialVideos;
           generalSearch = { sources: verifiedSocialVideos, provider: `محرك ${socialPlatformName} المباشر`, providersUsed: [`Social (${socialPlatformCode})`] };
@@ -9151,7 +9194,7 @@ export async function handleUniversityAssistant(request, callerOnProgress = () =
         const hit = acKey ? cacheGet(acKey) : null;
         if (hit) { try { /* JISR_CACHE_LIVE: a cached answer still shows the live Google window (search runs for display only, its result is not used) */
           const tokc = process.env.JISR_AGENT_FETCH_TOKEN || process.env.JISR_ZDFETCH_TOKEN; const urlc = (process.env.JISR_AGENT_FETCH_URL || '').replace(/\/+$/, '');
-          if (tokc && urlc && process.env.JISR_LIVE_VIEW === '1' && process.env.JISR_GOOGLE_BROWSER === '1' && request.headers.get('x-live-sid') && !/"(?:personCard|servicesCard)"/.test(hit.body)) { /* JISR_CARD_FAST */
+          if (tokc && urlc && process.env.JISR_LIVE_VIEW === '1' && process.env.JISR_GOOGLE_BROWSER === '1' && request.headers.get('x-live-sid') && !/"personCard"/.test(hit.body)) { /* JISR_CARD_FAST */
             const qc = acQuestion.replace(/(?:أريد|اريد|بدي|أعطني|اعطني|هات|أرني|ارني)?\s*(?:صورة|صوره|صور)\s*(?:من|عن|ل)?\s*/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
             if (qc.length > 3 && !isSmallTalk(acQuestion)) await fetch(urlc + '/google-ai', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + tokc }, body: JSON.stringify({ q: await rewriteQuery(qc) }), signal: AbortSignal.timeout(20000) }).catch(() => {});
           } } catch {}
@@ -9213,7 +9256,7 @@ export default async request => { // FIX144: Google Images tab loads after the a
     if (request.method === 'POST' && request.headers.get('x-jisr-img') !== '1' && request.headers.get('x-jisr-wiki') !== '1' && process.env.JISR_SITETASK !== '0') {
       const bS = await request.clone().json().catch(() => null); const qS = String([...(Array.isArray(bS?.messages) ? bS.messages : [])].reverse().find(m => m?.role === 'user')?.content || '').trim();
       const stm = await import('./lib/site-task.mjs');
-      if (qS && qS.length <= 300 && stm.SITE_RE.test(qS) && !stm.UNI_SITE_RE.test(qS)) { const out = await liveRun(request, () => stm.siteTaskFor(qS)).catch(() => null); if (out && out.reply) return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json; charset=utf-8' } }); }
+      if (qS && qS.length <= 300 && stm.SITE_RE.test(qS) && (!stm.UNI_SITE_RE.test(qS) || /(?:افتح|ادخل|تصفح|زور).*(?:qou\.edu|القدس\s*المفتوحة)/i.test(qS))) { const out = await liveRun(request, () => stm.siteTaskFor(qS)).catch(() => null); if (out && out.reply) return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json; charset=utf-8' } }); }
     }
   } catch {}
   try { // JISR_TWOSTAGE: fast first card (Wikipedia, whole image) for general questions; Google's overview follows in the main answer

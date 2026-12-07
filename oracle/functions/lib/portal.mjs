@@ -39,6 +39,7 @@ export async function userSupabaseFetch(request, resource, options = {}) {
 export const envKeys = name => (process.env[name] || '').split(/[\s,]+/).map(value => value.trim()).filter(Boolean);
 
 export function geminiConfigurations() {
+  if (process.env.JISR_ALLOW_GEMINI !== '1' && !globalThis.__JISR_GEMINI_EMERGENCY) return [];
   const keys = envKeys('GEMINI_API_KEYS');
   const models = envKeys('GEMINI_MODELS');
   // JISR_CB_FIX23: gemini-2.x models answer 404 for this project; map retired names to the current one (override with GEMINI_MODEL_MODERN).

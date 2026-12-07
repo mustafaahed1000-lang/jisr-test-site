@@ -19,7 +19,7 @@ UA_HEADERS = {
 def clean_query(q):
     q = str(q or '').strip()
     q = re.sub(r'(?:^|\s)(?:طيب|أه|اه|أها|اها|يعني|يا\s*ريت|بخصوص|شو|ايش|إيش)(?=\s|$)', ' ', q, flags=re.IGNORECASE)
-    q = re.sub(r'(?:اعطيني|أعطيني|اعطني|أعطني|هاتلي|هات|جيبلي|جيب|بدي|اريد|أريد|ابحث\s+عن|دور\s+على|ممكن|لو\s*سمحت|من\s+فضلك|please|search\s+for|find)', ' ', q, flags=re.IGNORECASE)
+    q = re.sub(r'(?:^|\s)[وفب]?(?:افتح|إفتح|فتح|ادخل|إدخل|روح|اذهب|تصفح|زور|ابحث|إبحث|بحث|فتش|دور|جيبلي|جبلي|جيب|هاتلي|هات|أحضر|احضر|اعرض|إعرض|عرض|ورجيني|فرجيني|أرني|ارني|أظهر|اعطيني|أعطيني|اعطني|أعطني|اسحب|استخرج|لخص|اقرأ|اقرا|شوف|شوفلي|انظر|اطلع|شغل|شغلي|بدي|اريد|أريد|ممكن|لو\s*سمحت|من\s+فضلك|please|search\s+for|find)(?=\s|$)', ' ', q, flags=re.IGNORECASE)
     # Platforms must be matched before short prepositions like 'في' or 'من'
     q = re.sub(r'(?:فيسبوك|الفيسبوك|فيس\s*بوك|الفيس|فيس|facebook|fb|انستغرام|الإنستغرام|انستقرام|انستا|الإنستا|instagram|ig|تويتر|التويتر|تيوتر|twitter|تيك\s*توك|التيك\s*توك|تيكتوك|tiktok|يوتيوب|اليوتيوب|يتيوب|youtube|إكس|اكس|\bx\b)', ' ', q, flags=re.IGNORECASE)
     q = re.sub(r'(?:رابط|لينك|مباشر|link|url|فيديو|فيديوهات|مقطع|مقاطع|ريلز|ريل|reels?|شورتس|أغنية|اغنية|منشور|منشورات|تغريدة|تغريدات|بوست|بوستات|حساب|صفحة|آخر|اخر|أحدث|احدث|إن\s+وجد|ان\s+وجد|حول)', ' ', q, flags=re.IGNORECASE)
@@ -62,7 +62,7 @@ def relevance_bonus(query, title, content, url):
         return 0
     hay = f"{title or ''} {content or ''} {url or ''}".lower()
     hits = sum(1 for t in set(tokens) if t in hay)
-    return hits * 18
+    return (hits * 25) if hits > 0 else -40
 
 
 def fetch_tiktok_oembed(tiktok_url):
@@ -249,30 +249,23 @@ def search_searxng(query_str, allowed_domains, limit=8, engines=''):
 
 
 def search_openserp(engine, query, domain, limit=5):
-    openserp_path = os.path.join(os.getcwd(), 'tools', 'openserp', 'openserp.exe')
-    if not os.path.exists(openserp_path):
-        return []
     try:
-        timeout_sec = 18 if engine == 'google' else 8
-        cmd = [
-            openserp_path, 'search', engine, query,
-            '--site', domain, '--limit', str(limit),
-            '--format', 'json', '--search-timeout', str(max(6, timeout_sec - 3)), '--quiet',
-        ]
-        res = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=timeout_sec)
-        if res.returncode == 0 and res.stdout:
-            data = json.loads(res.stdout)
+        full_q = f"site:{domain} {query}".strip()
+        os_base = "http://127.0.0.1:" + str(7000) + "/mega/search"
+        api_u = f"{os_base}?engines={urllib.parse.quote(engine)}&limit={limit}&text={urllib.parse.quote(full_q)}"
+        req = urllib.request.Request(api_u, headers=UA_HEADERS)
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode('utf-8', errors='replace'))
             results = []
-            for item in data.get('results', []):
+            for item in data.get('results') or []:
                 u = normalize_url(item.get('url', ''))
                 t = item.get('title', '')
-                c = item.get('snippet') or item.get('description') or ''
+                snip = item.get('snippet') or item.get('description') or ''
                 if u and domain in u and not is_junk_social_url(u, domain):
-                    results.append({'url': u, 'title': t, 'content': c, 'media': [], 'score': url_priority(u, domain) + (10 if engine == 'google' else 0)})
+                    results.append({'url': u, 'title': t, 'content': snip, 'media': [], 'score': url_priority(u, domain) + (10 if engine == 'google' else 0)})
             return results
     except Exception:
-        pass
-    return []
+        return []
 
 
 def search_bing_html(query, domain, limit=5):
@@ -306,7 +299,7 @@ def search_bing_html(query, domain, limit=5):
 
 
 def build_queries(cleaned, domain):
-    is_qou = bool(re.search(r'القدس\s*المفتوحة|qouchannel|\bqou\b|حساب\s+الجامعة|إنستغرام\s+الجامعة|انستغرام\s+الجامعة|فيسبوك\s+الجامعة', cleaned, re.I))
+    is_qou = bool(re.search(r'القدس\s*المفتوحة|qouchannel|qou_edu|\bqou\b|حساب\s+الجامعة|إنستغرام\s+الجامعة|انستغرام\s+الجامعة|فيسبوك\s+الجامعة', cleaned, re.I))
     if domain == 'tiktok.com':
         return [
             (f"{cleaned} tiktok", ['tiktok.com'], 'yahoo'),
@@ -332,11 +325,21 @@ def build_queries(cleaned, domain):
             queries.insert(0, (f"site:facebook.com/QouChannel {cleaned}", ['facebook.com'], ''))
         return queries
     if domain in ('x.com', 'twitter.com'):
+        qou_x = '/'.join(['x.com', 'qou_edu'])
+        qou_tw = '/'.join(['twitter.com', 'qou_edu'])
+        if is_qou or not cleaned or len(cleaned) < 3:
+            return [
+                (f"site:{qou_x}", ['x.com', 'twitter.com'], ''),
+                (f"site:{qou_tw}", ['twitter.com', 'x.com'], ''),
+                ("site:x.com qou_edu 2026", ['x.com', 'twitter.com'], ''),
+                ("site:x.com جامعة القدس المفتوحة 2026", ['x.com', 'twitter.com'], ''),
+                ("جامعة القدس المفتوحة qou_edu twitter", ['x.com', 'twitter.com'], 'yahoo'),
+            ]
         return [
+            (f"site:x.com {cleaned} status", ['x.com', 'twitter.com'], ''),
             (f"{cleaned} twitter x", ['x.com', 'twitter.com'], 'yahoo'),
-            (f"site:x.com status {cleaned}", ['x.com', 'twitter.com'], ''),
             (f"site:x.com {cleaned}", ['x.com', 'twitter.com'], ''),
-            (f"site:twitter.com status {cleaned}", ['twitter.com', 'x.com'], ''),
+            (f"site:twitter.com {cleaned}", ['twitter.com', 'x.com'], ''),
         ]
     return [(f"site:{domain} {cleaned}", [domain], ''), (f"{cleaned} {domain}", [domain], 'yahoo')]
 
@@ -380,6 +383,16 @@ def search_social(platform, query, limit=5):
     finally:
         executor.shutdown(wait=False)
 
+    has_direct_video = any('/video/' in x.get('url', '') for x in raw_items)
+    if not has_direct_video:
+        alt_q = re.sub(r'ه(?=\s|$)', 'ا', cleaned)
+        alt_q = re.sub(r'^ميو\b', 'مياو', alt_q)
+        if alt_q != cleaned:
+            raw_items.extend(search_openserp('google,bing,duckduckgo', alt_q, domain, limit))
+            raw_items.extend(search_searxng(f"site:{domain} {alt_q}", [domain], limit))
+            joined_q = alt_q.replace(' ', '')
+            if joined_q != alt_q:
+                raw_items.extend(search_openserp('google,bing,duckduckgo', joined_q, domain, limit))
     if len(raw_items) < 3:
         executor2 = ThreadPoolExecutor(max_workers=3)
         try:
@@ -406,7 +419,8 @@ def search_social(platform, query, limit=5):
         if not prev or item.get('score', 0) > prev.get('score', 0):
             dedup[canon] = item
 
-    ranked = sorted(dedup.values(), key=lambda x: x.get('score', 0), reverse=True)[:limit]
+    pos_items = [x for x in dedup.values() if x.get('score', 0) >= 0]
+    ranked = sorted(pos_items or dedup.values(), key=lambda x: x.get('score', 0), reverse=True)[:limit]
 
     # Enrich social items with verified platform metadata & thumbnails without blocking on slow threads
     executor3 = ThreadPoolExecutor(max_workers=4)
@@ -422,6 +436,7 @@ def search_social(platform, query, limit=5):
                 enriched_map[u] = executor3.submit(fetch_og_meta, u)
         if enriched_map:
             wait_futures(list(enriched_map.values()), timeout=4.0)
+        valid_ranked = []
         for item in ranked:
             fut = enriched_map.get(item['url'])
             if not fut or not fut.done():
@@ -440,10 +455,17 @@ def search_social(platform, query, limit=5):
                     if info.get('media'):
                         item['media'] = info['media']
             except Exception:
-                pass
+                if domain == 'tiktok.com' and '/video/' in item['url']:
+                    continue
+            if domain == 'tiktok.com' and '/video/' in item['url'] and fut and fut.done() and not fut.result():
+                continue
+            valid_ranked.append(item)
+        if valid_ranked:
+            ranked = valid_ranked
     finally:
         executor3.shutdown(wait=False)
 
+    ranked.sort(key=lambda x: (str(x.get('isoDate') or ''), x.get('score', 0)), reverse=True)
     formatted = []
     for item in ranked:
         url = item['url']

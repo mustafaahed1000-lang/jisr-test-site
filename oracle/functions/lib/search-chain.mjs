@@ -92,3 +92,60 @@ export async function searchWithSerper(query, { apiKey = process.env.SERPER_API_
   })).filter(x => x.url && x.content);
   return sources.length ? { sources, query, provider: 'Serper' } : null;
 }
+
+export async function searchWithDDG(query, { maxResults = 8 } = {}) {
+  // 1. الاستعلام من OpenSERP المحلي (:7000) لجلب نتائج Google + Bing + DuckDuckGo مجاناً بدون مفاتيح
+  try {
+    const osr = await fetch('http://127.0.0.1:7000/mega/search?engines=google,bing,duckduckgo&limit=' + maxResults + '&text=' + encodeURIComponent(query), {
+      signal: AbortSignal.timeout(9000)
+    });
+    if (osr.ok) {
+      const oj = await osr.json();
+      const items = Array.isArray(oj) ? oj.slice(0, maxResults) : (Array.isArray(oj?.results) ? oj.results.slice(0, maxResults) : []);
+      const sources = items.map(item => ({
+        title: String(item?.title || 'نتيجة بحث').slice(0, 220),
+        url: item?.url,
+        content: String(item?.description || item?.snippet || item?.content || '').slice(0, 1400),
+        sourceType: 'OpenSERP-' + (item?.engine || 'Google')
+      })).filter(s => s.url && s.content);
+      if (sources.length) return { sources, query, provider: 'OpenSERP-Free' };
+    }
+  } catch {}
+
+  // 2. الاستعلام المباشر من SearXNG المحلي العامل (:8091)
+  try {
+    const sx = await fetch('http://127.0.0.1:8091/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ q: query, format: 'json' }),
+      signal: AbortSignal.timeout(8000)
+    });
+    if (sx.ok) {
+      const sj = await sx.json();
+      const items = Array.isArray(sj?.results) ? sj.results.slice(0, maxResults) : [];
+      const sources = items.map(item => ({
+        title: String(item?.title || 'نتيجة بحث').slice(0, 220),
+        url: item?.url,
+        content: String(item?.content || '').slice(0, 1400),
+        sourceType: 'SearXNG'
+      })).filter(s => s.url && s.content);
+      if (sources.length) return { sources, query, provider: 'SearXNG-Free' };
+    }
+  } catch {}
+
+  // 3. احتياط ثالث عبر duck-duck-scrape
+  try {
+    const ddg = await import('duck-duck-scrape');
+    const res = await ddg.search(query, { safeSearch: ddg.SafeSearchType.MODERATE });
+    const items = Array.isArray(res?.results) ? res.results.slice(0, maxResults) : [];
+    const sources = items.map(item => ({
+      title: String(item?.title || 'نتيجة بحث').slice(0, 220),
+      url: item?.url,
+      content: String(item?.description || '').slice(0, 1400),
+      sourceType: 'DuckDuckGo'
+    })).filter(s => s.url && s.content);
+    return sources.length ? { sources, query, provider: 'DuckDuckGo' } : null;
+  } catch {
+    return null;
+  }
+}
