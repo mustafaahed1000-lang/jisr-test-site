@@ -2489,7 +2489,6 @@ async function searchFallbacks(query, options = {}) {
       const serperPool = [...new Set([process.env.SERPER_API_KEY || '', ...envKeys('SERPER_API_KEYS')].filter(Boolean))];
       const poolOpts = { isCooledDown: isSearchKeyCooledDown, coolDown: coolDownSearchKey };
       const chained = await runProviderChain([
-        { name: 'Tavily', available: tavilyPool.length > 0, fn: () => runKeyPool('Tavily', tavilyPool, key => searchWithTavily(query, { ...options, diagnostics: providerDiagnostics, parentSignal, keysOverride: [key], throwOnHttpError: true }), poolOpts) },
         { name: 'Serper', available: serperPool.length > 0, fn: () => runKeyPool('Serper', serperPool, key => searchWithSerper(query, { apiKey: key, maxResults: options.maxResults || 8, parentSignal }), poolOpts) },
         { name: 'Exa', available: exaPool.length > 0, fn: () => runKeyPool('Exa', exaPool, key => searchWithExa(query, { apiKey: key, maxResults: options.maxResults || 8, parentSignal }), poolOpts) },
         { name: 'SearXNG', available: true, fn: () => searchWithSearxng(query, { platform: options.platform || 'all', maxResults: options.maxResults || 8, diagnostics: providerDiagnostics, parentSignal }) }
@@ -2506,8 +2505,6 @@ async function searchFallbacks(query, options = {}) {
       ['SearXNG', () => searchWithSearxng(query, { ...options, diagnostics: providerDiagnostics, parentSignal })],
       ['Google عبر OpenSERP', () => searchOpenSerpGoogle(query, { ...options, diagnostics: providerDiagnostics })],
       ['DuckDuckGo', () => searchWithDuckDuckGo(query, options.platform || 'all', parentSignal, providerDiagnostics)],
-      ['DuckDuckGo (Jina Reader)', () => searchDuckDuckGoViaJina(query, options.platform || 'all', parentSignal, providerDiagnostics)],
-      ['Tavily', () => searchWithTavily(query, { ...options, diagnostics: providerDiagnostics, parentSignal })],
       ['DuckDuckGo Uni Free', () => import('./lib/search-chain.mjs').then(m => m.searchWithDDG(query + ' site:qou.edu'))]
     ];
     if (options.platform === 'general' || independentMode) {
@@ -2568,7 +2565,6 @@ async function searchFallbacks(query, options = {}) {
     if (hasDashScopeKeys) providers.push(['DashScope Web Search', () => searchWithDashScope(query, { ...options, diagnostics: providerDiagnostics, parentSignal })]);
     // Google Search grounding moved to final fallback below so Gemini quota is saved unless free engines fail
     providers.push(
-      ['Jina Search', () => searchWithJina(query, parentSignal, providerDiagnostics, options.platform || 'all')],
       ['DuckDuckGo Free', () => import('./lib/search-chain.mjs').then(m => m.searchWithDDG(query))]
     );
     telemetry?.recordSearch(providers.length);
@@ -2641,9 +2637,18 @@ async function searchFallbacks(query, options = {}) {
       parentSignal.addEventListener('abort', finish, { once: true });
     });
     if (result?.sources?.length) return result;
+    /* JISR_SEARCH_LAST: Tavily, Jina (and Jina Reader) are the very last paid-key fallbacks, then Gemini grounding */
+    const lastSig = options.parentSignal ? AbortSignal.any([options.parentSignal, AbortSignal.timeout(9000)]) : AbortSignal.timeout(9000);
+    for (const [lname, lfn] of [
+      ['Tavily', () => { const pool = [...new Set([process.env.TAVILY_API_KEY || '', ...envKeys('TAVILY_API_KEYS')].filter(Boolean))]; return pool.length ? runKeyPool('Tavily', pool, key => searchWithTavily(query, { ...options, diagnostics: providerDiagnostics, parentSignal: lastSig, keysOverride: [key], throwOnHttpError: true }), { isCooledDown: isSearchKeyCooledDown, coolDown: coolDownSearchKey }) : null; }],
+      ['Jina Search', () => searchWithJina(query, lastSig, providerDiagnostics, options.platform || 'all')],
+      ['DuckDuckGo (Jina Reader)', () => searchDuckDuckGoViaJina(query, options.platform || 'all', lastSig, providerDiagnostics)]
+    ]) {
+      try { const lres = usable(await lfn()); if (lres?.sources?.length) return { ...lres, providersUsed: [lname], diagnostics: mergeSearchDiagnostics(diagnostics) }; } catch {}
+    }
     if (!options.skipGemini) {
       globalThis.__JISR_GEMINI_EMERGENCY = true;
-      const gemRes = await searchWithGemini(query, parentSignal, providerDiagnostics, options.platform || 'all').catch(() => null);
+      const gemRes = await searchWithGemini(query, lastSig, providerDiagnostics, options.platform || 'all', true).catch(() => null);
       globalThis.__JISR_GEMINI_EMERGENCY = false;
       const gemOk = usable(gemRes);
       if (gemOk?.sources?.length) return { ...gemOk, providersUsed: [gemOk.provider || 'Google Search grounding'], diagnostics: [] };
@@ -4405,8 +4410,8 @@ function newsDigestReply(sources, query = '', diagnostics = {}) {
   }).join('\n\n')}`;
 }
 
-async function searchWithGemini(query, parentSignal, diagnostics = [], platform = 'all') {
-  const configs = geminiConfigurations();
+async function searchWithGemini(query, parentSignal, diagnostics = [], platform = 'all', lastResort = false) {
+  const configs = (lastResort && process.env.JISR_GEMINI_LAST === '1') ? _geminiConfigurationsRaw() : geminiConfigurations(); /* JISR_GEMINI_LAST: Gemini only as the very last search fallback */
   if (!configs.length) {
     addSearchDiagnostic(diagnostics, 'SEARCH_CONFIG_MISSING', 'Google Search grounding', 'لا توجد إعدادات Gemini صالحة لتشغيل بحث Google الموثق.');
     return null;
