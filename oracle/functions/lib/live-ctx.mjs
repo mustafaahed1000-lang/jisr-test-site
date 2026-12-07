@@ -11,7 +11,7 @@ export async function liveRun(request, fn) {
   let h = ''; try { h = request?.headers?.get?.('x-live-sid') || ''; } catch {}
   const sid = SID.test(h) ? h : undefined;
   if (!sid && process.env.JISR_LIVE_ADMIN !== '1') return fn(request);
-  return liveCtx.run({ sid }, async () => { ping(sid, { kind: 'start' }); try { return await fn(request); } finally { ping(sid, { kind: 'end' }); } });
+  const runN = (globalThis.__liveRunN = globalThis.__liveRunN || new Map()); const myN = (runN.get(sid) || 0) + 1; runN.set(sid, myN); /* JISR_LIVE_END_DELAY: the live tour runs after the answer; keep frames active until it is done */ return liveCtx.run({ sid }, async () => { ping(sid, { kind: 'start' }); try { return await fn(request); } finally { setTimeout(() => { if (runN.get(sid) === myN) { runN.delete(sid); ping(sid, { kind: 'end' }); } }, 30000).unref?.(); } });
 }
 function capt(path, body) { try { const j = JSON.parse(String(body || '{}')); if (path.startsWith('/google-ai') && j.q) livePing({ kind: 'search', query: String(j.q) }); else if ((path.startsWith('/fetch') || path.startsWith('/screenshot')) && /^https?:\/\//.test(String(j.url || ''))) livePing({ kind: 'open', url: String(j.url) }); } catch {} }
 const orig = globalThis.fetch;
