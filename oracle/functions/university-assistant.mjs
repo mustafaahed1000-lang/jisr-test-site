@@ -9261,7 +9261,15 @@ export default async request => { // FIX144: Google Images tab loads after the a
     if (request.method === 'POST' && request.headers.get('x-jisr-img') !== '1' && request.headers.get('x-jisr-wiki') !== '1' && process.env.JISR_SITETASK !== '0') {
       const bS = await request.clone().json().catch(() => null); const qS = String([...(Array.isArray(bS?.messages) ? bS.messages : [])].reverse().find(m => m?.role === 'user')?.content || '').trim();
       const stm = await import('./lib/site-task.mjs');
-      if (qS && qS.length <= 300 && stm.SITE_RE.test(qS) && (!stm.UNI_SITE_RE.test(qS) || /(?:افتح|ادخل|تصفح|زور).*(?:qou\.edu|القدس\s*المفتوحة)/i.test(qS))) { const out = await liveRun(request, () => stm.siteTaskFor(qS)).catch(() => null); if (out && out.reply) return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json; charset=utf-8' } }); }
+      const liveG = async (inside) => { /* JISR_LIVEFIRST: every student request shows the visible Google step first (short keywords only, never the student sentence) */
+        try { const urlf = String(process.env.JISR_AGENT_FETCH_URL || '').replace(/\/+$/, ''); const tokf = process.env.JISR_AGENT_FETCH_TOKEN || process.env.JISR_ZDFETCH_TOKEN;
+          if (!urlf || !tokf || process.env.JISR_LIVE_VIEW !== '1' || !request.headers.get('x-live-sid')) return;
+          const go = async () => { const q2 = await rewriteQuery(qS); if (q2 && q2.length > 2) await fetch(urlf + '/google-ai', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + tokf }, body: JSON.stringify({ q: q2 }), signal: AbortSignal.timeout(25000) }).catch(() => {}); };
+          if (inside) await go(); else await liveRun(request, go); } catch {} };
+      { const qf = await stm.qouFeeAnswer(qS).catch(() => null); if (qf && qf.reply) { await liveG(false); } if (qf && qf.reply) return new Response(JSON.stringify(qf), { headers: { 'content-type': 'application/json; charset=utf-8' } }); } // JISR_QOUFEE
+      { const qu = await stm.uniFeeAnswer(qS).catch(() => null); if (qu && qu.reply) { await liveG(false); } if (qu && qu.reply) return new Response(JSON.stringify(qu), { headers: { 'content-type': 'application/json; charset=utf-8' } }); } // JISR_UNIFEE
+      { const qa = stm.askWhichUniversity(qS); if (qa) return new Response(JSON.stringify(qa), { headers: { 'content-type': 'application/json; charset=utf-8' } }); } // JISR_ASKUNI
+      if (qS && qS.length <= 300 && stm.SITE_RE.test(qS) && (!stm.UNI_SITE_RE.test(qS) || /(?:افتح|ادخل|تصفح|زور).*(?:qou\.edu|القدس\s*المفتوحة)/i.test(qS))) { const out = await liveRun(request, async () => { await liveG(true); return stm.siteTaskFor(qS); }).catch(() => null); if (out && out.reply) { let rS = new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json; charset=utf-8' } }); if (/qou\.edu|القدس\s*المفتوحة/i.test(qS) && /(?:ملخص|لخص|محتوى|summar)/i.test(qS)) rS = await googleOverviewEvery(rS, qS, {}).catch(() => rS); /* QOUHOME: homepage summary gets the same Google overview block (button, image, summary) as other answers */ return rS; } }
     }
   } catch {}
   try { // JISR_TWOSTAGE: fast first card (Wikipedia, whole image) for general questions; Google's overview follows in the main answer

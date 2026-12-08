@@ -29,6 +29,23 @@ export function ruleCleanQuery(raw) {
   return s.trim() || String(raw || '').trim();
 }
 
+
+// JISR_INTENT: the raw sentence never goes to Google. Meta clauses are stripped, URLs become the site name, and the result is capped.
+export function shortenQuery(raw, q) {
+  const r = String(raw || ''); let s = String(q || '');
+  const um = r.match(/https?:\/\/(?:www\.)?([a-z0-9.-]+\.[a-z]{2,})/i);
+  if (um && /(?:الصفحة الرئيسية|الرئيسية|لخص|لخّص|ملخص|محتوى|افتح موقع|ادخل موقع)/.test(r) && !/(?:ابحث|دور)\s+(?:داخل|في)/.test(r)) return /qou\.edu/i.test(um[1]) ? 'ملخص محتوى الصفحة الرئيسية لجامعة القدس المفتوحة' : 'ملخص محتوى موقع ' + um[1]; // JISR_INTENT: overview keywords, not the student sentence
+  s = s.replace(/https?:\/\/\S+/gi, ' ');
+  s = s.replace(/(?:^|\s)(?:و)?(?:مع|بدون|من غير)\s+(?:رابط|الرابط|روابط)\s+(?:المصدر|الصفحة|المصادر)/g, ' ');
+  s = s.replace(/(?:^|\s)(?:و)?لا\s+(?:تعتمد|تستخدم|تعتمدي)\s+(?:على\s+)?(?:نتائج\s+)?(?:بحث\s+)?(?:عامة\s*)?(?:عنها)?/g, ' ');
+  s = s.replace(/(?:^|\s)(?:لازم|لازمة|يجب|ضروري)\s+(?:يكون|أن يكون|تكون)?\s*(?:حالي|محدث|جديد)?(?:\s+(?:مش|ليس|وليس)\s+\S+)?/g, ' ');
+  s = s.replace(/(?:^|\s)(?:أعطني|اعطني|أعطيني|اعطيني|لخّص|لخص|ولخّص|ولخص|ملخصًا|ملخصا|وأعطني|مع)(?=\s|$)/g, ' ');
+  s = s.replace(/\s+/g, ' ').trim();
+  const w = s.split(' ').filter(Boolean);
+  if (w.length > 8) s = w.slice(0, 8).join(' ');
+  return s || String(q || r).trim();
+}
+
 export async function rewriteQuery(q, fetchImpl = fetch) {
   const raw = String(q || '').trim();
   if (raw.length < 4) return raw;
@@ -61,6 +78,7 @@ export async function rewriteQuery(q, fetchImpl = fetch) {
   } catch {}
   try { if (/(?:صورة|صوره|صور)/.test(raw) && out.split(/\s+/).length <= 4 && !/(?:نبذة|من هو|من هي|ما هي|ما هو|شركات|إنجازات|انجازات|تيك توك|يوتيوب|فيسبوك|انستغرام|تويتر)/.test(out) && !/(?:جامعة|القدس|حرم|فرع|كلية|تخصص|عميد|دكتور|طالب|محاضر)/.test(out)) out = 'نبذة عن ' + out; } catch {}
   try { if (/(?:عميد|كلية|كليات|دكتور|الجامعة|تخصص|محاضر|زمايل|مبنى|مكتبة)/.test(out) && !/القدس|qou/i.test(out) && !/(?<!ال)جامعة\s+\S/.test(out) && !/(?:نبذة|من هو)\s+عن\s+\S+\s+\S+\s+\S+/.test(out)) out = out.replace(/\s*(?:في\s+)?الجامعة\s*/g, ' ').trim() + ' جامعة القدس المفتوحة'; } catch {}
+  try { out = shortenQuery(raw, out); } catch {}
   try { console.log('QRW', JSON.stringify({ q: raw.slice(0, 80), r: out.slice(0, 80), tok, ms: Date.now() - t0 })); } catch {}
   cache.set(k, out);
   if (cache.size > 300) cache.delete(cache.keys().next().value);

@@ -173,7 +173,7 @@ function formatBareUrlLabel(url) {
     const host = u.hostname.replace(/^www\./, '');
     if (url.length <= 54) return `${host}${u.pathname === '/' ? '' : u.pathname}`;
     const tail = u.pathname.split('/').filter(Boolean).pop() || '';
-    return tail && tail.length <= 28 ? `${host}/…/${tail}` : `${host} — رابط رسمي`;
+    return tail && tail.length <= 28 ? `${host}/…/${tail}` : `${host} — ${/(?:\.(?:edu|gov)(?:\.[a-z]{2})?|\.ps)$/i.test(host) ? 'رابط رسمي' : 'مصدر غير رسمي'}`;
   } catch {
     return 'فتح الرابط';
   }
