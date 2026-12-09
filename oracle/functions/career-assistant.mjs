@@ -776,9 +776,18 @@ export function applyFactualCvImprovement(origData, imp, lang = 'ar') {
     }
   }
 
+  // JISR_SUMMARY_SANITY: reject placeholder / instruction / reasoning text as a summary
+  const looksBadSummary = (x) => {
+    const v = String(x || '');
+    if (/[\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/.test(v)) return true;
+    if (/(اكتب هنا|اكتب\s+(أهدافك|ملخص)|\[[^\]]{2,40}\]|\{[^}]{2,40}\}|<[^>]{2,40}>|placeholder|write (your|here)|insert |your (goals|name)|TODO|lorem ipsum|as an ai|let me|i need to|the user|the student|بصفتي نموذج|يجب أن أ|سأقوم بكتابة|حسنا[،,]? |الطالب\s+(لديه|يمتلك)|ملاحظة:|note:|i suggest|here is|here's|suggested|أقترح|اقتراح|يمكنك|إليك|ملخص مقترح)/i.test(v)) return true;
+    if (v.trim().length < 20) return true;
+    return false;
+  };
   // 2. Summary guard
   if (imp.summary && String(imp.summary).trim().length >= 20) {
     const candSum = String(imp.summary).trim();
+    if (looksBadSummary(candSum)) { blockedFabrications.push('ملخص غير صالح (نص توجيهي/تفكير/رموز غريبة) — أُبقي الأصل'); } else {
     const numViols = findNumberViolations(candSum, 'summary');
     const certHit = hasUnstatedCertOrSeniority(candSum);
     const unstatedTerms = findUnstatedLatinTerms(candSum);
@@ -787,6 +796,7 @@ export function applyFactualCvImprovement(origData, imp, lang = 'ar') {
     } else {
       base.summary = candSum;
       acceptedFields.push('summary');
+    }
     }
   }
 
@@ -950,7 +960,7 @@ export function applyFactualCvImprovement(origData, imp, lang = 'ar') {
         }
       });
       if (allowed.length) {
-        const merged = [...new Set([...origItems, ...allowed])];
+        const merged = (() => { const seen = new Set(); return [...origItems, ...allowed].filter(it => { const key = String(it).replace(/\(.*?\)/g, '').replace(/[\u200e\u200f\s]+/g, ' ').replace(/[أإآ]/g, 'ا').trim().toLowerCase() || String(it); if (seen.has(key)) return false; seen.add(key); return true; }); })(); /* JISR_DEDUPE_SKILLS: one entry per skill/language name, original wording wins */
         base.skills[k] = merged.slice(0, 16).join(sep);
         acceptedFields.push(`skills.${k}`);
       }
@@ -959,6 +969,22 @@ export function applyFactualCvImprovement(origData, imp, lang = 'ar') {
       blockedFabrications.push(`مهارات/لغات غير مذكورة (${[...new Set(blockedSkills)].slice(0, 6).join('، ')})`);
     }
   }
+
+  // JISR_VOICE: keep the student's grammatical person. If the original text is first person, reject third-person rewrites (and the reverse), per field, keeping the original wording.
+  try {
+    const FIRST = /(^|[\s،.؛:(])(أنا|لدي|ولدي|أمتلك|وأمتلك|أتقن|وأتقن|أجيد|وأجيد|أعمل|وأعمل|أطمح|أسعى|قمت|وقمت|أنجزت|وأنجزت|طورت|صممت|حللت|نفذت|شاركت)(?=[\s،.؛:)]|$)|\b(I|my|I've|I'm)\b/;
+    const THIRD = /(^|[\s،.؛:(])(لديه|ولديه|لديها|يمتلك|ويمتلك|يتقن|ويتقن|يجيد|ويجيد|يعمل|ويعمل|يسعى|ويسعى|و?(أنجز|حلل|صمم|وظف|نفذ|طور|عمل|شارك|تعاون|أعد|درس|ساهم|أدار|قاد|وثق|طبق|راجع|نظم|بنى))(?=[\s،.؛:)]|$)|\b(he|she|his|her)\b/i;
+    const origAll = `${origData?.summary || ''} ${(origData?.experience || []).map(e => e?.details || '').join(' ')} ${(origData?.projects || []).map(p => p?.details || '').join(' ')}`;
+    const voice = FIRST.test(String(origData?.summary || '')) ? 'first' : (THIRD.test(origAll) && !FIRST.test(origAll) ? 'third' : (FIRST.test(origAll) ? 'first' : 'neutral'));
+    const mismatch = (cand, orig) => voice === 'first' ? (THIRD.test(cand) && !THIRD.test(orig)) : (voice === 'third' ? (FIRST.test(cand) && !FIRST.test(orig)) : false);
+    if (voice !== 'neutral') {
+      let reverted = 0;
+      if (mismatch(String(base.summary || ''), String(origData?.summary || ''))) { base.summary = origData?.summary || ''; reverted++; }
+      (base.experience || []).forEach((ex, i) => { const o = origData?.experience?.[i]; if (o && mismatch(String(ex?.details || ''), String(o.details || ''))) { ex.details = o.details || ''; reverted++; } });
+      (base.projects || []).forEach((pr, i) => { const o = origData?.projects?.[i]; if (o && mismatch(String(pr?.details || ''), String(o.details || ''))) { pr.details = o.details || ''; reverted++; } });
+      if (reverted) blockedFabrications.push(`تغيير صيغة الضمير عن أصل السيرة (${reverted})`);
+    }
+  } catch (e) { /* voice guard must never break the improvement */ }
 
   return { data: base, acceptedFields, blockedFabrications: [...new Set(blockedFabrications)] };
 }
@@ -1007,7 +1033,9 @@ ABSOLUTE ANTI-FABRICATION RULES (NON-NEGOTIABLE — honesty ALWAYS overrides sco
 8. "skills": Organize, deduplicate, and standardize ONLY skills, tools, soft skills, and languages already mentioned anywhere in the student's CV (skills, coursework, experience, or projects). NEVER add unmentioned frameworks, cloud tools, or languages.
 9. "achievements": ${hasAch ? 'Polish ONLY the existing achievements without adding unverified numbers.' : 'Return "achievements": "" (leave empty rather than fabricating metrics or awards).'}
 10. "recommendedUserInputs": List concrete, honest, actionable items ONLY the student can add themselves to genuinely raise their ATS score (e.g., real graduation/course projects with actual tools, real measurable outcomes they achieved, actual certifications, missing contact/LinkedIn links, relevant skills they truly possess).
-11. Zero Markdown ** stars, zero [placeholders] inside CV fields, zero spelling/grammar errors.
+11. VOICE: keep the SAME grammatical person and style as the student's original text (first person if the original uses it, e.g. أنجزت/أتقن/I built; otherwise neutral). NEVER switch to third person (أنجز، لديه، يمتلك، he/she).
+12. SUMMARY: write the FINISHED professional summary directly, as if the student wrote it (same language as the CV, same grammatical person). Never write advice, suggestions, instructions, placeholders, brackets, or your own reasoning (no 'I suggest', 'here is', 'اقترح', 'يمكنك'). Make it strong and fairly long (3 to 4 full sentences, about 45 to 70 words) using ONLY facts already in the CV.
+13. Zero Markdown ** stars, zero [placeholders] inside CV fields, zero spelling/grammar errors.
 
 Detected Audit Findings to Guide Honest Editing & Recommendations:
 ${JSON.stringify(findings).slice(0, 3200)}

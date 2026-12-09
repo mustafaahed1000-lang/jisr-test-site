@@ -26,7 +26,14 @@
       '<a id="jisr-gate-login" href="login.html?redirect=resume-studio.html#signup" style="display:inline-block;background:#101913;color:#fff;padding:11px 24px;border-radius:999px;text-decoration:none;font-weight:700;">أنشئ حسابًا مجانيًا / سجّل الدخول</a>' +
       '<button type="button" id="jisr-gate-continue" style="display:block;margin:12px auto 0;background:none;border:none;color:#5a6a60;cursor:pointer;font-size:13px;text-decoration:underline;">متابعة التعديل كضيف</button></div>';
     document.body.appendChild(d);
-    d.querySelector('#jisr-gate-continue').onclick = function () { d.style.display = 'none'; };
+    var box=d.firstChild; box.style.position='relative';
+    var x=document.createElement('button'); x.type='button'; x.id='jisr-gate-close'; x.setAttribute('aria-label','إغلاق'); x.textContent='\u00d7';
+    x.style.cssText='position:absolute;top:8px;left:10px;background:none;border:none;font-size:26px;line-height:1;cursor:pointer;color:#5a6a60;';
+    box.appendChild(x);
+    var hide=function () { d.style.display = 'none'; };
+    x.onclick = hide; d.querySelector('#jisr-gate-continue').onclick = hide;
+    d.addEventListener('mousedown',function(ev){ if(ev.target===d) hide(); });
+    document.addEventListener('keydown',function(ev){ if(ev.key==='Escape' && d.style.display!=='none') hide(); });
   }
 
   // Guest: block gated buttons before the studio's own handlers run (capture phase on document).
@@ -97,4 +104,101 @@
       } else if (tries > 150) clearInterval(iv);
     }, 1000);
   }, false);
+})();
+
+// JISR_ATS_AUTOSAVE (approved 2026-12-07): members only. Observes the studio's own ATS scan and cloud-save calls
+// (never alters them) and stores each successful ATS scan in My Works, linked to the CV it was run on.
+(function () {
+  'use strict';
+  if (!window.fetch || window.__jisrAtsHook) return;
+  window.__jisrAtsHook = true;
+  var origFetch = window.fetch.bind(window);
+  var pending = null, lastSig = '';
+  function isUuid(v) { return /^[0-9a-f-]{36}$/i.test(String(v || '')); }
+  function session() {
+    try { return JSON.parse(localStorage.getItem('jisr_auth_session') || localStorage.getItem('jisr_session') || sessionStorage.getItem('jisr_auth_session') || sessionStorage.getItem('jisr_session') || '{}') || {}; } catch (e) { return {}; }
+  }
+  function member() { var x = session(); return !!(x && x.type && x.type !== 'guest' && x.email); }
+  function knownResumeId(lang) {
+    try {
+      var ek = String(session().email || 'graduate@qou.edu').replace(/[^a-zA-Z0-9]/g, '_');
+      var v = localStorage.getItem('jisr_cloud_resume_' + ek + '_' + lang);
+      return isUuid(v) ? v : '';
+    } catch (e) { return ''; }
+  }
+  function token() {
+    if (!window.JisrAuth || !JisrAuth.getClient) return Promise.resolve(null);
+    return JisrAuth.getClient().then(function (c) { return c ? c.auth.getSession() : null; })
+      .then(function (r) { return r && r.data && r.data.session && r.data.session.access_token || null; })
+      .catch(function () { return null; });
+  }
+  function post(rid, rec) {
+    var sig = rid + '|' + rec.lang + '|' + rec.score + '|' + rec.sig;
+    if (sig === lastSig) return Promise.resolve();
+    return token().then(function (tok) {
+      if (!tok) return null;
+      function send(withId) {
+        var body = { source: 'studio', language: rec.lang, score: rec.score, details: rec.details };
+        if (withId) body.resumeId = rid;
+        return origFetch('/api/portal-ats-results', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok }, body: JSON.stringify(body) });
+      }
+      return send(!!rid).then(function (r) {
+        if (r && !r.ok && rid) return send(false); // CV id stale (deleted): keep the result, drop the link
+        return r;
+      }).then(function (r) { if (r && r.ok) lastSig = sig; });
+    }).catch(function () {});
+  }
+  function buildRec(j, reqBody) {
+    var score = Number(j && (j.overallTechnicalScore != null ? j.overallTechnicalScore : j.externalScore));
+    if (!isFinite(score)) return null;
+    var lang = 'ar';
+    try { var rb = JSON.parse(reqBody || '{}'); lang = (rb.language || j.language) === 'en' ? 'en' : 'ar'; } catch (e) { lang = j.language === 'en' ? 'en' : 'ar'; }
+    var details = {
+      savedFrom: 'external-live-scan',
+      overallTechnicalScore: j.overallTechnicalScore, internalScore: j.internalScore, externalScore: j.externalScore,
+      checks: Array.isArray(j.checks) ? j.checks : [],
+      actionableWeaknesses: Array.isArray(j.actionableWeaknesses) ? j.actionableWeaknesses : [],
+      enginesUsed: Array.isArray(j.enginesUsed) ? j.enginesUsed : []
+    };
+    if (j.externalAiAudit && typeof j.externalAiAudit === 'object') details.externalAtsScore = j.externalAiAudit.externalAtsScore;
+    try { if (JSON.stringify(details).length > 100000) details.checks = details.checks.slice(0, 30); } catch (e) {}
+    var sig = (details.checks || []).map(function (c) { return c && c.pass ? 1 : 0; }).join('');
+    return { lang: lang, score: Math.max(0, Math.min(100, Math.round(score))), details: details, sig: sig };
+  }
+  function onScan(j, reqBody) {
+    if (!member() || !j || !j.success) return;
+    var rec = buildRec(j, reqBody);
+    if (!rec) return;
+    var rid = knownResumeId(rec.lang);
+    if (rid) { pending = null; post(rid, rec); } else { pending = rec; }
+  }
+  function onSave(out, reqBody) {
+    if (!member() || !pending) return;
+    var rid = out && out.resume && out.resume.id;
+    if (!isUuid(rid)) return;
+    var lang = 'ar';
+    try { lang = JSON.parse(reqBody || '{}').resume.language === 'en' ? 'en' : 'ar'; } catch (e) {}
+    if (lang !== pending.lang) return;
+    var rec = pending; pending = null;
+    post(rid, rec);
+  }
+  window.fetch = function (input, init) {
+    var p = origFetch(input, init);
+    try {
+      var url = typeof input === 'string' ? input : ((input && input.url) || '');
+      var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+      var body = init && typeof init.body === 'string' ? init.body : '';
+      if (method === 'POST') {
+        var isScan = url.indexOf('/api/ats/external-live-scan') !== -1;
+        var isSave = /\/api\/portal-resumes(\?|$)/.test(url);
+        if (isScan || isSave) {
+          p.then(function (res) {
+            if (!res || !res.ok) return;
+            return res.clone().json().then(function (j) { if (isScan) onScan(j, body); else onSave(j, body); });
+          }).catch(function () {});
+        }
+      }
+    } catch (e) {}
+    return p;
+  };
 })();

@@ -44,6 +44,20 @@ async def render_pdf(html_content, out_pdf_path):
                 const imgs = [...document.images];
                 await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; setTimeout(r, 1200); })));
             }""")
+            # ATS-safe text layer: swap woff2 webfonts for local static TTFs so Skia
+            # embeds subsetted Type0 fonts (clean extraction) instead of Type 3 outlines.
+            try:
+                css_path = os.path.join(ROOT, "T2", "fonts", "export-fonts.css")
+                if os.path.exists(css_path):
+                    with open(css_path, "r", encoding="utf-8") as fh:
+                        await page.add_style_tag(content=fh.read())
+                    await page.evaluate("""async () => {
+                        if (document.fonts && document.fonts.ready) {
+                            await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
+                        }
+                    }""")
+            except Exception:
+                pass
             os.makedirs(os.path.dirname(os.path.abspath(out_pdf_path)), exist_ok=True)
             await page.pdf(
                 path=out_pdf_path,

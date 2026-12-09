@@ -1,0 +1,80 @@
+import Parser from 'rss-parser';
+
+const HOST = 'http://localhost';
+const AJ_RSS = process.env.AJ_RSS_URL || 'https://aljazeera.net';
+const WALL = /(?:captcha|verify you are human|are you a robot|just a moment|access denied|unusual traffic|sign in to continue|log in to continue)/i;
+
+export async function readArabicWiki(question, q, siteRe) {
+  const forceAr = /عربي|العربية|بالعربي/.test(question) || /[\u0600-\u06ff]/.test(question.replace(siteRe, ''));
+  const lang = forceAr ? 'ar' : (/[\u0600-\u06ff]/.test(q) ? 'ar' : 'en');
+  const cleanQ = question.replace(siteRe, '').replace(/(?:العربية|بالعربي|عربي|ابحث\s+عن|عن|في)/g, ' ').replace(/\s+/g, ' ').trim();
+  const term = (forceAr && /[\u0600-\u06ff]/.test(cleanQ)) ? cleanQ : q;
+  try {
+    const apiU = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=1&prop=extracts|info&exintro=1&explaintext=1&inprop=url&format=json&origin=*`;
+    const r = await fetch(apiU, { headers: { 'User-Agent': 'JisrAssistant/1.0' }, signal: AbortSignal.timeout(9000) });
+    if (r.ok) {
+      const j = await r.json();
+      const pg = j?.query?.pages ? Object.values(j.query.pages)[0] : null;
+      if (pg && pg.extract) return { status: 'success', text: `${pg.title}\n${pg.extract}`, url: pg.fullurl || '' };
+    }
+  } catch {}
+  return null;
+}
+
+export async function smartReadFallback(url, dom, q) {
+  if (/aljazeera\.net/i.test(dom)) {
+    try {
+      const feed = await new Parser().parseURL(AJ_RSS);
+      const items = (feed?.items || []).filter(it => !q || q === 'news' || (it.title + ' ' + (it.contentSnippet || '')).includes(q)).slice(0, 6);
+      const list = items.length ? items : (feed?.items || []).slice(0, 6);
+      if (list.length) return 'أحدث الأخبار من الجزيرة نت:\n' + list.map(it => `- ${it.title}: ${it.contentSnippet || ''} (${it.link})`).join('\n');
+    } catch {}
+  }
+  try {
+    const jr = await fetch(`${HOST}:3000/${url}`, { headers: { Accept: 'text/plain' }, signal: AbortSignal.timeout(12000) });
+    if (jr.ok) {
+      const jt = await jr.text();
+      if (jt && jt.length >= 650 && !WALL.test(jt.slice(0, 1200))) return jt;
+    }
+  } catch {}
+  try {
+    const cr = await fetch(`${HOST}:11235/crawl`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ urls: [url], priority: 10 }),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (cr.ok) {
+      const cj = await cr.json();
+      const md = cj?.results?.[0]?.markdown?.raw_markdown || cj?.results?.[0]?.markdown || '';
+      if (typeof md === 'string' && md.length >= 650 && !WALL.test(md.slice(0, 1200))) return md;
+    }
+  } catch {}
+  const lines = [];
+  try {
+    const osr = await fetch(`${HOST}:7000/mega/search?engines=google,bing,duckduckgo&limit=6&text=${encodeURIComponent(`site:${dom} ${q}`)}`, { signal: AbortSignal.timeout(8000) });
+    if (osr.ok) {
+      const oj = await osr.json();
+      for (const item of (oj?.results || []).slice(0, 6)) {
+        if (item.title || item.description || item.snippet) lines.push(`- ${item.title}: ${item.description || item.snippet || ''} (${item.url})`);
+      }
+    }
+  } catch {}
+  if (lines.length < 2) {
+    try {
+      const sx = await fetch(`${HOST}:8091/search`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ q: `site:${dom} ${q}`, format: 'json' }),
+        signal: AbortSignal.timeout(8000)
+      });
+      if (sx.ok) {
+        const sj = await sx.json();
+        for (const item of (sj?.results || []).slice(0, 6)) {
+          if (item.title || item.content) lines.push(`- ${item.title}: ${item.content} (${item.url})`);
+        }
+      }
+    } catch {}
+  }
+  return lines.length ? `نتائج مفهرسة لموقع ${dom}:\n${lines.join('\n')}` : '';
+}

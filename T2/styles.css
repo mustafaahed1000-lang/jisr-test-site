@@ -3723,3 +3723,13 @@ p {
 .public-chat-team.is-large .public-chat-team-card img{width:76px;height:76px}
 .public-chat-team.is-large .public-chat-team-card strong{font-size:12.5px}
 .public-chat-team.is-large .team-zoom-hint{display:none}
+
+/* FIX-0913: compact (hamburger) header on mid/short widths so the nav never wraps into a crowded row */
+@media (min-width:761px) and (max-width:1000px){
+  .site-header{padding:17px 20px}
+  .menu-toggle{display:flex;flex-direction:column;gap:5px;padding:8px;order:3}
+  .menu-toggle span{width:19px;height:1px;background:#fff}
+  .main-nav{display:none;position:absolute;top:68px;right:20px;left:20px;padding:18px;background:#17291f;color:#fff;flex-direction:column;gap:18px;border:1px solid #ffffff20;border-radius:3px}
+  .main-nav.open{display:flex}
+  .main-nav a{white-space:nowrap}
+}

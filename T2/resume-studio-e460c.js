@@ -7320,3 +7320,11 @@ ${liveContext}${majorKnowledgeForPrompt(q)}${memoryDigestForPrompt()}${auditCont
     try { var n = document.createElement('div'); n.textContent = (__pf && st.state !== 'pending' && st.state !== 'failed') ? '⚠️ تعذّر تجهيز معاينة ملفك بتصميمه الأصلي، فلن يُنزَّل ملف بقالب مختلف بصمت. استخدم زر إعادة المحاولة.' : st.state === 'pending' ? '⏳ ما زال الملف قيد الاستيراد. انتظر حتى تظهر بياناتك ثم أعد المحاولة.' : '⚠️ فشل استيراد الملف، لذلك لم يُنزَّل أو يُحفظ شيء. أعد الاستيراد أولاً.'; n.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;z-index:99999;font-size:13px'; document.body.appendChild(n); setTimeout(function () { n.remove(); }, 4000); } catch (x) {}
   }, true);
 })();
+
+/* FIX-0912: Escape closes studio dialogs (not the running verification) */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  var closed=false;
+  ['atsAuditModal','resumeHistoryModal'].forEach(function(id){var m=document.getElementById(id);if(m&&getComputedStyle(m).display!=='none'){m.style.display='none';closed=true;}});
+  if(closed)e.stopPropagation();
+},true);

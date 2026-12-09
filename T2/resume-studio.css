@@ -16,6 +16,8 @@
   --accent: #15803d;
   --accent-light: rgba(21, 128, 61, 0.12);
   --accent-text: #15803d;
+  --ui-font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+  --cv-font-family: 'IBM Plex Sans Arabic', sans-serif;
   --font-family: 'IBM Plex Sans Arabic', sans-serif;
 
   /* Column widths for resizing */
@@ -32,7 +34,7 @@ body {
   padding: 0;
   background-color: var(--bg-dark);
   color: var(--ink);
-  font-family: var(--font-family);
+  font-family: var(--ui-font-family);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   min-height: 100vh;
@@ -1033,7 +1035,7 @@ body {
 }
 .template-modern .res-jobtitle {
   font-size: 11pt;
-  color: var(--accent-text);
+  color: var(--accent);
   font-weight: 700;
   margin: 2pt 0 4pt;
 }
@@ -1045,7 +1047,7 @@ body {
   color: #475569;
 }
 .template-modern .res-sec-title {
-  color: var(--accent-text);
+  color: var(--accent);
   border-bottom: 1.5px solid var(--accent);
 }
 .template-modern .res-skill-pill {
@@ -1109,7 +1111,7 @@ body {
 }
 .template-executive .res-jobtitle {
   font-size: 11pt;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.9);
   font-weight: 600;
   margin: 2pt 0 5pt;
 }
@@ -1168,12 +1170,12 @@ body {
 }
 .template-tech .res-jobtitle {
   font-size: 10.5pt;
-  color: var(--accent-text);
+  color: var(--accent);
   font-weight: 700;
   margin: 2pt 0 6pt;
 }
 .template-tech .res-sec-title {
-  color: var(--accent-text);
+  color: var(--accent);
   border-bottom: 1.5px solid var(--accent);
 }
 .template-tech .res-skill-pill {
@@ -1206,7 +1208,7 @@ body {
   color: #334155;
 }
 .template-creative .res-sec-title {
-  color: var(--accent-text);
+  color: var(--accent);
   display: inline-block;
   background: var(--accent-light);
   padding: 2pt 8pt;
@@ -1227,28 +1229,28 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 2.5px double var(--pb-theme,#155e38);
+  border-bottom: 2.5px double #155e38;
   padding-bottom: 6pt;
   margin-bottom: 10pt;
 }
 .template-academic .qou-crest-badge {
   text-align: center;
-  color: var(--pb-theme,#155e38);
+  color: #155e38;
   font-weight: 800;
   font-size: 10.5pt;
-  border: 1.5px solid var(--pb-theme,#155e38);
+  border: 1.5px solid #155e38;
   padding: 3pt 6pt;
   border-radius: 4px;
 }
 .template-academic .res-name {
   font-size: 19pt;
   font-weight: 800;
-  color: var(--pb-theme,#155e38);
+  color: #155e38;
   margin: 0;
 }
 .template-academic .res-sec-title {
-  color: var(--pb-theme,#155e38);
-  border-bottom: 1.5px solid var(--pb-theme,#155e38);
+  color: #155e38;
+  border-bottom: 1.5px solid #155e38;
 }
 .template-academic .res-skill-pill {
   background: #f0fdf4;
@@ -1339,7 +1341,7 @@ body {
 }
 .template-geneva .res-jobtitle {
   font-size: 11pt;
-  color: var(--accent-text);
+  color: var(--accent);
   font-weight: 600;
   margin-top: 2pt;
 }
@@ -1358,7 +1360,7 @@ body {
 
 /* 9. Leaflet Compact (أخضر مدمج - صفحة واحدة مكثفة) */
 .template-leaflet {
-  font-size: var(--body-size, 9.5pt);
+  font-size: 9.5pt;
   line-height: 1.45;
   padding: 10mm 12mm;
 }
@@ -1377,17 +1379,17 @@ body {
 }
 .template-leaflet .res-jobtitle {
   font-size: 10pt;
-  color: var(--accent-text);
+  color: var(--accent);
   font-weight: 700;
 }
 .template-leaflet .res-sec-title {
-  color: var(--accent-text);
+  color: var(--accent);
   border-bottom: 1px solid var(--accent);
   margin: 7pt 0 3pt;
 }
 .template-leaflet .res-bullet-list {
   margin: 2pt 0 0;
-  font-size: calc(var(--body-size, 9.5pt) - 1pt);
+  font-size: 8.5pt;
   line-height: 1.4;
 }
 
@@ -1550,6 +1552,7 @@ body {
   border: none;
   border-radius: 10px;
   padding: 13pt 15pt;
+  margin: 0 0 10pt 0;
   text-align: start;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
@@ -1620,8 +1623,8 @@ body {
 .resume-paper.template-extra.flair-3:not([class*="word-template-"]) .res-header {
   background: #0f172a;
   border: none;
-  border-radius: 6px;
-  padding: 14pt 16pt;
+  border-radius: 0;
+  padding: 22pt 16pt 14pt;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
@@ -1648,11 +1651,7 @@ body {
   color: #0f172a;
 }
 
-/* Genuine-duplicate resolution (review-flagged sets): per-template identities
-   that intentionally override the shared flair system for these three templates.
-   Mirrored in the DOCX builder, which carries the same per-template mapping. */
-
-/* rr-lapras — مساحة بيضاء: airy, no banner, no cards */
+/* Per-template identities for rr-lapras, json-class, json-flat, json-tech */
 .resume-paper.template-extra.flair-1.extra-rr-lapras .res-header {
   background: transparent;
   border: none;
@@ -1665,9 +1664,7 @@ body {
   align-items: stretch;
   gap: 2pt;
 }
-.resume-paper.template-extra.flair-1.extra-rr-lapras .res-contact-bar {
-  justify-content: flex-start;
-}
+.resume-paper.template-extra.flair-1.extra-rr-lapras .res-contact-bar { justify-content: flex-start; }
 .resume-paper.template-extra.flair-1.extra-rr-lapras .res-name { color: #0f172a !important; }
 .resume-paper.template-extra.flair-1.extra-rr-lapras .res-jobtitle { color: var(--accent-text) !important; }
 .resume-paper.template-extra.flair-1.extra-rr-lapras .res-contact-bar,
@@ -1692,11 +1689,7 @@ body {
   color: #334155;
 }
 
-/* json-class — تقليدي: formal neutral page frame, centered serif header, double-rule titles */
-.resume-paper.template-extra.flair-3.extra-json-class {
-  border: 1.5px solid #44403c;
-  border-radius: 0;
-}
+.resume-paper.template-extra.flair-3.extra-json-class { border: 1.5px solid #44403c; border-radius: 0; }
 .resume-paper.template-extra.flair-3.extra-json-class .res-header {
   background: transparent;
   border: none;
@@ -1705,10 +1698,7 @@ body {
   padding: 8pt 0 6pt;
   text-align: center;
 }
-.resume-paper.template-extra.flair-3.extra-json-class .res-name {
-  color: #1c1917 !important;
-  font-family: 'Times New Roman', 'Amiri', serif;
-}
+.resume-paper.template-extra.flair-3.extra-json-class .res-name { color: #1c1917 !important; font-family: 'Times New Roman', 'Amiri', serif; }
 .resume-paper.template-extra.flair-3.extra-json-class .res-jobtitle { color: var(--accent-text) !important; }
 .resume-paper.template-extra.flair-3.extra-json-class .res-contact-bar,
 .resume-paper.template-extra.flair-3.extra-json-class .res-contact-bar a,
@@ -1726,11 +1716,8 @@ body {
   border-top: 1px solid var(--accent-light);
   padding: 2pt 0 1.5pt;
 }
-.resume-paper.template-extra.flair-3.extra-json-class .res-item-title {
-  font-family: 'Times New Roman', 'Amiri', serif;
-}
+.resume-paper.template-extra.flair-3.extra-json-class .res-item-title { font-family: 'Times New Roman', 'Amiri', serif; }
 
-/* json-flat — مسطح: no band, neutral flat title strips */
 .resume-paper.template-extra.flair-3.extra-json-flat .res-header {
   background: transparent;
   border: none;
@@ -1756,38 +1743,381 @@ body {
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
-.resume-paper.template-extra.flair-3.extra-json-flat .res-skill-pill {
-  background: #f1f5f9;
-  border: none;
-  border-radius: 0;
-  color: #334155;
-}
+.resume-paper.template-extra.flair-3.extra-json-flat .res-skill-pill { background: #f1f5f9; border: none; border-radius: 0; color: #334155; }
+.resume-paper.template-extra.flair-3.extra-json-tech:not([class*="word-template-"]) .res-name,
+.resume-paper.template-extra.template-tech:not([class*="word-template-"]) .res-name { color: #0f172a !important; }
+.resume-paper.template-extra.flair-3.extra-json-tech:not([class*="word-template-"]) .res-jobtitle,
+.resume-paper.template-extra.template-tech:not([class*="word-template-"]) .res-jobtitle { color: var(--accent-text, #1e40af) !important; }
+
+/* Distinct base identities & QOU crest logo */
+.template-harvard .res-sec-title { border-top: 1px solid var(--accent-light); border-bottom: 3px double var(--accent); padding: 2pt 0; }
+.template-minimalist .res-sec-title { border-bottom: none; font-size: 10pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); margin-top: 12pt; }
+.template-geneva .res-sec-title { border-bottom: none; border-inline-start: 4px solid var(--accent); background: var(--accent-light); padding: 1.5pt 6pt; }
+.template-academic .qou-crest-badge:has(.qou-logo), #resumePaper .qou-crest-badge:has(.qou-logo) { border: 0; padding: 0; background: none; display: flex; align-items: center; justify-content: center; width: 24mm; height: 24mm; flex: none; }
+.qou-crest-badge .qou-logo { width: 100%; height: 100%; object-fit: contain; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pb-foot { margin-top: auto; padding: 9px 14px; text-align: center; font-weight: 700; font-size: 11pt; color: #fff; background: var(--accent, #0f766e); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.template-card .template-card-name, .template-card .template-card-desc { display: block; max-width: 100%; box-sizing: border-box; unicode-bidi: plaintext; }
+.template-card .template-card-desc { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.resume-paper.template-executive { border-radius: 0; }
+.template-emerald-frame.flair-3 { overflow: hidden; }
+
+/* Spacing density presets (applied consistently to Preview & PDF) */
+.resume-paper.spacing-compact { line-height: 1.38; }
+.resume-paper.spacing-compact section { margin-top: 4pt !important; margin-bottom: 3pt !important; }
+.resume-paper.spacing-compact .res-sec-title { margin-top: 5pt !important; margin-bottom: 2.5pt !important; }
+.resume-paper.spacing-relaxed { line-height: 1.72; }
+.resume-paper.spacing-relaxed section { margin-top: 11pt !important; margin-bottom: 8pt !important; }
+.resume-paper.fit-tight { padding-top: 26px !important; padding-bottom: 26px !important; }
+.resume-paper.fit-tight section { margin-top: 4px !important; margin-bottom: 3px !important; padding-top: 5px !important; padding-bottom: 5px !important; }
+.resume-paper.fit-tight .res-header { margin-bottom: 6px !important; padding-top: 8px !important; padding-bottom: 8px !important; }
+.resume-paper.fit-tight.template-executive .res-header,
+.resume-paper.fit-tight.template-emerald-frame .res-header { margin-top: -26px !important; }
+.resume-paper.fit-tight.template-photoband { padding-top: 0 !important; padding-bottom: 0 !important; }
 
 /* Editable recreations of the five distinct Word layouts the user supplied. */
-.resume-paper[class*="word-template-"] .res-header { border-radius: 0; border-bottom-style: solid; border-bottom-width: 1px; }
-.resume-paper[class*="word-template-"] .res-sec-title { border-inline-start: 0; padding-inline-start: 0; background: transparent; }
-.word-template-word-resumk-classic .res-header { text-align: start; border-bottom: 1.5px solid var(--accent); padding-bottom: 6pt; }
-.word-template-word-resumk-classic .res-name { color: #202020; font-size: 18pt; }
-.word-template-word-resumk-classic .res-jobtitle,
-.word-template-word-resumk-classic .res-sec-title { color: var(--accent-text); }
-.word-template-word-resumk-classic .res-sec-title { border-bottom: 1.5px solid var(--accent); }
+.resume-paper[class*="word-template-"] .res-header { border-radius: 0; border-bottom-style: solid; border-bottom-width: 1.5px; }
+.resume-paper[class*="word-template-"] .res-sec-title { border-inline-start: 0 !important; border-top: 0 !important; padding-inline-start: 0 !important; background: transparent !important; border-bottom: 1.5px solid var(--accent) !important; color: var(--accent-text) !important; }
+.word-template-word-resumk-classic .res-header,
 .word-template-word-resumk-blue .res-header,
 .word-template-word-resumk-navy .res-header,
 .word-template-word-teal-professional .res-header,
 .word-template-word-resumk-arabic .res-header { text-align: start; border-bottom: 1.5px solid var(--accent); padding-bottom: 6pt; }
-.word-template-word-resumk-blue .res-sec-title,
-.word-template-word-resumk-navy .res-sec-title,
-.word-template-word-teal-professional .res-sec-title,
-.word-template-word-resumk-arabic .res-sec-title { color: var(--accent-text); border-bottom: 1.5px solid var(--accent); }
+.word-template-word-resumk-classic .res-name { color: #202020; font-size: 18pt; }
+.word-template-word-resumk-classic .res-jobtitle { color: var(--accent-text); }
 .word-template-word-teal-professional .res-name { color: #253342; font-size: 21pt; }
 .word-template-word-teal-professional .res-jobtitle { color: var(--accent); }
 .word-template-word-teal-professional .res-sec-title { text-transform: uppercase; font-size: 12pt; }
 .word-template-word-teal-professional .res-contact-bar { display: flex; flex-wrap: wrap; gap: 8px; }
 .word-template-word-resumk-arabic .res-header { border-bottom-width: 2px; }
-.word-template-word-resumk-arabic .res-name { color: #404040; }
+.word-template-word-resumk-arabic .res-name { color: #404040; font-size: 18pt; }
 .word-template-word-resumk-blue .res-name { color: #17365d; font-size: 19pt; }
 .word-template-word-resumk-navy .res-name { color: #1a2a80; font-size: 19pt; }
-.word-template-word-resumk-arabic .res-name { font-size: 18pt; }
+
+/* 11 Signature Luxury High-ATS Layouts (#56-#66) — 100% Customization-Bound (color, font, sizes, spacing) */
+.resume-paper.extra-jisr-prestige-ats {
+  border-top: 5px solid var(--accent, #14332b);
+  padding-top: 13mm;
+}
+.resume-paper.extra-jisr-prestige-ats .res-header {
+  text-align: center;
+  border-bottom: 1.5px solid var(--accent, #b59449);
+  padding-bottom: 9pt;
+  margin-bottom: 11pt;
+}
+.resume-paper.extra-jisr-prestige-ats .res-name {
+  color: var(--accent-text, #14332b) !important;
+  letter-spacing: 0.03em;
+  font-weight: 800;
+}
+.resume-paper.extra-jisr-prestige-ats .res-jobtitle {
+  color: #9a7b38 !important;
+  font-weight: 600;
+  margin-top: 2pt;
+}
+.resume-paper.extra-jisr-prestige-ats .res-contact-bar {
+  justify-content: center;
+  border-top: 1px solid #e7e2d4;
+  padding-top: 5pt;
+  margin-top: 6pt;
+  color: #334155 !important;
+}
+.resume-paper.extra-jisr-prestige-ats .res-sec-title {
+  color: var(--accent-text, #14332b) !important;
+  border-top: none !important;
+  border-bottom: 1.5px solid var(--accent, #b59449) !important;
+  letter-spacing: 0.08em;
+  padding-bottom: 3pt;
+  margin-top: 11pt;
+}
+
+.resume-paper.extra-jisr-ivory-executive {
+  border-top: 4px solid var(--accent, #9a6b35);
+}
+.resume-paper.extra-jisr-ivory-executive .res-header {
+  background: #faf8f5 !important;
+  border: 1px solid #ece5d8;
+  border-inline-start: 4px solid var(--accent, #9a6b35);
+  border-radius: 3px;
+  padding: 11pt 13pt;
+  margin-bottom: 11pt;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.resume-paper.extra-jisr-ivory-executive .res-name { color: #1c1917 !important; font-weight: 800; }
+.resume-paper.extra-jisr-ivory-executive .res-jobtitle { color: var(--accent-text, #854d0e) !important; font-weight: 600; }
+.resume-paper.extra-jisr-ivory-executive .res-sec-title {
+  color: #1c1917 !important;
+  border-bottom: 1px solid #e7e5e4 !important;
+  border-inline-start: 3.5px solid var(--accent, #9a6b35);
+  padding-inline-start: 7pt;
+  padding-bottom: 2.5pt;
+  background: transparent !important;
+}
+.resume-paper.extra-jisr-ivory-executive .res-skill-pill {
+  background: #faf8f5;
+  border: 1px solid #e7dfd1;
+  color: #292524;
+  border-radius: 3px;
+}
+
+.resume-paper.extra-jisr-slate-precision .res-header {
+  border-bottom: 2.5px solid var(--accent, #1e40af);
+  padding-bottom: 8pt;
+  margin-bottom: 10pt;
+}
+.resume-paper.extra-jisr-slate-precision .res-name { color: #0f172a !important; font-weight: 800; }
+.resume-paper.extra-jisr-slate-precision .res-jobtitle { color: var(--accent-text, #1e40af) !important; font-weight: 700; }
+.resume-paper.extra-jisr-slate-precision .res-sec-title {
+  background: transparent !important;
+  border-inline-start: none !important;
+  border-bottom: 1.8px solid var(--accent, #1e40af) !important;
+  color: var(--accent-text, #1e40af) !important;
+  padding: 0 0 2.5pt !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.resume-paper.extra-jisr-slate-precision .res-item-date {
+  color: #334155 !important;
+  font-weight: 600;
+}
+
+.resume-paper.extra-jisr-emerald-crown {
+  border-top: 6px solid var(--accent, #064e3b);
+  box-shadow: inset 0 9px 0 -6px #ca8a04;
+}
+.resume-paper.extra-jisr-emerald-crown .res-header {
+  border-bottom: 3px double #ca8a04;
+  padding-bottom: 9pt;
+  margin-bottom: 11pt;
+}
+.resume-paper.extra-jisr-emerald-crown .res-name { color: var(--accent-text, #064e3b) !important; font-weight: 800; }
+.resume-paper.extra-jisr-emerald-crown .res-jobtitle { color: #a16207 !important; font-weight: 600; }
+.resume-paper.extra-jisr-emerald-crown .res-sec-title {
+  color: var(--accent-text, #064e3b) !important;
+  border-bottom: 1.5px solid var(--accent-light, #d1fae5) !important;
+  position: relative;
+  padding-bottom: 3pt;
+}
+.resume-paper.extra-jisr-emerald-crown .res-sec-title::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5px;
+  inset-inline-start: 0;
+  width: 34pt;
+  height: 2px;
+  background: var(--accent, #ca8a04);
+}
+.resume-paper.extra-jisr-emerald-crown .res-skill-pill {
+  background: var(--accent-light, #ecfdf5);
+  border: 1px solid var(--accent, #a7f3d0);
+  color: var(--accent-text, #064e3b);
+}
+
+.resume-paper.extra-jisr-nordic-minimal .res-header {
+  text-align: start;
+  border-bottom: 1px solid var(--accent, #cbd5e1);
+  padding-bottom: 9pt;
+  margin-bottom: 12pt;
+}
+.resume-paper.extra-jisr-nordic-minimal .res-contact-bar {
+  justify-content: flex-start;
+  color: #475569 !important;
+}
+.resume-paper.extra-jisr-nordic-minimal .res-name { color: #18181b !important; font-weight: 700; letter-spacing: -0.01em; }
+.resume-paper.extra-jisr-nordic-minimal .res-jobtitle { color: var(--accent-text, #0f766e) !important; font-weight: 500; }
+.resume-paper.extra-jisr-nordic-minimal .res-sec-title {
+  color: var(--accent-text, #18181b) !important;
+  border-bottom: 1px solid var(--accent-light, #e2e8f0) !important;
+  padding-bottom: 3pt;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+.resume-paper.extra-jisr-nordic-minimal .res-skill-pill {
+  background: transparent;
+  border: 1px solid var(--accent, #cbd5e1);
+  color: var(--accent-text, #334155);
+  border-radius: 999px;
+}
+
+/* #61 Royal Navy ATS */
+.resume-paper.extra-jisr-royal-navy {
+  border-top: none;
+  border-radius: 0;
+}
+.resume-paper.extra-jisr-royal-navy .res-header {
+  background: var(--accent, #0f2942);
+  color: #ffffff;
+  margin: -14mm -16mm 11pt -16mm;
+  padding: 12mm 16mm 10pt 16mm;
+  border-bottom: 3px solid #c9a24b;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.resume-paper.extra-jisr-royal-navy .res-name { color: #ffffff !important; font-weight: 800; letter-spacing: 0.02em; }
+.resume-paper.extra-jisr-royal-navy .res-jobtitle { color: #fde68a !important; font-weight: 600; }
+.resume-paper.extra-jisr-royal-navy .res-contact-bar,
+.resume-paper.extra-jisr-royal-navy .res-contact-item { color: rgba(255, 255, 255, 0.9) !important; }
+.resume-paper.extra-jisr-royal-navy .res-sec-title {
+  color: var(--accent-text, #0f2942) !important;
+  border-bottom: 1.8px solid var(--accent, #0f2942) !important;
+  padding-bottom: 2.5pt;
+  letter-spacing: 0.05em;
+}
+.resume-paper.extra-jisr-royal-navy .res-skill-pill {
+  background: var(--accent-light, #e0f2fe);
+  border: 1px solid var(--accent, #0f2942);
+  color: var(--accent-text, #0f2942);
+}
+
+/* #62 Obsidian Modern */
+.resume-paper.extra-jisr-obsidian-modern {
+  border-inline-start: 5px solid var(--accent, #1e293b);
+  padding-inline-start: 13mm;
+}
+.resume-paper.extra-jisr-obsidian-modern .res-header {
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 8pt;
+  margin-bottom: 10pt;
+}
+.resume-paper.extra-jisr-obsidian-modern .res-name { color: #0f172a !important; font-weight: 900; }
+.resume-paper.extra-jisr-obsidian-modern .res-jobtitle { color: var(--accent-text, #334155) !important; font-weight: 700; }
+.resume-paper.extra-jisr-obsidian-modern .res-sec-title {
+  background: var(--accent-light, #f1f5f9) !important;
+  color: var(--accent-text, #0f172a) !important;
+  border-bottom: none !important;
+  border-inline-start: 3.5px solid var(--accent, #1e293b) !important;
+  padding: 2.5pt 8pt !important;
+  border-radius: 3px;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.resume-paper.extra-jisr-obsidian-modern .res-skill-pill {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  border-radius: 3px;
+}
+
+/* #63 Sapphire Executive */
+.resume-paper.extra-jisr-sapphire-exec {
+  border-top: 5px solid var(--accent, #1d4ed8);
+}
+.resume-paper.extra-jisr-sapphire-exec .res-header {
+  background: var(--accent-light, #eff6ff);
+  border-bottom: 2px solid var(--accent, #1d4ed8);
+  padding: 10pt 12pt;
+  border-radius: 5px;
+  margin-bottom: 10pt;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.resume-paper.extra-jisr-sapphire-exec .res-name { color: var(--accent-text, #1e3a8a) !important; font-weight: 800; }
+.resume-paper.extra-jisr-sapphire-exec .res-jobtitle { color: #334155 !important; font-weight: 600; }
+.resume-paper.extra-jisr-sapphire-exec .res-sec-title {
+  background: transparent !important;
+  border-inline-start: none !important;
+  border-bottom: 1.5px solid var(--accent, #1d4ed8) !important;
+  color: var(--accent-text, #1e3a8a) !important;
+  padding: 0 0 2.5pt !important;
+}
+.resume-paper.extra-jisr-sapphire-exec .res-skill-pill {
+  background: var(--accent-light, #eff6ff);
+  border: 1px solid var(--accent, #93c5fd);
+  color: var(--accent-text, #1e3a8a);
+  border-radius: 99px;
+}
+
+/* #64 Merlot Classic */
+.resume-paper.extra-jisr-merlot-classic {
+  border-top: 4px solid var(--accent, #7f1d1d);
+}
+.resume-paper.extra-jisr-merlot-classic .res-header {
+  text-align: center;
+  border-bottom: 3px double var(--accent, #7f1d1d);
+  padding-bottom: 8pt;
+  margin-bottom: 11pt;
+}
+.resume-paper.extra-jisr-merlot-classic .res-name { color: var(--accent-text, #7f1d1d) !important; font-weight: 800; }
+.resume-paper.extra-jisr-merlot-classic .res-jobtitle { color: #44403c !important; font-style: italic; font-weight: 600; }
+.resume-paper.extra-jisr-merlot-classic .res-contact-bar { justify-content: center; color: #44403c !important; }
+.resume-paper.extra-jisr-merlot-classic .res-sec-title {
+  color: var(--accent-text, #7f1d1d) !important;
+  border-top: 1px solid var(--accent-light, #fee2e2) !important;
+  border-bottom: 2px solid var(--accent, #7f1d1d) !important;
+  padding: 2pt 0 !important;
+  letter-spacing: 0.04em;
+}
+
+/* #65 Arctic Clean */
+.resume-paper.extra-jisr-arctic-clean .res-header {
+  background: linear-gradient(180deg, var(--accent-light, #ecfeff) 0%, #ffffff 100%);
+  border-bottom: 1.5px solid var(--accent, #0e7490);
+  padding: 9pt 10pt;
+  border-radius: 6px;
+  margin-bottom: 10pt;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.resume-paper.extra-jisr-arctic-clean .res-name { color: #0f172a !important; font-weight: 800; }
+.resume-paper.extra-jisr-arctic-clean .res-jobtitle { color: var(--accent-text, #0e7490) !important; font-weight: 700; }
+.resume-paper.extra-jisr-arctic-clean .res-sec-title {
+  color: var(--accent-text, #0e7490) !important;
+  border-bottom: 1.5px dashed var(--accent, #0e7490) !important;
+  padding-bottom: 2.5pt;
+}
+.resume-paper.extra-jisr-arctic-clean .res-skill-pill {
+  background: var(--accent-light, #ecfeff);
+  border: 1px solid var(--accent, #0e7490);
+  color: var(--accent-text, #0e7490);
+  border-radius: 6px;
+}
+
+/* #66 Jisr Signature Pro */
+.resume-paper.extra-jisr-signature-pro {
+  border: 1.5px solid var(--accent, #0d5c33);
+  border-top: 6px solid var(--accent, #0d5c33);
+  border-radius: 3px;
+}
+.resume-paper.extra-jisr-signature-pro .res-header {
+  background: var(--accent-light, #f0fdf4);
+  border-bottom: 2px solid var(--accent, #0d5c33);
+  margin: -14mm -16mm 10pt -16mm;
+  padding: 10mm 16mm 9pt 16mm;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.resume-paper.extra-jisr-signature-pro .res-name { color: var(--accent-text, #0d5c33) !important; font-weight: 800; }
+.resume-paper.extra-jisr-signature-pro .res-jobtitle { color: #854d0e !important; font-weight: 700; }
+.resume-paper.extra-jisr-signature-pro .res-sec-title {
+  color: var(--accent-text, #0d5c33) !important;
+  border-bottom: 1.8px solid var(--accent, #0d5c33) !important;
+  padding-bottom: 2.5pt;
+  letter-spacing: 0.04em;
+}
+.resume-paper.extra-jisr-signature-pro .res-skill-pill {
+  background: var(--accent-light, #f0fdf4);
+  border: 1px solid var(--accent, #0d5c33);
+  color: var(--accent-text, #0d5c33);
+  font-weight: 700;
+}
+
+/* Staging visual parity polish: dark-header contrast helper (hdr-dark), skill proficiency bars, round6 contrast, fit-tight bleeds */
+#resumePaper.hdr-dark .res-header .res-contact-bar,
+#resumePaper.hdr-dark .res-header .res-contact-bar *,
+#resumePaper.hdr-dark .res-header .res-contact-item { color: rgba(255,255,255,.92) !important; }
+#resumePaper.hdr-dark .res-header .qou-crest-badge { color: #fff !important; border-color: rgba(255,255,255,.85) !important; }
+#resumePaper.hdr-dark .res-header *:not(.res-name):not(.res-jobtitle):not(.pb-photo):not(.pb-photo *) { color: rgba(255,255,255,.92) !important; }
+.res-skill-pill.res-skill-lv { display: inline-flex; flex-direction: column; align-items: stretch; gap: 2px; padding-bottom: 3px; }
+.res-skill-bar { display: block; height: 3px; background: rgba(100,116,139,.25); border-radius: 2px; min-width: 44px; }
+.res-skill-bar i { display: block; height: 100%; background: var(--accent, #0f766e); border-radius: 2px; }
+.resume-paper.template-creative:not(.template-extra) .res-sec-title { color: var(--accent-text); }
+.resume-paper.template-emerald-frame:not(.template-extra) .res-jobtitle { color: var(--accent-text) !important; }
+#resumePaper.fit-tight.template-executive .res-header,
+#resumePaper.fit-tight.template-emerald-frame .res-header,
+#resumePaper.fit-tight.extra-jisr-royal-navy .res-header,
+#resumePaper.fit-tight.extra-jisr-signature-pro .res-header { margin-top: -26px !important; }
+#resumePaper.fit-tight.template-photoband.extra-photo-banner,
+#resumePaper.fit-tight.template-photoband.extra-photo-timeline { padding-top: 0 !important; }
 
 .template-card-extra .extra-thumbnail {
   display: flex;
@@ -2705,9 +3035,8 @@ body {
 
   .copilot-quick-prompts-grid {
     display: flex !important;
-    flex-wrap: wrap !important; /* QA409-P6: wrap instead of a hidden sideways scroll so no prompt is cut at the edge */
-    max-height: none !important;
-    overflow: visible !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
     gap: 6px !important;
     padding: 2px 2px 6px !important;
@@ -2718,9 +3047,8 @@ body {
     display: none !important;
   }
   .copilot-quick-btn {
-    flex: 1 1 calc(50% - 6px) !important;
-    text-align: center !important;
-    white-space: normal !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
     font-size: 11px !important;
     padding: 7px 12px !important;
     border-radius: 99px !important;
@@ -2796,7 +3124,8 @@ body {
   .preview-topbar,
   .studio-toast,
   .splitter-handle,
-  .studio-modal-backdrop {
+  .studio-modal-backdrop,
+  .tpl-mini {
     display: none !important;
   }
   /* Force preview pane to be visible regardless of active mobile tab or viewport */
@@ -2807,63 +3136,65 @@ body {
     height: auto !important;
     overflow: visible !important;
   }
-  .preview-pane {
+  .preview-pane,
+  .preview-scroll-viewport,
+  .preview-scale-wrapper {
     display: block !important;
     border: none !important;
+    border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
     height: auto !important;
-    overflow: visible !important;
-    width: 100% !important;
-  }
-  .preview-scroll-viewport {
-    display: block !important;
-    padding: 0 !important;
-    background: transparent !important;
-    overflow: visible !important;
-    height: auto !important;
-  }
-  .preview-scale-wrapper {
-    transform: none !important;
-    display: block !important;
-    height: auto !important;
     width: auto !important;
+    padding: 0 !important;
+    zoom: 1 !important;
+    transform: none !important;
     overflow: visible !important;
   }
-  .preview-scale-wrapper .resume-paper {
-    transform: none !important;
-    position: static !important;
-  }
-  /* flow326: no rounded or clipping ancestors in the PDF (white wedges at the top corners of full-bleed headers) */
-  .preview-pane, .preview-scroll-viewport, .preview-scale-wrapper, .studio-layout { border-radius: 0 !important; clip-path: none !important; }
-  .resume-paper { border-radius: 0 !important; }
-  .pg-guide, #pdfPageModal, .pg-guide-btn { display: none !important; }
-  /* flow332: continuation pages keep the paper's top/bottom padding (each page fragment repeats it) */
-  .resume-paper { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  /* Print text-layer fix: the word-template stack starts with Tahoma/serif
-     faces that lack Arabic glyphs; on hosts without them Chrome's PDF export
-     falls back to Type 3 glyph procedures, which scrambles the Arabic text
-     layer (visual output stays correct). Pin print rendering of these five
-     templates to the embedded IBM Plex Sans Arabic webfont so exported PDFs
-     keep a searchable text layer everywhere. Interactive view is unchanged. */
-  .word-template-word-resumk-classic:not(.user-webfont), .word-template-word-resumk-classic:not(.user-webfont) *,
-  .word-template-word-resumk-blue:not(.user-webfont), .word-template-word-resumk-blue:not(.user-webfont) *,
-  .word-template-word-resumk-navy:not(.user-webfont), .word-template-word-resumk-navy:not(.user-webfont) *,
-  .word-template-word-resumk-arabic:not(.user-webfont), .word-template-word-resumk-arabic:not(.user-webfont) *,
-  .word-template-word-teal-professional:not(.user-webfont), .word-template-word-teal-professional:not(.user-webfont) * {
-    font-family: 'IBM Plex Sans Arabic', sans-serif !important;
-  }
-
   .resume-paper {
     display: block !important;
     width: 210mm !important;
     min-height: auto !important;
     margin: 0 auto !important;
-    padding: 10mm 16mm !important;
+    padding: 10mm 14mm !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     border: none !important;
     visibility: visible !important;
-    page-break-after: avoid !important;
+    page-break-after: auto !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .resume-paper.template-leaflet {
+    padding: 7.5mm 10.5mm !important;
+  }
+  .resume-paper.template-photoband {
+    padding: 0 !important;
+  }
+  .resume-paper.template-emerald-frame,
+  .resume-paper.template-extra.flair-3.extra-json-class {
+    border: 1.5px solid var(--accent) !important;
+  }
+  .resume-paper .res-sec-title { break-after: avoid !important; page-break-after: avoid !important; }
+  .resume-paper .res-certification-row,
+  .resume-paper li { break-inside: avoid !important; }
+  .resume-paper section { margin-bottom: 4pt !important; }
+  .resume-paper .res-sec-title { margin-top: 5pt !important; margin-bottom: 3pt !important; }
+  .resume-paper .cv-section,
+  .resume-paper .imp-two-col-grid,
+  .resume-paper .imp-sec {
+    break-inside: auto;
+  }
+  .resume-paper .imp-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .resume-paper .imp-sec-head,
+  .resume-paper h2,
+  .resume-paper .res-sec-title,
+  .resume-paper .section-title {
+    break-after: avoid;
+    page-break-after: avoid;
   }
   /* Preserve the technical template's two-column composition in PDF.
      The generic print rule above changes the paper root to block layout. */
@@ -2885,17 +3216,6 @@ body {
     min-width: 0 !important;
     break-inside: avoid;
   }
-  /* Orphan control: a section heading never sits alone at a page bottom, and
-     short entry blocks (certifications, education, experience, projects) are
-     not split across pages. */
-  .resume-paper .res-sec-title { break-after: avoid !important; }
-  .resume-paper .res-certification-row,
-  .resume-paper li { break-inside: avoid !important; }
-  .resume-paper section:last-of-type { break-inside: avoid !important; }
-  /* Print-only compaction so a short final section is not pushed to a
-     near-empty extra page. */
-  .resume-paper section { margin-bottom: 4pt !important; }
-  .resume-paper .res-sec-title { margin-top: 4pt !important; padding-top: 0 !important; margin-bottom: 3pt !important; }
 }
 
 /* Import controls must wrap inside narrow desktop editor columns too. */
@@ -2907,109 +3227,216 @@ body {
 .resume-import-banner .resume-import-actions .btn-import-trigger { flex: 1 1 145px; min-width: 0; max-width: 100%; white-space: normal; justify-content: center; overflow-wrap: anywhere; }
 .resume-import-banner .btn-clear-import { background: #532631; border-color: #bb6376; color: #ffe5eb; }
 
-/* When an original document is open, hide template controls that could imply
-   the imported file is being converted into one of the studio's designs. */
-body.original-document-mode #btnLangToggle,
+/* Review card for ambiguous / extra sections / fallback notices */
+.imported-review-banner {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fef3c7;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.imported-review-banner .review-banner-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  color: #fde68a;
+  margin-bottom: 6px;
+}
+.imported-review-banner .review-item-row {
+  padding: 6px 8px;
+  margin-top: 5px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  color: #e2e8f0;
+}
+
+/* Keep CV font isolated strictly to the interactive paper & print output */
+.resume-paper {
+  font-family: var(--cv-font-family, 'IBM Plex Sans Arabic', sans-serif);
+}
+
+/* Imported PDF Faithful Blueprint Layout */
+.resume-paper.template-imported-pdf {
+  padding: 13mm 15mm !important;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+.resume-paper.template-imported-pdf.has-full-bleed-banner {
+  padding-top: 0 !important;
+  padding-inline: 0 !important;
+}
+.resume-paper.template-imported-pdf.has-full-bleed-banner .imp-body-pad {
+  padding: 10mm 15mm 13mm;
+}
+.imp-header-wrap.has-banner-fill {
+  padding: 14mm 15mm 11mm;
+  margin-bottom: 0;
+}
+.resume-paper.template-imported-pdf.has-colored-sidebar {
+  padding: 0 !important;
+}
+.imp-sidebar-layout {
+  display: grid;
+  min-height: 297mm;
+  align-items: stretch;
+}
+.imp-sidebar-col {
+  padding: 14mm 11mm;
+  box-sizing: border-box;
+}
+.imp-main-col {
+  padding: 14mm 13mm;
+  box-sizing: border-box;
+}
+.imp-sidebar-col.is-dark,
+.imp-header-wrap.has-banner-fill.is-dark {
+  color: #f8fafc;
+}
+.imp-sidebar-col.is-dark .imp-sec-head,
+.imp-sidebar-col.is-dark .imp-entry-role,
+.imp-sidebar-col.is-dark .imp-name,
+.imp-header-wrap.has-banner-fill.is-dark .imp-name {
+  color: #ffffff !important;
+}
+.imp-sidebar-col.is-dark .imp-contact-line,
+.imp-sidebar-col.is-dark .imp-entry-meta,
+.imp-sidebar-col.is-dark .imp-bullets li,
+.imp-header-wrap.has-banner-fill.is-dark .imp-contact-line {
+  color: rgba(248, 250, 252, 0.88) !important;
+}
+.imp-sidebar-col.is-dark .imp-skill-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+.imp-sidebar-col.is-dark .imp-sec-head.underline {
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+.imp-header-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14pt;
+  margin-bottom: 10pt;
+}
+.imp-header-wrap.has-rule {
+  padding-bottom: 8pt;
+  border-bottom: 1.5pt solid var(--imp-rule, var(--cv-accent, #1e293b));
+}
+.imp-header-main { flex: 1 1 auto; min-width: 0; }
+.imp-name {
+  margin: 0 0 2pt;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--imp-name-color, #0f172a);
+}
+.imp-title {
+  font-weight: 700;
+  color: var(--cv-accent, #008cff);
+  margin-bottom: 5pt;
+  line-height: 1.3;
+}
+.imp-contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4pt 11pt;
+  font-size: 0.86em;
+  color: #3e3e3e;
+  line-height: 1.45;
+}
+.imp-photo-frame {
+  flex: 0 0 auto;
+  width: 68pt;
+  height: 68pt;
+  overflow: hidden;
+  border: 1.5pt solid rgba(0, 140, 255, 0.25);
+}
+.imp-photo-frame.circle { border-radius: 50%; }
+.imp-photo-frame.rounded { border-radius: 8pt; }
+.imp-photo-frame.rect { border-radius: 2pt; }
+.imp-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.imp-two-col-grid {
+  display: grid;
+  gap: 18pt;
+  align-items: start;
+}
+.imp-sec { margin-bottom: 9pt; }
+.imp-sec-head {
+  font-weight: 800;
+  color: var(--imp-heading-color, #0f172a);
+  padding-bottom: 2.5pt;
+  margin: 0 0 5pt;
+  letter-spacing: 0.02em;
+}
+.imp-sec-head.underline {
+  border-bottom: 1.4pt solid var(--imp-rule, #0f172a);
+}
+.imp-sec-head.upper { text-transform: uppercase; }
+.imp-entry {
+  padding-bottom: 5pt;
+  margin-bottom: 5pt;
+}
+.imp-entry.dashed { border-bottom: 0.75pt dashed #cbd5e1; }
+.imp-entry.dashed:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.imp-entry-role { font-weight: 700; color: #0f172a; line-height: 1.3; }
+.imp-entry-org { font-weight: 700; color: var(--cv-accent, #008cff); font-size: 0.94em; margin-top: 1pt; }
+.imp-entry-meta { font-size: 0.85em; color: #475569; margin-top: 1pt; }
+.imp-bullets { margin: 3pt 0 0; padding-inline-start: 13pt; }
+.imp-bullets li { margin-bottom: 1.5pt; line-height: 1.38; color: #1e293b; }
+.imp-skill-pills { display: flex; flex-wrap: wrap; gap: 3.5pt 4.5pt; margin-top: 3pt; }
+.imp-skill-pill {
+  display: inline-block;
+  padding: 2pt 6pt;
+  border-radius: 3.5pt;
+  border: 0.75pt solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 0.86em;
+  font-weight: 600;
+  color: #0f172a;
+}
+.imp-lang-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.5pt 0;
+  border-bottom: 0.5pt dashed #e2e8f0;
+  font-size: 0.92em;
+}
+.imp-lang-dots { display: flex; gap: 2.5pt; }
+.imp-lang-dot {
+  width: 6.5pt;
+  height: 6.5pt;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+.imp-lang-dot.filled { background: var(--cv-accent, #008cff); }
+
+/* Keep customization (styles) and AR/EN language translation available when an original document is open! */
 body.original-document-mode .ctrl-tab-btn[data-ctrl-tab="templates"],
-body.original-document-mode .ctrl-tab-btn[data-ctrl-tab="styles"],
 body.original-document-mode #tabContent_templates,
-body.original-document-mode #tabContent_styles,
 body.original-document-mode .major-template-picker-banner,
-body.original-document-mode .mobile-tab-btn[data-view="templates"],
-body.original-document-mode #previewLangBadge,
-body.original-document-mode #previewTemplateBadge {
+body.original-document-mode .mobile-tab-btn[data-view="templates"] {
   display: none !important;
 }
 
-/* Distinct base identities (2026-11-24): unmistakable section-title systems per base. */
-.template-harvard .res-sec-title {
-  border-top: 1px solid var(--accent-light);
-  border-bottom: 3px double var(--accent);
-  padding: 2pt 0;
-}
-.template-minimalist .res-sec-title {
-  border-bottom: none;
-  font-size: 10pt;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  margin-top: 12pt;
-}
-.template-geneva .res-sec-title {
-  border-bottom: none;
-  border-inline-start: 4px solid var(--accent);
-  background: var(--accent-light);
-  padding: 1.5pt 0 1.5pt 6pt;
-}
+/* Spacing-only compaction for slightly overflowing photo templates in PDF export (never drops content) */
+.resume-paper.fit-tight .pb { min-height: 0 !important; }
+.resume-paper.fit-tight .pb-head { padding-top: 7pt !important; padding-bottom: 7pt !important; }
+.resume-paper.fit-tight .pb-body { padding-top: 5pt !important; padding-bottom: 3pt !important; gap: 4pt !important; }
+.resume-paper.fit-tight .pb-body > section { padding-top: 4pt !important; padding-bottom: 4pt !important; margin-bottom: 2.5pt !important; }
+.resume-paper.fit-tight .pb-foot { padding: 3.5pt 10pt !important; margin-top: 2pt !important; }
+.resume-paper.fit-tight .pb-banner .pb-head { padding-top: 8pt !important; padding-bottom: 14pt !important; }
+.resume-paper.fit-tight .pb-banner .pb-photo { width: 54pt !important; height: 54pt !important; }
+.resume-paper.fit-tight .pb-porygon { padding: 7mm 10mm 5mm !important; }
+.resume-paper.fit-tight .pb-porygon .pb-head { padding: 5pt 9pt !important; margin-bottom: 5pt !important; }
+.resume-paper.fit-tight .pb-porygon .pb-photo { width: 58pt !important; height: 68pt !important; }
+.resume-paper.fit-tight .pb-porygon .res-sec-title { padding: 2pt 6pt !important; margin-bottom: 3pt !important; }
 
-/* json-tech: header has no dark band, so name and title must be dark (flow60) */
-.resume-paper.template-extra.flair-3.extra-json-tech:not([class*="word-template-"]) .res-name { color: #0f172a !important; }
-.resume-paper.template-extra.flair-3.extra-json-tech:not([class*="word-template-"]) .res-jobtitle { color: var(--accent-text, #1e40af) !important; }
-
-/* flow60: tighten spacing so near-one-page flair templates stay on one page */
-#resumePaper.fit-tight{padding-top:30px!important;padding-bottom:30px!important}
-#resumePaper.fit-tight section{margin-top:5px!important;padding-top:6px!important;padding-bottom:6px!important}
-#resumePaper.fit-tight .res-header{margin-bottom:6px!important;padding-top:8px!important;padding-bottom:8px!important}
-
-/* flow62: readable contact line and crest badge on dark header bands */
-#resumePaper.hdr-dark .res-header .res-contact-bar,
-#resumePaper.hdr-dark .res-header .res-contact-bar *,
-#resumePaper.hdr-dark .res-header .res-contact-item { color: rgba(255,255,255,.92) !important; }
-#resumePaper.hdr-dark .res-header .qou-crest-badge { color: #fff !important; border-color: rgba(255,255,255,.85) !important; }
-#resumePaper.hdr-dark .res-header *:not(.res-name):not(.res-jobtitle):not(.pb-photo):not(.pb-photo *) { color: rgba(255,255,255,.92) !important; }
-
-/* import banners and import notes are UI, never part of the printed CV */
-@media print {
-  #origBar, #origPdfBar, #origPdfView, #origPhotoPick, .import-ambiguity-note, #resumeImportBanner { display: none !important; }
-}
-
-/* optional skill level bars and closing bar on the interactive photo templates (only when the user typed them) */
-.res-skill-pill.res-skill-lv{display:inline-flex;flex-direction:column;align-items:stretch;gap:2px;padding-bottom:3px}
-.res-skill-bar{display:block;height:3px;background:rgba(100,116,139,.25);border-radius:2px;min-width:44px}
-.res-skill-bar i{display:block;height:100%;background:var(--accent,#0f766e);border-radius:2px}
-.pb-foot{margin-top:auto;padding:9px 14px;text-align:center;font-weight:700;font-size:11pt;color:#fff;background:var(--accent,#0f766e);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-
-.template-academic .qou-crest-badge:has(.qou-logo), #resumePaper .qou-crest-badge:has(.qou-logo){border:0;padding:0;background:none;display:flex;align-items:center;justify-content:center;width:26mm;height:26mm;flex:none}
-.qou-crest-badge .qou-logo{width:100%;height:100%;object-fit:contain;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-
-/* flow85: template card text blocks, tech-base name visibility, executive card/band headers */
-.template-card .template-card-name,
-.template-card .template-card-desc { display: block; max-width: 100%; box-sizing: border-box; }
-.template-card .template-card-desc { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; unicode-bidi: plaintext; }
-.template-card .template-card-name { unicode-bidi: plaintext; }
-.resume-paper.template-extra.template-tech:not([class*="word-template-"]) .res-name { color: #0f172a !important; }
-.resume-paper.template-extra.template-tech:not([class*="word-template-"]) .res-jobtitle { color: var(--accent) !important; }
-.resume-paper.template-extra.flair-1:not([class*="word-template-"]) .res-header { margin: 0 0 10pt 0; }
-.resume-paper.template-executive { border-radius: 0; }
-.resume-paper.template-extra.template-executive.flair-3:not([class*="word-template-"]) .res-header { border-radius: 0; }
-.resume-paper.template-extra.flair-3:not([class*="word-template-"]) .res-header { border-radius: 0; padding-top: 22pt; padding-bottom: 14pt; }
-.template-emerald-frame.flair-3 { overflow: hidden; }
-
-/* Word-layout section rules: one clear single rule per section title, beating the base-template borders (Geneva none, Harvard 3px double). */
-.resume-paper.word-template-word-resumk-classic .res-sec-title,
-.resume-paper.word-template-word-resumk-blue .res-sec-title,
-.resume-paper.word-template-word-resumk-navy .res-sec-title,
-.resume-paper.word-template-word-teal-professional .res-sec-title,
-.resume-paper.word-template-word-resumk-arabic .res-sec-title { border-top: 0 !important; border-bottom: 1.5px solid var(--accent) !important; }
-.resume-paper.word-template-word-resumk-classic .res-sec-title { border-bottom-style: solid !important; }
-
-/* round6 patch: text on accent tint uses the contrast-safe text colour */
-.resume-paper.template-creative:not(.template-extra) .res-sec-title { color: var(--accent-text); }
-.resume-paper.template-emerald-frame:not(.template-extra) .res-jobtitle { color: var(--accent-text) !important; }
-/* Phone: tap targets of the AI and entry-delete buttons were 16-28px high; minimum 36px (screen only). */
-@media screen and (max-width: 600px) {
-  .btn-repeater-remove, .btn-ai-assist, #btnAiSuggestSummary, #btnAiClearSummary, #btnAiSuggestSkills, #btnAiClearSkills, #btnAiAchievements { min-height: 36px; }
-}
-
-/* name clipped in fit-tight: executive and emerald-frame headers bleed to the paper edge with margin-top -14mm, which assumes the normal 14mm top padding. fit-tight lowers the paper top padding to 30px, so the header sat 23px above the paper and the name was cut. Match the bleed to the tight padding (preview, PDF and snapshot share this class). */
-#resumePaper.fit-tight.template-executive .res-header,
-#resumePaper.fit-tight.template-emerald-frame .res-header { margin-top: -30px !important; }
-
-/* route428: photo-banner / photo-timeline papers have zero padding by design (header bleeds to the paper top). fit-tight must not add a 30px strip above the header. Top only; bottom padding left as is so pagination is unchanged. */
-#resumePaper.fit-tight.template-photoband.extra-photo-banner,
-#resumePaper.fit-tight.template-photoband.extra-photo-timeline { padding-top: 0 !important; }
-
-/* route435: mobile tap targets, at least 36px in both dimensions for real controls (resume form area, not the paper preview) */
-@media (max-width: 768px) {
-  body button:not(#resumePaper *), body a.nav-link-btn, body select, body input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]):not(#resumePaper *), body [role=button]:not(#resumePaper *) { min-height: 36px; min-width: 36px; }
-}
+/* FIX-0912: long email/url/title fields must not be clipped */
+.form-row:has(#inpEmail),.form-row:has(#inpTitle),.form-row:has(#inpLinkedin),.form-row:has(#inpGithub){grid-template-columns:1fr !important}

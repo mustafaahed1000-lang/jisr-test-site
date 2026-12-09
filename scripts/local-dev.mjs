@@ -11,6 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PORT || 8888);
 const pythonBin = [
   process.env.PYTHON_BIN,
+  process.env.HOME ? path.join(process.env.HOME, '.local/share/jisr/research-venv/bin/python') : '',
   process.platform === 'win32' && process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Programs', 'Python', 'Python313', 'python.exe') : '',
   process.platform === 'win32' && process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Programs', 'Python', 'Python312', 'python.exe') : '',
   process.platform === 'win32' ? 'python' : 'python3'
@@ -88,6 +89,7 @@ const functions = {
   'career-assistant': './oracle/functions/career-assistant.mjs',
   'experimental-chat': './oracle/functions/experimental-chat.mjs',
   'university-assistant': './oracle/functions/university-assistant.mjs',
+  'auth': './oracle/functions/auth.mjs',
   'google-auth-config': './oracle/functions/google-auth-config.mjs',
   'portal-profile': './oracle/functions/portal-profile.mjs',
   'portal-resumes': './oracle/functions/portal-resumes.mjs',
@@ -364,6 +366,49 @@ async function serveLiveResearchBrowser(request, response) {
   });
 }
 
+// JISR_EVALCV: independent ATS parse check by EvalCV (https://api.evalcv.com/v1/score-ats). Server-side only; optional EVALCV_API_KEY env (none needed, anonymous IP limit applies).
+const evalCvCache = new Map();
+let evalCvBlockedUntil = 0;
+async function callEvalCv(filePath, language) {
+  try {
+    const buf = await fs.readFile(filePath);
+    const crypto = await import('node:crypto');
+    const lang = language === 'en' ? 'en' : 'ar';
+    const hash = crypto.createHash('sha256').update(buf).update(lang).digest('hex');
+    if (evalCvCache.has(hash)) return { ...evalCvCache.get(hash), cached: true };
+    if (Date.now() < evalCvBlockedUntil) return { reachable: false, reason: 'rate_limited', resetAt: evalCvBlockedUntil };
+    const isPdf = buf.slice(0, 4).toString() === '%PDF';
+    const form = new FormData();
+    form.append('file', new Blob([buf], { type: isPdf ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), isPdf ? 'resume.pdf' : 'resume.docx');
+    form.append('language', lang);
+    const headers = process.env.EVALCV_API_KEY ? { 'x-api-key': process.env.EVALCV_API_KEY } : {};
+    let res = await fetch('https://api.evalcv.com/v1/score-ats', { method: 'POST', body: form, headers, signal: AbortSignal.timeout(15000) });
+    let via = isPdf ? 'pdf' : 'docx';
+    if (res.status === 400 && !isPdf) {
+      // EvalCV rejects python-docx files as corrupted; resend the extracted plain text (TXT is a supported format)
+      try {
+        const { execFile } = await import('node:child_process'); const { promisify } = await import('node:util');
+        const { stdout } = await promisify(execFile)(process.env.PYTHON_BIN || 'python3', [path.join(root, 'scripts/docx_to_txt.py'), filePath], { maxBuffer: 2 * 1024 * 1024, timeout: 10000 });
+        if (stdout.trim().length > 50) {
+          const f2 = new FormData(); f2.append('file', new Blob([stdout], { type: 'text/plain' }), 'resume.txt'); f2.append('language', lang);
+          res = await fetch('https://api.evalcv.com/v1/score-ats', { method: 'POST', body: f2, headers, signal: AbortSignal.timeout(15000) }); via = 'text';
+        }
+      } catch (e) { console.error('[evalcv] txt fallback', e?.message); }
+    }
+    const remaining = Number(res.headers.get('x-ratelimit-remaining'));
+    const reset = Number(res.headers.get('x-ratelimit-reset'));
+    if (res.status === 429) { if (reset) evalCvBlockedUntil = reset * 1000; return { reachable: false, reason: 'rate_limited', resetAt: reset ? reset * 1000 : null }; }
+    if (!res.ok) { const bt = await res.text().catch(() => ''); console.error('[evalcv] http', res.status, bt.slice(0, 300), 'size', buf.length, 'pdf', isPdf); return { reachable: false, reason: 'http_' + res.status, detail: bt.slice(0, 200) }; }
+    const j = await res.json().catch(() => null);
+    if (!j || typeof j.overall !== 'number') return { reachable: false, reason: 'bad_response' };
+    const out = { reachable: true, via, overall: Math.max(0, Math.min(100, Math.round(j.overall))), breakdown: j.breakdown || null,
+      missingSections: Array.isArray(j.missing_sections) ? j.missing_sections.map(String).slice(0, 8) : [], remaining: Number.isFinite(remaining) ? remaining : null };
+    if (remaining === 0 && reset) evalCvBlockedUntil = reset * 1000;
+    evalCvCache.set(hash, out); if (evalCvCache.size > 100) evalCvCache.delete(evalCvCache.keys().next().value);
+    return out;
+  } catch (e) { console.error("[evalcv]", e?.message); return { reachable: false, reason: "unavailable" }; }
+}
+
 async function serveFunction(name, request, response) {
   const modulePath = functions[name];
   if (!modulePath) return sendJson(response, 404, { error: 'المسار غير موجود.' });
@@ -529,7 +574,10 @@ const server = http.createServer(async (request, response) => {
               fileFormat: parsed.details?.format || 'docx'
             })
           });
-          const gradeRes = await careerHandler(gradeReq);
+          const gradeRes = await Promise.race([
+            careerHandler(gradeReq),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('external AI auditor timeout (45s)')), 45000))
+          ]);
           const gradeJson = await gradeRes.json().catch(() => null);
           if (gradeRes.ok && gradeJson?.success && typeof gradeJson.externalAtsScore === 'number') {
             parsed.externalAiAudit = gradeJson;
@@ -554,6 +602,12 @@ const server = http.createServer(async (request, response) => {
         } catch (extErr) {
           parsed.externalAiAudit = { success: false, error: extErr?.message || 'External auditor unavailable' };
         }
+      }
+      // JISR_EVALCV: separate independent check. Does NOT change overallTechnicalScore.
+      if (!noProbe && parsed?.success) {
+        const ev = await callEvalCv(scanPath, parsed.language || 'ar');
+        parsed.externalEvalCv = ev;
+        if (ev.reachable && ev.missingSections.length) parsed.actionableWeaknesses = [...new Set([...(parsed.actionableWeaknesses || []), ...ev.missingSections.map(s => 'EvalCV: قسم/بيانات ناقصة — ' + s)])].slice(0, 12);
       }
       if (parsed && 'sourceTextExcerpt' in parsed) delete parsed.sourceTextExcerpt;
       return sendJson(response, 200, parsed);
@@ -619,6 +673,32 @@ const server = http.createServer(async (request, response) => {
       return sendJson(response, 500, { success: false, error: 'تعذر إنشاء ملف PDF المتجهي: ' + err.message });
     } finally {
       for (const tp of tmpPaths) { try { await fs.unlink(tp); } catch {} }
+    }
+  }
+
+  if (pathname === '/api/cv/pdf-to-faithful-docx' && request.method === 'POST') {
+    try {
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
+      const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+      if (!body.fileData) return sendJson(response, 400, { success: false, error: 'لم يتم استلام ملف PDF.' });
+      const stamp = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const tmpIn = path.join(root, `tmp_faith_${stamp}.pdf`);
+      const tmpOut = path.join(root, `tmp_faith_${stamp}.docx`);
+      try {
+        await fs.writeFile(tmpIn, Buffer.from(String(body.fileData).replace(/^data:.*?;base64,/, ''), 'base64'));
+        const { execFile } = await import('node:child_process');
+        const { promisify } = await import('node:util');
+        const execFileAsync = promisify(execFile);
+        await execFileAsync(pythonBin, ['scripts/pdf_to_docx_faithful.py', tmpIn, tmpOut], { cwd: root, timeout: 40000, maxBuffer: 2 * 1024 * 1024 });
+        const buf = await fs.readFile(tmpOut);
+        return sendJson(response, 200, { success: true, fileData: buf.toString('base64'), fileName: String(body.fileName || 'resume.pdf').replace(/\.pdf$/i, '.docx') });
+      } finally {
+        try { await fs.unlink(tmpIn); } catch {}
+        try { await fs.unlink(tmpOut); } catch {}
+      }
+    } catch (err) {
+      return sendJson(response, 500, { success: false, error: 'تعذر التحويل الأمين للـ PDF: ' + err.message });
     }
   }
 

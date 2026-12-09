@@ -11,15 +11,6 @@
   shell.className = 'document-editor-shell';
   shell.hidden = true;
   shell.innerHTML = `
-    <header class="document-editor-toolbar">
-      <div class="document-editor-heading"><strong>معاينة السيرة المستوردة</strong><span id="documentEditorStatus" role="status">عدّل من حقول السيرة المعتادة، ثم اخرج من الحقل لتحديث المعاينة.</span></div>
-      <div class="document-editor-actions">
-        <button type="button" id="documentEditorSave">حفظ التعديلات</button>
-        <button type="button" id="documentEditorDownload">تنزيل النسخة المعدلة</button>
-        <button type="button" id="closeDocumentEditor">✕ إغلاق والعودة للاستوديو</button>
-        <button type="button" id="deleteDocumentEditor">مسح الملف المستورد</button>
-      </div>
-    </header>
     <div class="document-editor-workspace">
       <main class="document-editor-pages" id="documentEditorHost" aria-label="معاينة المستند الأصلي"></main>
     </div>`;
@@ -28,15 +19,9 @@
   if (previewPane) previewPane.append(shell);
   else document.body.append(shell);
 
-  const status = shell.querySelector('#documentEditorStatus');
+  // Pure mirror mode: no overlay toolbar or status bar in the interactive preview.
+  const status = { textContent: '' };
   const host = shell.querySelector('#documentEditorHost');
-  const reopen = document.createElement('button');
-  reopen.type = 'button';
-  reopen.id = 'resumeOriginalDocument';
-  reopen.className = 'btn-import-trigger';
-  reopen.textContent = 'فتح المستند المستورد';
-  reopen.hidden = !sessionStorage.getItem('jisr-document-id');
-  document.querySelector('.resume-import-actions')?.append(reopen);
 
   let activeId = sessionStorage.getItem('jisr-document-id');
   let activeExt = sessionStorage.getItem('jisr-document-ext') || '';
@@ -54,13 +39,7 @@
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
   }
-  function authHeaders(extra) {
-    let token = null;
-    try { const s = JSON.parse(localStorage.getItem('jisr_auth_session') || localStorage.getItem('jisr_session') || sessionStorage.getItem('jisr_session') || 'null'); token = s && s.token; } catch {}
-    return Object.assign({}, extra || {}, token ? { authorization: 'Bearer ' + token } : {});
-  }
   async function request(url, options) {
-    options = Object.assign({}, options || {}); options.headers = authHeaders(options.headers);
     const response = await fetch(url, options);
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || 'تعذر معالجة الملف.');
@@ -82,14 +61,16 @@
   }
 
   async function loadPdfJs() {
-    await loadScript(`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfJsVersion}/pdf.min.js`, () => Boolean(window.pdfjsLib));
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfJsVersion}/pdf.worker.min.js`;
+    await loadScript('/T2/vendor/pdf.min.js', () => Boolean(window.pdfjsLib))
+      .catch(() => loadScript(`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfJsVersion}/pdf.min.js`, () => Boolean(window.pdfjsLib)));
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/T2/vendor/pdf.worker.min.js';
     return window.pdfjsLib;
   }
   async function loadDocxPreview() {
-    // docx-preview needs the JSZip global; without it Word files fail with 'loadAsync' of undefined.
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js', () => Boolean(window.JSZip));
-    await loadScript('https://cdn.jsdelivr.net/npm/docx-preview@0.3.5/dist/docx-preview.min.js', () => Boolean(window.docx?.renderAsync));
+    await loadScript('/T2/vendor/jszip.min.js', () => Boolean(window.JSZip))
+      .catch(() => loadScript('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js', () => Boolean(window.JSZip)));
+    await loadScript('/T2/vendor/docx-preview.min.js', () => Boolean(window.docx?.renderAsync))
+      .catch(() => loadScript('https://cdn.jsdelivr.net/npm/docx-preview@0.3.5/dist/docx-preview.min.js', () => Boolean(window.docx?.renderAsync)));
     return window.docx;
   }
   async function loadJsPdf() {
@@ -241,43 +222,103 @@
     }
   }
 
-  async function renderDocx(buffer) {
+  async function renderDocx(buffer, preserveOldView = false) {
     const docx = await loadDocxPreview();
-    await docx.renderAsync(buffer, host, null, { className: 'jisr-docx', inWrapper: true, ignoreWidth: false, ignoreHeight: false });
+    const target = preserveOldView ? document.createElement('div') : host;
+    await docx.renderAsync(buffer, target, null, { className: 'jisr-docx', inWrapper: true, ignoreWidth: false, ignoreHeight: false });
+    // Map legacy Symbol/Wingdings private-use-area bullet glyphs (render as □ without the proprietary font)
+    // to real Unicode characters, and drop the proprietary font-family so web fonts can draw them.
+    const PUA_BULLET_MAP = { '\uF0B7': '•', '\uF0A7': '▪', '\uF06C': '•', '\uF075': '•', '\uF0A8': '◦', '\uF0FC': '✓', '\uF0E0': '→', '\uF0E8': '→', '\uF02D': '–' };
+    const puaRe = /[\uF000-\uF0FF]/g;
+    const puaWalker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    const puaTexts = [];
+    while (puaWalker.nextNode()) puaTexts.push(puaWalker.currentNode);
+    puaTexts.forEach(t => {
+      if (!puaRe.test(t.nodeValue)) return;
+      t.nodeValue = t.nodeValue.replace(puaRe, ch => PUA_BULLET_MAP[ch] || '•');
+      const el = t.parentElement;
+      if (el && /symbol|wingdings|webdings/i.test(el.style.fontFamily || '')) el.style.fontFamily = 'inherit';
+    });
+    if (preserveOldView) {
+      units = [];
+      pdfPages = [];
+      host.replaceChildren(...target.childNodes);
+    }
+    host.querySelectorAll('.jisr-docx p').forEach(p => {
+      const pt = p.textContent || '';
+      if (/[\u0600-\u06FF]/.test(pt) && !p.getAttribute('dir')) {
+        p.dir = 'rtl';
+      }
+    });
     host.querySelectorAll('span').forEach(span => {
       if (span.querySelector('span') || !span.textContent.trim()) return;
+      const t = span.textContent.trim();
+      if (/^(?:\+|00)?\d[\d\s.\-()]{5,}\d$/.test(t) || /^\d{4}\s*[-–]\s*(?:\d{4}|الآن|Present)$/i.test(t) || /@|https?:\/\//i.test(t)) {
+        span.dir = 'ltr';
+        span.style.unicodeBidi = 'isolate';
+      }
       const unit = { text: span.textContent, sourceText: span.textContent, orig: span.textContent, el: span, docx: true };
       span.dataset.unit = String(units.length);
       units.push(unit);
     });
+    // Fit wide A4/Letter Word pages & tables proportionally inside the preview pane so edges never clip
+    requestAnimationFrame(() => {
+      host.style.zoom = '1';
+      const pageEl = host.querySelector('.jisr-docx');
+      if (pageEl && host.clientWidth > 100) {
+        const widestTable = Math.max(0, ...[...host.querySelectorAll('.jisr-docx table')].map(tb => {
+          const rect = tb.getBoundingClientRect();
+          return Math.max(tb.scrollWidth || 0, tb.offsetWidth || 0, rect.width || 0);
+        }));
+        const contentW = Math.max(pageEl.offsetWidth || 0, pageEl.scrollWidth || 0, widestTable + 36);
+        const availW = host.clientWidth - 36;
+        if (contentW > availW) {
+          const fitRatio = Math.max(0.42, availW / contentW);
+          host.style.zoom = String(Number(fitRatio.toFixed(3)));
+        }
+      }
+    });
   }
 
   async function fetchDocument(id) {
-    const response = await fetch(`${apiRoot}/${id}/file`, { cache: 'no-store', headers: authHeaders() });
+    const response = await fetch(`${apiRoot}/${id}/file`, { cache: 'no-store' });
     if (!response.ok) throw new Error('تعذر تحميل نسخة الملف المستورد.');
     return response.arrayBuffer();
   }
 
-  async function mount(id) {
+  async function mount(id, preserveScroll = false, extHint = '', nameHint = '') {
     if (!id) return;
-    try { await window.__jisrDocRevertReady; } catch (e) {}
+    const prevTop = preserveScroll ? host.scrollTop : 0;
     activeId = id;
+    if (extHint) activeExt = String(extHint).replace(/^\./, '').toLowerCase();
+    if (!activeExt) activeExt = String(sessionStorage.getItem('jisr-document-ext') || '').toLowerCase() || 'docx';
+    if (nameHint) activeName = String(nameHint);
+    if (!activeName) activeName = sessionStorage.getItem('jisr-document-name') || 'resume.docx';
+    try {
+      sessionStorage.setItem('jisr-document-id', activeId);
+      sessionStorage.setItem('jisr-document-ext', activeExt);
+      sessionStorage.setItem('jisr-document-name', activeName);
+    } catch {}
     shell.hidden = false;
     previewPane?.classList.add('has-document-editor');
     notifyStudio(true);
-    status.textContent = 'جارٍ تجهيز معاينة الملف…';
-    clearView();
+    if (!preserveScroll) {
+      status.textContent = 'جارٍ تجهيز معاينة الملف الأصلي…';
+      clearView();
+    }
     const buffer = await fetchDocument(id);
-    if (activeExt === 'pdf') await renderPdf(buffer);
-    else if (activeExt === 'docx') await renderDocx(buffer);
-    else throw new Error('المحرر يدعم ملفات DOCX وPDF.');
+    if (activeExt === 'pdf') {
+      if (preserveScroll) clearView();
+      await renderPdf(buffer);
+    } else if (activeExt === 'docx') {
+      await renderDocx(buffer, preserveScroll);
+    } else throw new Error('المحرر يدعم ملفات DOCX وPDF.');
+    if (preserveScroll && prevTop > 0) host.scrollTop = prevTop;
     status.textContent = units.length
-      ? `${activeExt.toUpperCase()} · عدّل الاسم والخبرة والتعليم وبقية البيانات من حقول السيرة، ثم اخرج من الحقل لتحديث المعاينة.`
+      ? `${activeExt.toUpperCase()} الأصلي · عدّل الحقول أو الألوان أو الخطوط أو بدّل اللغة، وستتحدث المعاينة والملف مباشرة.`
       : activeExt === 'pdf'
-        ? 'تم عرض الصفحات، لكن لم أجد نصًا داخلها. قد يكون PDF ممسوحًا ضوئيًا ويحتاج OCR.'
+        ? 'تم عرض الصفحات، لكن لم أجد نصًا داخلها. قد يكون PDF ممسوحًا ضوئيًا.'
         : 'تم عرض ملف Word، لكن لم أجد مقاطع نصية قابلة للتحرير.';
-    shell.querySelector('#documentEditorSave').textContent = activeExt === 'pdf' ? 'حفظ تعديلات PDF' : 'حفظ تعديلات Word';
-    shell.querySelector('#documentEditorDownload').textContent = activeExt === 'pdf' ? 'تنزيل PDF كصورة (للعرض فقط، غير قابل للقراءة الآلية)' : 'تنزيل Word المعدّل';
   }
 
   function replacementsFromUnits() {
@@ -334,7 +375,7 @@
 
   async function downloadDocx() {
     await saveDocxEdits();
-    const response = await fetch(`${apiRoot}/${activeId}/file`, { cache: 'no-store', headers: authHeaders() });
+    const response = await fetch(`${apiRoot}/${activeId}/file`, { cache: 'no-store' });
     if (!response.ok) throw new Error('تعذر تنزيل ملف Word.');
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
@@ -363,50 +404,11 @@
     if (downloadButton) downloadButton.innerHTML = '<span>📥</span> تنزيل النسخة المعدلة';
     shell.hidden = true;
     previewPane?.classList.remove('has-document-editor');
-    reopen.hidden = true;
     notifyStudio(false);
     clearView();
   }
 
-  shell.querySelector('#closeDocumentEditor').addEventListener('click', () => {
-    shell.hidden = true;
-    previewPane?.classList.remove('has-document-editor');
-    notifyStudio(false);
-  });
-  shell.querySelector('#deleteDocumentEditor').addEventListener('click', () => {
-    clear().then(() => window.dispatchEvent(new Event('jisr-imported-document-cleared')))
-      .catch(error => { status.textContent = error.message; });
-  });
-  shell.querySelector('#documentEditorSave').addEventListener('click', () => {
-    (activeExt === 'pdf' ? downloadPdf() : saveDocxEdits()).catch(error => { status.textContent = error.message; });
-  });
-  shell.querySelector('#documentEditorDownload').addEventListener('click', () => {
-    downloadEdited().catch(error => { status.textContent = error.message; });
-  });
-  reopen.addEventListener('click', () => {
-    if (!host.childElementCount) mount(activeId).catch(error => { status.textContent = error.message; });
-    else { shell.hidden = false; previewPane?.classList.add('has-document-editor'); notifyStudio(true); }
-  });
-
-  /* Unsaved working edits never survive a refresh: the server document returns to the last approved copy (or the import), PDF overlay edits likewise. «حفظ واعتماد» freezes the approved copy via approve(). */
-  window.__jisrDocRevertReady = (async () => {
-    try {
-      if (!activeId || sessionStorage.getItem('jisr_keep_draft_once') === '1') return;
-      if (activeExt === 'pdf') {
-        const ap = sessionStorage.getItem(`jisr-pdf-approved-${activeId}`);
-        if (ap) sessionStorage.setItem(`jisr-pdf-edits-${activeId}`, ap); else sessionStorage.removeItem(`jisr-pdf-edits-${activeId}`);
-        return;
-      }
-      const r = await request(`${apiRoot}/${activeId}/revert`, { method: 'POST' });
-      window.__jisrDocReverted = r && r.to;
-    } catch (e) { window.__jisrDocReverted = 'error:' + (e && e.message); }
-  })();
   window.JisrDocumentEditor = {
-    close() {
-      shell.hidden = true;
-      previewPane?.classList.remove('has-document-editor');
-      notifyStudio(false);
-    },
     clear,
     async open(file) {
       const name = file.name || 'resume.docx';
@@ -427,19 +429,13 @@
         sessionStorage.setItem('jisr-document-id', activeId);
         sessionStorage.setItem('jisr-document-ext', activeExt);
         sessionStorage.setItem('jisr-document-name', activeName);
-        reopen.hidden = false;
         const downloadButton = document.getElementById('btnDownloadOriginalResume');
-        if (downloadButton) downloadButton.innerHTML = `<span>📥</span> ${ext === 'pdf' ? 'تنزيل الملف الأصلي (PDF)' : 'تنزيل Word المعدّل'}`;
+        if (downloadButton) downloadButton.innerHTML = `<span>📥</span> تنزيل ${ext === 'pdf' ? 'PDF' : 'Word'} المعدّل`;
         await mount(activeId);
       } catch (error) {
         status.textContent = error.message || 'تعذر فتح الملف المستورد.';
         throw error;
       }
-    },
-    async approve() {
-      if (!activeId) return null;
-      if (activeExt === 'pdf') { const e = sessionStorage.getItem(`jisr-pdf-edits-${activeId}`); if (e) sessionStorage.setItem(`jisr-pdf-approved-${activeId}`, e); else sessionStorage.removeItem(`jisr-pdf-approved-${activeId}`); return { approved: true }; }
-      return request(`${apiRoot}/${activeId}/approve`, { method: 'POST' });
     },
     async getText() {
       if (!activeId) return null;
@@ -466,6 +462,61 @@
       }
       const result = await saveDocxEditsFromFields(replacements);
       return result;
+    },
+    async mutateDocx(payload) {
+      if (!activeId || activeExt !== 'docx') return { success: false, skipped: true };
+      status.textContent = 'جارٍ مزامنة التعديلات والتنسيق داخل ملف Word الأصلي…';
+      const result = await request(`${apiRoot}/${activeId}/mutate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload || {})
+      });
+      await mount(activeId, true);
+      status.textContent = '✓ تم تحديث ملف Word الأصلي بنفس التنسيق وترتيب الأقسام.';
+      return result;
+    },
+    getActiveInfo() {
+      return { id: activeId, ext: activeExt, name: activeName, isOpen: !shell.hidden };
+    },
+    mount(id, preserveScroll = false, extHint = '', nameHint = '') {
+      return mount(id || activeId, Boolean(preserveScroll), extHint, nameHint);
+    },
+    async getDocxRenderedHtmlForPdf() {
+      if (!host || !host.innerHTML.trim()) return '';
+      const clone = host.cloneNode(true);
+      clone.style.zoom = '1';
+      // Convert every blob: URL image (embedded Word photos/icons/shapes) to inline base64 data URI
+      // so the server-side Chromium PDF renderer draws a 100% exact mirror of the interactive preview!
+      const imgs = [...clone.querySelectorAll('img[src^="blob:"]')];
+      await Promise.all(imgs.map(async (img) => {
+        try {
+          const resp = await fetch(img.getAttribute('src'));
+          if (!resp.ok) return;
+          const blob = await resp.blob();
+          const dataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+          if (typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
+            img.setAttribute('src', dataUrl);
+          }
+        } catch {}
+      }));
+      const baseHref = `${window.location.origin}/T2/`;
+      const styles = [...document.querySelectorAll('head style, head link[rel="stylesheet"]')]
+        .filter(el => el.tagName === 'STYLE' || /fonts\.googleapis\.com|document-editor\.css|resume-studio\.css/i.test(el.href || ''))
+        .map(el => el.outerHTML).join('\n');
+      return `<!doctype html><html><head><meta charset="utf-8"><base href="${escapeHtml(baseHref)}">${styles}<style>
+        @page { size: A4; margin: 0; }
+        html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        .document-editor-pages { padding: 0 !important; margin: 0 !important; zoom: 1 !important; overflow: visible !important; }
+        .docx-wrapper, .jisr-docx-wrapper { padding: 0 !important; margin: 0 !important; background: #fff !important; display: block !important; }
+        .docx, .jisr-docx { box-shadow: none !important; margin: 0 auto !important; page-break-after: always; break-after: page; }
+        .docx:last-child, .jisr-docx:last-child { page-break-after: auto; break-after: auto; }
+        .jisr-docx table[style*="border: none"] { border: none; }
+      </style></head><body>${clone.innerHTML}</body></html>`;
     },
     setZoom(value) {
       const zoom = Math.max(0.5, Math.min(1.5, Number(value) || 1));

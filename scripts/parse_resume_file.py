@@ -23,6 +23,8 @@ R = '{' + R_NS + '}'
 AR_PRES_RE = re.compile(r'[\uFB50-\uFDFF\uFE70-\uFEFF]')
 AR_RE = re.compile(r'[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]')
 DIACRITIC_ONLY_RE = re.compile(r'^[\u064B-\u065F\u0670\u200b-\u200f\ufeff\s]+$')
+# Strip C0/DEL control chars (e.g. \x01) some PDF producers inject around glyphs (LibreOffice Arabic runs) so names/fields never carry them.
+CTRL_CHARS_RE = re.compile(r'[\x00-\x08\x0b-\x1f\x7f]')
 BULLET_PREFIX_RE = re.compile(r'^[\s•\-\*\u2022\u2023\u25E6\u2043\u2219\uf0b7]+')
 DATE_RANGE_RE = re.compile(
     r'(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+)?'
@@ -340,6 +342,210 @@ def fix_visual_arabic_line(raw):
 # ---------------------------------------------------------------------------
 # DOCX Extraction & Structural Map
 # ---------------------------------------------------------------------------
+_LO_PRODUCER_RE = re.compile(r'libreoffice|openoffice', re.I)
+_LO_KEEP_RE = re.compile(r'[^\w\u0621-\u064A\u0671-\u06D3]+', re.UNICODE)
+
+
+def _lo_letters(s):
+    """Letters+digits only: diacritics/spaces/punct excluded so tanween or
+    neutral placement never decides the geometry consistency verdict."""
+    return _LO_KEEP_RE.sub('', s or '')
+
+
+def _lo_entry_consistent(entry, get_display):
+    """True when x-sorting this entry's chars reproduces the bidi visual form of
+    its text, i.e. MuPDF char bboxes are trustworthy for this line."""
+    t = entry['text']
+    if not AR_RE.search(t):
+        return True
+    xs = ''.join(ch for _, ch in sorted(entry['chars'], key=lambda p: p[0][0]))
+    try:
+        v = get_display(t, base_dir='R')
+    except Exception:
+        return False
+    return _lo_letters(xs) == _lo_letters(v)
+
+
+def _lo_fix_mirrored_parens(s):
+    """On inverted RTL lines brackets arrive mirrored (')...('); swap each such pair."""
+    out = list(s)
+    closes = {')': '(', ']': '[', '}': '{'}
+    opens = {'(': ')', '[': ']', '{': '}'}
+    while True:
+        close = None
+        for j, ch in enumerate(out):
+            if ch in closes:
+                close = j
+                break
+        if close is None:
+            break
+        pair = closes[out[close]]
+        open_idx = None
+        for j in range(close + 1, len(out)):
+            if out[j] == pair:
+                open_idx = j
+                break
+            if out[j] in closes:
+                break
+        if open_idx is None:
+            break
+        out[close] = pair
+        out[open_idx] = opens[pair]
+    return ''.join(out)
+
+
+def _lo_postfix(s):
+    # drop diacritics stranded between digits ('1ً 20' -> '120')
+    s = re.sub(r'(\d)[\u064B-\u0652\u0670]+ ?(?=\d)', r'\1', s)
+    # unglue Arabic<->digits ('من5' -> 'من 5')
+    s = re.sub(r'([\u0621-\u064A\u064B-\u0652])(?=\d)', r'\1 ', s)
+    s = re.sub(r'(\d)(?=[\u0621-\u064A])', r'\1 ', s)
+    # '%30' -> '30%' and '35 %' -> '35% ' (Arabic percent hugs the number)
+    s = re.sub(r'% *(\d+)', r'\1%', s)
+    s = re.sub(r'(\d) +%', r'\1% ', s)
+    # '99%.2' -> '99.2%' and '99.2.%' -> '99.2%.' (decimal split around the % run)
+    s = re.sub(r'(\d+)%\.(\d+)', r'\1.\2%', s)
+    s = re.sub(r'(\d)\.%', r'\1%.', s)
+    s = _lo_fix_mirrored_parens(s)
+    s = re.sub(r' {2,}', ' ', s).strip()
+    # collapse space before sentence-final punctuation ('كسول .' -> 'كسول.')
+    s = re.sub(r' +([.،؛])', r'\1', s)
+    return s
+
+
+def _lo_reorder_page_lines(page, page_lines):
+    """LibreOffice Arabic PDFs emit punctuation/number runs as separate text objects
+    and PyMuPDF orders those fragments inconsistently within a visual line (periods
+    at line start, mid-line swaps). When every fragment's char geometry is
+    bidi-consistent, rebuild the visual line at char level (x-sorted chars -> UBA ->
+    logical order). When any fragment's geometry is inconsistent (synthesized bboxes
+    on some justified lines), keep MuPDF's own order for that line instead."""
+    try:
+        from bidi.algorithm import get_display
+    except Exception:
+        return page_lines
+    if not any(l.get('isRtl') for l in page_lines):
+        return page_lines
+    try:
+        raw = page.get_text('rawdict')
+    except Exception:
+        return page_lines
+    rd = []
+    for blk in raw.get('blocks', []):
+        if blk.get('type', 0) != 0:
+            continue
+        for ln in blk.get('lines', []):
+            chars = [(c['bbox'], c['c']) for sp in ln.get('spans', []) for c in sp.get('chars', []) if c.get('c')]
+            if chars:
+                rd.append({
+                    'yc': (ln['bbox'][1] + ln['bbox'][3]) / 2.0,
+                    'x0': ln['bbox'][0], 'x1': ln['bbox'][2],
+                    'chars': chars,
+                    'text': ''.join(ch for _, ch in chars),
+                })
+    if not rd:
+        return page_lines
+    # Band fragments into visual lines by y-center
+    rd.sort(key=lambda e: (e['yc'], e['x0']))
+    bands = []
+    for e in rd:
+        for band in bands:
+            if abs(band[0] - e['yc']) <= 3.0:
+                band[1].append(e)
+                band[0] = (band[0] * band[2] + e['yc']) / (band[2] + 1)
+                band[2] += 1
+                break
+        else:
+            bands.append([e['yc'], [e], 1])
+    # Split each band into x-contiguous sub-bands (protects two-column layouts and tables)
+    subs = []
+    for yc, ents, _ in bands:
+        ents.sort(key=lambda e: e['x0'])
+        cur = []
+        cur_x1 = None
+        gap_thresh = max(20.0, 0.12 * float(page.rect.width or 595.0))
+        for e in ents:
+            if cur and e['x0'] - cur_x1 > gap_thresh:
+                subs.append(cur)
+                cur = []
+            cur.append(e)
+            cur_x1 = max(cur_x1 or e['x1'], e['x1'])
+        if cur:
+            subs.append(cur)
+    for ents in subs:
+        text_all = ''.join(e['text'] for e in ents)
+        if not AR_RE.search(text_all):
+            continue
+        def _lvl(e):
+            t = e['text']
+            for ch in t:
+                if AR_RE.search(ch):
+                    return 1
+            for ch in t:
+                if ch.isalnum():
+                    return 2
+            return None
+        # entry-level text: MuPDF's internal order per entry, entries ordered by
+        # the UBA level-reversal (visual sequence -> logical sequence)
+        seq = [[e, _lvl(e)] for e in sorted(ents, key=lambda e: e['x1'])]
+        prev = 1
+        for it in seq:
+            if it[1] is None:
+                it[1] = prev
+            prev = it[1]
+        highest = max(l for _, l in seq)
+        lowest_odd = min(l for _, l in seq if l % 2 == 1)
+        for lvl in range(highest, lowest_odd - 1, -1):
+            i = 0
+            while i < len(seq):
+                if seq[i][1] >= lvl:
+                    j = i
+                    while j + 1 < len(seq) and seq[j + 1][1] >= lvl:
+                        j += 1
+                    seq[i:j + 1] = list(reversed(seq[i:j + 1]))
+                    i = j + 1
+                else:
+                    i += 1
+        m_text = ''.join(e['text'] for e, _ in seq)
+        anomalous = lambda s: bool(re.match(r'^\s*[.،؛:!؟)%]', s or ''))
+        if all(_lo_entry_consistent(e, get_display) for e in ents):
+            # char-level: rebuild visual string from x-sorted chars, invert bidi
+            allchars = [c for e in ents for c in e['chars']]
+            v = ''.join(ch for _, ch in sorted(allchars, key=lambda p: p[0][0]))
+            try:
+                r_text = get_display(v, base_dir='R')
+            except Exception:
+                r_text = m_text
+            # A leading sentence mark is never valid logical text: some producers
+            # give punctuation chars synthesized bboxes on the wrong side. Prefer
+            # whichever variant does not start with punctuation.
+            if anomalous(r_text) and not anomalous(m_text):
+                corrected = _lo_postfix(m_text)
+            else:
+                corrected = _lo_postfix(r_text)
+        else:
+            corrected = _lo_postfix(m_text)
+        if not corrected.strip():
+            continue
+        sb_x0 = min(e['x0'] for e in ents)
+        sb_x1 = max(e['x1'] for e in ents)
+        sb_yc = sum(e['yc'] for e in ents) / len(ents)
+        members = [l for l in page_lines
+                   if abs(((l['y0'] + l['y1']) / 2.0) - sb_yc) <= 3.5
+                   and l['x1'] >= sb_x0 - 2 and l['x0'] <= sb_x1 + 2]
+        if not members:
+            continue
+        dominant = max(members, key=lambda l: len((l.get('text') or '').strip()))
+        dominant['text'] = corrected
+        dominant['isRtl'] = bool(AR_RE.search(corrected))
+        dominant['hasBullet'] = bool(BULLET_PREFIX_RE.match(corrected))
+        dominant['isStyledHeading'] = match_section_heading(corrected, dominant.get('isBold')) is not None
+        for l in members:
+            if l is not dominant:
+                l['text'] = ''
+    return [l for l in page_lines if (l.get('text') or '').strip()]
+
+
 def _docx_para_text(paragraph):
     pieces = []
     for node in paragraph.iter():
@@ -797,6 +1003,7 @@ def extract_pdf_full(file_path):
     col_split_ratio = None
     is_two_col = False
     is_rtl_doc = False
+    lo_arabic_doc = bool(_LO_PRODUCER_RE.search(doc.metadata.get('producer') or ''))
 
     # Inspect pypdf pages for Arabic Presentation Forms
     pypdf_fixed_lines_by_page = []
@@ -907,7 +1114,7 @@ def extract_pdf_full(file_path):
             if blk.get('type') != 0:
                 continue
             for ln in blk.get('lines', []):
-                spans = [sp for sp in ln.get('spans', []) if sp.get('text', '').replace('\u200b', '').strip()]
+                spans = [sp for sp in ln.get('spans', []) if CTRL_CHARS_RE.sub('', sp.get('text', '').replace('\u200b', '')).strip()]
                 if not spans:
                     continue
                 x0 = min(sp['bbox'][0] for sp in spans)
@@ -917,7 +1124,8 @@ def extract_pdf_full(file_path):
                 raw_joined = ''
                 last_x1 = None
                 for sp in spans:
-                    stxt = sp['text'].replace('\u200b', '')
+                    stxt = CTRL_CHARS_RE.sub('', sp['text'].replace('\u200b', ''))
+                    sp['text'] = stxt
                     if last_x1 is not None and sp['bbox'][0] - last_x1 > sp['size'] * 0.18 and not raw_joined.endswith(' ') and not stxt.startswith(' '):
                         raw_joined += ' '
                     raw_joined += stxt
@@ -971,6 +1179,9 @@ def extract_pdf_full(file_path):
                     'ph': ph,
                 })
 
+        if lo_arabic_doc:
+            raw_spans_lines = _lo_reorder_page_lines(page, raw_spans_lines)
+
         # First section heading Y position helps separate full-width top header from column body
         first_sec_y = min(
             (l['y0'] for l in raw_spans_lines if match_section_heading(l['text'], l['isBold']) is not None),
@@ -1014,6 +1225,7 @@ def extract_pdf_full(file_path):
         if has_pres:
             is_rtl_doc = True
             vis_chunks = []
+            orphan_chunks = []
             try:
                 def _visitor(text, cm, tm, fontDict, fontSize):
                     raw_t = (text or '').replace('\u200b', '').replace('\ufeff', '')
@@ -1030,6 +1242,12 @@ def extract_pdf_full(file_path):
                     # Convert visitor CSS coords to PDF point coordinates matching fitz page_pills
                     x_pt = float(tm[4]) * sx
                     y_pt = float(tm[5]) * sy
+                    # pypdf reports an identity Tm for runs positioned by accumulated Td/TJ
+                    # advances (mixed-direction phone/email/date runs in Chrome PDFs). Park
+                    # them; their true boxes are recovered from matching fitz spans below.
+                    if not x_pt and not y_pt:
+                        orphan_chunks.append({'fs': eff_fs, 'text': norm_t, 'has_ar': bool(AR_RE.search(norm_t))})
+                        return
                     vis_chunks.append({
                         'x': x_pt, 'y': y_pt,
                         'vx': float(tm[4]), 'vy': float(tm[5]),
@@ -1042,6 +1260,31 @@ def extract_pdf_full(file_path):
                 vis_chunks = []
 
             if vis_chunks:
+                # Rescue positionless LTR chunks (phone/email/dates): match their text to a
+                # fitz span on this page and borrow that span's box so they land in the row.
+                if orphan_chunks:
+                    # raw_spans_lines (pre-merge): row merging drops merged-in spans' lists,
+                    # and with them exactly the contact/date boxes we need here.
+                    flat_spans = [sp for pl in raw_spans_lines for sp in pl.get('spans', [])]
+                    used_span_ids = set()
+                    for och in orphan_chunks:
+                        needle = (och['text'] or '').strip()
+                        if not needle:
+                            continue
+                        for sp in flat_spans:
+                            if id(sp) in used_span_ids:
+                                continue
+                            stxt = (sp.get('text') or '')
+                            if needle in stxt or needle in stxt.replace(' ', ''):
+                                used_span_ids.add(id(sp))
+                                bx = sp.get('bbox', (40.0, 40.0, 60.0, 52.0))
+                                och['x'] = float(bx[0])
+                                och['y'] = float(bx[1])
+                                och['vx'] = float(bx[0]) / 0.75
+                                och['vy'] = float(bx[1]) / 0.75
+                                och['pill_idx'] = None
+                                vis_chunks.append(och)
+                                break
                 # Re-attach orphan diacritics (like lone 'ِ' emitted 8-12pt off baseline onto previous chunk)
                 attached_chunks = []
                 orphan_diacritics = []
@@ -1391,6 +1634,8 @@ def structure_resume(records, hyperlinks, photo_url, blueprint, review_items):
             cur_sec = matched
             custom_active = None
             section_buckets.setdefault(cur_sec, [])
+            if matched not in ('header', 'contact', 'footer'):
+                blueprint.setdefault('sectionTitles', {}).setdefault(matched, txt.strip())
             if cur_sec not in ('header', 'contact', 'footer'):
                 if cur_sec not in sec_order:
                     sec_order.append(cur_sec)

@@ -85,7 +85,7 @@
         <p>سيرك الذاتية المحفوظة ونسخها، ونتائج تحليل التوافق (ATS)، ومحادثاتك — كلها مربوطة بحسابك ومتاحة من أي جهاز.</p>
       </div>
 
-      <div class="mw-state" id="mwLoading">جاري تحميل أعمالك…</div>
+      <div class="mw-state" id="mwLoading">جارٍ التحقق من تسجيل الدخول…</div>
 
       <div class="mw-gate" id="mwGate" style="display:none;">
         <div style="font-size:32px;">🔒</div>
@@ -409,6 +409,7 @@
         try { location.replace('login.html?redirect=my-works.html'); } catch(e) {}
         return;
       }
+      loadingEl.textContent = 'جاري تحميل أعمالك…';
       loadAll()
         .then(function(){
           loadingEl.style.display = 'none';

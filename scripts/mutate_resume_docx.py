@@ -55,6 +55,7 @@ LABELS = {
         'skills': 'المهارات والكفاءات',
         'certifications': 'الشهادات والدورات المعتمدة',
         'achievements': 'الإنجازات والأنشطة',
+        'languages': 'اللغات',
         'tech_prefix': 'المهارات التقنية: ',
         'tools_prefix': 'الأدوات والبرمجيات: ',
         'soft_prefix': 'المهارات الشخصية: ',
@@ -71,6 +72,7 @@ LABELS = {
         'skills': 'TECHNICAL SKILLS',
         'certifications': 'CERTIFICATIONS & TRAINING',
         'achievements': 'ACHIEVEMENTS & ACTIVITIES',
+        'languages': 'LANGUAGES',
         'tech_prefix': 'Technical Skills: ',
         'tools_prefix': 'Tools & Technologies: ',
         'soft_prefix': 'Soft Skills: ',
@@ -1094,6 +1096,10 @@ def mutate_docx(orig_path, out_path, payload):
         (lbl['soft_prefix'], str(sk.get('soft') or '').strip()),
         (lbl['lang_prefix'], str(sk.get('languages') or '').strip()),
     ]
+    # When the original document has a dedicated Languages section, the languages content
+    # is written there (block below) instead of as a line inside the Skills section.
+    if 'languages' in section_info:
+        sk_pairs = [pair for pair in sk_pairs if pair[0] != lbl['lang_prefix']]
     non_empty_sk = [(k, v) for k, v in sk_pairs if v]
     if 'skills' in section_info:
         sec = section_info['skills']
@@ -1116,6 +1122,23 @@ def mutate_docx(orig_path, out_path, payload):
             sec['entries'] = [{'p': p, 'parent': sec['parent'], 'text': _docx_para_text(p)} for p in created]
     elif non_empty_sk:
         _insert_missing_section('skills', lbl['skills'], [('plain', f'{k}{v}') for k, v in non_empty_sk])
+
+    # 8b. Dedicated Languages section (localize heading + rewrite entries with the current-language content)
+    if 'languages' in section_info:
+        sec = section_info['languages']
+        if customization.get('localizeHeadings') and sec['heading_p'] is not None:
+            _set_para_text_preserve_style(sec['heading_p'], lbl['languages'])
+        lang_txt = str((data.get('skills') or {}).get('languages') or '').strip()
+        specs = [('plain', lang_txt)] if lang_txt else []
+        p_plain = sec['entries'][0]['p'] if sec['entries'] else proto_body_para
+        created = _replace_para_list(sec['parent'], sec['entries'], sec['heading_p'], specs, proto_plain=p_plain)
+        if not specs and sec['heading_p'] is not None:
+            try:
+                sec['parent'].remove(sec['heading_p'])
+            except ValueError:
+                pass
+        else:
+            sec['entries'] = [{'p': p, 'parent': sec['parent'], 'text': _docx_para_text(p)} for p in created]
 
     # 9. Certifications
     cert_list = [c for c in (data.get('certifications') or []) if any(str(c.get(k) or '').strip() for k in ('name', 'issuer', 'year'))]

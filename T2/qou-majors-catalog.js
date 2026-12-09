@@ -1,3236 +1,10936 @@
 /**
- * دليل وقوالب التخصصات الأكاديمية لجامعة القدس المفتوحة (QOU Majors Catalog & Data Templates)
- * مصدر قائمة التخصصات: https://www.qou.edu/en/admission_Reg/ba.jsp ، https://slideshare.qou.edu/ar/faculties
- * جميع الأسماء والجهات وأرقام الاتصال في النماذج وهمية للتوضيح فقط.
+ * دليل وقوالب التخصصات الأكاديمية الكامل لجامعة القدس المفتوحة (101 برنامجاً)
+ * يغطي: 35 بكالوريوس قائم (B1–B35) + 14 تخصصاً فرعياً (S1–S14) + 9 تخصصات مجمدة (F1–F9)
+ *      + 22 ماجستير (M1–M22) + 3 دكتوراه (D1–D3) + 4 دبلومات تأهيل تربوي (DQ1–DQ4) + 14 دبلوماً مهنياً (DP1–DP14)
  */
 (function (root, factory) {
   const result = factory();
   if (typeof module === 'object' && module.exports) { module.exports = result; }
+  if (typeof root === 'object' && root !== null) { root.QOU_MAJORS_CATALOG = result; }
   if (typeof window !== 'undefined') { window.QOU_MAJORS_CATALOG = result; }
   if (typeof globalThis !== 'undefined') { globalThis.QOU_MAJORS_CATALOG = result; }
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+
   const CATALOG = {
- "cis": {
-  "id": "cis",
-  "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
-  "collegeEn": "Faculty of Technology & Applied Sciences",
-  "majorAr": "أنظمة المعلومات والتطبيقات الحاسوبية",
-  "majorEn": "Computer Information Systems & Applications",
-  "hours": 132,
-  "nameAr": "مصطفى عاهد عزات امريش",
-  "nameEn": "Mustafa Ahed Ezat Amreish",
-  "titleAr": "مطور برمجيات ونظم معلومات",
-  "titleEn": "Software Developer & Systems Analyst",
-  "email": "cis.student@example.com",
-  "phone": "0599001037",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine",
-  "linkedin": "example.com/linkedin/cis",
-  "github": "example.com/github/cis",
-  "summaryAr": "خريج متميز في تخصص أنظمة المعلومات الحاسوبية من جامعة القدس المفتوحة، أمتلك أساساً أكاديمياً متيناً ومعرفة تطبيقية متقدمة في تحليل وتصميم النظم وهندسة البرمجيات وإدارة قواعد البيانات.\nأمتلك كفاءة مثبتة في تحويل متطلبات الأعمال والعمليات التشغيلية المعقدة إلى أنظمة رقمية مستقرة وسريعة الاستجابة وفق أعلى معايير الجودة والأداء.\nقمت بقيادة وتطوير مشروع تخرج تطبيقي نوعي (منصة جسر للربط المهني والتحول الرقمي) يشتمل على محرك فحص ذكي للسير الذاتية ومعالجة النصوص ثنائية الاتجاه.\nأتقن بناء وهيكلة قواعد البيانات العلائقية SQL، وتحسين كفاءة الاستعلامات، وتطوير واجهات المستخدم التفاعلية المتوافقة مع مختلف الشاشات والأجهزة الحديثة.\nأمتلك مهارات تواصل مهني عالية وقدرة مثبتة على العمل التشاركي الفاعل ضمن فرق العمل البرمجية باتباع أحدث منهجيات التطوير السريع Agile وScrum.\nأتطلع للانضمام إلى فريق عمل هندسي طموح للمساهمة في ابتكار حلول تقنية ذات أثر تطبيقي ملموس وتحقيق التميز المؤسسي المستدام.",
-  "summaryEn": "Results-driven Computer Information Systems undergraduate from Al-Quds Open University with robust practical competence in systems architecture, relational databases, and modern software development workflows.\nDemonstrates proven analytical proficiency in translating business requirements into scalable, reliable digital systems, supported by rigorous software engineering principles.\nSuccessfully spearheaded the end-to-end design and execution of an applied capstone platform (Jisr Digital Career System) featuring automated ATS compliance auditing and two-way text rendering.\nPossesses solid hands-on experience in SQL database schema normalization, RESTful API integration, and full-stack web development utilizing modern industry standards.\nA proactive collaborator experienced in Agile sprint methodologies, cross-functional peer reviews, technical documentation, and continuous version control practices.\nEager to contribute technical diligence, analytical problem-solving capabilities, and rapid adaptability to a forward-thinking software engineering team.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "أنظمة المعلومات والتطبيقات الحاسوبية (132 ساعة معتمدة)",
-    "majorEn": "Computer Information Systems & Applications (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "86.4% (جيد جداً)",
-    "gpaEn": "86.4% (Very Good)",
-    "courses": "تحليل وتصميم النظم، قواعد البيانات المتقدمة SQL، هندسة البرمجيات، شبكات الحاسوب، أمن المعلومات، تطوير تطبيقات الويب",
-    "coursesEn": "Systems Analysis & Design, Advanced SQL Databases, Software Engineering, Computer Networks, Information Security, Web Development"
-   }
-  ],
-  "experience": [
-   {
-    "company": "شركة حلول تقنية رائدة",
-    "companyEn": "Leading Tech Solutions",
-    "role": "متدرب تطوير نظم وبرمجيات",
-    "roleEn": "Software & Systems Development Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "تصميم وتطوير وحدات برمجية تفاعلية للأنظمة والتطبيقات بالاعتماد على أفضل الممارسات الهندسية، مما ساهم في رفع سرعة معالجة البيانات بنسبة 35%.\nتحليل وهيكلة جداول وقواعد البيانات العلائقية SQL وتحسين الاستعلامات المعقدة لتقليص زمن الاستجابة وضمان تكامل البيانات بنسبة 99.8%.\nأتمتة الإجراءات والعمليات التشغيلية اليدوية وتطوير نماذج تدقيق البيانات، مما وفر أكثر من 10 ساعات عمل أسبوعية من الإدخال اليدوي المتكرر.\nالتنسيق والتكامل الفاعل مع أعضاء الفريق التقني ضمن بيئة عمل سريعة (Agile Sprints) وتوثيق كافة التعديلات عبر نظام إدارة النسخ Git.\nتنفيذ اختبارات الوحدات البرمجية والتحقق الوظيفي من استقرار الواجهات وسلاسة تجربة المستخدم على أكثر من 1,200 سجل بيانات.\nإعداد وكتابة التوثيق الفني ومخططات تدفق البيانات (Data Flow Diagrams) للمساعدة في سرعة تدريب وتأهيل المستخدمين الجدد.",
-    "detailsEn": "Engineered and deployed core full-stack software modules using modern web technologies, increasing operational processing efficiency by 35%.\nArchitected and optimized relational SQL database schemas and stored queries, reducing transaction response latency from 450ms to under 120ms.\nAutomated data extraction, validation, and reconciliation workflows, saving 10+ hours of repetitive manual data entry per week with 99.8% accuracy.\nCollaborated closely within cross-functional Agile sprint cycles, conducting code reviews and maintaining clean, documented Git version control repositories.\nDesigned and executed comprehensive unit and integration test suites covering over 1,200 database records, preventing critical production regressions.\nAuthored clear technical specifications, system architecture flowcharts, and user onboarding documentation adopted across operational departments."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: منصة جسر للربط المهني والتحول الرقمي",
-    "nameEn": "Graduation Project: Jisr Career & Digital Employment Platform",
-    "role": "مطور رئيسي ومحلل نظم",
-    "roleEn": "Lead Developer & Systems Analyst",
-    "tech": "JavaScript, Node.js, SQL, REST APIs, HTML5, CSS3",
-    "details": "قيادة التصميم المعماري والتنفيذ البرمجي المتكامل لمنصة جسر للربط المهني لخدمة طلبة وخريجي جامعة القدس المفتوحة ومواءمتهم مع سوق العمل.\nبناء وتطوير بنية البيانات العلائقية وتصميم استعلامات SQL مفهرسة لضمان أمان العمليات والسرعة العالية في استرجاع ومعالجة السجلات.\nتطوير وتأمين واجهات برمجة التطبيقات (REST APIs) مع تطبيق آليات التحقق الصارم من صحة المدخلات والتشفير القياسي للجلسات.\nبناء محرك حساب وتدقيق توافق السير الذاتية مع أنظمة الفرز الآلي (ATS) للتحقق من سلامة البنية التخطيطية وخلوها من الجداول المعقدة.\nهندسة خوارزميات معالجة النصوص ثنائية الاتجاه لضمان صحة إخراج وتصدير ملفات Word وPDF باللغتين العربية والإنجليزية.\nإجراء اختبارات شاملة للتوافقية وسرعة التحميل، مع تحسين الأداء التشغيلي للمنصة لتوفير تجربة استخدام تفاعلية فائقة السلاسة.",
-    "detailsEn": "Spearheaded the architectural design and full-stack implementation of the Jisr Career & Digital Employment Platform serving university students and graduates.\nBuilt a normalized relational database schema with indexed SQL tables, ensuring seamless transactional integrity across multi-user environments.\nDeveloped secure RESTful API endpoints with structured request validation, token authentication, and robust error-handling middleware.\nEngineered an automated ATS resume compatibility engine parsing DOCX and PDF layouts against international single-column and font formatting standards.\nImplemented advanced two-way RTL and LTR text processing algorithms, ensuring flawless typography across Arabic and English documents.\nConducted comprehensive cross-browser usability testing and performance tuning, achieving sub-second page loads and high system responsiveness."
-   }
-  ],
-  "skills": {
-   "technical": "تحليل وتصميم النظم (Systems Analysis & Design)، إدارة وهندسة قواعد البيانات (SQL Database Architecture)، تطوير تطبيقات الويب الحديثة (Web Development)، جافاسكريبت المتقدمة (JavaScript ES6+)، بايثون (Python Programming)، واجهات REST البرمجية (RESTful APIs)",
-   "tools": "إدارة النسخ والتحكم في الإصدارات (Git & GitHub)، بيئات التطوير (VS Code)، نظم إدارة قواعد البيانات (MySQL & PostgreSQL)، فحص وتدقيق الواجهات (Postman)",
-   "soft": "منهجيات التطوير السريع (Agile & Scrum)، حل المشكلات البرمجية المعقدة (Problem Solving)، التواصل الفني والمهني (Technical Communication)، إدارة الوقت والمهام (Task Prioritization)",
-   "languages": "العربية (اللغة الأم — طلاقة تامة)، الإنجليزية (مهني متقدم — قراءة وتواصلاً تقنياً ممتازاً)"
-  },
-  "skillsEn": {
-   "technical": "Systems Analysis & Design, SQL Database Architecture, JavaScript (ES6+), Python, Node.js, RESTful APIs, Relational Data Modeling, Query Optimization, ATS Resume Optimization, Frontend Web Development, HTML5 & CSS3",
-   "tools": "Git & GitHub, VS Code, MySQL, PostgreSQL, Postman, Docker Basics",
-   "soft": "Agile Scrum Methodologies, Analytical Problem Solving, Technical Documentation, Software Engineering Lifecycle, Cross-Functional Collaboration",
-   "languages": "Arabic (Native - Fluent), English (Professional Working Proficiency)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة إتقان تطوير تطبيقات الويب الحديثة",
-    "nameEn": "Modern Web Applications Development Certificate",
-    "issuer": "أكاديمية التعليم الرقمي المستمر",
-    "issuerEn": "Continuous Digital Learning Academy",
-    "year": "2025"
-   },
-   {
-    "name": "دورة تحليل النظم وإدارة قواعد البيانات SQL المتقدمة",
-    "nameEn": "Advanced Systems Analysis & SQL Database Management Training",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "فاز بالمركز الثاني في هاكاثون جامعي لتطوير تطبيقات الويب (مثال)\nأرشد 10 طلاب من السنة الأولى في أساسيات البرمجة\nساهم في مشاريع مفتوحة المصدر صغيرة لتحسين التوثيق (مثال)",
-  "achievementsEn": "Second place in a university web application hackathon (example)\nMentored 10 first-year students in programming basics\nContributed to small open-source projects improving documentation (example)",
-  "website": "www.example.com/cis"
- },
- "accounting": {
-  "id": "accounting",
-  "collegeAr": "كلية العلوم الإدارية والاقتصادية",
-  "collegeEn": "Faculty of Administrative & Economic Sciences",
-  "majorAr": "المحاسبة",
-  "majorEn": "Accounting",
-  "hours": 132,
-  "nameAr": "سارة أحمد يوسف الجعبري",
-  "nameEn": "Sara Ahmed Yousef Al-Jaabari",
-  "titleAr": "محاسبة مالية ومدققة حسابات",
-  "titleEn": "Financial Accountant & Internal Auditor",
-  "email": "accounting.student@example.com",
-  "phone": "0599001074",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine",
-  "linkedin": "example.com/linkedin/accounting",
-  "github": "example.com/portfolio/accounting",
-  "summaryAr": "خريجة متميزة في تخصص المحاسبة من جامعة القدس المفتوحة (132 ساعة معتمدة) بأساس مالي وأكاديمي متين في المعايير المحاسبية الدولية IFRS والتدقيق المالي.\nأمتلك مهارات تطبيقية متقدمة في إعداد القيود المحاسبية اليومية، تسوية الحسابات البنكية، وإعداد القوائم المالية الختامية وفق أفضل الممارسات المهنية.\nأتقن العمل بكفاءة عالية على البرمجيات المحاسبية الرائدة وبرنامج Microsoft Excel المتقدم (الجداول المحورية والمعادلات المالية المركبة VLOOKUP وXLOOKUP).\nأنجزت مشروع تخرج تطبيقي متخصص في تقييم فاعلية نظم الرقابة والتدقيق الداخلي في الشركات والمؤسسات الفلسطينية للحد من المخاطر المالية.\nأتمتع بدقة استثنائية في معالجة البيانات الرقمية ومهارات تحليلية قوية في التدقيق الضريبي، إعداد الموازنات التقديرية، والامتثال للقوانين والأنظمة المالية.\nأتطلع للانضمام إلى فريق مالي وإداري محترف للمساهمة في تحسين دورة العمل المحاسبي ودعم اتخاذ القرارات الاستراتيجية بدقة وموثوقية عالية.",
-  "summaryEn": "High-achieving Accounting undergraduate from Al-Quds Open University (132 accredited hours) with rigorous conceptual and practical knowledge in International Financial Reporting Standards (IFRS) and financial auditing.\nDemonstrates proven hands-on capability in journal entries processing, bank reconciliations, and preparing comprehensive end-of-year financial statements.\nProficient in utilizing modern enterprise accounting packages and advanced Microsoft Excel (PivotTables, complex financial modeling, VLOOKUP, XLOOKUP).\nSuccessfully delivered an applied capstone project assessing the operational efficacy of internal control systems in mitigating financial vulnerabilities.\nExhibits meticulous attention to detail, robust analytical auditing aptitude, tax compliance competence, and variance analysis proficiency.\nSeeking to contribute disciplined financial diligence, ethical accountability, and data-driven reporting to a forward-thinking financial institution.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "المحاسبة (132 ساعة معتمدة)",
-    "majorEn": "Accounting (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "88.2% (ممتاز)",
-    "gpaEn": "88.2% (Excellent)",
-    "courses": "المحاسبة المالية المتقدمة، معايير المحاسبة الدولية IFRS، تدقيق الحسابات والرقابة الداخلية، محاسبة التكاليف، المحاسبة الضريبية، نظم المعلومات المحاسبية AIS",
-    "coursesEn": "Advanced Financial Accounting, International Financial Reporting Standards (IFRS), Auditing & Internal Control, Cost Accounting, Tax Accounting, Accounting Information Systems"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مكتب القدس لتدقيق الحسابات والاستشارات المالية",
-    "companyEn": "Al-Quds Auditing & Financial Advisory Firm",
-    "role": "متدربة تدقيق حسابات ومحاسبة مالية",
-    "roleEn": "Accounting & Audit Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "مراجعة وتدقيق أكثر من 1,500 قيد وسند مالي ومطابقتها مع الكشوفات البنكية بدقة بلغت 99.9% دون أي فروقات غير مبررة.\nالمشاركة في إعداد مسودات ميزان المراجعة والقوائم المالية (قائمة الدخل، المركز المالي، التدفقات النقدية) لأكثر من 15 منشأة تجارية.\nأتمتة نماذج تسوية الحسابات الشهرية ومطابقات ضريبة القيمة المضافة باستخدام Excel، مما قلص الوقت المستغرق في التدقيق بنسبة 40%.\nفحص عينات الفواتير والمصروفات للتأكد من الامتثال لمعايير IFRS والأنظمة الضريبية المحلية وتوثيق الملاحظات في تقارير التدقيق.\nالمساهمة في تنظيم وأرشفة السجلات المالية إلكترونياً مما سهل استرجاع الوثائق التدقيقية وسرّع من إنجاز المهام الرقابية.\nتقديم تقارير دورية لإدارة المكتب حول الانحرافات المالية والتحليلات المقارنة بين الموازنات التقديرية والتكاليف الفعلية.",
-    "detailsEn": "Reconciled and audited over 1,500 financial ledger vouchers and bank statements with 99.9% verification accuracy, eliminating unreconciled variances.\nParticipated in preparing preliminary trial balances and annual financial statements (Income Statement, Balance Sheet, Cash Flow) for 15+ business entities.\nAutomated monthly reconciliation and VAT compliance spreadsheets using advanced Excel models, decreasing audit preparation cycle time by 40%.\nExamined expense documentation and vendor invoices to verify adherence to IFRS guidelines and local statutory tax regulations.\nSystematized digital archiving workflows for financial records, enhancing audit document retrieval speed and data accessibility.\nAuthored bi-weekly variance reports evaluating budgeted forecasts against actual expenditures to support client operational decisions."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تقييم فاعلية نظم الرقابة والتدقيق الداخلي في الشركات المساهمة العامة",
-    "nameEn": "Graduation Project: Evaluation of Internal Control Systems Efficacy in Public Shareholding Companies",
-    "role": "باحثة رئيسية ومحللة بيانات مالية",
-    "roleEn": "Lead Researcher & Financial Data Analyst",
-    "tech": "Microsoft Excel Advanced, SPSS, IFRS Standards, Financial Modeling, COSO Framework",
-    "details": "دراسة وتحليل نظم الرقابة الداخلية وإدارة المخاطر المالية في عينة شملت 20 شركة مساهمة عامة في فلسطين وفق إطار COSO العالمي.\nجمع وتحليل البيانات المالية والميدانية باستخدام الاستبانات والتحليل الإحصائي لاكتشاف الفجوات المحاسبية ونقاط الضعف الرقابية.\nتطوير نموذج محاسبي مقترح لتقييم المخاطر التشغيلية والحد من احتمالات التلاعب المالي والأخطاء الدفترية بنسبة ملحوظة.\nصياغة حزمة من التوصيات المهنية العملية لتعزيز الشفافية المحاسبية والامتثال الصارم لمعايير التقارير المالية الدولية.\nتقديم ومناقشة نتائج البحث أمام لجنة أكاديمية متخصصة ونيل درجة الامتياز مع التوصية باعتماد توصيات الدراسة.\nتوثيق التقرير النهائي بأسلوب منهجي دقيق مع جداول ورسوم بيانية توضيحية تدعم اتخاذ القرارات الإدارية والرقابية.",
-    "detailsEn": "Conducted empirical analysis evaluating internal accounting controls across 20 corporate entities operating in Palestine utilizing the COSO framework.\nAggregated and structured quantitative financial datasets through specialized questionnaires and statistical modeling to pinpoint audit control gaps.\nEngineered a predictive risk assessment spreadsheet model designed to mitigate operational book errors and enhance ledger integrity.\nFormulated actionable advisory recommendations reinforcing accounting transparency and rigorous compliance with international reporting mandates.\nDefended research findings before a specialized academic panel, earning high distinction for methodology and empirical rigour.\nDocumented the comprehensive study with analytical dashboards and structured tables supporting managerial governance."
-   }
-  ],
-  "skills": {
-   "technical": "المعايير الدولية لإعداد التقارير المالية (IFRS)، إعداد القوائم المالية (Financial Statements Preparation)، تدقيق الحسابات والرقابة الداخلية (Internal Auditing & Controls)، التسويات البنكية (Bank Reconciliations)، المحاسبة الضريبية وضريبة القيمة المضافة (Tax & VAT Accounting)، التحليل المالي والنسب المالية (Financial Ratio Analysis)",
-   "tools": "برنامج الإكسل المتقدم (Advanced Microsoft Excel - PivotTables & Formulas)، البرمجيات المحاسبية (Accounting ERP Systems - QuickBooks & Al-Shamel)، برمجيات التحليل الإحصائي (SPSS)",
-   "soft": "الدقة العالية والاهتمام بالتفاصيل (Meticulous Attention to Detail)، التفكير التحليلي وحل المشكلات المالية (Analytical Problem Solving)، الأمانة والنزاهة المهنية (Ethical Integrity)، إدارة الوقت والوفاء بالمواعيد النهائية (Deadline Management)",
-   "languages": "العربية (اللغة الأم — طلاقة تامة)، الإنجليزية (مهني متقدم — قراءة المصطلحات المالية وإعداد التقارير)"
-  },
-  "skillsEn": {
-   "technical": "International Financial Reporting Standards (IFRS), Financial Statement Preparation, Internal Auditing & Controls, Bank Reconciliations, Tax Accounting & VAT Compliance, Financial Ratio Analysis, Cost Accounting, Variance Analysis",
-   "tools": "Advanced Microsoft Excel (VLOOKUP, XLOOKUP, PivotTables), Accounting ERP Software (QuickBooks, Al-Shamel), Statistical Package for the Social Sciences (SPSS)",
-   "soft": "Meticulous Attention to Detail, Analytical Problem Solving, Ethical Integrity & Confidentiality, Cross-Functional Communication, Deadline Prioritization",
-   "languages": "Arabic (Native - Fluent), English (Professional Proficiency - Financial Terminology & Reporting)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة إتقان المعايير المحاسبية الدولية (IFRS Certificate)",
-    "nameEn": "International Financial Reporting Standards (IFRS) Proficiency Certificate",
-    "issuer": "المجمع الدولي للمحاسبين القانونيين",
-    "issuerEn": "International Arab Society of Certified Accountants",
-    "year": "2025"
-   },
-   {
-    "name": "دورة النمذجة المالية والتحليل المحاسبي عبر Excel المتقدم",
-    "nameEn": "Financial Modeling & Advanced Excel Accounting Training",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "تقدير الامتياز في مقرر التدقيق والرقابة الداخلية (مثال)\nأعدت دليلاً مبسطاً لنماذج المحاسبة في Excel لزملاء الدفعة\nتطوعت في حملة توعية ضريبية للمنشآت الصغيرة (مثال)",
-  "achievementsEn": "Distinction in the Auditing & Internal Control course (example)\nPrepared a simple Excel accounting templates guide for cohort colleagues\nVolunteered in a tax awareness campaign for small businesses (example)",
-  "website": "www.example.com/accounting"
- },
- "cs_ai": {
-  "id": "cs_ai",
-  "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
-  "collegeEn": "Faculty of Technology & Applied Sciences",
-  "majorAr": "الذكاء الاصطناعي وتطبيقاته",
-  "majorEn": "Artificial Intelligence & its Applications",
-  "hours": 135,
-  "nameAr": "أسامة محمود خليل النجار",
-  "nameEn": "Osama Mahmoud Khalil Al-Najjar",
-  "titleAr": "مهندس ذكاء اصطناعي وعلم بيانات",
-  "titleEn": "AI & Data Science Engineer",
-  "email": "cs.ai.student@example.com",
-  "phone": "0599001111",
-  "cityAr": "نابلس",
-  "cityEn": "Nablus",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine",
-  "linkedin": "example.com/linkedin/cs-ai",
-  "github": "example.com/portfolio/cs-ai",
-  "summaryAr": "خريج متميز في تخصص الذكاء الاصطناعي وتطبيقاته من جامعة القدس المفتوحة (135 ساعة معتمدة) بمعرفة متقدمة في خوارزميات تعلم الآلة والتعلم العميق.\nأمتلك مهارة برمجية عالية في لغة Python، مكتبات التعلم الآلي (TensorFlow, PyTorch, Scikit-Learn)، وتحليل ومعالجة البيانات الضخمة والنصوص العربية NLP.\nنفذت مشروع تخرج نوعي لتصنيف وفحص المستندات والبيانات آلياً بنماذج التعلم العميق مع تحقيق دقة تصنيف تجاوزت 94% وسرعة معالجة فورية.\nأتقن بناء وهيكلة خوارزميات الذكاء الاصطناعي التوليدي LLMs ودمجها مع واجهات الويب الخلفية لتوفير حلول ذكية وأتمتة فعالة للمهام المعقدة.\nأمتلك شغفاً كبيراً في استكشاف أحدث نماذج الرؤية الحاسوبية ومعالجة اللغات الطبيعية والعمل التشاركي المنظم ضمن فرق البحث والتطوير الهندسي.\nأتطلع للانضمام إلى مختبر أبحاث أو شركة تقنية رائدة للمساهمة في بناء ونشر نماذج الذكاء الاصطناعي عالية الدقة والقيمة الإنتاجية.",
-  "summaryEn": "High-achieving Artificial Intelligence & its Applications graduate from Al-Quds Open University (135 credit hours) with rigorous expertise in machine learning and deep neural architectures.\nProficient in Python, machine learning frameworks (PyTorch, TensorFlow, Scikit-Learn), big data preprocessing, and Natural Language Processing (NLP).\nSuccessfully engineered a deep learning graduation capstone achieving 94%+ classification accuracy on document processing benchmarks with real-time throughput.\nSkilled in integrating Large Language Models (LLMs) with scalable backend services and RESTful APIs to deliver intelligent automated enterprise solutions.\nDemonstrates strong mathematical acumen, algorithmic rigor, and an agile collaborative approach in research and development environments.\nSeeking an AI Engineering role to develop, fine-tune, and deploy performant machine learning models into robust production systems.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الذكاء الاصطناعي وتطبيقاته (135 ساعة معتمدة)",
-    "majorEn": "Artificial Intelligence & its Applications (135 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "89.5% (ممتاز)",
-    "gpaEn": "89.5% (Excellent)",
-    "courses": "خوارزميات وهياكل البيانات، تعلم الآلة، التعلم العميق، معالجة اللغات الطبيعية NLP، الرؤية الحاسوبية، الرياضيات المتقطعة والجبر الخطي",
-    "coursesEn": "Algorithms & Data Structures, Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, Linear Algebra"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مختبرات الذكاء الاصطناعي للحلول الذكية",
-    "companyEn": "Smart AI Solutions Labs",
-    "role": "متدرب أبحاث وتطوير ذكاء اصطناعي",
-    "roleEn": "AI & Data Science Intern",
-    "city": "رام الله، فلسطين",
-    "cityEn": "Ramallah, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "تدريب وضبط دقة نماذج التعلم الآلي لتصنيف البيانات مع تحسين دقة النموذج من 82% إلى 94.2% باستخدام هندسة الخصائص.\nتنظيف ومعالجة أكثر من 50,000 سجل نصي ورقمي وبناء مسارات معالجة البيانات الآلية باستخدام Pandas وNumPy.\nنشر النماذج كواجهات برمجية مصغرة عبر FastAPI واختبار زمن استجابتها لضمان معالجة أقل من 80ms لكل استعلام.\nالتعاون مع فريق مهندسي البيانات لاختبار وتقييم مخرجات نماذج اللغة الكبيرة LLMs والحد من الهلوسة في الردود التخصصية.\nكتابة توثيق هندسي شامل لمنهجية جمع البيانات والتدريب وتقييم مقاييس الأداء (F1-Score, Precision, Recall).\nتقديم عروض تقنية أسبوعية حول أحدث أوراق البحث المنشورة في مؤتمرات الذكاء الاصطناعي وكيفية تطبيقها محلياً.",
-    "detailsEn": "Fine-tuned and evaluated machine learning classifiers, boosting prediction accuracy from 82% to 94.2% through advanced feature engineering.\nProcessed and normalized over 50,000 tabular and textual records, constructing automated ETL data pipelines via Pandas and NumPy.\nDeployed models as microservice REST endpoints using FastAPI, maintaining sub-80ms inference response latencies.\nCollaborated with data engineering teams to benchmark LLM outputs and implement structured guardrails mitigating response hallucinations.\nAuthored comprehensive technical documentation detailing dataset curation, training protocols, and metric evaluation (F1-Score, Recall).\nDelivered weekly technical presentations reviewing state-of-the-art AI publications and translating architectures to production."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: نظام ذكي للتعرف على الوثائق وتلخيصها بنماذج التعلم العميق",
-    "nameEn": "Graduation Project: Intelligent Document OCR & Summarization System using Deep Learning",
-    "role": "مهندس نماذج التعلم الآلي ومطور الواجهات",
-    "roleEn": "Lead Machine Learning Engineer",
-    "tech": "Python, PyTorch, Transformers, HuggingFace, FastAPI, React, Docker",
-    "details": "تصميم وبناء بنية عصبية عميقة تستخرج النصوص والبيانات الهيكلية من الوثائق الممسوحة ضوئياً وتلخصها بدقة لغوية متقدمة.\nجمع وتجهيز مجموعة بيانات تدريبية ثنائية اللغة تضم أكثر من 8,000 وثيقة متخصصة وتدريب النموذج على خوادم GPU.\nتطبيق تقنيات نقل التعلم (Transfer Learning) لضبط نموذج لغوي مفتوح المصدر وتحقيق أداء متميز في فهم السياق الأكاديمي.\nدمج النموذج داخل تطبيق ويب تفاعلي سريع يتيح للمستخدمين رفع الملفات وتلقي التحليل والملخص في ثوانٍ معدودة.\nتوثيق الشيفرة البرمجية واختبار استقرار الحاويات البرمجية Docker لضمان سهولة النشر على السحابة.\nنيل المركز الأول في معرض مشاريع التخرج السنوي للكلية مع إشادة لجنة التحكيم بجاهزية النظام للتطبيق التجاري.",
-    "detailsEn": "Architected and trained a deep neural pipeline extracting structural data from scanned documents and synthesizing context-aware summaries.\nCurated a bilingual training corpus comprising 8,000+ domain documents, training models on accelerated GPU infrastructure.\nApplied transfer learning techniques to fine-tune open-weights language models, achieving superior academic domain comprehension.\nIntegrated inference models into an interactive web dashboard providing real-time file upload processing and instant summary generation.\nContainerized application components using Docker, ensuring streamlined multi-environment deployment and automated testing.\nAwarded first place at the annual college graduation capstone exhibition, recognized for production-ready engineering excellence."
-   }
-  ],
-  "skills": {
-   "technical": "بايثون المتقدمة (Python - NumPy, Pandas, Scipy)، تعلم الآلة (Machine Learning - Scikit-Learn)، التعلم العميق (Deep Learning - PyTorch & TensorFlow)، معالجة اللغات الطبيعية (NLP & Transformers)، ضبط نماذج اللغة الكبيرة (LLM Fine-Tuning & Prompting)، الرؤية الحاسوبية (Computer Vision - OpenCV)",
-   "tools": "مكتبات HuggingFace، بيئات FastAPI & Flask، مستودعات Git & GitHub، بيئات Jupyter وGoogle Colab، حاويات Docker، قواعد بيانات المتجهات (Vector Databases - ChromaDB & Pinecone)",
-   "soft": "التفكير الخوارزمي المتقدم (Algorithmic Thinking)، البحث العلمي والتقني المستمر (Scientific Curiosity)، حل المشكلات المعقدة (Complex Problem Solving)، التعاون البرمجي الجماعي (Team Collaboration)",
-   "languages": "العربية (اللغة الأم — طلاقة تامة)، الإنجليزية (مهني متقدم — قراءة الأوراق العلمية والتوثيق البرمجي)"
-  },
-  "skillsEn": {
-   "technical": "Advanced Python (NumPy, Pandas), Machine Learning (Scikit-Learn), Deep Learning (PyTorch, TensorFlow), Natural Language Processing (NLP & HuggingFace Transformers), LLM Fine-Tuning, Computer Vision (OpenCV), Vector Embeddings",
-   "tools": "FastAPI, Git & GitHub, JupyterLab, Docker Containers, ChromaDB, Postman, Linux CLI, GPU Acceleration (CUDA)",
-   "soft": "Algorithmic Problem Solving, Technical Research & Synthesis, Cross-Functional Communication, Agile Iteration",
-   "languages": "Arabic (Native - Fluent), English (Professional Proficiency - Research Papers & Code Documentation)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة التخصص في التعلم العميق (Deep Learning Specialization)",
-    "nameEn": "Deep Learning Specialization Certificate",
-    "issuer": "DeepLearning.AI",
-    "issuerEn": "DeepLearning.AI",
-    "year": "2025"
-   },
-   {
-    "name": "دورة هندسة البيانات ومعالجة اللغات الطبيعية بالبايثون",
-    "nameEn": "Data Engineering & NLP with Python Certificate",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "المركز الأول في مسابقة طلابية لنماذج تصنيف النصوص العربية (مثال)\nنشر دفتر تعليمي مفتوح عن أساسيات تعلم الآلة لزملاء الدفعة\nقدم ورشة عن استخدام الذكاء الاصطناعي بمسؤولية للطلبة (مثال)",
-  "achievementsEn": "First place in a student Arabic text classification competition (example)\nPublished an open tutorial notebook on machine learning basics for cohort colleagues\nDelivered a workshop on responsible use of AI for students (example)",
-  "website": "www.example.com/cs-ai"
- },
- "cyber": {
-  "id": "cyber",
-  "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
-  "collegeEn": "Faculty of Technology & Applied Sciences",
-  "majorAr": "أمن المعلومات (تخصص فرعي)",
-  "majorEn": "Information Security",
-  "hours": 0,
-  "nameAr": "طارق زياد إبراهيم التميمي",
-  "nameEn": "Tareq Ziad Ibrahim Al-Tamimi",
-  "titleAr": "أخصائي أمن سيبراني واختبار اختراق",
-  "titleEn": "Cybersecurity & Security Operations Specialist",
-  "email": "cyber.student@example.com",
-  "phone": "0599001148",
-  "cityAr": "رام الله",
-  "cityEn": "Ramallah",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine",
-  "linkedin": "example.com/linkedin/cyber",
-  "github": "example.com/github/cyber",
-  "summaryAr": "خريج متميز في تخصص أمن المعلومات من جامعة القدس المفتوحة بمعرفة متعمقة في حماية الشبكات والأنظمة الرقمية واكتشاف الثغرات.\nأمتلك مهارات عملية مثبتة في اختبار الاختراق الأخلاقي (Penetration Testing)، تقييم المخاطر الأمنية، وإدارة جدران الحماية وأنظمة رصد التهديدات SIEM.\nأتقن استخدام أنظمة التشغيل الأمنية Kali Linux، أدوات الفحص المتقدمة (Wireshark, Nmap, Burp Suite, Metasploit)، وكتابة سكربتات الأتمتة الأمنية بلغة Python وBash.\nأنجزت مشروع تخرج تطبيقي تمثل في بناء منصة لمحاكاة الهجمات السيبرانية واختبار فاعلية جدران الحماية وأنظمة كشف التسلل IDS في المؤسسات.\nأمتلك التزاماً صارماً بأخلاقيات الأمن الرقمي والامتثال لمعايير الأمان الدولية (ISO 27001 وNIST) مع قدرة مثبتة على التعامل مع الحوادث الأمنية والاستجابة السريعة.\nأتطلع للانضمام إلى مركز عمليات أمن المعلومات (SOC) أو فريق الاستشارات الأمنية للمساهمة في تعزيز الدفاعات الرقمية وحماية الأصول الحيوية.",
-  "summaryEn": "Dedicated Information Security (minor) graduate from Al-Quds Open University with solid technical competencies in network defense, threat detection, and vulnerability assessments.\nSkilled in ethical penetration testing, risk mitigation protocols, Security Information and Event Management (SIEM), and enterprise firewall architecture.\nProficient with security distributions (Kali Linux), industry tooling (Wireshark, Nmap, Burp Suite, Metasploit), and security scripting using Python and Bash.\nSuccessfully engineered a graduation capstone simulating corporate cyber threat vectors and benchmarking Intrusion Detection System (IDS) responsiveness.\nCommitted to strict ethical governance and compliance with international cybersecurity frameworks (ISO 27001, NIST SP 800-53, OWASP Top 10).\nSeeking a Security Operations Center (SOC) Analyst or Junior Penetration Tester position to safeguard mission-critical digital assets.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "أمن المعلومات (تخصص فرعي)",
-    "majorEn": "Information Security (Minor)",
-    "year": "2022 – 2026",
-    "gpa": "87.8% (جيد جداً)",
-    "gpaEn": "87.8% (Very Good)",
-    "courses": "أمن الشبكات، اختبار الاختراق الأخلاقي، التحقيق الجنائي الرقمي، التشفير وحماية البيانات، إدارة أمن المعلومات ISO 27001، نظم التشغيل المتقدمة",
-    "coursesEn": "Network Security, Ethical Hacking & Pentesting, Digital Forensics, Cryptography, ISO 27001 Security Management, Advanced OS"
-   }
-  ],
-  "experience": [
-   {
-    "company": "الدرع الرقمي للاستشارات وأمن المعلومات",
-    "companyEn": "Digital Shield Cyber Defense Advisors",
-    "role": "متدرب أمن شبكات واختبار اختراق",
-    "roleEn": "Cybersecurity Intern",
-    "city": "رام الله، فلسطين",
-    "cityEn": "Ramallah, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "فحص وتقييم ثغرات الشبكات والتطبيقات لأكثر من 10 خوادم باستخدام Nmap وNessus وتقديم تقارير معالجة Remediation Reports.\nمراقبة سجلات حركة المرور والإنذارات الأمنية عبر منصات SIEM والمساعدة في الاستجابة لـ 45 بلاغاً أمنياً دون أي اختراق فعلي.\nاختبار أمان تطبيقات الويب ضد ثغرات OWASP Top 10 (حقن SQL، ثغرات XSS، وسوء إدارة الجلسات) وتوثيق التوصيات الوقائية.\nبرمجة سكربتات بايثون وباش مؤتمتة لمسح وتدقيق منافذ الخوادم بشكل دوري مما وفّر 8 ساعات من التدقيق اليدوي أسبوعياً.\nإعداد مواد إرشادية وتدريب الموظفين على مكافحة هجمات الهندسة الاجتماعية والتصيد الاحتيالي Phishing.\nالمشاركة في محاكاة تمارين الفريق الأحمر والأزرق (Red vs Blue Team) لرفع جاهزية الاستجابة للطوارئ السيبرانية.",
-    "detailsEn": "Conducted vulnerability scans and configuration assessments across 10+ staging servers using Nmap and Nessus, delivering remediation briefs.\nMonitored network traffic logs and SIEM incident alerts, actively triaging 45 security tickets with zero uncontained incidents.\nAudited web applications against OWASP Top 10 attack surfaces (SQLi, XSS, broken access controls) providing developer fix guidelines.\nAutomated routine port scanning and service integrity scripts via Python and Bash, saving 8 hours of manual inspection each week.\nAuthored employee security awareness briefings addressing social engineering attack vectors and spear-phishing prevention.\nParticipated in collaborative Red vs Blue team simulation exercises enhancing incident response runbooks."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: منصة محاكاة الهجمات السيبرانية واختبار كفاءة جدران الحماية IDS/IPS",
-    "nameEn": "Graduation Project: Cyber Threat Simulation Platform & IDS/IPS Defensive Benchmark",
-    "role": "مهندس أمن سيبراني ومحلل شبكات",
-    "roleEn": "Lead Security Engineer & Network Analyst",
-    "tech": "Kali Linux, Snort IDS, Suricata, Wireshark, Python, Docker, Metasploit",
-    "details": "بناء بيئة معزولة (Virtual Sandbox) لمحاكاة هجمات حجب الخدمة DoS، هجمات التسميم، ومحاولات اختراق جدران الحماية.\nإعداد وتهيئة نظام كشف التسلل Snort بقواعد مخصصة قادرة على كشف وحظر محاولات الاختراق بنسبة نجاح بلغت 98.4%.\nتحليل حزم البيانات الملتقطة عبر Wireshark لفك وتحليل تقنيات إخفاء الهجمات وحماية البيانات المشفرة.\nتطوير لوحة تحكم تفاعلية تعرض حالة الشبكة والتهديدات المرصودة بالوقت الفعلي مع إرسال تنبيهات فورية.\nإعداد وثيقة تقييم أمني شاملة تتضمن مصفوفة المخاطر والإجراءات الاحترازية المقترحة لحماية البنى التحتية.\nمناقشة المشروع أمام لجنة فنية متخصصة وحصوله على علامة الامتياز مع إشادة بفاعلية القواعد الدفاعية المطورة.",
-    "detailsEn": "Constructed an isolated virtual sandbox simulating DDoS, ARP poisoning, and unauthorized intrusion vectors against hardened test servers.\nConfigured and fine-tuned Snort IDS detection rules, achieving a 98.4% automated detection rate against anomalous packet flows.\nCaptured and scrutinized deep packet traffic via Wireshark to deconstruct payload obfuscation techniques and validate encryption integrity.\nEngineered a real-time monitoring dashboard displaying live network telemetry, active alerts, and immediate threshold triggers.\nFormulated a comprehensive risk assessment framework incorporating risk matrices and defensive hardening procedures.\nDefended the implementation before an external expert panel, earning top honors for technical accuracy and practical defense design."
-   }
-  ],
-  "skills": {
-   "technical": "اختبار الاختراق الأخلاقي (Penetration Testing)، أمن الشبكات والأنظمة (Network Security)، إدارة أنظمة كشف التسلل (IDS/IPS - Snort & Suricata)، فحص وتحليل الثغرات (Vulnerability Assessment)، معايير OWASP لأمن تطبيقات الويب، التحقيق الجنائي الرقمي (Digital Forensics)، التشفير وأمن البيانات (Cryptography)",
-   "tools": "أنظمة Kali Linux، أدوات الفحص (Wireshark, Nmap, Burp Suite, Metasploit, Nessus)، لغات البرمجة والسكربتات (Python & Bash Scripting)، إدارة الجدران النارية (pfSense & iptables)، منصات SIEM (Splunk Basics)",
-   "soft": "التفكير التحليلي والتحقيق الجنائي (Investigative Mindset)، الالتزام الصارم بالأخلاقيات والسرية (Ethical Accountability)، إدارة الأزمات والاستجابة للحوادث (Incident Response)، التوثيق الفني الدقيق (Technical Reporting)",
-   "languages": "العربية (اللغة الأم — طلاقة تامة)، الإنجليزية (مهني متقدم — قراءة تقارير التهديدات والمصطلحات الأمنية)"
-  },
-  "skillsEn": {
-   "technical": "Ethical Penetration Testing, Network Defense Architecture, IDS/IPS Management (Snort/Suricata), Vulnerability Auditing, OWASP Top 10 Mitigation, Incident Response, Cryptography Protocols, Digital Forensics",
-   "tools": "Kali Linux, Wireshark, Nmap, Burp Suite, Metasploit, Nessus Scanner, Python, Bash Scripting, pfSense, Splunk SIEM Basics",
-   "soft": "Analytical Problem Solving, Strict Confidentiality & Ethics, Crisis Management, Technical Documentation",
-   "languages": "Arabic (Native - Fluent), English (Professional Working Proficiency - Threat Intelligence Reports)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة القرصنة الأخلاقية المعتمدة (CEH Preparation)",
-    "nameEn": "Certified Ethical Hacker (CEH) Course Completion",
-    "issuer": "المجلس الأوروبي لأمن التجارة الإلكترونية EC-Council",
-    "issuerEn": "EC-Council Authorized Training",
-    "year": "2025"
-   },
-   {
-    "name": "دورة الدفاع السيبراني وتحليل الشبكات المتقدمة",
-    "nameEn": "Network Defense & Packet Analysis Training",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "شارك في مسابقة التقاط العلم CTF الجامعية وحل 12 تحدياً (مثال)\nقدم جلسة توعية بالتصيد الاحتيالي لـ 50 طالباً (مثال)\nأعد دليلاً مبسطاً لكلمات المرور الآمنة للطلبة",
-  "achievementsEn": "Took part in a university CTF competition and solved 12 challenges (example)\nDelivered a phishing awareness session for 50 students (example)\nPrepared a simple safe-password guide for students",
-  "website": "www.example.com/cyber"
- },
- "digital_biz": {
-  "id": "digital_biz",
-  "collegeAr": "كلية العلوم الإدارية والاقتصادية",
-  "collegeEn": "Faculty of Administrative & Economic Sciences",
-  "majorAr": "إدارة الأعمال الرقمية",
-  "majorEn": "Digital Business Administration",
-  "hours": 132,
-  "nameAr": "رامي خليل عمر الرجبي",
-  "nameEn": "Rami Khalil Omar Al-Rajabi",
-  "titleAr": "أخصائي أعمال رقمية وتجارة إلكترونية",
-  "titleEn": "Digital Business & E-Commerce Specialist",
-  "email": "digital.biz.student@example.com",
-  "phone": "0599001185",
-  "cityAr": "القدس",
-  "cityEn": "Jerusalem",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine",
-  "linkedin": "example.com/linkedin/digital-biz",
-  "github": "example.com/github/digital-biz",
-  "summaryAr": "خريج متميز في تخصص إدارة الأعمال الرقمية من جامعة القدس المفتوحة (132 ساعة معتمدة) بكفاءة عالية في التسويق الإلكتروني ونمو الأعمال.\nأمتلك مهارات تطبيقية متقدمة في إدارة الحملات الإعلانية الممولة (Meta Ads, Google Ads)، تحسين محركات البحث SEO، وتحليلات الويب Google Analytics 4.\nأتقن بناء استراتيجيات قمع المبيعات (Sales Funnels)، تسويق المحتوى الرقمي، وتحسين معدل التحويل (CRO) لتعظيم العائد على الاستثمار الإعلاني ROAS.\nنفذت مشروع تخرج نوعي لدراسة أثر التسويق عبر منصات التواصل في زيادة مبيعات المتاجر الإلكترونية المحلية مع تطبيق حملة نموذجية حققت نمواً بنسبة 35%.\nأمتلك مهارات تواصل وإقناع عالية، والقدرة على قراءة وتفسير مؤشرات الأداء التسويقية KPIs وتحويل البيانات المعقدة إلى قرارات نمو تشغيلية.\nأتطلع للانضمام إلى فريق تسويق طموح أو وكالة إعلانية رائدة للمساهمة في بناء هوية العلامة التجارية وتوسيع حصتها السوقية باحترافية.",
-  "summaryEn": "Dynamic Digital Business Administration graduate from Al-Quds Open University (132 credit hours) specializing in performance digital marketing and growth analytics.\nProven proficiency in orchestrating paid ad campaigns (Meta Ads Manager, Google Ads), Search Engine Optimization (SEO), and Google Analytics 4 (GA4).\nSkilled in structuring end-to-end sales funnels, data-driven content marketing, and Conversion Rate Optimization (CRO) to maximize ROAS.\nSuccessfully executed an applied capstone project assessing social commerce strategies for local retailers, driving a 35% measurable conversion increase.\nDemonstrates analytical insight in decoding marketing KPIs, consumer journey mapping, and translating raw telemetry into revenue-generating initiatives.\nSeeking a Digital Marketing Specialist or Growth Associate role to accelerate acquisition metrics and elevate brand market footprint.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "إدارة الأعمال الرقمية (132 ساعة معتمدة)",
-    "majorEn": "Digital Business Administration (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "86.9% (جيد جداً)",
-    "gpaEn": "86.9% (Very Good)",
-    "courses": "التسويق الرقمي، التجارة الإلكترونية، تحليلات الويب وبيانات المستهلك، إدارة الحملات الإعلانية، إدارة علاقات العملاء CRM، استراتيجيات التسويق بالمحتوى",
-    "coursesEn": "Digital Marketing, E-Commerce Strategy, Web Analytics & Consumer Data, Campaign Management, CRM, Content Marketing Strategies"
-   }
-  ],
-  "experience": [
-   {
-    "company": "وكالة مسار للتسويق الرقمي والحلول الإعلانية",
-    "companyEn": "Masar Digital Agency & Growth Solutions",
-    "role": "متدرب تسويق رقمي وإدارة حملات",
-    "roleEn": "Digital Marketing Intern",
-    "city": "القدس، فلسطين",
-    "cityEn": "Jerusalem, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "إدارة وتحسين ميزانيات حملات إعلانية ممولة تجاوزت 8,000 دولار على منصات Meta وTikTok وتحقيق عائد إنفاق إعلاني (ROAS) بنسبة 3.8x.\nكتابة وتنسيق أكثر من 45 منشوراً إعلانياً ومحتوى تسويقياً تفاعلياً زاد من معدل التفاعل بنسبة 28% لصفحات العملاء.\nإجراء تدقيق وتحسين محركات البحث الداخلي (On-Page SEO) لـ 6 مواقع تجارية مما رفع الزيارات العضوية المجانية بنسبة 32%.\nمراقبة مسارات تحويل الزوار وإعداد تقارير تحليلية دورية عبر Google Analytics 4 لتحديد نقاط الهدر في رحلة المشتري.\nإعداد حملات البريد الإلكتروني المؤتمتة باستخدام Mailchimp وتحقيق معدل فتح تجاوز 24% ومعدل نقر 4.2%.\nالتنسيق مع مصممي الجرافيك وصناع الفيديو لإنتاج محتوى مرئي عالي الجاذبية يتوافق مع أحدث خوارزميات المنصات.",
-    "detailsEn": "Managed and optimized $8,000+ paid advertising budgets across Meta and TikTok, delivering an average 3.8x Return on Ad Spend (ROAS).\nCreated and scheduled 45+ engaging copywriting campaigns and marketing creatives, driving a 28% increase in social engagement.\nConducted On-Page SEO audits for 6 e-commerce websites, increasing organic search impressions and traffic by 32% over 3 months.\nMonitored acquisition funnels and generated bi-weekly performance dashboards via Google Analytics 4 to eliminate drop-off bottlenecks.\nImplemented automated email drip workflows via Mailchimp, achieving 24%+ open rates and 4.2% click-through metrics.\nCollaborated with visual designers and video creators to deliver high-converting creative assets tailored to platform algorithms."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: استراتيجيات التسويق الرقمي لتحسين أداء ومبيعات المتاجر الإلكترونية الفلسطينية",
-    "nameEn": "Graduation Project: Digital Marketing Strategies for Enhancing E-Commerce Conversion Rates",
-    "role": "أخصائي استراتيجيات التسويق والتحليل",
-    "roleEn": "Lead Marketing Strategist & Data Analyst",
-    "tech": "Meta Ads Manager, Google Analytics 4, SEMrush, Canva Pro, WordPress / WooCommerce, Mailchimp",
-    "details": "دراسة تحليلية لسلوك المستهلك الرقمي في فلسطين استهدفت عينة من 300 متسوق ومقارنة 10 متاجر إلكترونية محلية.\nبناء وتطبيق خطة تسويقية متكاملة شملت تحسين محركات البحث، الإعلانات الممولة، والتسويق بالمحتوى لمتجر إلكتروني تجريبي.\nتحقيق زيادة في المبيعات الفعلية للمتجر التجريبي بنسبة 35% وتقليص تكلفة الاستحواذ على العميل (CAC) بنسبة 22%.\nتصميم صفحات هبوط تفاعلية (Landing Pages) مخصصة للحملات مع تطبيق اختبارات A/B Testing لتحسين نسبة التحويل.\nصياغة دليل إرشادي عملي لأصحاب المشاريع الصغيرة والناشئة حول كيفية إطلاق حملات رقمية ناجحة بأقل التكاليف.\nنيل إشادة لجنة التقييم بجامعة القدس المفتوحة واعتماد نتائج المشروع كمرجع تدريبي لطلبة الكلية.",
-    "detailsEn": "Conducted empirical research examining digital consumer purchasing behavior in Palestine across 300 surveyed online consumers.\nFormulated and executed an omnichannel growth marketing plan (SEO, Paid Social, Email Marketing) for a live pilot e-commerce retailer.\nDrove a 35% net increase in online sales while reducing Customer Acquisition Cost (CAC) by 22% within 60 days.\nDesigned high-converting responsive landing pages, implementing split A/B testing protocols to identify top conversion layouts.\nAuthored a practical playbook guiding SMB founders through cost-effective digital acquisition and customer retention techniques.\nCommended by the academic jury for rigorous empirical methodology and commercially actionable business results."
-   }
-  ],
-  "skills": {
-   "technical": "إدارة الحملات الممولة (Meta & Google Ads)، تحسين محركات البحث (SEO & SEM)، تحليلات الويب المتقدمة (Google Analytics 4 & Tag Manager)، تحسين معدل التحويل (CRO)، أتمتة التسويق والبريد الإلكتروني (Email Marketing)، إدارة المتاجر الإلكترونية (Shopify & WooCommerce)",
-   "tools": "أدوات التحليل والكلمات المفتاحية (SEMrush, Ahrefs, Ubersuggest)، أدوات التصميم (Canva Pro)، منصات إدارة المحتوى (WordPress)، أدوات الأتمتة (Mailchimp, Zapier)",
-   "soft": "التفكير التحليلي والتفسير البياني (Data Interpretation)، الإبداع في صناعة المحتوى (Creative Storytelling)، التفاوض والإقناع (Persuasive Communication)، التكيف مع تحديثات الخوارزميات (Agile Adaptability)",
-   "languages": "العربية (اللغة الأم — طلاقة تامة)، الإنجليزية (مهني متقدم — كتابة الإعلانات وتحليل التقارير العالمية)"
-  },
-  "skillsEn": {
-   "technical": "Performance Paid Ads (Meta, Google, TikTok), Search Engine Optimization (SEO/SEM), Web Analytics (Google Analytics 4, Tag Manager), Conversion Rate Optimization (CRO), Marketing Automation, Funnel Architecture",
-   "tools": "SEMrush, Ahrefs, Mailchimp, WordPress/WooCommerce, Shopify, Canva Pro, Meta Ads Manager, Google Search Console",
-   "soft": "Data-Driven Decision Making, Creative Copywriting, Persuasive Communication, Strategic Campaign Planning",
-   "languages": "Arabic (Native - Fluent), English (Professional Proficiency - Copywriting & Campaign Reporting)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة إتقان إعلانات جوجل المعتمدة (Google Ads Search Certification)",
-    "nameEn": "Google Ads Search Professional Certification",
-    "issuer": "Google Skillshop",
-    "issuerEn": "Google Skillshop",
-    "year": "2025"
-   },
-   {
-    "name": "دورة التسويق الرقمي وتحليل البيانات المتقدمة",
-    "nameEn": "Advanced Digital Marketing & Performance Analytics Training",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "فاز بالمركز الأول في مسابقة خطط الأعمال الرقمية الطلابية (مثال)\nأسس متجراً إلكترونياً تجريبياً لمنتجات حرفية محلية (مثال)\nقدم ورشة عن التجارة الإلكترونية لطلبة الفرع",
-  "achievementsEn": "Won first place in a student digital business plan competition (example)\nLaunched a pilot online store for local handmade products (example)\nDelivered an e-commerce workshop for branch students",
-  "website": "www.example.com/digital-biz"
- },
- "elementary_edu": {
-  "id": "elementary_edu",
-  "collegeAr": "كلية العلوم التربوية",
-  "collegeEn": "Faculty of Educational Sciences",
-  "majorAr": "المرحلة الأساسية الأولى",
-  "majorEn": "Primary Education",
-  "hours": 134,
-  "nameAr": "نور الدين عبد الله الخطيب",
-  "nameEn": "Nour El-Deen Abdullah Al-Khatib",
-  "titleAr": "معلم مرحلة أساسية أولى (معلم صف)",
-  "titleEn": "Primary Grades Teacher",
-  "email": "elementary.edu.student@example.com",
-  "phone": "0599001222",
-  "cityAr": "جنين",
-  "cityEn": "Jenin",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine",
-  "linkedin": "example.com/linkedin/elementary-edu",
-  "github": "example.com/portfolio/elementary-edu",
-  "summaryAr": "خريج متميز في تخصص المرحلة الأساسية الأولى من جامعة القدس المفتوحة (134 ساعة معتمدة) بمعرفة أكاديمية وتطبيقية في استراتيجيات التدريس الحديثة.\nأمتلك كفاءة مثبتة في التخطيط التربوي الفعال، تصميم خطط الدروس التفاعلية، وإدارة البيئة الصفية المحفزة وفق مبادئ علم نفس النمو والتعلم النشط.\nأتقن أساليب التعليم المتمايز وخطط الدعم العلاجي للتعامل مع صعوبات التعلم والفروق الفردية داخل الصف الواحد.\nأنجزت تدريباً ميدانياً متميزاً ومشروع تخرج تطبيقي حول توظيف تكنولوجيا التعليم والوسائط التفاعلية لرفع دافعية التعلم لدى طلبة المرحلة الأساسية.\nأتمتع بمهارات تواصل وصبر استثنائية، والقدرة على بناء علاقات تربوية إيجابية مع الطلبة وأولياء الأمور والإدارات المدرسية لضمان النمو الشامل للطفل.\nأتطلع للانضمام إلى صرح تعليمي رائد لتسخير طاقاتي في إلهام الأجيال الناشئة وتطبيق أحدث استراتيجيات التعلم التفاعلي والتقويم البنائي.",
-  "summaryEn": "Passionate Primary Education graduate from Al-Quds Open University (134 credit hours) with practical grounding in contemporary pedagogical strategies.\nProven expertise in structuring engaging lesson plans, classroom management, and fostering inclusive learning environments rooted in developmental psychology.\nSkilled in differentiated instruction and individual remedial support plans tailored to diverse learning styles and learning difficulties within the regular classroom.\nSuccessfully completed intensive student-teaching field practicums and an applied graduation thesis integrating ed-tech gamification to boost elementary student retention.\nExhibits exceptional empathy, active listening, patience, and collaborative communication with learners, parents, and multidisciplinary faculty teams.\nSeeking an Elementary Educator or Learning Support Teacher role to foster student academic growth and developmental potential.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "المرحلة الأساسية الأولى (134 ساعة معتمدة)",
-    "majorEn": "Primary Education (134 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "88.7% (ممتاز)",
-    "gpaEn": "88.7% (Excellent)",
-    "courses": "طرق تدريس المرحلة الأساسية، استراتيجيات التعلم النشط، صعوبات التعلم والتشخيص، تكنولوجيا التعليم، علم نفس النمو، التقويم والقياس التربوي",
-    "coursesEn": "Elementary Teaching Methods, Active Learning Strategies, Learning Difficulties & Diagnosis, Educational Technology, Developmental Psychology, Educational Assessment"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مدارس المستقبل النموذجية للتعليم الأساسي",
-    "companyEn": "Al-Mustaqbal Elementary Model School",
-    "role": "معلم متدرب — المرحلة الأساسية الأولى",
-    "roleEn": "Student Teacher Intern",
-    "city": "جنين، فلسطين",
-    "cityEn": "Jenin, Palestine",
-    "date": "02/2025 – 05/2025",
-    "details": "تدريس وإدارة صف دراسي يضم 28 طالباً في المرحلة الأساسية وتطبيق أساليب التعلم باللعب والاستقصاء بنجاح تام.\nرفع متوسط تحصيل الطلبة في مهارات القراءة والكتابة بنسبة 25% من خلال إطلاق برنامج القارئ الصغير التفاعلي.\nتصميم 12 خطة دعم علاجي فردية للطلبة الذين يواجهون صعوبات تعلم في الرياضيات واللغة مع متابعة أسبوعية دقيقة.\nتوظيف الوسائط الرقمية والسبورة التفاعلية لإنتاج وسائل بصرية وألعاب تعليمية حركية زادت من مشاركة الطلبة بنسبة 35%.\nإعداد وتطبيق أدوات التقويم التكويني والتشخيصي ومشاركة تقارير أداء دورية وبناءة مع أولياء الأمور لتعزيز المتابعة المنزلية.\nالمساهمة الفاعلة في تنظيم الأنشطة اللاصفية والفعاليات الثقافية المدرسية التي تعزز القيم الإيجابية والعمل الجماعي لدى الأطفال.",
-    "detailsEn": "Instructed and managed an inclusive elementary classroom of 28 pupils, successfully integrating game-based learning and inquiry strategies.\nElevated class reading fluency and foundational literacy scores by 25% through the implementation of an interactive guided-reading initiative.\nDesigned and monitored 12 individual remedial support plans for learners exhibiting reading and numeracy challenges.\nIntegrated interactive whiteboards and gamified educational multimedia, boosting student active classroom participation by 35%.\nAdministered diagnostic and formative assessments, communicating clear, constructive progress evaluations with parents to reinforce home support.\nOrganized extracurricular cultural workshops and character-building school clubs fostering collaboration and student confidence."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: فاعلية توظيف الوسائط التعليمية الرقمية في تنمية مهارات التفكير لدى طلبة المرحلة الأساسية",
-    "nameEn": "Graduation Project: Impact of Interactive Educational Media on Critical Thinking Skills in Elementary Students",
-    "role": "باحث رئيسي ومصمم وسائل تعليمية",
-    "roleEn": "Lead Educational Researcher & Instructional Designer",
-    "tech": "Educational Gamification, Kahoot, Canva for Education, Interactive Storytelling, SPSS",
-    "details": "دراسة شبه تجريبية استهدفت 60 طالباً لقياس أثر البرمجيات التفاعلية في تحسين مهارات الفهم والاستيعاب وحل المشكلات.\nتصميم محتوى تعليمي رقمي تفاعلي يغطي مفاهيم العلوم والرياضيات الأساسية مدعماً بالرسوم المتحركة والأنشطة الذاتية.\nقياس الفروق الإحصائية بين المجموعتين الضابطة والتجريبية حيث أظهرت النتائج تفوقاً ذا دلالة إحصائية للمجموعة المستخدمة للوسائط بنسبة 30%.\nتقديم نموذج مقترح للمعلمين حول كيفية دمج التكنولوجيا في الغرف الصفية دون تشتيت انتباه الطلبة أو إهدار وقت الحصة.\nعرض نتائج البحث في اليوم الدراسي السنوي لكلية العلوم التربوية ونيل إشادة خاصة من المشرفين التربويين بوزارة التربية.\nنشر ملخص الدراسة في النشرة الأكاديمية للجامعة مع توفير الأدوات التعليمية المطورة مجاناً للمدارس المحلية.",
-    "detailsEn": "Conducted a quasi-experimental study evaluating 60 elementary students to measure comprehension gains using gamified digital courseware.\nEngineered interactive learning multimedia modules explaining foundational science and math concepts through animations and interactive quizzes.\nCalculated statistical significance testing (SPSS) demonstrating a 30% performance advantage for the experimental cohort utilizing multimedia.\nStructured an instructional implementation guide helping teachers weave digital tools into daily lessons without causing classroom friction.\nPresented findings at the Educational Sciences Annual Colloquium, receiving distinguished commendations from Ministry pedagogical supervisors.\nPublished research insights in the university educational digest, distributing the open-source learning tools to local elementary schools."
-   }
-  ],
-  "skills": {
-   "technical": "تصميم التدريس وبناء خطط الدروس (Instructional Design & Lesson Planning)، خطط الدعم العلاجي والتعليم المتمايز (Remedial Support & Differentiated Instruction)، استراتيجيات التعلم النشط واللعب (Active & Game-Based Learning)، إدارة البيئة الصفية وضبط السلوك (Classroom Management & Behavior Modification)، التقويم التربوي والامتحانات (Educational Assessment)، تكنولوجيا التعليم (EdTech Integration)",
-   "tools": "السبورة التفاعلية (Interactive Smartboards)، منصات الألعاب التعليمية (Kahoot, Quizizz, Wordwall)، أدوات التصميم التعليمي (Canva for Education)، حزمة Microsoft Office التعليمية",
-   "soft": "الصبر والتعاطف العالي (Patience & Empathy)، مهارات التواصل مع الأطفال وأولياء الأمور (Family & Child Communication)، الإبداع والمرونة التدريسية (Pedagogical Adaptability)، القيادة الصفية الإيجابية (Positive Classroom Leadership)",
-   "languages": "العربية (اللغة الأم — فصاحة وسلامة نطق ممتازة)، الإنجليزية (جيد جداً — قراءة المصادر التربوية والتدريس الأساسي)"
-  },
-  "skillsEn": {
-   "technical": "Instructional Design, Lesson Planning, Remedial Support Plans, Differentiated Instruction, Active Learning Strategies, Classroom Management, Behavior Modification, Formative & Summative Assessment, EdTech Integration",
-   "tools": "Interactive Smartboards, Kahoot, Quizizz, Wordwall, Canva for Education, Google Classroom, Microsoft 365 Education",
-   "soft": "Empathy, Child Psychology Understanding, Active Listening, Parent Communication, Creative Problem Solving",
-   "languages": "Arabic (Native - Fluent & Clear Articulation), English (Professional Working Proficiency - Educational Literature)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة إتقان استراتيجيات التدريس الحديثة والتعلم النشط",
-    "nameEn": "Contemporary Teaching Strategies & Active Learning Certificate",
-    "issuer": "المعهد الوطني للتدريب التربوي",
-    "issuerEn": "National Institute for Educational Training",
-    "year": "2025"
-   },
-   {
-    "name": "دورة التعليم المتمايز ودعم صعوبات التعلم",
-    "nameEn": "Differentiated Instruction & Learning Support Training",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "نظم يوماً علمياً مفتوحاً لطلبة الصفوف الأولى (مثال)\nأعد حقيبة ألعاب تعليمية للرياضيات استخدمتها المدرسة\nتطوع في برنامج دعم القراءة للأطفال في مكتبة محلية (مثال)",
-  "achievementsEn": "Organized an open science day for early grade students (example)\nMade a math educational games kit used by the school\nVolunteered in a children reading support program at a local library (example)",
-  "website": "www.example.com/elementary-edu"
- },
- "new_media": {
-  "id": "new_media",
-  "collegeAr": "كلية الإعلام",
-  "collegeEn": "Faculty of Media & Mass Communication",
-  "majorAr": "الإعلام الجديد",
-  "majorEn": "New Media",
-  "hours": 133,
-  "nameAr": "هلا سمير عبد الرؤوف زلوم",
-  "nameEn": "Hala Samir Abdulraouf Zalloum",
-  "titleAr": "أخصائية إعلام جديد وصناعة محتوى رقمي",
-  "titleEn": "New Media & Digital Content Producer",
-  "email": "new.media.student@example.com",
-  "phone": "0599001259",
-  "cityAr": "رام الله",
-  "cityEn": "Ramallah",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine",
-  "linkedin": "example.com/linkedin/new-media",
-  "github": "example.com/portfolio/new-media",
-  "summaryAr": "خريجة متميزة في تخصص الإعلام الجديد من جامعة القدس المفتوحة (133 ساعة معتمدة) بشغف إعلامي واحترافية في صناعة المحتوى الرقمي.\nأمتلك مهارات صحفية متقدمة في صحافة الموبايل (MoJo)، التصوير الاحترافي، المونتاج الرقمي، وإدارة الحسابات المؤسسية على منصات التواصل الاجتماعي.\nأتقن صياغة البيانات الصحفية، التغطيات الإخبارية الميدانية، السرد القصصي الرقمي (Digital Storytelling)، والتخطيط للحملات الإعلامية والتوعوية.\nأنجزت مشروع تخرج نوعي تمثل في إنتاج سلسلة وثائقية رقمية قصيرة حول التراث والابتكار الشبابي الفلسطيني حققت آلاف المشاهدات والتفاعل العالي.\nأتمتع بحس تحريري رفيع والتزام بالمعايير الأخلاقية والمصداقية الصحفية، مع إتقان برامج المونتاج الرائدة (Adobe Premiere Pro, CapCut, Photoshop).\nأتطلع للانضمام إلى مؤسسة إعلامية عريقة أو دائرة علاقات عامة استراتيجية لقيادة إنتاج المحتوى الرقمي وبناء الصورة الذهنية الإيجابية باقتدار.",
-  "summaryEn": "Creative New Media graduate from Al-Quds Open University (133 credit hours) with practical proficiency in multimedia storytelling and institutional communications.\nExpertise in mobile journalism (MoJo), field reporting, digital video editing, social media management, and corporate press release writing.\nSkilled in crafting compelling digital storytelling campaigns, media relations, crisis communication planning, and visual brand identity development.\nProduced an acclaimed digital documentary series spotlighting Palestinian youth innovation, achieving widespread cross-platform viewership.\nCommitted to strict journalistic ethics, fact-checking accuracy, and industry-standard creative tooling (Adobe Premiere Pro, Photoshop, CapCut).\nSeeking a Digital Media Specialist or Corporate Communications Officer position to produce high-impact storytelling and elevate public engagement.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الإعلام الجديد (133 ساعة معتمدة)",
-    "majorEn": "New Media (133 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "89.1% (ممتاز)",
-    "gpaEn": "89.1% (Excellent)",
-    "courses": "صحافة الموبايل والإنتاج الرقمي، العلاقات العامة والاتصال المؤسسي، المونتاج والإخراج التلفزيوني، التحرير الصحفي الرقمي، الإعلام والقانون، إدارة منصات التواصل",
-    "coursesEn": "Mobile Journalism (MoJo), Public Relations & Corporate Comms, Video Editing & Production, Digital News Writing, Media Law & Ethics, Social Media Strategy"
-   }
-  ],
-  "experience": [
-   {
-    "company": "شبكة أفق للإعلام والإنتاج الرقمي",
-    "companyEn": "Ufuq Media & Digital Production Network",
-    "role": "متدربة إنتاج إعلامي ومحتوى رقمي",
-    "roleEn": "Digital Media Production Intern",
-    "city": "رام الله، فلسطين",
-    "cityEn": "Ramallah, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "إنتاج ومونتاج أكثر من 30 فيديو قصير (Reels & Shorts) بأسلوب صحافة الموبايل حققت مجتمعة أكثر من 350,000 مشاهدة.\nصياغة 20 بياناً صحفياً وتغطية ميدانية لفعاليات اقتصادية وثقافية ونشرها في المنصات الإخبارية الشريكة بدقة لغوية تامة.\nإدارة جدول النشر اليومي لحسابات المؤسسة مما ساهم في رفع نسبة الوصول العضوي للحسابات بنسبة 45% وتنمية المتابعين.\nإجراء المقابلات الصحفية المصورة وإعداد نصوص الحوار مع الشخصيات المجتمعية والمؤثرين بمهنية عالية ولباقة.\nتصميم بوسترات وبطاقات اقتباس رقمية باستخدام Adobe Photoshop لتعزيز الهوية البصرية للشبكة.\nتدقيق الحقائق ومراجعة المحتوى الصحفي لضمان خلوه من الأخبار المضللة والتزامه الصارم بميثاق الشرف الإعلامي.",
-    "detailsEn": "Produced and edited 30+ short-form mobile journalism videos (Reels/Shorts), accumulating over 350,000 organic views.\nAuthored 20 corporate press releases and field briefs for cultural forums, distributed across syndication channels with high editorial accuracy.\nCoordinated editorial content calendars, increasing cross-channel organic reach by 45% within a 3-month window.\nConducted live video interviews and authored scripted dialogue for community leaders and cultural stakeholders.\nDesigned visual infographics, digital quote cards, and branded thumbnails utilizing Adobe Photoshop and Illustrator.\nExecuted rigorous fact-checking and media verification procedures maintaining journalistic integrity and source credibility."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: سلسلة وثائقية رقمية تفاعلية حول المبادرات الريادية والابتكار الشبابي",
-    "nameEn": "Graduation Project: Interactive Digital Documentary Series on Palestinian Youth Social Innovation",
-    "role": "معدة ومخرجة ومونتيرة رئيسية",
-    "roleEn": "Lead Producer, Director & Editor",
-    "tech": "Adobe Premiere Pro, Adobe Audition, Mobile Rig 4K, Photoshop, Social Media Analytics",
-    "details": "إعداد وإنتاج وإخراج سلسلة وثائقية مكونة من 4 حلقات تتناول قصص نجاح وتحديات رياديي الأعمال الشباب في فلسطين.\nتصوير المشاهد الميدانية بجودة 4K باستخدام معدات التصوير المحمولة وتطبيق تقنيات الإضاءة السينمائية وهندسة الصوت الاحترافية.\nمونتاج الحلقات وإضافة المؤثرات البصرية والصوتية والنصوص التوضيحية ثنائية اللغة (عربي / إنجليزي) عبر Premiere Pro.\nإطلاق حملة ترويجية رقمية مرافقة للسلسلة حققت تفاعلاً واسعاً ونالت أكثر من 85,000 مشاهدة خلال أسبوع الإطلاق.\nتنظيم حفل عرض خاص بالجامعة بحضور عمداء الكليات وممثلي المؤسسات الإعلامية الرسمية ونيل إشادة استثنائية.\nالفوز بجائزة التميز في الإنتاج الإعلامي الرقمي لعام 2026 على مستوى مشاريع تخرج كليات الإعلام في فلسطين.",
-    "detailsEn": "Scripted, filmed, and directed a 4-episode digital documentary series examining challenges faced by young Palestinian entrepreneurs.\nExecuted 4K multi-camera field cinematography, professional field audio capture, and cinematic three-point lighting setups.\nEdited multi-track video and engineered dynamic sound design with bilingual captioning (Arabic/English) using Adobe Premiere Pro.\nOrchestrated a multi-channel digital launch campaign generating 85,000+ organic video views within the initial premier week.\nHosted a dedicated premiere screening attended by academic deans, journalism faculty, and national media representatives.\nHonored with the 2026 Excellence in Digital Journalism Award across Palestinian university communications faculties."
-   }
-  ],
-  "skills": {
-   "technical": "صحافة الموبايل والإنتاج الرقمي (Mobile Journalism - MoJo)، المونتاج الرقمي وإخراج الفيديو (Digital Video Editing)، السرد القصصي الرقمي (Digital Storytelling)، صياغة البيانات الصحفية والتحرير الإخباري (Press Release & News Writing)، إدارة السمعة والاتصال المؤسسي (Corporate PR & Reputation Management)، استراتيجيات النشر الرقمي (Social Media Management)",
-   "tools": "برامج المونتاج والصوت (Adobe Premiere Pro, CapCut, Audition)، برامج التصميم البصري (Adobe Photoshop, Canva)، معدات التصوير وصناعة المحتوى (DSLR & Smartphone 4K Rigs, Wireless Mics)",
-   "soft": "التواصل الفعال ومهارات الحوار (Interpersonal Communication)، الحس الإبداعي البصري (Visual Creativity)، إدارة ضغوط التغطيات الميدانية (Working under Deadline Pressure)، العمل الجماعي والمرونة (Team Collaboration)",
-   "languages": "العربية (اللغة الأم — فصاحة تامة وبلاغة صحفية)، الإنجليزية (مهني متقدم — ترجمة الأخبار وإجراء المقابلات)"
-  },
-  "skillsEn": {
-   "technical": "Mobile Journalism (MoJo), Video Production & Non-Linear Editing, Digital Storytelling, Press Release Writing, Media Relations, Corporate Communications, Social Media Strategy, Media Ethics",
-   "tools": "Adobe Premiere Pro, Adobe Photoshop, CapCut, Adobe Audition, Canva, Meta Creator Studio, Audio/Video Rigs",
-   "soft": "Public Speaking & Interviewing, Visual Creativity, Crisis Communications, Adaptability under Fast-Paced Deadlines",
-   "languages": "Arabic (Native - Eloquent Journalistic Expression), English (Professional Working Proficiency - News Translation & Interviews)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة إنتاج الفيديو وصحافة الموبايل الاحترافية",
-    "nameEn": "Professional Mobile Journalism & Video Production Certificate",
-    "issuer": "مركز تطوير الإعلام",
-    "issuerEn": "Media Development Center",
-    "year": "2025"
-   },
-   {
-    "name": "دورة إدارة الحملات الإعلامية والعلاقات العامة الاستراتيجية",
-    "nameEn": "Strategic Public Relations & Campaign Management Training",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "أنتج بودكاست طلابي من 8 حلقات عن قضايا الشباب (مثال)\nنشرت 6 تقارير مصورة في منصات إخبارية محلية (مثال)\nفازت بجائزة أفضل تقرير مصور على مستوى الفرع (مثال)",
-  "achievementsEn": "Produced a student podcast of 8 episodes on youth issues (example)\nPublished 6 video reports on local news platforms (example)\nWon best video report at the branch level (example)",
-  "website": "www.example.com/new-media"
- },
- "social_work": {
-  "id": "social_work",
-  "collegeAr": "كلية التنمية الاجتماعية والأسرية",
-  "collegeEn": "Faculty of Social & Family Development",
-  "majorAr": "الخدمة الاجتماعية",
-  "majorEn": "Social Work",
-  "hours": 132,
-  "nameAr": "مريم كمال حسن القواسمي",
-  "nameEn": "Maryam Kamal Hassan Al-Qawasmi",
-  "titleAr": "أخصائية خدمة اجتماعية وإرشاد أسري",
-  "titleEn": "Social Worker & Family Support Specialist",
-  "email": "social.work.student@example.com",
-  "phone": "0599001296",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine",
-  "linkedin": "example.com/linkedin/social-work",
-  "github": "example.com/portfolio/social-work",
-  "summaryAr": "خريجة متميزة في تخصص الخدمة الاجتماعية من جامعة القدس المفتوحة (132 ساعة معتمدة) بمعرفة متقدمة في أساليب التدخل الاجتماعي وإدارة الحالات.\nأمتلك مهارات مهنية عالية في دراسة الحالة (Case Study)، تقديم الدعم النفسي والاجتماعي، إعداد تقارير التقييم الاجتماعي، وتصميم برامج الرعاية الأسرية.\nأتقن آليات التمكين المجتمعي، التنسيق مع المؤسسات الأهلية والحكومية، وتخطيط وتنفيذ المبادرات التوعوية الداعمة للفئات الأقل حظاً والطفولة والأسرة.\nأنجزت تدريباً ميدانياً مكثفاً في مراكز الرعاية الاجتماعية ومشروع تخرج تطبيقي لدراسة أثر برامج التمكين الاقتصادي على تعزيز استقرار الأسر الهشة.\nألتزم بأعلى معايير السرية المهنية وأخلاقيات العمل الاجتماعي، وأمتلك قدرة استثنائية على بناء علاقات ثقة إيجابية مع الحالات والمستفيدين.\nأتطلع للانضمام إلى منظمة إنسانية دولية أو مؤسسة تنموية وطنية للمساهمة في تقديم الرعاية الاجتماعية المتكاملة وبناء مجتمعات مستدامة.",
-  "summaryEn": "Dedicated Social Work graduate from Al-Quds Open University (132 credit hours) equipped with rigorous competencies in community intervention and case management.\nProficient in diagnostic case assessments, psychosocial counseling, vulnerable family support planning, and human rights advocacy.\nSkilled in structuring community empowerment initiatives, inter-agency humanitarian coordination, and youth development workshops.\nCompleted 400+ hours of clinical fieldwork and an applied graduation thesis assessing socio-economic empowerment programs for marginalized households.\nCommitted to strict professional ethics, client confidentiality, trauma-informed care principles, and cross-cultural empathy.\nSeeking a Case Worker or Community Outreach Officer role within humanitarian agencies or non-profit organizations to advance social equity.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الخدمة الاجتماعية (132 ساعة معتمدة)",
-    "majorEn": "Social Work (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "87.4% (جيد جداً)",
-    "gpaEn": "87.4% (Very Good)",
-    "courses": "طرق الخدمة الاجتماعية (خدمة الفرد والجماعة)، دراسة الحالة والتشخيص، تنمية المجتمع المحلي، رعاية الأسرة والطفولة، علم النفس الاجتماعي، السياسات والرعاية الاجتماعية",
-    "coursesEn": "Social Work Methods (Casework & Groupwork), Case Diagnosis, Community Development, Family & Child Welfare, Social Psychology, Social Policy"
-   }
-  ],
-  "experience": [
-   {
-    "company": "جمعية التنمية والتمكين الاجتماعي",
-    "companyEn": "Social Empowerment & Development Association",
-    "role": "أخصائية اجتماعية متدربة — إدارة الحالات",
-    "roleEn": "Social Work & Case Management Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "إدارة ومتابعة ملفات 35 حالة أسرية وإجراء المقابلات التشخيصية والزيارات الميدانية لتقييم الاحتياجات النفسية والاجتماعية.\nإعداد خطط تدخل اجتماعي فردية وجماعية ساهمت في إعادة إلحاق 8 أطفال منقطعين عن التعليم بالمدارس النظامية.\nتنظيم وتيسير 6 ورش عمل توعوية لأولياء الأمور حول الإرشاد الأسري والتربية الإيجابية بمشاركة أكثر من 120 سيدة.\nالتنسيق مع الجمعيات الخيرية والمؤسسات الطبية لتقديم المساعدات العينية والخدمات الصحية للحالات المحتاجة بكفاءة وسرعة.\nكتابة تقارير تقييم الحالة الاجتماعية والتوثيق الدوري وفق معايير الحماية والسرية المعتمدة لدى وزارة التنمية الاجتماعية.\nالمساهمة في تنظيم فعاليات الدعم النفسي والترفيهي للأطفال الأيتام وذوي الإعاقة لتعزيز دمجهم الاجتماعي.",
-    "detailsEn": "Managed active caseloads for 35 vulnerable families, conducting structured diagnostic interviews and home assessment visits.\nFormulated personalized intervention care plans, successfully reintegrating 8 out-of-school children into formal education classrooms.\nFacilitated 6 community empowerment and positive parenting workshops engaging 120+ women and local caregivers.\nLiaised with humanitarian NGOs and healthcare clinics to coordinate urgent in-kind assistance and primary medical referrals.\nAuthored comprehensive psychosocial assessment reports strictly adhering to Ministry of Social Development confidentiality guidelines.\nOrganized recreational psycho-social support events for orphans and children with disabilities, fostering social inclusion."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: فاعلية برامج التمكين الاقتصادي والاجتماعي في تحسين جودة حياة الأسر المستفيدة",
-    "nameEn": "Graduation Project: Impact of Socio-Economic Empowerment Programs on Quality of Life for Vulnerable Families",
-    "role": "باحثة رئيسية ومحللة بيانات ميدانية",
-    "roleEn": "Lead Social Researcher & Field Evaluator",
-    "tech": "Qualitative Interviews, Focus Groups, Survey Methodology, SPSS, Social Impact Metrics",
-    "details": "إجراء دراسة ميدانية استهدفت عينة من 80 أسرة مستفيدة من مشاريع التمكين الصغيرة لقياس الأثر الاقتصادي والنفسي والاجتماعي.\nتصميم أدوات البحث الاجتماعي التي شملت المقابلات المتعمقة ومجموعات النقاش المركزة (FGDs) والاستبانات المقننة.\nتحليل البيانات وإثبات أن برامج التدريب المهني والتمكين ساهمت في خفض الاعتماد على المساعدات الطارئة بنسبة 40%.\nصياغة مقترح تدخل اجتماعي مؤسسي يربط بين الدعم المالي والمساندة النفسية لضمان استدامة المشاريع الأسرية الصغيرة.\nمناقشة البحث أمام لجنة أكاديمية متخصصة ونيل درجة الامتياز مع إشادة ممثلي المنظمات الإنسانية المشاركين في المناقشة.\nتقديم ملخص تنفيذي للمنظمات غير الحكومية الشريكة للاستفادة من مخرجات الدراسة في تصميم تدخلاتها المستقبلية.",
-    "detailsEn": "Executed an empirical field research study assessing 80 marginalized households enrolled in vocational micro-enterprise programs.\nDesigned qualitative in-depth interview frameworks, focus group discussions (FGDs), and standardized socioeconomic metric surveys.\nSynthesized survey data demonstrating that targeted vocational mentoring reduced emergency relief dependency by 40%.\nFormulated a multidimensional intervention framework coupling micro-finance capital with ongoing family counseling.\nDefended the study before a faculty panel, earning highest honors for practical field methodology and community relevance.\nDelivered executive briefs to partner humanitarian NGOs to inform future livelihood and community resilience programming."
-   }
-  ],
-  "skills": {
-   "technical": "إدارة الحالات والتدخل الاجتماعي (Case Management & Social Intervention)، دراسة الحالة والتشخيص النفسي الاجتماعي (Psychosocial Assessment)، التمكين المجتمعي وحشد الموارد (Community Mobilization)، تصميم برامج الرعاية الأسرية والطفولة (Family & Child Care Planning)، إعداد تقارير البحث الاجتماعي (Social Reporting)، مهارات الوساطة وحل النزاعات الأسرية (Family Mediation)",
-   "tools": "أنظمة إدارة قواعد بيانات المستفيدين، برامج التحليل الإحصائي (SPSS)، حزمة Microsoft Office لإعداد التقارير المهنية",
-   "soft": "التعاطف العالي والاستماع النشط (Empathy & Active Listening)، السرية والنزاهة المهنية الصارمة (Strict Confidentiality & Ethics)، مهارات الاتصال الإنساني (Interpersonal Communication)، إدارة المواقف الحرجة والأزمات (Crisis Intervention)",
-   "languages": "العربية (اللغة الأم — طلاقة تامة ولباقة تواصل)، الإنجليزية (جيد جداً — إعداد تقارير المنظمات الدولية)"
-  },
-  "skillsEn": {
-   "technical": "Case Management, Psychosocial Diagnostic Assessment, Community Mobilization, Child Protection Principles, Family Counseling, Social Policy Analysis, Crisis Intervention, Qualitative Research",
-   "tools": "SPSS Statistical Tool, Case Management Database Systems, Microsoft Office Suite for Human Services",
-   "soft": "Empathy, Active Listening, High Ethical Integrity & Discretion, De-escalation & Conflict Resolution, Resilience",
-   "languages": "Arabic (Native - Fluent), English (Professional Proficiency - NGO Reporting & International Frameworks)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة إدارة الحالات والدعم النفسي الاجتماعي في الطوارئ",
-    "nameEn": "Case Management & Emergency Psychosocial Support Certificate",
-    "issuer": "الهلال الأحمر الفلسطيني بالتنسيق مع اليونيسف",
-    "issuerEn": "Palestine Red Crescent Society in coordination with UNICEF",
-    "year": "2025"
-   },
-   {
-    "name": "دورة مهارات الإرشاد الأسري وحل النزاعات المجتمعية",
-    "nameEn": "Family Counseling & Community Conflict Mediation Training",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "قادت حملة تطوعية لدعم 30 أسرة محتاجة بالتعاون مع جهات محلية (مثال)\nنظمت ورشة عن التواصل مع الأسر للطلبة (مثال)\nعضو في لجنة الأنشطة المجتمعية الطلابية",
-  "achievementsEn": "Led a volunteer campaign supporting 30 families in need with local bodies (example)\nOrganized a family communication workshop for students (example)\nMember of the student community activities committee",
-  "website": "www.example.com/social-work"
- },
- "english_trans": {
-  "id": "english_trans",
-  "collegeAr": "كلية الآداب",
-  "collegeEn": "Faculty of Arts",
-  "majorAr": "اللغة الإنجليزية وآدابها",
-  "majorEn": "English Language & Literature",
-  "hours": 132,
-  "nameAr": "لينا ماجد صبحي الأشهب",
-  "nameEn": "Lina Majed Subhi Al-Ashhab",
-  "titleAr": "مترجمة متخصصة وأخصائية اتصال دولي",
-  "titleEn": "Professional Translator & Communications Specialist",
-  "email": "english.trans.student@example.com",
-  "phone": "0599001333",
-  "cityAr": "نابلس",
-  "cityEn": "Nablus",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine",
-  "linkedin": "example.com/linkedin/english-trans",
-  "github": "example.com/portfolio/english-trans",
-  "summaryAr": "خريجة متميزة في تخصص اللغة الإنجليزية وآدابها من جامعة القدس المفتوحة (132 ساعة معتمدة) بطلاقة لغوية تامة في اللغتين الإنجليزية والعربية.\nأمتلك مهارات احترافية في الترجمة التحريرية المتخصصة (القانونية، الاقتصادية، التقنية، والأكاديمية) والترجمة الفورية والتتبعية وإعداد المحتوى ثنائي اللغة.\nأتقن استخدام أدوات الترجمة بمساعدة الحاسوب الرائدة (CAT Tools مثل SDL Trados وMemoQ)، وتوطين المواقع والتطبيقات (Localization)، وتدقيق النصوص وضبط الجودة QA.\nأنجزت مشروع تخرج نوعي حول ترجمة وتوطين المصطلحات الرقمية والتقنية الحديثة ومعالجة التحديات اللغوية والثقافية بين الإنجليزية والعربية.\nأتمتع بحس لغوي دقيق والتزام صارم بالأمانة العلمية وتسليم المشاريع في المواعيد المحددة، مع مهارات تواصل دولي وبروتوكول رفيعة المستوى.\nأتطلع للانضمام إلى منظمة دولية، دار ترجمة رائدة، أو فريق تواصل مؤسسي للمساهمة في بناء جسور الاتصال اللغوي باحترافية وتميز.",
-  "summaryEn": "Accomplished English Language & Literature graduate from Al-Quds Open University (132 credit hours) with bilingual fluency in English and Arabic.\nDemonstrates extensive competence in specialized translation (Legal, Commercial, Technical, Academic), consecutive interpretation, and bilingual editing.\nProficient in Computer-Assisted Translation (CAT) technologies (SDL Trados, MemoQ), website localization workflows, and translation quality assurance (QA).\nSuccessfully delivered an applied translation capstone examining digital terminology localization and cross-cultural linguistic adaptation.\nExhibits exceptional semantic precision, cultural sensitivity, deadline compliance, and international communications protocol standards.\nSeeking a Translator, Localizer, or Bilingual Communications Specialist role within global organizations or professional translation agencies.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "اللغة الإنجليزية وآدابها (132 ساعة معتمدة)",
-    "majorEn": "English Language & Literature (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "90.2% (ممتاز)",
-    "gpaEn": "90.2% (Excellent)",
-    "courses": "نظريات الترجمة وتطبيقاتها، الترجمة القانونية والاقتصادية، اللغويات التطبيقية وعلم الدلالة، الترجمة الشفوية والتتبعية، الكتابة المتقدمة، الأدب المقارن",
-    "coursesEn": "Translation Theories & Practice, Legal & Business Translation, Applied Linguistics & Semantics, Consecutive Interpreting, Advanced Composition, Comparative Literature"
-   }
-  ],
-  "experience": [
-   {
-    "company": "دار الأفق للترجمة والتعريب والخدمات اللغوية",
-    "companyEn": "Al-Ufuq Localization & Translation House",
-    "role": "مترجمة ومدققة لغوية متدربة",
-    "roleEn": "Translation & Localization Intern",
-    "city": "نابلس، فلسطين",
-    "cityEn": "Nablus, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "ترجمة وتدقيق أكثر من 65,000 كلمة في المجالات القانونية، التقنية، وحقوق الإنسان من الإنجليزية إلى العربية والعكس بدقة لغوية تامة.\nاستخدام أدوات الترجمة بمعاونة الحاسوب (SDL Trados Studio) وبناء بنوك المصطلحات (Termbases) وذواكر الترجمة (TMs).\nتعريب وتوطين واجهات مستخدم ومقالات تقنية لـ 4 منصات ومواقع إلكترونية بما يلائم السياق الثقافي العربي.\nالمشاركة في جلسات الترجمة التتبعية في ورش عمل نظمتها مؤسسات دولية وتقديم نقل دقيق وسلس للأفكار والمداخلات.\nتدقيق ومراجعة النصوص المترجمة للتأكد من خلوها من الأخطاء النحوية والإملائية وضمان اتساق المصطلحات بنسبة 100%.\nالالتزام الصارم باتفاقيات السرية وعدم الإفصاح (NDA) وتسليم كافة المشاريع قبل المواعيد النهائية المحددة.",
-    "detailsEn": "Translated and proofread 65,000+ words across legal, technical, and human rights domains (EN <-> AR) with exceptional terminological accuracy.\nLeveraged SDL Trados Studio to build curated translation memories (TMs) and bilingual termbases, ensuring cross-project consistency.\nLocalized user interface strings and technical knowledge bases for 4 digital platforms, ensuring seamless Arabic cultural adaptation.\nSupported consecutive interpretation during international workshops, ensuring faithful, articulate message delivery.\nPerformed comprehensive bilingual quality assurance (QA) eliminating syntax ambiguities and grammatical inconsistencies.\nMaintained strict adherence to client Non-Disclosure Agreements (NDAs) with a 100% on-time project completion record."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تعريب المصطلحات التقنية والذكاء الاصطناعي بين النظرية والتطبيق المعاصر",
-    "nameEn": "Graduation Project: Localization of Artificial Intelligence & Emerging Tech Terminology: Linguistic & Practical Framework",
-    "role": "باحثة لغوية ومترجمة رئيسية",
-    "roleEn": "Lead Linguistic Researcher & Translator",
-    "tech": "SDL Trados Studio, MemoQ, Corpus Linguistics Tools, Lexicographical Analysis, AntConc",
-    "details": "دراسة تحليلية مقارنة لترجمة وتعريب أكثر من 200 مصطلح تقني حديث في مجالات الذكاء الاصطناعي والتحول الرقمي.\nتحليل الاستراتيجيات المتبعة في المجامع اللغوية والمؤسسات التقنية (التعريب الصوتي، النحت، الترجمة الدلالية، والاشتقاق).\nبناء مسرد مصطلحي ثنائي اللغة تفاعلي معتمد يشتمل على السياقات النصية والأمثلة التطبيقية وشروح المصطلحات.\nاختبار فاعلية وفهم المصطلحات المقترحة عبر استبانة شملت 100 طالب ومتخصص تقني في الجامعات الفلسطينية.\nنيل درجة الامتياز مع مرتبة الشرف والتوصية بنشر المسرد كمرجع للمترجمين والصحفيين التقنيين.\nتقديم ومناقشة البحث باللغة الإنجليزية بطلاقة تامة أمام لجنة أكاديمية نالت إعجاب الحاضرين.",
-    "detailsEn": "Executed comparative linguistic research evaluating translation and localization strategies for 200+ emerging AI and digital tech terms.\nScrutinized methodologies adopted by language academies (calquing, semantic extension, derivation, phonological adaptation).\nEngineered an interactive bilingual terminological glossary integrating contextual concordance examples and grammatical notes.\nEvaluated comprehension of standardized localized terminology through survey testing across 100 university engineering students.\nAwarded highest academic honors, with the faculty panel recommending publication of the specialized glossary for tech localizers.\nDefended the entire dissertation in fluent academic English before a distinguished panel of translation scholars."
-   }
-  ],
-  "skills": {
-   "technical": "الترجمة التحريرية المتخصصة (Legal, Financial & Technical Translation)، التعريب والتوطين (Website & App Localization)، أدوات الترجمة بمساعدة الحاسوب (CAT Tools - Trados & MemoQ)، الترجمة التتبعية والفورية (Consecutive & Simultaneous Interpreting)، التدقيق اللغوي وضبط الجودة (Proofreading & Linguistic QA)، إعداد القواميس وبنوك المصطلحات (Termbase Creation)",
-   "tools": "برامج الترجمة (SDL Trados Studio, MemoQ, Smartcat)، برامج الفحص اللغوي (Grammarly, تدقيق Word المتقدم)، منصات إدارة المحتوى متعدد اللغات",
-   "soft": "الدقة اللغوية والأمانة العلمية (Semantic Accuracy & Fidelity)، الفهم الثقافي العميق (Cross-Cultural Intelligence)، الالتزام الصارم بالمواعيد (Deadline Discipline)، التواصل الدبلوماسي الرفيع (Diplomatic Communication)",
-   "languages": "العربية (اللغة الأم — طلاقة وبلاغة تامة)، الإنجليزية (طلاقة تامة تشبه اللغة الأم — C2 Proficient)، الفرنسية (مستوى متوسط — قراءة وترجمة بسيطة)"
-  },
-  "skillsEn": {
-   "technical": "Specialized Translation (Legal, Business, Tech), Localization & Transcreation, CAT Tools (SDL Trados, MemoQ), Consecutive Interpreting, Bilingual Proofreading, Terminology Management, Corpus Analysis",
-   "tools": "SDL Trados Studio, MemoQ, Smartcat, AntConc, Microsoft Office Suite, Grammarly Premium",
-   "soft": "Semantic Precision, Cultural Sensitivity, Deadline Punctuality, Diplomatic Communication, Multitasking",
-   "languages": "Arabic (Native - Native Fluency & Style), English (Native-level Fluency - C2 CEFR), French (Intermediate - B1)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة الترجمة التحريرية المعتمدة (Certified Professional Translator)",
-    "nameEn": "Certified Professional Translator Credential",
-    "issuer": "جمعية المترجمين واللغويين الدولية",
-    "issuerEn": "International Association of Professional Translators",
-    "year": "2025"
-   },
-   {
-    "name": "دورة إتقان برمجيات الترجمة بمساعدة الحاسوب (SDL Trados Masterclass)",
-    "nameEn": "SDL Trados Studio CAT Tools Masterclass",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "فازت بالمركز الأول في مسابقة الترجمة الطلابية (مثال)\nأدارت نادي المحادثة الإنجليزية الأسبوعي لـ 20 طالباً\nنشرت ترجمتين أدبيتين في مجلة الجامعة (مثال)",
-  "achievementsEn": "First place in the student translation competition (example)\nRan the weekly English conversation club for 20 students\nPublished two literary translations in the university magazine (example)",
-  "website": "www.example.com/english-trans"
- },
- "plant_prod": {
-  "id": "plant_prod",
-  "collegeAr": "كلية الزراعة",
-  "collegeEn": "Faculty of Agriculture",
-  "majorAr": "الإنتاج النباتي والوقاية",
-  "majorEn": "Prevention & Plant Production",
-  "hours": 152,
-  "nameAr": "حمزة عبد الرحمن ناصر الدين",
-  "nameEn": "Hamza Abdulrahman Nasser El-Deen",
-  "titleAr": "مهندس زراعي وأخصائي وقاية نبات",
-  "titleEn": "Agricultural Engineer & Plant Protection Specialist",
-  "email": "plant.prod.student@example.com",
-  "phone": "0599001370",
-  "cityAr": "قلقيلية",
-  "cityEn": "Qalqilya",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine",
-  "linkedin": "example.com/linkedin/plant-prod",
-  "github": "example.com/portfolio/plant-prod",
-  "summaryAr": "خريج متميز في تخصص الإنتاج النباتي والوقاية من جامعة القدس المفتوحة (152 ساعة معتمدة) بأساس علمي وتطبيقي متين في وقاية النبات وإدارة المحاصيل.\nأمتلك كفاءة عملية متقدمة في تشخيص الآفات والأمراض النباتية، تصميم وتطبيق برامج المكافحة المتكاملة (IPM)، وتقنيات الزراعة المائية والبيوت المحمية الحديثة.\nأتقن إدارة شبكات الري بالتنقيط الذكي، التسميد التخصصي، وتحليل التربة والمياه لضمان أعلى إنتاجية وأفضل جودة للمحاصيل مع ترشيد الموارد.\nأنجزت مشروع تخرج نوعي حول تقييم أثر استخدام الزراعة المائية (Hydroponics) في رفع إنتاجية الخضار وتوفير مياه الري بنسبة 72% مقارنة بالزراعة التقليدية.\nأمتلك إلماماً واسعاً بمعايير سلامة الأغذية العالمية (GlobalGAP وHACCP)، مع مهارات قيادية في إدارة العمليات الحقلية والمشاريع الزراعية التنموية.\nأتطلع للانضمام إلى شركة زراعية كبرى، منظمة تنموية دولية، أو مصنع أغذية للمساهمة في تحقيق الأمن الغذائي وتطبيق حلول الزراعة الذكية والمستدامة.",
-  "summaryEn": "Results-oriented Prevention & Plant Production graduate from Al-Quds Open University (152 credit hours) with rigorous technical grounding in crop science, plant protection, and hydroponic systems.\nDemonstrates extensive field competency in plant pathology diagnosis, Integrated Pest Management (IPM), and controlled-environment greenhouse management.\nSkilled in calibrating automated drip-fertigation systems, soil and water testing, and implementing sustainable resource conservation practices.\nSuccessfully delivered an applied capstone project assessing closed-loop hydroponics, achieving a 72% reduction in water usage while boosting crop yield.\nVersed in international agricultural safety and traceability standards (GlobalGAP, HACCP, ISO 22000).\nSeeking an Agronomist, Greenhouse Operations Manager, or Quality Assurance Specialist position to drive sustainable crop productivity and agricultural innovation.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الإنتاج النباتي والوقاية (152 ساعة معتمدة)",
-    "majorEn": "Prevention & Plant Production (152 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "87.6% (جيد جداً)",
-    "gpaEn": "87.6% (Very Good)",
-    "courses": "وقاية النبات وتشخيص الآفات، الزراعة المائية والمحمية، أنظمة الري والتسميد الحديثة، سلامة الأغذية ومعايير HACCP، فيزيولوجيا النبات، إدارة المزارع والمشاريع الزراعية",
-    "coursesEn": "Plant Pathology & Pest Management, Hydroponics & Controlled Agriculture, Irrigation & Fertigation Engineering, HACCP Food Safety, Plant Physiology, Farm Operations"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مجموعة المروج للحلول والإنتاج الزراعي الحديث",
-    "companyEn": "Al-Murooj Agrotechnology & Greenhouse Farms",
-    "role": "مهندس زراعي متدرب — إدارة المحاصيل المحمية",
-    "roleEn": "Agronomy & Greenhouse Operations Intern",
-    "city": "قلقيلية، فلسطين",
-    "cityEn": "Qalqilya, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "الإشراف الميداني على 8 بيوت بلاستيكية ذكية بمساحة 4 دونمات وتطبيق جداول الري والتسميد المبرمجة بدقة.\nتشخيص ومعالجة الإصابات الحشرية والفطرية وتطبيق برنامج مكافحة متكاملة (IPM) قلص استخدام المبيدات الكيميائية بنسبة 35%.\nإجراء الفحوصات الدورية لملوحة وحموضة المياه والتربة (pH & EC) وتعديل خلطات الأسمدة الذائبة لضمان النمو الأمثل للمحصول.\nتدريب 15 عاملاً زراعياً على الممارسات الزراعية الجيدة (Good Agricultural Practices) وطرق القطف والتعبئة السليمة لتقليل الفاقد.\nمتابعة معايير سلامة الأغذية والتفتيش على مخازن المنتجات وفق اشتراطات شهادة GlobalGAP المعتمدة للتصدير.\nإعداد تقارير يومية وأسبوعية للإدارة عن معدلات الإنتاج وتكاليف المدخلات ونسب النضج وتوقعات الحصاد.",
-    "detailsEn": "Managed agronomic operations across 8 automated greenhouse units (4 dunums), calibrating scheduled fertigation cycles.\nScouted, identified, and treated insect and fungal pathogens, applying IPM protocols that curtailed synthetic pesticide usage by 35%.\nConducted routine pH and Electrical Conductivity (EC) testing on irrigation water and substrate, adjusting nutrient formulations.\nTrained 15 field workers on Good Agricultural Practices (GAP), harvest handling, and post-harvest grading to minimize crop shrinkage.\nAudited on-site food safety procedures and storage protocols strictly adhering to export-grade GlobalGAP compliance standards.\nGenerated daily and weekly operational logs tracking production yields, input costs, and projected harvest windows."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تقييم كفاءة استخدام تقنيات الزراعة المائية المغلقة في ترشيد المياه وزيادة إنتاجية الخضار",
-    "nameEn": "Graduation Project: Performance Assessment of Closed-Loop Hydroponic Systems on Water Conservation & Vegetable Yield",
-    "role": "مهندس المشروع والباحث التجريبي",
-    "roleEn": "Lead Agronomist & Experimental Researcher",
-    "tech": "NFT Hydroponic Systems, EC/pH Automated Sensors, Nutrient Solution Formulations, Data Loggers, SPSS",
-    "details": "تصميم وبناء وحدة زراعة مائية مغلقة (NFT System) لزراعة محاصيل الخضار ومقارنتها تجريبياً بالزراعة الحقلية والتقليدية.\nقياس ومتابعة استهلاك المياه والعناصر الغذائية على مدار موسم زراعي كامل باستخدام أجهزة استشعار رقمية دقيقة.\nإثبات نجاح النظام في توفير 72% من مياه الري المستخدمة وزيادة الإنتاجية لكل متر مربع بنسبة 40% مع تسريع دورة النضج.\nتحليل جودة الثمار المنتجة مخبرياً ومقارنة نسب السكريات والصلابة وخلوها التام من المتبقيات الكيميائية.\nصياغة دراسة جدوى اقتصادية تفصيلية للمزارعين تثبت استرداد تكلفة إنشاء النظام المائي خلال موسمين زراعيين فقط.\nنيل علامة الامتياز مع إشادة خاصة من وزارة الزراعة الفلسطينية بجدوى المشروع وقابليته للتطبيق على نطاق تجاري واسع.",
-    "detailsEn": "Designed and fabricated a closed-loop Nutrient Film Technique (NFT) hydroponic system comparing vegetable crops against traditional soil benchmarks.\nMonitored continuous water and macro/micronutrient uptake over a full harvest cycle using calibrated digital sensor arrays.\nValidated that closed-loop hydroponics reduced irrigation consumption by 72% while increasing square-meter yield by 40%.\nPerformed laboratory post-harvest quality tests confirming superior brix sweetness, firmness, and complete absence of chemical residues.\nAuthored a rigorous commercial feasibility model demonstrating full initial capital cost recovery within two harvest cycles.\nEarned top honors with special commendation from the Palestinian Ministry of Agriculture for practical commercial scalability."
-   }
-  ],
-  "skills": {
-   "technical": "المكافحة المتكاملة للآفات (Integrated Pest Management - IPM)، تقنيات الزراعة المائية والمحمية (Hydroponics & Greenhouse Tech)، أنظمة الري والتسميد الدقيق (Irrigation & Fertigation Engineering)، فحص التربة والمياه والتغذية النباتية (Soil & Water Chemistry)، معايير سلامة الأغذية والشهادات الدولية (GlobalGAP, HACCP & ISO 22000)، إدارة الإنتاج المحصولي وسلاسل الإمداد الزراعية (Crop Production Management)",
-   "tools": "أجهزة قياس الحموضة والملوحة (pH & EC Meters)، أجهزة استشعار الري المؤتمتة، برمجيات إدارة المزارع والمحاسبة الزراعية، أدوات التحليل الإحصائي (SPSS)",
-   "soft": "إدارة العمليات الحقلية والفرق العمالية (Field Team Leadership)، حل المشكلات الزراعية الطارئة (Practical Problem Solving)، التفكير البيئي المستدام (Sustainable Mindset)، التخطيط الموسمي والالتزام (Seasonal Planning)",
-   "languages": "العربية (اللغة الأم — طلاقة تامة)، الإنجليزية (مهني متقدم — قراءة الأبحاث الزراعية والكتالوجات التقنية)"
-  },
-  "skillsEn": {
-   "technical": "Integrated Pest Management (IPM), Hydroponics & Soilless Culture, Drip Irrigation & Fertigation, Soil & Water Analysis, GlobalGAP & HACCP Standards, Crop Physiology, Post-Harvest Quality Control",
-   "tools": "Digital pH & EC Sensors, Climate Control Controllers, Farm Management Software, SPSS, Microsoft Office Suite",
-   "soft": "Field Operations Leadership, Diagnostic Problem Solving, Environmental Stewardship, Seasonal Resource Planning",
-   "languages": "Arabic (Native - Fluent), English (Professional Working Proficiency - Agronomic Research & Technical Manuals)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة الممارسات الزراعية الجيدة (GlobalGAP Farm Assurance Certificate)",
-    "nameEn": "GlobalGAP Farm Assurance & Food Safety Credential",
-    "issuer": "المؤسسة الفلسطينية للمواصفات والمقاييس",
-    "issuerEn": "Palestine Standards Institution",
-    "year": "2025"
-   },
-   {
-    "name": "دورة هندسة الزراعة المائية وتصميم أنظمة البيوت المحمية",
-    "nameEn": "Hydroponic Engineering & Greenhouse System Design Training",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "المركز الأول في مسابقة المشاريع الزراعية الطلابية على مستوى الفرع (مثال)\nأقام حديقة تجريبية للخضار العضوية في الجامعة بمشاركة 15 طالباً (مثال)\nقدم ورشة عن الري الموفر للمياه لمزارعين محليين (مثال)",
-  "achievementsEn": "First place in the branch student agricultural projects competition (example)\nBuilt a pilot organic vegetable garden at the university with 15 students (example)\nDelivered a water-saving irrigation workshop for local farmers (example)",
-  "website": "www.example.com/plant-prod"
- },
- "ict": {
-  "id": "ict",
-  "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
-  "collegeEn": "Faculty of Technology & Applied Sciences",
-  "majorAr": "تكنولوجيا المعلومات والاتصالات",
-  "majorEn": "Information & Communication Technology",
-  "hours": 132,
-  "nameAr": "ريم عادل سليمان الشويكي",
-  "nameEn": "Reem Adel Suleiman Al-Shweiki",
-  "titleAr": "مهندسة شبكات ودعم تقني",
-  "titleEn": "Network & IT Support Specialist",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة تكنولوجيا المعلومات والاتصالات من جامعة القدس المفتوحة، بخبرة تطبيقية في تصميم الشبكات المحلية وإدارتها ودعم المستخدمين.\nأتقن إعداد أجهزة التوجيه والمبدلات، وإدارة خوادم Windows وLinux، ومراقبة الأداء واستكشاف الأعطال وإصلاحها.\nنفذت مشروع تخرج لتصميم شبكة مؤسسية آمنة مع شبكات افتراضية VLAN وجدار حماية.\nأعمل بدقة وتوثيق منظم، وأبحث عن فرصة في فريق تقنية معلومات لرفع جاهزية الأنظمة واستمرارية الخدمة.",
-  "summaryEn": "Information & Communication Technology graduate from Al-Quds Open University with hands-on experience in designing, configuring and supporting local area networks.\nProficient in router and switch configuration, Windows and Linux server administration, performance monitoring and troubleshooting.\nCompleted a capstone project designing a secure enterprise network with VLAN segmentation and a firewall.\nDetail-oriented with structured documentation habits, seeking an IT team role that improves system readiness and service continuity.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "تكنولوجيا المعلومات والاتصالات (132 ساعة معتمدة)",
-    "majorEn": "Information & Communication Technology (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "84.7% (جيد جداً)",
-    "gpaEn": "84.7% (Very Good)",
-    "courses": "شبكات الحاسوب، أنظمة التشغيل، إدارة الخوادم، أمن الشبكات، الاتصالات الرقمية، قواعد البيانات",
-    "coursesEn": "Computer Networks, Operating Systems, Server Administration, Network Security, Digital Communications, Databases"
-   }
-  ],
-  "experience": [
-   {
-    "company": "شركة حلول الشبكات الفلسطينية (وهمية)",
-    "companyEn": "Palestine Network Solutions (fictional)",
-    "role": "متدربة شبكات ودعم فني",
-    "roleEn": "Network & IT Support Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "إعداد وتهيئة 12 جهاز توجيه ومبدل ضمن مشاريع تمديد شبكات لمكاتب العملاء.\nالتعامل مع تذاكر الدعم الفني وحل الأعطال الشائعة في الشبكات والطابعات والحسابات.\nتوثيق مخططات الشبكات وعناوين IP في جداول مرجعية لتسهيل الصيانة.\nمراقبة أداء الشبكة بأدوات المراقبة ورفع تقارير أسبوعية للمشرف.",
-    "detailsEn": "Configured 12 routers and switches for client office network rollouts.\nHandled support tickets and resolved common network, printer and account issues.\nDocumented network diagrams and IP allocations in reference sheets to simplify maintenance.\nMonitored network performance with monitoring tools and submitted weekly reports to the supervisor."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تصميم شبكة مؤسسية آمنة لمؤسسة تعليمية",
-    "nameEn": "Graduation Project: Secure Enterprise Network Design for an Educational Institution",
-    "role": "مصممة الشبكة ومنفذة الإعدادات",
-    "roleEn": "Network Designer & Configuration Lead",
-    "tech": "Cisco Packet Tracer, VLAN, OSPF, ACL, Windows Server, Linux",
-    "details": "تصميم طبقات الشبكة وتقسيمها إلى شبكات افتراضية للإدارة والمعلمين والطلاب.\nإعداد قوائم التحكم بالوصول وجدار الحماية لتقييد الوصول بين الشبكات.\nاختبار الاتصال والأداء وتوثيق النتائج في تقرير فني ومخطط شبكة نهائي.",
-    "detailsEn": "Designed the network layers and segmented them into VLANs for administration, teachers and students.\nConfigured access control lists and a firewall to restrict traffic between segments.\nTested connectivity and performance and documented results in a technical report and final network diagram."
-   }
-  ],
-  "skills": {
-   "technical": "تصميم الشبكات، بروتوكولات التوجيه (OSPF, RIP)، شبكات VLAN، TCP/IP، إدارة الخوادم، أساسيات أمن الشبكات",
-   "tools": "Cisco Packet Tracer، Wireshark، Windows Server، Linux، VMware، Microsoft Office",
-   "soft": "حل المشكلات، التوثيق الدقيق، العمل ضمن فريق، التواصل مع المستخدمين، إدارة الوقت",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — قراءة التوثيق التقني)"
-  },
-  "skillsEn": {
-   "technical": "Network design, routing protocols (OSPF, RIP), VLANs, TCP/IP, server administration, network security fundamentals",
-   "tools": "Cisco Packet Tracer, Wireshark, Windows Server, Linux, VMware, Microsoft Office",
-   "soft": "Problem solving, accurate documentation, teamwork, user communication, time management",
-   "languages": "Arabic (native), English (very good — technical documentation)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة أساسيات الشبكات (CCNA Introduction)",
-    "nameEn": "Networking Fundamentals (CCNA Introduction)",
-    "issuer": "أكاديمية سيسكو",
-    "issuerEn": "Cisco Networking Academy",
-    "year": "2025"
-   },
-   {
-    "name": "دورة إدارة خوادم لينكس",
-    "nameEn": "Linux Server Administration Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "المركز الأول في مسابقة تصميم الشبكات الطلابية على مستوى الفرع (مثال)\nتطوعت في صيانة مختبر الحاسوب بالفرع خلال فصل دراسي كامل\nقدمت ورشة تعريفية عن أمن الشبكات لزملاء الدفعة",
-  "achievementsEn": "First place in the branch student network design competition (example)\nVolunteered to maintain the branch computer lab for a full semester\nDelivered an introductory network security workshop for classmates",
-  "email": "ict.student@example.com",
-  "phone": "0599001407",
-  "linkedin": "example.com/linkedin/ict",
-  "github": "example.com/github/ict",
-  "website": "www.example.com/ict",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "math": {
-  "id": "math",
-  "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
-  "collegeEn": "Faculty of Technology & Applied Sciences",
-  "majorAr": "الرياضيات",
-  "majorEn": "Mathematics",
-  "hours": 132,
-  "nameAr": "إبراهيم نبيل محمود العملة",
-  "nameEn": "Ibrahim Nabil Mahmoud Al-Amleh",
-  "titleAr": "محلل بيانات ومدرس رياضيات",
-  "titleEn": "Data Analyst & Mathematics Tutor",
-  "cityAr": "بيت لحم",
-  "cityEn": "Bethlehem",
-  "summaryAr": "خريج رياضيات من جامعة القدس المفتوحة، بخلفية قوية في التحليل الرياضي والإحصاء والجبر الخطي والنمذجة.\nأطبق المفاهيم الرياضية في تحليل البيانات وبناء النماذج الإحصائية باستخدام Python وExcel.\nعملت مدرساً خصوصياً ومساعد تدريس وحققت تحسناً ملموساً في نتائج الطلاب.\nأبحث عن وظيفة في تحليل البيانات أو التعليم أو البحث الكمي تقدّر الدقة والتفكير المنطقي.",
-  "summaryEn": "Mathematics graduate from Al-Quds Open University with a strong background in mathematical analysis, statistics, linear algebra and modeling.\nApplies mathematical concepts to data analysis and statistical modeling using Python and Excel.\nWorked as a private tutor and teaching assistant and helped students improve their results.\nSeeking a data analysis, education or quantitative research role that values accuracy and logical thinking.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الرياضيات (132 ساعة معتمدة)",
-    "majorEn": "Mathematics (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "87.3% (ممتاز)",
-    "gpaEn": "87.3% (Excellent)",
-    "courses": "التفاضل والتكامل، الجبر الخطي، الاحتمالات والإحصاء، المعادلات التفاضلية، التحليل العددي، الرياضيات المتقطعة",
-    "coursesEn": "Calculus, Linear Algebra, Probability & Statistics, Differential Equations, Numerical Analysis, Discrete Mathematics"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مركز الأفق للتعليم الإضافي (وهمي)",
-    "companyEn": "Al-Ufuq Tutoring Center (fictional)",
-    "role": "مدرس رياضيات ومساعد تدريس",
-    "roleEn": "Mathematics Tutor & Teaching Assistant",
-    "city": "بيت لحم، فلسطين",
-    "cityEn": "Bethlehem, Palestine",
-    "date": "09/2024 – 05/2025",
-    "details": "تدريس الرياضيات لـ 25 طالباً من المرحلتين الإعدادية والثانوية في مجموعات صغيرة.\nإعداد أوراق عمل واختبارات قصيرة وتحليل نتائجها لتحديد نقاط الضعف.\nتبسيط مفاهيم الجبر والهندسة بأمثلة تطبيقية ورسوم توضيحية.\nمتابعة تقدم الطلاب وتزويد أولياء الأمور بتقارير شهرية.",
-    "detailsEn": "Taught mathematics to 25 middle and high school students in small groups.\nPrepared worksheets and short quizzes and analyzed results to identify weak areas.\nSimplified algebra and geometry concepts with applied examples and visual explanations.\nTracked student progress and provided monthly reports to parents."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: نمذجة انتشار المعلومات في الشبكات الاجتماعية باستخدام المعادلات التفاضلية",
-    "nameEn": "Graduation Project: Modeling Information Spread in Social Networks Using Differential Equations",
-    "role": "باحث ومنفذ النمذجة العددية",
-    "roleEn": "Researcher & Numerical Modeling Lead",
-    "tech": "Python, NumPy, SciPy, Matplotlib, MATLAB",
-    "details": "بناء نموذج رياضي لانتشار المعلومات وحل معادلاته عددياً بطرق أويلر ورانج كوتا.\nمقارنة نتائج النموذج مع بيانات مبسطة ومعايرة المعاملات لتحسين الدقة.\nعرض النتائج برسوم بيانية وكتابة تقرير أكاديمي ومناقشته أمام لجنة.",
-    "detailsEn": "Built a mathematical model of information spread and solved its equations numerically using Euler and Runge-Kutta methods.\nCompared model results with simplified data and calibrated parameters to improve accuracy.\nPresented results with charts and wrote and defended an academic report before a committee."
-   }
-  ],
-  "skills": {
-   "technical": "التحليل الرياضي، الإحصاء والاحتمالات، الجبر الخطي، النمذجة الرياضية، التحليل العددي، تحليل البيانات",
-   "tools": "Python (NumPy, Pandas, SciPy)، MATLAB، Excel، R، LaTeX، Jupyter Notebook",
-   "soft": "التفكير المنطقي، الشرح المبسط، الصبر، الدقة، العمل المستقل",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — قراءة المراجع العلمية)"
-  },
-  "skillsEn": {
-   "technical": "Mathematical analysis, statistics and probability, linear algebra, mathematical modeling, numerical analysis, data analysis",
-   "tools": "Python (NumPy, Pandas, SciPy), MATLAB, Excel, R, LaTeX, Jupyter Notebook",
-   "soft": "Logical thinking, clear explanation, patience, accuracy, independent work",
-   "languages": "Arabic (native), English (very good — reading scientific references)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة تحليل البيانات باستخدام Python",
-    "nameEn": "Data Analysis with Python Certificate",
-    "issuer": "منصة تعليمية إلكترونية",
-    "issuerEn": "Online Learning Platform",
-    "year": "2025"
-   },
-   {
-    "name": "دورة الإحصاء التطبيقي باستخدام R",
-    "nameEn": "Applied Statistics with R Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "تقدير الامتياز في مقرر التحليل العددي (مثال)\nنشر ملخصات رياضية مجانية لطلاب الدفعة\nالمشاركة في فريق حل المسائل ببطولة رياضيات جامعية",
-  "achievementsEn": "Distinction in the Numerical Analysis course (example)\nPublished free math summaries for cohort students\nTook part in a university mathematics problem-solving team",
-  "email": "math.student@example.com",
-  "phone": "0599001444",
-  "linkedin": "example.com/linkedin/math",
-  "github": "example.com/github/math",
-  "website": "www.example.com/math",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "cs": {
-  "id": "cs",
-  "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
-  "collegeEn": "Faculty of Technology & Applied Sciences",
-  "majorAr": "علم الحاسوب",
-  "majorEn": "Computer Science",
-  "hours": 130,
-  "nameAr": "يوسف هاني عبد الكريم الدويك",
-  "nameEn": "Yousef Hani Abdel-Karim Al-Dweik",
-  "titleAr": "مهندس برمجيات (خلفية وخوارزميات)",
-  "titleEn": "Software Engineer (Backend & Algorithms)",
-  "cityAr": "رام الله",
-  "cityEn": "Ramallah",
-  "summaryAr": "خريج علم الحاسوب من جامعة القدس المفتوحة بأساس متين في الخوارزميات وهياكل البيانات وهندسة البرمجيات.\nأطور خدمات خلفية باستخدام Python وJava مع واجهات REST وقواعد بيانات SQL وكتابة اختبارات آلية.\nنفذت مشروع تخرج لمحرك بحث مبسط للمستندات العربية مع فهرسة وترتيب النتائج.\nأبحث عن دور مهندس برمجيات مبتدئ في فريق يتبع ممارسات المراجعة والاختبار والتوثيق.",
-  "summaryEn": "Computer Science graduate from Al-Quds Open University with a solid foundation in algorithms, data structures and software engineering.\nBuilds backend services in Python and Java with REST APIs, SQL databases and automated tests.\nCompleted a capstone project on a simple Arabic document search engine with indexing and result ranking.\nSeeking a junior software engineer role in a team that follows code review, testing and documentation practices.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "علم الحاسوب (130 ساعة معتمدة)",
-    "majorEn": "Computer Science (130 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "85.9% (ممتاز)",
-    "gpaEn": "85.9% (Excellent)",
-    "courses": "الخوارزميات وهياكل البيانات، البرمجة الكائنية، قواعد البيانات، نظم التشغيل، هندسة البرمجيات، شبكات الحاسوب",
-    "coursesEn": "Algorithms & Data Structures, Object-Oriented Programming, Databases, Operating Systems, Software Engineering, Computer Networks"
-   }
-  ],
-  "experience": [
-   {
-    "company": "شركة برمجيات فلسطينية ناشئة (وهمية)",
-    "companyEn": "Palestinian Software Startup (fictional)",
-    "role": "متدرب مطور برمجيات",
-    "roleEn": "Software Developer Intern",
-    "city": "رام الله، فلسطين",
-    "cityEn": "Ramallah, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "تطوير 6 نقاط نهاية REST بلغة Python وإطار Flask مع توثيقها بـ OpenAPI.\nكتابة اختبارات وحدة رفعت تغطية الاختبارات في الوحدة المسندة إلى 70%.\nتحسين استعلامات SQL بطيئة مما قلل زمن الاستجابة في أحد التقارير.\nالمشاركة في مراجعات الشيفرة واجتماعات Scrum الأسبوعية.",
-    "detailsEn": "Developed 6 REST endpoints in Python with Flask and documented them with OpenAPI.\nWrote unit tests that raised test coverage of the assigned module to 70%.\nOptimized slow SQL queries, reducing response time for one report.\nParticipated in code reviews and weekly Scrum meetings."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: محرك بحث للمستندات العربية",
-    "nameEn": "Graduation Project: Arabic Document Search Engine",
-    "role": "مطور رئيسي",
-    "roleEn": "Lead Developer",
-    "tech": "Python, Elasticsearch, Flask, SQL, Docker",
-    "details": "بناء مفهرس للمستندات مع معالجة أولية للنص العربي (تطبيع وإزالة الكلمات الشائعة).\nتنفيذ ترتيب النتائج بخوارزمية TF-IDF وتقييم الجودة على عينة اختبار.\nتطوير واجهة ويب بسيطة وحزمة تشغيل عبر Docker وتوثيق التثبيت.",
-    "detailsEn": "Built a document indexer with Arabic text preprocessing (normalization and stop-word removal).\nImplemented result ranking with TF-IDF and evaluated quality on a test sample.\nDeveloped a simple web interface and a Docker package with installation documentation."
-   }
-  ],
-  "skills": {
-   "technical": "الخوارزميات وهياكل البيانات، البرمجة الكائنية، تصميم واجهات REST، قواعد البيانات العلائقية، الاختبار الآلي",
-   "tools": "Python، Java، SQL، Git وGitHub، Docker، Linux، VS Code",
-   "soft": "التفكير التحليلي، حل المشكلات، العمل الجماعي، التعلم الذاتي، الالتزام بالمواعيد",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — قراءة التوثيق التقني)"
-  },
-  "skillsEn": {
-   "technical": "Algorithms and data structures, object-oriented programming, REST API design, relational databases, automated testing",
-   "tools": "Python, Java, SQL, Git and GitHub, Docker, Linux, VS Code",
-   "soft": "Analytical thinking, problem solving, teamwork, self-learning, meeting deadlines",
-   "languages": "Arabic (native), English (very good — technical documentation)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة هياكل البيانات والخوارزميات",
-    "nameEn": "Data Structures & Algorithms Certificate",
-    "issuer": "منصة تعليمية إلكترونية",
-    "issuerEn": "Online Learning Platform",
-    "year": "2025"
-   },
-   {
-    "name": "دورة تطوير واجهات REST بلغة Python",
-    "nameEn": "Python REST API Development Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "حل أكثر من 150 مسألة برمجية على منصات التدريب التنافسي (مثال)\nشارك في هاكاثون جامعي وحصل على المركز الثالث (مثال)\nعمل مرشداً لطلبة السنة الأولى في مقرر مقدمة في البرمجة",
-  "achievementsEn": "Solved more than 150 programming problems on competitive practice platforms (example)\nTook third place in a university hackathon (example)\nMentored first-year students in the Introduction to Programming course",
-  "email": "cs.student@example.com",
-  "phone": "0599001481",
-  "linkedin": "example.com/linkedin/cs",
-  "github": "example.com/github/cs",
-  "website": "www.example.com/cs",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "animal_prod": {
-  "id": "animal_prod",
-  "collegeAr": "كلية الزراعة",
-  "collegeEn": "Faculty of Agricultural Engineering",
-  "majorAr": "الإنتاج الحيواني",
-  "majorEn": "Animal Production",
-  "hours": 152,
-  "nameAr": "محمد سامر عيسى الجبارين",
-  "nameEn": "Mohammad Samer Issa Al-Jabareen",
-  "titleAr": "مهندس إنتاج حيواني ومشرف مزرعة",
-  "titleEn": "Animal Production Engineer & Farm Supervisor",
-  "cityAr": "يطا",
-  "cityEn": "Yatta",
-  "summaryAr": "خريج الإنتاج الحيواني من جامعة القدس المفتوحة، بخبرة عملية في تغذية المواشي والدواجن وإدارة القطعان والرعاية الصحية الوقائية.\nأجيد إعداد العلائق وتتبع السجلات الإنتاجية ومؤشرات النمو وتطبيق برامج التحصين.\nنفذت مشروع تخرج لتحسين كفاءة تغذية الأغنام العواسي في بيئة محلية.\nأبحث عن عمل في مزرعة أو شركة أعلاف أو مشروع إنتاج حيواني يقدّر الدقة والالتزام بالسلامة الحيوية.",
-  "summaryEn": "Animal Production graduate from Al-Quds Open University with hands-on experience in livestock and poultry feeding, herd management and preventive health care.\nSkilled in ration formulation, production record keeping, growth indicators and vaccination programs.\nCompleted a capstone project improving feed efficiency for Awassi sheep in a local setting.\nSeeking a role in a farm, feed company or livestock project that values accuracy and biosecurity compliance.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الإنتاج الحيواني (152 ساعة معتمدة)",
-    "majorEn": "Animal Production (152 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "83.5% (جيد جداً)",
-    "gpaEn": "83.5% (Very Good)",
-    "courses": "تغذية الحيوان، فسيولوجيا الحيوان، تربية الأغنام والماعز، إنتاج الدواجن، صحة القطيع، إدارة المزارع",
-    "coursesEn": "Animal Nutrition, Animal Physiology, Sheep & Goat Breeding, Poultry Production, Herd Health, Farm Management"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مزرعة الريان لإنتاج الأغنام والألبان (وهمية)",
-    "companyEn": "Al-Rayyan Sheep & Dairy Farm (fictional)",
-    "role": "متدرب إنتاج حيواني",
-    "roleEn": "Animal Production Intern",
-    "city": "يطا، فلسطين",
-    "cityEn": "Yatta, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "مساعدة في إعداد العلائق اليومية لقطيع من 300 رأس وفق احتياجات كل مرحلة إنتاجية.\nتسجيل أوزان المواليد وإنتاج الحليب في جداول متابعة أسبوعية.\nالمشاركة في برنامج التحصين والفحص الدوري بإشراف الطبيب البيطري.\nتطبيق إجراءات النظافة والسلامة الحيوية في الحظائر ومناطق الحلب.",
-    "detailsEn": "Assisted in preparing daily rations for a 300-head herd according to each production stage.\nRecorded newborn weights and milk yield in weekly tracking sheets.\nTook part in vaccination and routine checks under veterinary supervision.\nApplied hygiene and biosecurity procedures in pens and milking areas."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تحسين كفاءة التغذية في الأغنام العواسي",
-    "nameEn": "Graduation Project: Improving Feed Efficiency in Awassi Sheep",
-    "role": "منفذ التجربة وجامع البيانات",
-    "roleEn": "Trial Lead & Data Collector",
-    "tech": "Excel, SPSS, Feed Formulation, Growth Monitoring",
-    "details": "تصميم تجربة تغذية على مجموعتين من الحملان ومقارنة معدل النمو اليومي ومعامل التحويل الغذائي.\nجمع بيانات الوزن والاستهلاك أسبوعياً وتحليلها إحصائياً.\nإعداد توصيات عملية لتقليل كلفة العلف مع الحفاظ على النمو.",
-    "detailsEn": "Designed a feeding trial on two groups of lambs and compared daily growth rate and feed conversion ratio.\nCollected weight and intake data weekly and analyzed it statistically.\nPrepared practical recommendations to reduce feed cost while maintaining growth."
-   }
-  ],
-  "skills": {
-   "technical": "تغذية الحيوان وإعداد العلائق، إدارة القطعان، الرعاية الصحية الوقائية، تحليل البيانات الإنتاجية، السلامة الحيوية",
-   "tools": "Excel، SPSS، برامج إدارة المزارع، أجهزة قياس الوزن والحرارة",
-   "soft": "تحمل العمل الميداني، الدقة في التسجيل، المسؤولية، العمل الجماعي، التواصل مع المربين",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد — قراءة النشرات الزراعية)"
-  },
-  "skillsEn": {
-   "technical": "Animal nutrition and ration formulation, herd management, preventive health care, production data analysis, biosecurity",
-   "tools": "Excel, SPSS, farm management software, weighing and temperature devices",
-   "soft": "Field resilience, accurate record keeping, responsibility, teamwork, communicating with farmers",
-   "languages": "Arabic (native), English (good — reading agricultural bulletins)"
-  },
-  "certifications": [
-   {
-    "name": "دورة السلامة الحيوية في مزارع الدواجن",
-    "nameEn": "Biosecurity in Poultry Farms Course",
-    "issuer": "مديرية الزراعة (مثال)",
-    "issuerEn": "Directorate of Agriculture (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة تغذية المجترات",
-    "nameEn": "Ruminant Nutrition Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "تقدير الامتياز في مشروع التخرج (مثال)\nشارك في حملة تحصين ميدانية لمربي الأغنام بالتعاون مع جهة محلية (مثال)\nأعد دليلاً مبسطاً للسلامة الحيوية للمربين",
-  "achievementsEn": "Distinction for the graduation project (example)\nTook part in a field vaccination campaign for sheep herders with a local body (example)\nPrepared a simple biosecurity guide for farmers",
-  "email": "animal.prod.student@example.com",
-  "phone": "0599001518",
-  "linkedin": "example.com/linkedin/animal-prod",
-  "github": "example.com/portfolio/animal-prod",
-  "website": "www.example.com/animal-prod",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "nutrition": {
-  "id": "nutrition",
-  "collegeAr": "كلية الزراعة",
-  "collegeEn": "Faculty of Agricultural Engineering",
-  "majorAr": "التغذية والتصنيع الغذائي",
-  "majorEn": "Nutrition & Food Processing",
-  "hours": 152,
-  "nameAr": "ديما رائد خليل الحروب",
-  "nameEn": "Dima Raed Khalil Al-Harroub",
-  "titleAr": "أخصائية تصنيع غذائي وضبط جودة",
-  "titleEn": "Food Processing & Quality Control Specialist",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة التغذية والتصنيع الغذائي من جامعة القدس المفتوحة، بخبرة تطبيقية في خطوط الإنتاج الغذائي وضبط الجودة وسلامة الغذاء.\nأطبق نظام تحليل المخاطر ونقاط التحكم الحرجة HACCP والممارسات التصنيعية الجيدة GMP.\nنفذت مشروع تخرج لتطوير منتج غذائي مجفف بقيمة غذائية محسّنة.\nأبحث عن وظيفة في مصنع أغذية أو مختبر جودة أو مؤسسة تغذية تقدّر الدقة والتوثيق.",
-  "summaryEn": "Nutrition & Food Processing graduate from Al-Quds Open University with applied experience in food production lines, quality control and food safety.\nApplies HACCP and Good Manufacturing Practices (GMP).\nCompleted a capstone project developing a dried food product with improved nutritional value.\nSeeking a role in a food factory, quality lab or nutrition organization that values accuracy and documentation.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "التغذية والتصنيع الغذائي (152 ساعة معتمدة)",
-    "majorEn": "Nutrition & Food Processing (152 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "86.1% (ممتاز)",
-    "gpaEn": "86.1% (Excellent)",
-    "courses": "كيمياء الأغذية، ميكروبيولوجيا الأغذية، تصنيع الأغذية، ضبط جودة الأغذية، التغذية الإنسانية، سلامة الغذاء",
-    "coursesEn": "Food Chemistry, Food Microbiology, Food Processing, Food Quality Control, Human Nutrition, Food Safety"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مصنع الأغذية الوطنية (وهمي)",
-    "companyEn": "National Foods Factory (fictional)",
-    "role": "متدربة ضبط جودة وتصنيع غذائي",
-    "roleEn": "Quality Control & Food Processing Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "إجراء فحوص حسية وفيزيائية وكيميائية لعينات خط الإنتاج وتسجيل النتائج في نماذج الجودة.\nالمشاركة في تدقيق الالتزام بنظام HACCP ومراقبة نقاط التحكم الحرجة.\nمتابعة درجات الحرارة وتواريخ الصلاحية وإجراءات النظافة في مناطق التصنيع.\nإعداد تقارير أسبوعية عن العينات غير المطابقة والإجراءات التصحيحية المقترحة.",
-    "detailsEn": "Performed sensory, physical and chemical tests on production line samples and logged results in quality forms.\nTook part in auditing HACCP compliance and monitoring critical control points.\nTracked temperatures, expiry dates and hygiene procedures in processing areas.\nPrepared weekly reports on non-conforming samples and suggested corrective actions."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تطوير منتج تمور مجففة غنية بالألياف",
-    "nameEn": "Graduation Project: Developing a Fiber-Enriched Dried Date Product",
-    "role": "مطورة المنتج ومحللة الجودة",
-    "roleEn": "Product Developer & Quality Analyst",
-    "tech": "Food Analysis, Sensory Evaluation, Shelf-Life Testing, Excel",
-    "details": "تطوير وصفة المنتج وتجربة ثلاث تركيبات وتقييمها حسياً مع مجموعة متذوقين.\nقياس الرطوبة والنشاط المائي واختبار مدة الصلاحية في ظروف تخزين مختلفة.\nإعداد بطاقة بيانات غذائية وتقرير فني بالنتائج.",
-    "detailsEn": "Developed the product recipe, tested three formulations and evaluated them sensorially with a taster group.\nMeasured moisture and water activity and tested shelf life under different storage conditions.\nPrepared a nutrition facts label and a technical results report."
-   }
-  ],
-  "skills": {
-   "technical": "ضبط جودة الأغذية، HACCP وGMP، التحليل الحسي، ميكروبيولوجيا الأغذية، تطوير المنتجات الغذائية، التقييم الغذائي",
-   "tools": "أجهزة قياس الرطوبة وpH، Excel، برامج التحليل الغذائي، أدوات المختبر",
-   "soft": "الدقة، الالتزام بالنظافة والسلامة، التوثيق، العمل الجماعي، إدارة الوقت",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — قراءة المواصفات الغذائية)"
-  },
-  "skillsEn": {
-   "technical": "Food quality control, HACCP and GMP, sensory analysis, food microbiology, food product development, nutritional assessment",
-   "tools": "Moisture and pH meters, Excel, nutrient analysis software, laboratory equipment",
-   "soft": "Accuracy, hygiene and safety compliance, documentation, teamwork, time management",
-   "languages": "Arabic (native), English (very good — reading food specifications)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة أساسيات HACCP",
-    "nameEn": "HACCP Fundamentals Certificate",
-    "issuer": "جهة تدريب معتمدة (مثال)",
-    "issuerEn": "Accredited Training Body (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة سلامة وجودة الأغذية",
-    "nameEn": "Food Safety & Quality Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "تقدير الامتياز في مقرر ضبط جودة الأغذية (مثال)\nنظمت يوماً توعوياً عن التغذية السليمة لطلبة مدرسة محلية (مثال)\nشاركت في معرض المنتجات الغذائية الجامعي",
-  "achievementsEn": "Distinction in the Food Quality Control course (example)\nOrganized a healthy nutrition awareness day for a local school (example)\nParticipated in the university food products fair",
-  "email": "nutrition.student@example.com",
-  "phone": "0599001555",
-  "linkedin": "example.com/linkedin/nutrition",
-  "github": "example.com/portfolio/nutrition",
-  "website": "www.example.com/nutrition",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "community_dev": {
-  "id": "community_dev",
-  "collegeAr": "كلية التنمية الاجتماعية والأسرية",
-  "collegeEn": "Faculty of Social & Family Development",
-  "majorAr": "تنمية المجتمع المحلي",
-  "majorEn": "Local Community Development",
-  "hours": 132,
-  "nameAr": "خالد أيمن موسى أبو سنينة",
-  "nameEn": "Khaled Ayman Musa Abu Sneineh",
-  "titleAr": "منسق مشاريع تنمية مجتمعية",
-  "titleEn": "Community Development Project Coordinator",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريج تنمية المجتمع المحلي من جامعة القدس المفتوحة، بخبرة ميدانية في تقييم احتياجات المجتمعات المحلية وتصميم مبادرات تنموية صغيرة.\nأجيد جمع البيانات عبر الاستبانات والمقابلات وإعداد خطط المشاريع وتقارير المتابعة والتقييم.\nنفذت مشروع تخرج لتقييم احتياجات الشباب في تجمع سكني وتصميم مبادرة تدريب مهني.\nأبحث عن دور في مؤسسة أهلية أو تنموية أعمل فيه مع المجتمع وأحقق نتائج قابلة للقياس.",
-  "summaryEn": "Local Community Development graduate from Al-Quds Open University with field experience in assessing community needs and designing small development initiatives.\nSkilled in data collection through surveys and interviews and in preparing project plans and monitoring reports.\nCompleted a capstone project assessing youth needs in a residential community and designing a vocational training initiative.\nSeeking a role in a civil society or development organization working with communities and delivering measurable results.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "تنمية المجتمع المحلي (132 ساعة معتمدة)",
-    "majorEn": "Local Community Development (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "85.2% (ممتاز)",
-    "gpaEn": "85.2% (Excellent)",
-    "courses": "تنمية المجتمع المحلي، تقييم الاحتياجات، تخطيط وإدارة المشاريع، مهارات التنظيم المجتمعي، الإحصاء الاجتماعي، السياسات الاجتماعية",
-    "coursesEn": "Community Development, Needs Assessment, Project Planning & Management, Community Organizing, Social Statistics, Social Policy"
-   }
-  ],
-  "experience": [
-   {
-    "company": "جمعية التنمية المجتمعية (وهمية)",
-    "companyEn": "Community Development Association (fictional)",
-    "role": "متدرب تنسيق مشاريع",
-    "roleEn": "Project Coordination Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "المشاركة في تنفيذ استبانة لتقييم الاحتياجات شملت 120 أسرة وإدخال البيانات وتحليلها.\nمساعدة في تنظيم 4 ورش مجتمعية وتسجيل الحضور وإعداد تقارير الأنشطة.\nمتابعة جداول المشاريع والميزانيات البسيطة مع منسق المشاريع.\nالتواصل مع المتطوعين ومجموعات الشباب وتنسيق مواعيد اللقاءات.",
-    "detailsEn": "Helped carry out a needs assessment survey covering 120 households, including data entry and analysis.\nAssisted in organizing 4 community workshops, recording attendance and preparing activity reports.\nTracked project schedules and simple budgets with the project coordinator.\nCommunicated with volunteers and youth groups and coordinated meeting times."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تقييم احتياجات الشباب وتصميم مبادرة تدريب مهني",
-    "nameEn": "Graduation Project: Youth Needs Assessment and Vocational Training Initiative Design",
-    "role": "باحث ومصمم المبادرة",
-    "roleEn": "Researcher & Initiative Designer",
-    "tech": "Needs Assessment, SPSS, Excel, Logical Framework",
-    "details": "جمع بيانات من 80 شاباً عبر استبانة ومجموعتين نقاشيتين وتحليلها.\nتصميم مبادرة تدريب مهني مع إطار منطقي ومؤشرات نجاح وميزانية تقديرية.\nعرض النتائج على ممثلين من المجتمع المحلي وجمع ملاحظاتهم.",
-    "detailsEn": "Collected data from 80 young people through a survey and two focus groups and analyzed it.\nDesigned a vocational training initiative with a logical framework, success indicators and an estimated budget.\nPresented results to local community representatives and collected their feedback."
-   }
-  ],
-  "skills": {
-   "technical": "تقييم الاحتياجات، تخطيط المشاريع، الإطار المنطقي، المتابعة والتقييم، التنظيم المجتمعي، كتابة التقارير",
-   "tools": "Excel، SPSS، Microsoft Word، Google Forms، PowerPoint",
-   "soft": "التواصل مع المجتمع، العمل الجماعي، التسهيل والحوار، المسؤولية، حل المشكلات",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد — كتابة تقارير بسيطة)"
-  },
-  "skillsEn": {
-   "technical": "Needs assessment, project planning, logical framework, monitoring and evaluation, community organizing, report writing",
-   "tools": "Excel, SPSS, Microsoft Word, Google Forms, PowerPoint",
-   "soft": "Community communication, teamwork, facilitation and dialogue, responsibility, problem solving",
-   "languages": "Arabic (native), English (good — writing basic reports)"
-  },
-  "certifications": [
-   {
-    "name": "دورة إدارة المشاريع التنموية",
-    "nameEn": "Development Project Management Course",
-    "issuer": "مؤسسة تدريب أهلية (مثال)",
-    "issuerEn": "Civil Training Institution (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة المتابعة والتقييم",
-    "nameEn": "Monitoring & Evaluation Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "قاد مبادرة تطوعية لتنظيف حديقة الحي بمشاركة 40 متطوعاً (مثال)\nنظم ورشة عن كتابة المشاريع لطلبة الفرع\nعضو في مجلس الطلبة لدورة واحدة",
-  "achievementsEn": "Led a volunteer neighborhood park clean-up with 40 volunteers (example)\nOrganized a proposal-writing workshop for branch students\nStudent council member for one term",
-  "email": "community.dev.student@example.com",
-  "phone": "0599001592",
-  "linkedin": "example.com/linkedin/community-dev",
-  "github": "example.com/portfolio/community-dev",
-  "website": "www.example.com/community-dev",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "childcare": {
-  "id": "childcare",
-  "collegeAr": "كلية التنمية الاجتماعية والأسرية",
-  "collegeEn": "Faculty of Social & Family Development",
-  "majorAr": "رعاية الطفل",
-  "majorEn": "Childcare",
-  "hours": 132,
-  "nameAr": "آية وليد صالح القواسمة",
-  "nameEn": "Aya Walid Saleh Al-Qawasmeh",
-  "titleAr": "أخصائية رعاية وتنمية الطفولة المبكرة",
-  "titleEn": "Early Childhood Care & Development Specialist",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة رعاية الطفل من جامعة القدس المفتوحة، بخبرة تطبيقية في رعاية الأطفال وتنظيم أنشطة النمو والتعلم باللعب في الحضانات ورياض الأطفال.\nأتقن ملاحظة سلوك الطفل وتوثيق تطوره وإعداد خطط أنشطة تناسب كل مرحلة عمرية.\nنفذت مشروع تخرج لبرنامج أنشطة لتنمية المهارات الاجتماعية لأطفال ما قبل المدرسة.\nأبحث عن عمل في حضانة أو روضة أو مؤسسة طفولة أوفر فيها بيئة آمنة وداعمة وأتواصل بفاعلية مع الأسر.",
-  "summaryEn": "Childcare graduate from Al-Quds Open University with applied experience in child care and organizing developmental and play-based learning activities in nurseries and kindergartens.\nSkilled in observing child behavior, documenting development and preparing activity plans for each age stage.\nCompleted a capstone project on an activity program that builds social skills for preschool children.\nSeeking a role in a nursery, kindergarten or child organization providing a safe, supportive environment and communicating effectively with families.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "رعاية الطفل (132 ساعة معتمدة)",
-    "majorEn": "Childcare (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "88.0% (ممتاز)",
-    "gpaEn": "88.0% (Excellent)",
-    "courses": "نمو الطفل، رعاية الطفولة المبكرة، التغذية والصحة للطفل، اللعب والتعلم، الإرشاد الأسري، السلامة والإسعافات الأولية",
-    "coursesEn": "Child Development, Early Childhood Care, Child Health & Nutrition, Play & Learning, Family Counseling, Safety & First Aid"
-   }
-  ],
-  "experience": [
-   {
-    "company": "روضة نجوم الأمل (وهمية)",
-    "companyEn": "Stars of Hope Kindergarten (fictional)",
-    "role": "متدربة مساعدة معلمة رياض أطفال",
-    "roleEn": "Kindergarten Assistant Teacher Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "المشاركة في رعاية مجموعة من 22 طفلاً بعمر 4 إلى 5 سنوات وتنظيم الروتين اليومي.\nإعداد وتنفيذ أنشطة لعب وفنون وقصص ترتبط بمهارات اللغة والحركة.\nتوثيق ملاحظات يومية عن سلوك الأطفال ومشاركتها مع المعلمة والأهالي.\nتطبيق إجراءات السلامة والنظافة والإسعافات الأولية الأساسية.",
-    "detailsEn": "Helped care for a group of 22 children aged 4 to 5 and organized the daily routine.\nPrepared and delivered play, art and storytelling activities linked to language and movement skills.\nDocumented daily behavior notes and shared them with the teacher and parents.\nApplied safety, hygiene and basic first aid procedures."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: برنامج أنشطة لتنمية المهارات الاجتماعية لأطفال ما قبل المدرسة",
-    "nameEn": "Graduation Project: Activity Program for Preschool Social Skills",
-    "role": "مصممة البرنامج ومنفذته",
-    "roleEn": "Program Designer & Facilitator",
-    "tech": "Observation Checklists, Activity Planning, Parent Surveys",
-    "details": "تصميم 12 نشاطاً جماعياً لتنمية التعاون والمشاركة والتعبير عن المشاعر.\nتطبيق البرنامج على مجموعة من 18 طفلاً وقياس التغير باستمارات ملاحظة قبل وبعد.\nجمع آراء الأهالي بالاستبانة وإعداد تقرير بالنتائج والتوصيات.",
-    "detailsEn": "Designed 12 group activities to build cooperation, participation and emotional expression.\nApplied the program with 18 children and measured change using before and after observation checklists.\nCollected parent feedback by survey and prepared a report of results and recommendations."
-   }
-  ],
-  "skills": {
-   "technical": "نمو الطفل، تخطيط الأنشطة التعليمية، ملاحظة السلوك وتوثيقه، الإسعافات الأولية، التواصل مع الأسر",
-   "tools": "Microsoft Office، Canva لتصميم الوسائل التعليمية، نماذج الملاحظة، أدوات الأنشطة الفنية",
-   "soft": "الصبر، الإبداع، التواصل اللطيف، تحمل المسؤولية، العمل الجماعي",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد — أغاني وقصص الأطفال والتواصل البسيط)"
-  },
-  "skillsEn": {
-   "technical": "Child development, learning activity planning, behavior observation and documentation, first aid, family communication",
-   "tools": "Microsoft Office, Canva for learning materials, observation forms, art activity tools",
-   "soft": "Patience, creativity, gentle communication, responsibility, teamwork",
-   "languages": "Arabic (native), English (good — children songs, stories and basic communication)"
-  },
-  "certifications": [
-   {
-    "name": "دورة الإسعافات الأولية للأطفال",
-    "nameEn": "Pediatric First Aid Course",
-    "issuer": "جمعية الهلال الأحمر (مثال)",
-    "issuerEn": "Red Crescent Society (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة التعلم باللعب في الطفولة المبكرة",
-    "nameEn": "Play-Based Learning in Early Childhood Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "نظمت يوماً مفتوحاً للأطفال والأهالي في الروضة (مثال)\nأعدت مجموعة وسائل تعليمية يدوية استخدمتها الروضة\nتطوعت في مبادرة قراءة قصص للأطفال في مكتبة محلية",
-  "achievementsEn": "Organized an open day for children and parents at the kindergarten (example)\nMade a set of handmade learning aids used by the kindergarten\nVolunteered in a children story-reading initiative at a local library",
-  "email": "childcare.student@example.com",
-  "phone": "0599001629",
-  "linkedin": "example.com/linkedin/childcare",
-  "github": "example.com/portfolio/childcare",
-  "website": "www.example.com/childcare",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "business_admin": {
-  "id": "business_admin",
-  "collegeAr": "كلية العلوم الإدارية والاقتصادية",
-  "collegeEn": "Faculty of Administrative & Economic Sciences",
-  "majorAr": "إدارة الأعمال",
-  "majorEn": "Business Administration",
-  "hours": 132,
-  "nameAr": "علي ناصر محمد الشرباتي",
-  "nameEn": "Ali Nasser Mohammad Al-Sharbati",
-  "titleAr": "منسق عمليات وإدارة أعمال",
-  "titleEn": "Business Operations Coordinator",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريج إدارة الأعمال من جامعة القدس المفتوحة بمعرفة تطبيقية في التخطيط والتنظيم وإدارة العمليات والموارد البشرية والتسويق.\nأجيد إعداد التقارير الإدارية وجداول المتابعة وتحليل مؤشرات الأداء باستخدام Excel.\nنفذت مشروع تخرج لدراسة أثر الحوافز على رضا الموظفين في شركات صغيرة ومتوسطة.\nأبحث عن وظيفة في الإدارة أو العمليات تتيح لي تحسين العمل وتنسيق الفرق وتحقيق أهداف الشركة.",
-  "summaryEn": "Business Administration graduate from Al-Quds Open University with applied knowledge in planning, organizing, operations management, human resources and marketing.\nSkilled in preparing management reports, tracking sheets and analyzing performance indicators with Excel.\nCompleted a capstone project on the effect of incentives on employee satisfaction in small and medium companies.\nSeeking an administration or operations role to improve work processes, coordinate teams and help achieve company goals.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "إدارة الأعمال (132 ساعة معتمدة)",
-    "majorEn": "Business Administration (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "84.3% (جيد جداً)",
-    "gpaEn": "84.3% (Very Good)",
-    "courses": "مبادئ الإدارة، السلوك التنظيمي، إدارة الموارد البشرية، إدارة العمليات، مبادئ التسويق، الإدارة المالية",
-    "coursesEn": "Principles of Management, Organizational Behavior, Human Resource Management, Operations Management, Marketing Principles, Financial Management"
-   }
-  ],
-  "experience": [
-   {
-    "company": "شركة التجارة الحديثة (وهمية)",
-    "companyEn": "Modern Trading Company (fictional)",
-    "role": "متدرب إدارة وعمليات",
-    "roleEn": "Management & Operations Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "إعداد جداول متابعة للمبيعات والمخزون وتحديثها أسبوعياً لإدارة الشركة.\nالمساعدة في تنسيق جدول عمل 15 موظفاً وتنظيم اجتماعات الفريق.\nتحليل شكاوى العملاء الشائعة واقتراح 3 تحسينات على إجراءات الطلب.\nإعداد عروض تقديمية بسيطة لنتائج الأداء الشهرية.",
-    "detailsEn": "Prepared sales and inventory tracking sheets and updated them weekly for company management.\nHelped coordinate the work schedule of 15 employees and organize team meetings.\nAnalyzed common customer complaints and proposed 3 improvements to the ordering process.\nPrepared simple presentations of monthly performance results."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: أثر نظام الحوافز على رضا الموظفين في الشركات الصغيرة والمتوسطة",
-    "nameEn": "Graduation Project: Effect of Incentive Systems on Employee Satisfaction in SMEs",
-    "role": "باحث رئيسي",
-    "roleEn": "Lead Researcher",
-    "tech": "SPSS, Excel, Survey Design, Statistical Analysis",
-    "details": "تصميم استبانة وتوزيعها على 90 موظفاً في 8 شركات.\nتحليل النتائج إحصائياً وتحديد العلاقة بين الحوافز المعنوية والمادية والرضا الوظيفي.\nصياغة توصيات عملية للإدارات وعرضها أمام لجنة المناقشة.",
-    "detailsEn": "Designed a survey and distributed it to 90 employees in 8 companies.\nAnalyzed results statistically and identified the relationship between moral and material incentives and job satisfaction.\nDrafted practical recommendations for management and presented them to the examination committee."
-   }
-  ],
-  "skills": {
-   "technical": "التخطيط والتنظيم، إدارة العمليات، تحليل مؤشرات الأداء، إدارة الفرق، كتابة التقارير الإدارية، أساسيات الموارد البشرية",
-   "tools": "Excel، PowerPoint، Word، Google Workspace، SPSS، أدوات إدارة المهام",
-   "soft": "القيادة، التواصل، تنظيم الوقت، حل المشكلات، التفاوض",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — مراسلات أعمال)"
-  },
-  "skillsEn": {
-   "technical": "Planning and organizing, operations management, performance indicator analysis, team coordination, management reporting, HR fundamentals",
-   "tools": "Excel, PowerPoint, Word, Google Workspace, SPSS, task management tools",
-   "soft": "Leadership, communication, time management, problem solving, negotiation",
-   "languages": "Arabic (native), English (very good — business correspondence)"
-  },
-  "certifications": [
-   {
-    "name": "دورة إدارة المشاريع (أساسيات)",
-    "nameEn": "Project Management Fundamentals Course",
-    "issuer": "منصة تدريب إلكترونية (مثال)",
-    "issuerEn": "Online Training Platform (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة مهارات الاتصال الإداري",
-    "nameEn": "Business Communication Skills Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "رئيس لجنة الأنشطة في اتحاد الطلبة بالفرع لدورة واحدة (مثال)\nنظم يوماً مهنياً لطلبة الإدارة بمشاركة 5 شركات محلية (مثال)\nفاز بالمركز الثاني في مسابقة خطط الأعمال الطلابية (مثال)",
-  "achievementsEn": "Chair of the activities committee in the branch student union for one term (example)\nOrganized a career day for business students with 5 local companies (example)\nSecond place in a student business plan competition (example)",
-  "email": "business.admin.student@example.com",
-  "phone": "0599001666",
-  "linkedin": "example.com/linkedin/business-admin",
-  "github": "example.com/portfolio/business-admin",
-  "website": "www.example.com/business-admin",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "banking_finance": {
-  "id": "banking_finance",
-  "collegeAr": "كلية العلوم الإدارية والاقتصادية",
-  "collegeEn": "Faculty of Administrative & Economic Sciences",
-  "majorAr": "العلوم المالية والمصرفية",
-  "majorEn": "Banking & Financial Sciences",
-  "hours": 132,
-  "nameAr": "لانا محمد أحمد الحلاق",
-  "nameEn": "Lana Mohammad Ahmad Al-Hallaq",
-  "titleAr": "موظفة خدمات مصرفية ومحللة مالية",
-  "titleEn": "Banking Services Officer & Financial Analyst",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة العلوم المالية والمصرفية من جامعة القدس المفتوحة، بمعرفة بالعمل المصرفي والتحليل المالي وإدارة المخاطر والائتمان.\nأحلل القوائم المالية والنسب وأعد دراسات جدوى مبسطة وتقارير مالية دورية.\nنفذت مشروع تخرج لتقييم مخاطر الائتمان للمشاريع الصغيرة في البنوك المحلية.\nأبحث عن وظيفة في بنك أو مؤسسة إقراض أو شركة مالية أقدم فيها خدمة دقيقة وأحافظ على السرية والامتثال.",
-  "summaryEn": "Banking & Financial Sciences graduate from Al-Quds Open University with knowledge of banking operations, financial analysis, risk and credit management.\nAnalyzes financial statements and ratios and prepares basic feasibility studies and periodic financial reports.\nCompleted a capstone project assessing credit risk of small enterprises in local banks.\nSeeking a role in a bank, lending institution or financial company providing accurate service while maintaining confidentiality and compliance.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "العلوم المالية والمصرفية (132 ساعة معتمدة)",
-    "majorEn": "Banking & Financial Sciences (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "86.8% (ممتاز)",
-    "gpaEn": "86.8% (Excellent)",
-    "courses": "العمليات المصرفية، التحليل المالي، إدارة المخاطر، الأسواق المالية، الائتمان المصرفي، الاقتصاد النقدي",
-    "coursesEn": "Banking Operations, Financial Analysis, Risk Management, Financial Markets, Bank Credit, Monetary Economics"
-   }
-  ],
-  "experience": [
-   {
-    "company": "فرع بنكي محلي (وهمي)",
-    "companyEn": "Local Bank Branch (fictional)",
-    "role": "متدربة خدمات مصرفية",
-    "roleEn": "Banking Services Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "مساعدة في استقبال العملاء والإجابة عن الاستفسارات حول الحسابات والخدمات المصرفية.\nمراجعة اكتمال مستندات طلبات الحسابات والتسهيلات الصغيرة قبل رفعها للموظف المسؤول.\nإدخال بيانات العمليات وتدقيقها وتسوية الفروقات اليومية البسيطة.\nإعداد ملخص أسبوعي لعدد الطلبات المقدمة وحالتها.",
-    "detailsEn": "Helped receive customers and answer inquiries about accounts and banking services.\nChecked document completeness for account and small facility applications before passing them to the responsible officer.\nEntered and verified transaction data and reconciled simple daily differences.\nPrepared a weekly summary of submitted applications and their status."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تقييم مخاطر الائتمان للمشاريع الصغيرة في البنوك المحلية",
-    "nameEn": "Graduation Project: Credit Risk Assessment for Small Enterprises in Local Banks",
-    "role": "باحثة رئيسية ومحللة بيانات",
-    "roleEn": "Lead Researcher & Data Analyst",
-    "tech": "Excel, SPSS, Financial Ratios, Credit Scoring",
-    "details": "جمع بيانات مالية لعينة من 40 مشروعاً صغيراً وحساب النسب المالية الرئيسية.\nبناء نموذج تقييم ائتماني مبسط وتجربته على بيانات تاريخية.\nإعداد توصيات للبنوك لتحسين معايير منح التسهيلات.",
-    "detailsEn": "Collected financial data for a sample of 40 small enterprises and calculated key financial ratios.\nBuilt a simplified credit scoring model and tested it on historical data.\nPrepared recommendations for banks to improve facility approval criteria."
-   }
-  ],
-  "skills": {
-   "technical": "التحليل المالي، النسب المالية، تقييم المخاطر والائتمان، العمليات المصرفية، إعداد التقارير المالية، الامتثال",
-   "tools": "Excel المتقدم، SPSS، Power BI (أساسيات)، Word، أنظمة مصرفية تدريبية",
-   "soft": "الدقة، السرية والأمانة، خدمة العملاء، التواصل، إدارة الوقت",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — مصطلحات مالية ومصرفية)"
-  },
-  "skillsEn": {
-   "technical": "Financial analysis, financial ratios, risk and credit assessment, banking operations, financial reporting, compliance",
-   "tools": "Advanced Excel, SPSS, Power BI (basics), Word, training banking systems",
-   "soft": "Accuracy, confidentiality and integrity, customer service, communication, time management",
-   "languages": "Arabic (native), English (very good — financial and banking terminology)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة أساسيات التحليل المالي",
-    "nameEn": "Financial Analysis Fundamentals Certificate",
-    "issuer": "منصة تعليمية إلكترونية",
-    "issuerEn": "Online Learning Platform",
-    "year": "2025"
-   },
-   {
-    "name": "دورة مكافحة غسل الأموال (توعوية)",
-    "nameEn": "Anti-Money Laundering Awareness Course",
-    "issuer": "معهد التدريب المصرفي (مثال)",
-    "issuerEn": "Banking Training Institute (example)",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "تقدير الامتياز في مقرر التحليل المالي (مثال)\nشاركت في مسابقة طلابية لمحاكاة الاستثمار في الأسهم (مثال)\nقدمت جلسة توعية مالية للطلبة حول الادخار وإدارة الميزانية الشخصية",
-  "achievementsEn": "Distinction in the Financial Analysis course (example)\nTook part in a student stock investment simulation competition (example)\nDelivered a financial awareness session for students on saving and personal budgeting",
-  "email": "banking.finance.student@example.com",
-  "phone": "0599001703",
-  "linkedin": "example.com/linkedin/banking-finance",
-  "github": "example.com/portfolio/banking-finance",
-  "website": "www.example.com/banking-finance",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "digital_marketing": {
-  "id": "digital_marketing",
-  "collegeAr": "كلية العلوم الإدارية والاقتصادية",
-  "collegeEn": "Faculty of Administrative & Economic Sciences",
-  "majorAr": "التسويق الرقمي",
-  "majorEn": "Digital Marketing",
-  "hours": 132,
-  "nameAr": "شهد سامي عبد الله الزغير",
-  "nameEn": "Shahd Sami Abdullah Al-Zughayyer",
-  "titleAr": "أخصائية تسويق رقمي ومحتوى",
-  "titleEn": "Digital Marketing & Content Specialist",
-  "cityAr": "نابلس",
-  "cityEn": "Nablus",
-  "summaryAr": "خريجة التسويق الرقمي من جامعة القدس المفتوحة، بخبرة عملية في إدارة حسابات التواصل الاجتماعي وإنتاج المحتوى وتحليل أداء الحملات.\nأعد خطط محتوى وحملات إعلانية مدفوعة وأتابع المؤشرات مثل الوصول والتفاعل والتحويلات.\nنفذت مشروع تخرج لحملة تسويق رقمي متكاملة لمتجر محلي مع تقرير نتائج.\nأبحث عن دور في وكالة أو شركة تحتاج إلى أخصائية تسويق رقمي تعتمد على البيانات وتهتم بالإبداع.",
-  "summaryEn": "Digital Marketing graduate from Al-Quds Open University with hands-on experience in managing social media accounts, producing content and analyzing campaign performance.\nPrepares content plans and paid advertising campaigns and tracks metrics such as reach, engagement and conversions.\nCompleted a capstone project running an integrated digital marketing campaign for a local store with a results report.\nSeeking an agency or company role as a data-driven and creative digital marketing specialist.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "التسويق الرقمي (132 ساعة معتمدة)",
-    "majorEn": "Digital Marketing (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "87.5% (ممتاز)",
-    "gpaEn": "87.5% (Excellent)",
-    "courses": "التسويق الرقمي، سلوك المستهلك، تحسين محركات البحث SEO، التسويق عبر وسائل التواصل، تحليلات الويب، كتابة المحتوى التسويقي",
-    "coursesEn": "Digital Marketing, Consumer Behavior, SEO, Social Media Marketing, Web Analytics, Marketing Copywriting"
-   }
-  ],
-  "experience": [
-   {
-    "company": "وكالة تسويق رقمي محلية (وهمية)",
-    "companyEn": "Local Digital Marketing Agency (fictional)",
-    "role": "متدربة تسويق رقمي",
-    "roleEn": "Digital Marketing Intern",
-    "city": "نابلس، فلسطين",
-    "cityEn": "Nablus, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "إدارة جدول نشر على 3 حسابات تواصل اجتماعي لعملاء الوكالة وإعداد 30 منشوراً شهرياً.\nالمشاركة في إعداد حملتين إعلانيتين مدفوعتين ومتابعة تكلفة النقرة ومعدل التحويل.\nإعداد تقرير أداء شهري يوضح الوصول والتفاعل والتوصيات.\nإجراء بحث كلمات مفتاحية لتحسين محتوى مدونة أحد العملاء.",
-    "detailsEn": "Managed a posting schedule across 3 social media accounts for agency clients and prepared 30 posts monthly.\nHelped set up two paid advertising campaigns and tracked cost per click and conversion rate.\nPrepared a monthly performance report showing reach, engagement and recommendations.\nConducted keyword research to improve a client blog content."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: حملة تسويق رقمي متكاملة لمتجر ملابس محلي",
-    "nameEn": "Graduation Project: Integrated Digital Marketing Campaign for a Local Clothing Store",
-    "role": "مديرة الحملة",
-    "roleEn": "Campaign Manager",
-    "tech": "Meta Ads, Google Analytics, Canva, SEO, Email Marketing",
-    "details": "تحليل الجمهور المستهدف والمنافسين ووضع أهداف قابلة للقياس للحملة.\nتنفيذ حملة على فيسبوك وإنستغرام لمدة 4 أسابيع وإعداد التصاميم والنصوص.\nقياس النتائج وتحسين الإعلانات اعتماداً على أداء كل نسخة وتقديم تقرير ختامي.",
-    "detailsEn": "Analyzed the target audience and competitors and set measurable campaign goals.\nRan a 4-week Facebook and Instagram campaign and prepared the designs and copy.\nMeasured results, optimized ads based on the performance of each version and submitted a final report."
-   }
-  ],
-  "skills": {
-   "technical": "التسويق عبر وسائل التواصل، الإعلانات المدفوعة، تحسين محركات البحث SEO، تحليلات الويب، كتابة المحتوى، التسويق بالبريد",
-   "tools": "Meta Ads Manager، Google Analytics، Canva، Mailchimp، Excel، CapCut",
-   "soft": "الإبداع، التحليل، التواصل، العمل ضمن مواعيد، الاستماع للعملاء",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — كتابة محتوى وقراءة تقارير)"
-  },
-  "skillsEn": {
-   "technical": "Social media marketing, paid advertising, SEO, web analytics, content writing, email marketing",
-   "tools": "Meta Ads Manager, Google Analytics, Canva, Mailchimp, Excel, CapCut",
-   "soft": "Creativity, analysis, communication, working to deadlines, listening to clients",
-   "languages": "Arabic (native), English (very good — content writing and report reading)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة أساسيات التسويق الرقمي",
-    "nameEn": "Digital Marketing Fundamentals Certificate",
-    "issuer": "منصة تعليمية إلكترونية",
-    "issuerEn": "Online Learning Platform",
-    "year": "2025"
-   },
-   {
-    "name": "شهادة أساسيات Google Analytics",
-    "nameEn": "Google Analytics Fundamentals Certificate",
-    "issuer": "جهة تدريب عالمية (مثال)",
-    "issuerEn": "Global Training Provider (example)",
-    "year": "2025"
-   }
-  ],
-  "achievementsAr": "رفعت تفاعل صفحة نادي الطلبة بنسبة 35% خلال فصل دراسي (مثال)\nأنتجت 10 مقاطع قصيرة للتعريف بتخصصات الفرع (مثال)\nشاركت في مسابقة طلابية للتسويق الإبداعي (مثال)",
-  "achievementsEn": "Raised engagement on the student club page by 35% during a semester (example)\nProduced 10 short clips introducing branch majors (example)\nTook part in a student creative marketing competition (example)",
-  "email": "digital.marketing.student@example.com",
-  "phone": "0599001740",
-  "linkedin": "example.com/linkedin/digital-marketing",
-  "github": "example.com/github/digital-marketing",
-  "website": "www.example.com/digital-marketing",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "health_mgmt": {
-  "id": "health_mgmt",
-  "collegeAr": "كلية العلوم الإدارية والاقتصادية",
-  "collegeEn": "Faculty of Administrative & Economic Sciences",
-  "majorAr": "الإدارة الصحية",
-  "majorEn": "Health Management",
-  "hours": 135,
-  "nameAr": "هبة جمال يوسف الأطرش",
-  "nameEn": "Heba Jamal Yousef Al-Atrash",
-  "titleAr": "منسقة إدارة خدمات صحية",
-  "titleEn": "Health Services Administration Coordinator",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة الإدارة الصحية من جامعة القدس المفتوحة، بمعرفة في تنظيم الخدمات الصحية وإدارة المرضى والسجلات الطبية وجودة الرعاية.\nأجيد تنسيق المواعيد والملفات وإعداد تقارير الإشغال والمؤشرات الإدارية في المراكز الصحية.\nنفذت مشروع تخرج لتحسين زمن الانتظار في عيادة رعاية أولية.\nأبحث عن دور إداري في مستشفى أو مركز صحي أدعم فيه تجربة المريض وكفاءة العمل مع الالتزام بالخصوصية.",
-  "summaryEn": "Health Management graduate from Al-Quds Open University with knowledge of organizing health services, patient administration, medical records and quality of care.\nSkilled in coordinating appointments and files and preparing occupancy and administrative indicator reports in health centers.\nCompleted a capstone project on reducing waiting time in a primary care clinic.\nSeeking an administrative role in a hospital or health center supporting patient experience and operational efficiency while protecting privacy.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الإدارة الصحية (135 ساعة معتمدة)",
-    "majorEn": "Health Management (135 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "85.6% (ممتاز)",
-    "gpaEn": "85.6% (Excellent)",
-    "courses": "إدارة المستشفيات، نظم المعلومات الصحية، جودة الرعاية الصحية، الاقتصاد الصحي، السجلات الطبية، أخلاقيات المهن الصحية",
-    "coursesEn": "Hospital Management, Health Information Systems, Healthcare Quality, Health Economics, Medical Records, Health Professions Ethics"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مركز الرعاية الصحية الأولية (وهمي)",
-    "companyEn": "Primary Healthcare Center (fictional)",
-    "role": "متدربة إدارة صحية",
-    "roleEn": "Health Administration Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "تنظيم مواعيد المرضى وتحديث ملفاتهم في النظام الإلكتروني بدقة عالية.\nجمع بيانات زمن الانتظار لمدة أسبوعين وإعداد تقرير بنقاط الازدحام.\nالمساعدة في إعداد تقارير شهرية عن عدد المراجعين وأنواع الخدمات.\nالالتزام بإجراءات سرية بيانات المرضى والتواصل المهذب مع المراجعين.",
-    "detailsEn": "Scheduled patient appointments and updated their files in the electronic system accurately.\nCollected waiting time data for two weeks and prepared a report on congestion points.\nHelped prepare monthly reports on visitor numbers and service types.\nFollowed patient data confidentiality procedures and communicated politely with visitors."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تحسين زمن الانتظار في عيادة رعاية أولية",
-    "nameEn": "Graduation Project: Reducing Waiting Time in a Primary Care Clinic",
-    "role": "باحثة ومحللة عمليات",
-    "roleEn": "Researcher & Process Analyst",
-    "tech": "Excel, Process Mapping, Surveys, Quality Indicators",
-    "details": "رسم مسار المريض من التسجيل حتى الخروج وتحديد 3 نقاط تأخير رئيسية.\nاستطلاع رأي 60 مراجعاً ومقارنة النتائج مع زمن الانتظار الفعلي.\nاقتراح تعديلات على توزيع المواعيد وتنظيم الاستقبال وعرضها على إدارة المركز.",
-    "detailsEn": "Mapped the patient journey from registration to exit and identified 3 main delay points.\nSurveyed 60 visitors and compared results with actual waiting time.\nProposed changes to appointment distribution and reception organization and presented them to center management."
-   }
-  ],
-  "skills": {
-   "technical": "إدارة الخدمات الصحية، السجلات الطبية، تحليل العمليات، مؤشرات الجودة، جدولة المواعيد، إعداد التقارير",
-   "tools": "Excel، Word، أنظمة معلومات صحية تدريبية، Google Forms",
-   "soft": "السرية، التعاطف، التنظيم، التواصل مع المرضى، العمل تحت الضغط",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — مصطلحات طبية وإدارية)"
-  },
-  "skillsEn": {
-   "technical": "Health services management, medical records, process analysis, quality indicators, appointment scheduling, reporting",
-   "tools": "Excel, Word, training health information systems, Google Forms",
-   "soft": "Confidentiality, empathy, organization, patient communication, working under pressure",
-   "languages": "Arabic (native), English (very good — medical and administrative terms)"
-  },
-  "certifications": [
-   {
-    "name": "دورة إدارة الجودة في الرعاية الصحية",
-    "nameEn": "Quality Management in Healthcare Course",
-    "issuer": "جهة تدريب صحية (مثال)",
-    "issuerEn": "Health Training Body (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة الإسعافات الأولية",
-    "nameEn": "First Aid Course",
-    "issuer": "جمعية الهلال الأحمر (مثال)",
-    "issuerEn": "Red Crescent Society (example)",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "تقدير الامتياز في مقرر جودة الرعاية الصحية (مثال)\nتطوعت في حملة فحص مجاني ضمن فريق التنظيم (مثال)\nأعدت دليل إرشادات مبسط لمراجعي المركز الصحي",
-  "achievementsEn": "Distinction in the Healthcare Quality course (example)\nVolunteered in a free screening campaign within the organizing team (example)\nPrepared a simple guidance leaflet for health center visitors",
-  "email": "health.mgmt.student@example.com",
-  "phone": "0599001777",
-  "linkedin": "example.com/linkedin/health-mgmt",
-  "github": "example.com/portfolio/health-mgmt",
-  "website": "www.example.com/health-mgmt",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "tourism": {
-  "id": "tourism",
-  "collegeAr": "كلية العلوم الإدارية والاقتصادية",
-  "collegeEn": "Faculty of Administrative & Economic Sciences",
-  "majorAr": "الإدارة السياحية التطبيقية",
-  "majorEn": "Applied Tourism Management",
-  "hours": 138,
-  "nameAr": "سيف الدين رامي نصار الفاخوري",
-  "nameEn": "Saifuddin Rami Nassar Al-Fakhouri",
-  "titleAr": "منسق رحلات وإدارة سياحية",
-  "titleEn": "Tour Operations Coordinator",
-  "cityAr": "بيت لحم",
-  "cityEn": "Bethlehem",
-  "summaryAr": "خريج الإدارة السياحية التطبيقية من جامعة القدس المفتوحة، بخبرة في تخطيط الرحلات وخدمة الزوار وتنسيق الحجوزات.\nأجيد إعداد برامج رحلات وتسعيرها وتنظيم الجداول مع الفنادق والنقل والمرشدين.\nنفذت مشروع تخرج لتصميم مسار سياحي ثقافي يربط مواقع تراثية في المحافظة.\nأبحث عن عمل في شركة سياحة أو فندق أو جهة تراثية أقدم فيها خدمة ضيافة منظمة ومعلومات دقيقة للزوار.",
-  "summaryEn": "Applied Tourism Management graduate from Al-Quds Open University with experience in trip planning, visitor service and booking coordination.\nSkilled in preparing and pricing trip programs and organizing schedules with hotels, transport and guides.\nCompleted a capstone project designing a cultural tourism route linking heritage sites in the governorate.\nSeeking a role in a travel company, hotel or heritage organization providing organized hospitality and accurate visitor information.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الإدارة السياحية التطبيقية (138 ساعة معتمدة)",
-    "majorEn": "Applied Tourism Management (138 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "83.9% (جيد جداً)",
-    "gpaEn": "83.9% (Very Good)",
-    "courses": "مبادئ السياحة، إدارة الفنادق، تخطيط الرحلات، التسويق السياحي، السياحة الثقافية والتراثية، خدمة الزوار",
-    "coursesEn": "Tourism Principles, Hotel Management, Trip Planning, Tourism Marketing, Cultural & Heritage Tourism, Visitor Service"
-   }
-  ],
-  "experience": [
-   {
-    "company": "شركة رحلات الأرض المقدسة (وهمية)",
-    "companyEn": "Holy Land Tours Company (fictional)",
-    "role": "متدرب تنسيق رحلات",
-    "roleEn": "Tour Coordination Intern",
-    "city": "بيت لحم، فلسطين",
-    "cityEn": "Bethlehem, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "المشاركة في إعداد 10 برامج رحلات يومية وتنسيق الحجوزات مع الفنادق وشركات النقل.\nمرافقة مجموعات صغيرة ومساعدة المرشد في تنظيم الدخول والمواعيد.\nالرد على استفسارات العملاء بالعربية والإنجليزية وتحديث جداول الأسعار.\nجمع تقييمات الزوار وإعداد ملخص بالملاحظات.",
-    "detailsEn": "Helped prepare 10 day-trip programs and coordinated bookings with hotels and transport companies.\nAccompanied small groups and assisted the guide with entry and timing arrangements.\nAnswered customer inquiries in Arabic and English and updated price lists.\nCollected visitor ratings and prepared a summary of feedback."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تصميم مسار سياحي ثقافي يربط المواقع التراثية",
-    "nameEn": "Graduation Project: Designing a Cultural Tourism Route Linking Heritage Sites",
-    "role": "مصمم المسار",
-    "roleEn": "Route Designer",
-    "tech": "Google Maps, Excel, Market Survey, Pricing",
-    "details": "دراسة 8 مواقع تراثية وتحديد ساعات الزيارة وإمكانية الوصول والخدمات المتوفرة.\nتصميم برنامج ليوم واحد ونصف يوم مع تسعير تقديري وخيارات الضيافة.\nاستطلاع رأي 50 زائراً محتملاً لتقييم جاذبية البرنامج وتعديله.",
-    "detailsEn": "Studied 8 heritage sites and identified visiting hours, accessibility and available services.\nDesigned a one and a half day program with estimated pricing and hospitality options.\nSurveyed 50 potential visitors to assess the appeal of the program and refined it."
-   }
-  ],
-  "skills": {
-   "technical": "تخطيط الرحلات، التسعير، تنسيق الحجوزات، خدمة العملاء السياحية، التسويق السياحي، معرفة المواقع التراثية",
-   "tools": "Excel، Canva، Google Maps، أنظمة حجز تدريبية، Word",
-   "soft": "الضيافة، التواصل متعدد الثقافات، التنظيم، حل المشكلات السريعة، الصبر",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — التواصل مع الزوار)، الفرنسية (مبتدئ)"
-  },
-  "skillsEn": {
-   "technical": "Trip planning, pricing, booking coordination, tourism customer service, tourism marketing, heritage site knowledge",
-   "tools": "Excel, Canva, Google Maps, training booking systems, Word",
-   "soft": "Hospitality, intercultural communication, organization, quick problem solving, patience",
-   "languages": "Arabic (native), English (very good — communicating with visitors), French (beginner)"
-  },
-  "certifications": [
-   {
-    "name": "دورة الإرشاد السياحي (أساسيات)",
-    "nameEn": "Tour Guiding Fundamentals Course",
-    "issuer": "جهة تدريب سياحية (مثال)",
-    "issuerEn": "Tourism Training Body (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة اللغة الإنجليزية للضيافة",
-    "nameEn": "English for Hospitality Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "نظم زيارة ميدانية لطلبة الفرع إلى موقع تراثي (مثال)\nتطوع كمرشد في فعالية ثقافية محلية (مثال)\nأعد خريطة مبسطة للمواقع التراثية في المنطقة",
-  "achievementsEn": "Organized a field visit for branch students to a heritage site (example)\nVolunteered as a guide at a local cultural event (example)\nPrepared a simple map of heritage sites in the area",
-  "email": "tourism.student@example.com",
-  "phone": "0599001814",
-  "linkedin": "example.com/linkedin/tourism",
-  "github": "example.com/portfolio/tourism",
-  "website": "www.example.com/tourism",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "insurance": {
-  "id": "insurance",
-  "collegeAr": "كلية العلوم الإدارية والاقتصادية",
-  "collegeEn": "Faculty of Administrative & Economic Sciences",
-  "majorAr": "علوم التأمين",
-  "majorEn": "Insurance Sciences",
-  "hours": 138,
-  "nameAr": "عمرو باسم خليل الرجوب",
-  "nameEn": "Amr Basem Khalil Al-Rajoub",
-  "titleAr": "أخصائي تأمين وتقييم مخاطر",
-  "titleEn": "Insurance & Risk Assessment Specialist",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريج علوم التأمين من جامعة القدس المفتوحة، بمعرفة في أنواع التأمين وتقييم المخاطر وإدارة المطالبات.\nأجيد قراءة وثائق التأمين وحساب الأقساط الأساسية وتحليل بيانات المطالبات باستخدام Excel.\nنفذت مشروع تخرج لتحليل اتجاهات مطالبات التأمين الصحي في شركة محلية.\nأبحث عن وظيفة في شركة تأمين أو وساطة أو إدارة مخاطر أقدم فيها خدمة دقيقة وأحافظ على الامتثال والنزاهة.",
-  "summaryEn": "Insurance Sciences graduate from Al-Quds Open University with knowledge of insurance types, risk assessment and claims management.\nSkilled in reading insurance policies, calculating basic premiums and analyzing claims data with Excel.\nCompleted a capstone project analyzing health insurance claim trends at a local company.\nSeeking a role in an insurance company, brokerage or risk management providing accurate service while maintaining compliance and integrity.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "علوم التأمين (138 ساعة معتمدة)",
-    "majorEn": "Insurance Sciences (138 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "84.8% (جيد جداً)",
-    "gpaEn": "84.8% (Very Good)",
-    "courses": "مبادئ التأمين، التأمين الصحي، تأمين المركبات، إدارة المخاطر، الرياضيات الاكتوارية (مقدمة)، قانون التأمين",
-    "coursesEn": "Insurance Principles, Health Insurance, Motor Insurance, Risk Management, Actuarial Mathematics (Introduction), Insurance Law"
-   }
-  ],
-  "experience": [
-   {
-    "company": "شركة التأمين الوطنية (وهمية)",
-    "companyEn": "National Insurance Company (fictional)",
-    "role": "متدرب مطالبات وإصدار وثائق",
-    "roleEn": "Claims & Policy Issuance Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "المساعدة في إصدار وثائق التأمين وتدقيق بيانات الأطراف والمبالغ قبل الاعتماد.\nمراجعة مستندات 80 مطالبة والتأكد من اكتمالها وتصنيفها حسب النوع.\nإعداد جدول متابعة لحالة المطالبات المفتوحة وتحديثه أسبوعياً.\nالتواصل مع العملاء لاستكمال النواقص بأسلوب مهذب وواضح.",
-    "detailsEn": "Assisted in issuing insurance policies and verifying party details and amounts before approval.\nReviewed documents of 80 claims, checked completeness and classified them by type.\nPrepared a tracking sheet for open claim status and updated it weekly.\nContacted customers to complete missing items politely and clearly."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تحليل اتجاهات مطالبات التأمين الصحي",
-    "nameEn": "Graduation Project: Analysis of Health Insurance Claim Trends",
-    "role": "محلل بيانات",
-    "roleEn": "Data Analyst",
-    "tech": "Excel, SPSS, Pivot Tables, Descriptive Statistics",
-    "details": "تنظيف بيانات 500 مطالبة (بعد إخفاء الهويات) وتصنيفها حسب الفئة العمرية ونوع الخدمة.\nتحديد الفئات الأعلى كلفة وحساب متوسط قيمة المطالبة ونسبة الرفض.\nاقتراح إجراءات لتحسين التسعير والرقابة على المطالبات.",
-    "detailsEn": "Cleaned data of 500 claims (identities anonymized) and classified them by age group and service type.\nIdentified the highest cost categories and calculated average claim value and rejection ratio.\nProposed actions to improve pricing and claims control."
-   }
-  ],
-  "skills": {
-   "technical": "تقييم المخاطر، إدارة المطالبات، إصدار الوثائق، حساب الأقساط الأساسية، تحليل البيانات، الامتثال والنزاهة",
-   "tools": "Excel المتقدم، SPSS، Word، أنظمة تأمين تدريبية",
-   "soft": "الدقة، الأمانة، التفاوض، خدمة العملاء، حل المشكلات",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — وثائق التأمين)"
-  },
-  "skillsEn": {
-   "technical": "Risk assessment, claims management, policy issuance, basic premium calculation, data analysis, compliance and integrity",
-   "tools": "Advanced Excel, SPSS, Word, training insurance systems",
-   "soft": "Accuracy, integrity, negotiation, customer service, problem solving",
-   "languages": "Arabic (native), English (very good — insurance documents)"
-  },
-  "certifications": [
-   {
-    "name": "دورة أساسيات التأمين",
-    "nameEn": "Insurance Fundamentals Course",
-    "issuer": "معهد تدريب مالي (مثال)",
-    "issuerEn": "Financial Training Institute (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة Excel لتحليل البيانات",
-    "nameEn": "Excel for Data Analysis Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "تقدير الامتياز في مقرر إدارة المخاطر (مثال)\nشارك في ورشة عن التأمين الصحي للطلبة (مثال)\nأعد ملخصاً مبسطاً لأنواع التأمين لزملاء الدفعة",
-  "achievementsEn": "Distinction in the Risk Management course (example)\nParticipated in a health insurance workshop for students (example)\nPrepared a simple summary of insurance types for cohort colleagues",
-  "email": "insurance.student@example.com",
-  "phone": "0599001851",
-  "linkedin": "example.com/linkedin/insurance",
-  "github": "example.com/portfolio/insurance",
-  "website": "www.example.com/insurance",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "public_admin": {
-  "id": "public_admin",
-  "collegeAr": "كلية العلوم الإدارية والاقتصادية",
-  "collegeEn": "Faculty of Administrative & Economic Sciences",
-  "majorAr": "الإدارة والسياسات العامة",
-  "majorEn": "Administration & Public Policy",
-  "hours": 132,
-  "nameAr": "رنا عبد الرحمن سعيد الجعبة",
-  "nameEn": "Rana Abdel-Rahman Saeed Al-Jabaa",
-  "titleAr": "محللة سياسات وإدارة عامة",
-  "titleEn": "Public Policy & Administration Analyst",
-  "cityAr": "رام الله",
-  "cityEn": "Ramallah",
-  "summaryAr": "خريجة الإدارة والسياسات العامة من جامعة القدس المفتوحة، بخلفية في تحليل السياسات وإدارة المؤسسات العامة والحوكمة.\nأجيد كتابة أوراق السياسات والملخصات التنفيذية وتحليل البيانات المؤسسية باستخدام Excel.\nنفذت مشروع تخرج لتقييم تطبيق الخدمات الحكومية الإلكترونية في بلدية محلية.\nأبحث عن دور في مؤسسة عامة أو بلدية أو منظمة بحثية أدعم فيها القرار بالتحليل والشفافية.",
-  "summaryEn": "Administration & Public Policy graduate from Al-Quds Open University with a background in policy analysis, public institution management and governance.\nSkilled in writing policy papers and executive summaries and analyzing institutional data with Excel.\nCompleted a capstone project evaluating e-government service implementation in a local municipality.\nSeeking a role in a public institution, municipality or research organization supporting decisions with analysis and transparency.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الإدارة والسياسات العامة (132 ساعة معتمدة)",
-    "majorEn": "Administration & Public Policy (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "86.0% (ممتاز)",
-    "gpaEn": "86.0% (Excellent)",
-    "courses": "الإدارة العامة، تحليل السياسات العامة، الحوكمة والنزاهة، التخطيط الاستراتيجي، الموازنات العامة، مناهج البحث",
-    "coursesEn": "Public Administration, Public Policy Analysis, Governance & Integrity, Strategic Planning, Public Budgeting, Research Methods"
-   }
-  ],
-  "experience": [
-   {
-    "company": "بلدية محلية (وهمية)",
-    "companyEn": "Local Municipality (fictional)",
-    "role": "متدربة إدارة وتخطيط",
-    "roleEn": "Administration & Planning Intern",
-    "city": "رام الله، فلسطين",
-    "cityEn": "Ramallah, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "المساعدة في تجميع بيانات الشكاوى والخدمات ومعالجتها في تقارير ربعية للإدارة.\nإعداد ملخص تنفيذي من صفحتين عن مقترح لتحسين خدمة جمع النفايات.\nدعم تنظيم لقاءين مع المواطنين وتدوين المحاضر والتوصيات.\nمراجعة نماذج الخدمات واقتراح تبسيط خطواتها.",
-    "detailsEn": "Helped compile complaint and service data and process it into quarterly reports for management.\nPrepared a two-page executive summary on a proposal to improve waste collection service.\nSupported organizing two citizen meetings and recorded minutes and recommendations.\nReviewed service forms and proposed simplifying their steps."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: تقييم تطبيق الخدمات الحكومية الإلكترونية في البلديات",
-    "nameEn": "Graduation Project: Evaluating E-Government Service Implementation in Municipalities",
-    "role": "باحثة ومحللة سياسات",
-    "roleEn": "Researcher & Policy Analyst",
-    "tech": "Survey Design, Excel, SPSS, Policy Brief Writing",
-    "details": "استطلاع آراء 100 مواطن حول سهولة الخدمات الإلكترونية ورضاهم عنها.\nمقابلة 5 موظفين لتحديد معيقات التطبيق الإدارية والتقنية.\nكتابة ورقة سياسات بتوصيات عملية قابلة للتنفيذ.",
-    "detailsEn": "Surveyed 100 citizens on ease of use and satisfaction with electronic services.\nInterviewed 5 employees to identify administrative and technical barriers.\nWrote a policy paper with practical, implementable recommendations."
-   }
-  ],
-  "skills": {
-   "technical": "تحليل السياسات العامة، كتابة أوراق السياسات، التخطيط الاستراتيجي، الحوكمة، مناهج البحث، الموازنات العامة",
-   "tools": "Excel، SPSS، Word، PowerPoint، Google Forms",
-   "soft": "التفكير النقدي، الكتابة المهنية، النزاهة، التواصل، العمل المؤسسي",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — قراءة الأوراق والتقارير)"
-  },
-  "skillsEn": {
-   "technical": "Public policy analysis, policy paper writing, strategic planning, governance, research methods, public budgeting",
-   "tools": "Excel, SPSS, Word, PowerPoint, Google Forms",
-   "soft": "Critical thinking, professional writing, integrity, communication, institutional teamwork",
-   "languages": "Arabic (native), English (very good — reading papers and reports)"
-  },
-  "certifications": [
-   {
-    "name": "دورة كتابة أوراق السياسات",
-    "nameEn": "Policy Paper Writing Course",
-    "issuer": "مركز أبحاث (مثال)",
-    "issuerEn": "Research Center (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة الحوكمة والنزاهة",
-    "nameEn": "Governance & Integrity Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "شاركت في نموذج محاكاة للمجلس البلدي ضمن فعالية جامعية (مثال)\nنشرت مقالاً مبسطاً عن الشفافية في الخدمات العامة في نشرة الفرع (مثال)\nعضو في نادي النقاش الطلابي",
-  "achievementsEn": "Took part in a municipal council simulation at a university event (example)\nPublished a short article on transparency in public services in the branch bulletin (example)\nMember of the student debate club",
-  "email": "public.admin.student@example.com",
-  "phone": "0599001888",
-  "linkedin": "example.com/linkedin/public-admin",
-  "github": "example.com/portfolio/public-admin",
-  "website": "www.example.com/public-admin",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "edtech": {
-  "id": "edtech",
-  "collegeAr": "كلية العلوم التربوية",
-  "collegeEn": "Faculty of Educational Sciences",
-  "majorAr": "مصادر التعلم وتكنولوجيا التعليم",
-  "majorEn": "Creative Learning & Educational Technology",
-  "hours": 134,
-  "nameAr": "منى فادي إبراهيم أبو عيشة",
-  "nameEn": "Mona Fadi Ibrahim Abu Aisheh",
-  "titleAr": "مصممة تعليم إلكتروني ومعلمة",
-  "titleEn": "E-Learning Designer & Teacher",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة مصادر التعلم وتكنولوجيا التعليم من جامعة القدس المفتوحة، بخبرة في تصميم محتوى تعليمي رقمي وإدارة الصفوف الإلكترونية.\nأستخدم أدوات التأليف والمنصات التعليمية لإنتاج دروس تفاعلية وتقييمات وفق أهداف تعلم واضحة.\nنفذت مشروع تخرج لبناء وحدة تعلم إلكترونية تفاعلية لمادة العلوم للصف السابع.\nأبحث عن عمل في مدرسة أو مركز تدريب أو شركة تعليم إلكتروني أطور فيه تجارب تعلم ممتعة وقابلة للقياس.",
-  "summaryEn": "Creative Learning & Educational Technology graduate from Al-Quds Open University with experience designing digital learning content and managing online classrooms.\nUses authoring tools and learning platforms to produce interactive lessons and assessments aligned with clear learning objectives.\nCompleted a capstone project building an interactive e-learning unit for seventh grade science.\nSeeking a role in a school, training center or e-learning company developing engaging and measurable learning experiences.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "مصادر التعلم وتكنولوجيا التعليم (134 ساعة معتمدة)",
-    "majorEn": "Creative Learning & Educational Technology (134 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "88.4% (ممتاز)",
-    "gpaEn": "88.4% (Excellent)",
-    "courses": "تصميم التعليم، إنتاج الوسائط التعليمية، التعلم الإلكتروني، طرق التدريس، القياس والتقويم، التفكير الإبداعي",
-    "coursesEn": "Instructional Design, Educational Media Production, E-Learning, Teaching Methods, Assessment & Evaluation, Creative Thinking"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مركز التعلم الذكي (وهمي)",
-    "companyEn": "Smart Learning Center (fictional)",
-    "role": "متدربة مصممة تعليم إلكتروني",
-    "roleEn": "E-Learning Design Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "إنتاج 8 دروس تفاعلية قصيرة مع أسئلة تقييم فورية باستخدام أدوات التأليف.\nتحويل محتوى ورقي إلى عروض ومقاطع مصورة مناسبة للتعلم عن بعد.\nإدارة صف إلكتروني لمجموعة من 25 طالباً وتتبع التسليمات والتقدم.\nجمع ملاحظات الطلاب وتحسين الدروس بناءً عليها.",
-    "detailsEn": "Produced 8 short interactive lessons with instant assessment questions using authoring tools.\nConverted paper content into presentations and videos suitable for remote learning.\nManaged an online classroom of 25 students and tracked submissions and progress.\nCollected student feedback and improved lessons accordingly."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: وحدة تعلم إلكترونية تفاعلية لمادة العلوم للصف السابع",
-    "nameEn": "Graduation Project: Interactive E-Learning Unit for Seventh Grade Science",
-    "role": "مصممة تعليمية ومنتجة محتوى",
-    "roleEn": "Instructional Designer & Content Producer",
-    "tech": "Articulate/H5P, Canva, Moodle, Google Classroom, Video Editing",
-    "details": "تحديد أهداف التعلم وبناء مخطط الوحدة وتصميم 6 أنشطة تفاعلية.\nتجربة الوحدة على 20 طالباً وقياس التحسن باختبار قبلي وبعدي.\nإعداد دليل للمعلم وتقرير يتضمن التحسينات المقترحة.",
-    "detailsEn": "Defined learning objectives, built the unit outline and designed 6 interactive activities.\nPiloted the unit with 20 students and measured improvement with pre and post tests.\nPrepared a teacher guide and a report with suggested improvements."
-   }
-  ],
-  "skills": {
-   "technical": "تصميم التعليم، إعداد أهداف التعلم، تصميم أنشطة تفاعلية، القياس والتقويم، إدارة الصفوف الإلكترونية، إنتاج الوسائط",
-   "tools": "Moodle، Google Classroom، H5P، Canva، Kahoot، تحرير الفيديو",
-   "soft": "الإبداع، التواصل التربوي، الصبر، التخطيط، التعاون",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — قراءة المصادر التربوية)"
-  },
-  "skillsEn": {
-   "technical": "Instructional design, learning objectives, interactive activity design, assessment, online classroom management, media production",
-   "tools": "Moodle, Google Classroom, H5P, Canva, Kahoot, video editing",
-   "soft": "Creativity, educational communication, patience, planning, collaboration",
-   "languages": "Arabic (native), English (very good — reading educational sources)"
-  },
-  "certifications": [
-   {
-    "name": "دورة التعلم الإلكتروني وتصميم المحتوى",
-    "nameEn": "E-Learning & Content Design Course",
-    "issuer": "منصة تعليمية إلكترونية",
-    "issuerEn": "Online Learning Platform",
-    "year": "2025"
-   },
-   {
-    "name": "دورة التقويم الإلكتروني",
-    "nameEn": "Online Assessment Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "قدمت ورشة عن أدوات التعلم التفاعلي لـ 30 معلماً وطالباً (مثال)\nأنتجت مكتبة دروس تفاعلية مفتوحة لزملاء الدفعة\nشاركت في مسابقة ابتكار تعليمي على مستوى الفرع (مثال)",
-  "achievementsEn": "Delivered a workshop on interactive learning tools for 30 teachers and students (example)\nProduced an open library of interactive lessons for cohort colleagues\nTook part in a branch-level educational innovation competition (example)",
-  "email": "edtech.student@example.com",
-  "phone": "0599001925",
-  "linkedin": "example.com/linkedin/edtech",
-  "github": "example.com/portfolio/edtech",
-  "website": "www.example.com/edtech",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "islamic_edu": {
-  "id": "islamic_edu",
-  "collegeAr": "كلية العلوم التربوية",
-  "collegeEn": "Faculty of Educational Sciences",
-  "majorAr": "تعليم التربية الإسلامية",
-  "majorEn": "Teaching Islamic Education",
-  "hours": 135,
-  "nameAr": "عبد الله محمود يوسف النتشة",
-  "nameEn": "Abdullah Mahmoud Yousef Al-Natsheh",
-  "titleAr": "معلم تربية إسلامية",
-  "titleEn": "Islamic Education Teacher",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريج تعليم التربية الإسلامية من جامعة القدس المفتوحة، بخلفية في الدراسات الشرعية وطرق التدريس وإدارة الصف.\nأخطط للدروس بأهداف واضحة وأستخدم أساليب تفاعلية وتقويماً متنوعاً يراعي الفروق بين الطلاب.\nنفذت مشروع تخرج لتصميم وحدة تعليمية في السيرة النبوية بأنشطة تعلم نشط.\nأبحث عن وظيفة معلم في مدرسة أو مركز تحفيظ أقدم فيها قدوة حسنة وتعليماً يربط القيم بالحياة اليومية.",
-  "summaryEn": "Teaching Islamic Education graduate from Al-Quds Open University with a background in Islamic studies, teaching methods and classroom management.\nPlans lessons with clear objectives and uses interactive methods and varied assessment that respects individual differences.\nCompleted a capstone project designing a Prophetic biography unit with active learning activities.\nSeeking a teacher role in a school or Quran center providing a good role model and teaching that links values to daily life.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "تعليم التربية الإسلامية (135 ساعة معتمدة)",
-    "majorEn": "Teaching Islamic Education (135 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "87.0% (ممتاز)",
-    "gpaEn": "87.0% (Excellent)",
-    "courses": "علوم القرآن والتجويد، الفقه وأصوله، الحديث وعلومه، العقيدة، طرق تدريس التربية الإسلامية، علم النفس التربوي",
-    "coursesEn": "Quranic Sciences & Tajweed, Fiqh & Its Principles, Hadith Sciences, Creed, Islamic Education Teaching Methods, Educational Psychology"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مدرسة الأمل الأساسية (وهمية)",
-    "companyEn": "Al-Amal Basic School (fictional)",
-    "role": "معلم متدرب تربية إسلامية",
-    "roleEn": "Islamic Education Student Teacher",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "02/2025 – 05/2025",
-    "details": "تخطيط وتنفيذ 40 حصة صفية للصفين الخامس والسادس بإشراف المعلم المتعاون.\nاستخدام القصص والأسئلة والعمل الجماعي لزيادة مشاركة الطلاب.\nإعداد اختبارات قصيرة وتحليل النتائج لتحديد الدعم المطلوب.\nالمشاركة في الإذاعة المدرسية وتنظيم مسابقة حفظ قصار السور.",
-    "detailsEn": "Planned and delivered 40 classes for fifth and sixth grades under a cooperating teacher.\nUsed stories, questions and group work to increase student participation.\nPrepared short quizzes and analyzed results to determine required support.\nTook part in the school broadcast and organized a short surahs memorization contest."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: وحدة تعليمية في السيرة النبوية بالتعلم النشط",
-    "nameEn": "Graduation Project: Prophetic Biography Unit Using Active Learning",
-    "role": "معد الوحدة ومنفذها",
-    "roleEn": "Unit Designer & Facilitator",
-    "tech": "Lesson Planning, Active Learning, Rubrics, Pre/Post Tests",
-    "details": "تصميم 8 دروس بأهداف سلوكية وأنشطة قصصية ومسرحية قصيرة.\nتطبيق الوحدة على صف من 28 طالباً وقياس النتائج باختبار قبلي وبعدي.\nإعداد دليل للمعلم وأوراق عمل ومعايير تقييم.",
-    "detailsEn": "Designed 8 lessons with behavioral objectives and short storytelling and drama activities.\nApplied the unit with a class of 28 students and measured results with pre and post tests.\nPrepared a teacher guide, worksheets and assessment rubrics."
-   }
-  ],
-  "skills": {
-   "technical": "تخطيط الدروس، التعلم النشط، التجويد وتلاوة القرآن، شرح الأحكام الشرعية المبسطة، التقويم التربوي، إدارة الصف",
-   "tools": "PowerPoint، Canva، Google Classroom، السبورة التفاعلية، Word",
-   "soft": "القدوة، الصبر، الإلقاء الواضح، الحكمة في التوجيه، التواصل مع الأهالي",
-   "languages": "العربية (اللغة الأم — فصاحة وتجويد)، الإنجليزية (جيد — قراءة المراجع)"
-  },
-  "skillsEn": {
-   "technical": "Lesson planning, active learning, Tajweed and Quran recitation, simplified explanation of rulings, educational assessment, classroom management",
-   "tools": "PowerPoint, Canva, Google Classroom, interactive whiteboard, Word",
-   "soft": "Role modeling, patience, clear delivery, wisdom in guidance, communicating with parents",
-   "languages": "Arabic (native — fluent with Tajweed), English (good — reading references)"
-  },
-  "certifications": [
-   {
-    "name": "إجازة في تلاوة القرآن الكريم (مثال)",
-    "nameEn": "Quran Recitation Ijazah (example)",
-    "issuer": "مركز تحفيظ معتمد (مثال)",
-    "issuerEn": "Accredited Quran Center (example)",
-    "year": "2024"
-   },
-   {
-    "name": "دورة استراتيجيات التعلم النشط",
-    "nameEn": "Active Learning Strategies Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2025"
-   }
-  ],
-  "achievementsAr": "أشرف على حلقة تحفيظ أسبوعية لـ 15 طالباً (مثال)\nفاز بالمركز الأول في مسابقة تلاوة على مستوى الفرع (مثال)\nأعد مجموعة بطاقات تعليمية لأحكام التجويد",
-  "achievementsEn": "Supervised a weekly memorization circle for 15 students (example)\nFirst place in a branch-level recitation contest (example)\nPrepared a set of flashcards for Tajweed rules",
-  "email": "islamic.edu.student@example.com",
-  "phone": "0599001962",
-  "linkedin": "example.com/linkedin/islamic-edu",
-  "github": "example.com/portfolio/islamic-edu",
-  "website": "www.example.com/islamic-edu",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "social_studies": {
-  "id": "social_studies",
-  "collegeAr": "كلية العلوم التربوية",
-  "collegeEn": "Faculty of Educational Sciences",
-  "majorAr": "تعليم الاجتماعيات",
-  "majorEn": "Teaching Social Science",
-  "hours": 134,
-  "nameAr": "سلمى حاتم خالد دعنا",
-  "nameEn": "Salma Hatem Khaled Dana",
-  "titleAr": "معلمة اجتماعيات",
-  "titleEn": "Social Studies Teacher",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة تعليم الاجتماعيات من جامعة القدس المفتوحة، بخلفية في التاريخ والجغرافيا والتربية الوطنية وطرق تدريسها.\nأربط الدروس بالخرائط والمصادر والأحداث الواقعية لتنمية التفكير الناقد لدى الطلاب.\nنفذت مشروع تخرج لتصميم مشروع تعلم قائم على التاريخ المحلي للمدينة.\nأبحث عن وظيفة معلمة في مدرسة تهتم بالتعلم النشط وتنمية مهارات البحث والحوار.",
-  "summaryEn": "Teaching Social Science graduate from Al-Quds Open University with a background in history, geography, civic education and their teaching methods.\nConnects lessons with maps, sources and real events to develop students critical thinking.\nCompleted a capstone project designing a learning project based on the local history of the city.\nSeeking a teacher role in a school that values active learning and developing research and dialogue skills.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "تعليم الاجتماعيات (134 ساعة معتمدة)",
-    "majorEn": "Teaching Social Science (134 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "85.4% (ممتاز)",
-    "gpaEn": "85.4% (Excellent)",
-    "courses": "تاريخ فلسطين، الجغرافيا البشرية، التربية الوطنية والمدنية، طرق تدريس الاجتماعيات، الخرائط ونظم المعلومات الجغرافية، القياس والتقويم",
-    "coursesEn": "History of Palestine, Human Geography, Civic Education, Social Studies Teaching Methods, Maps & GIS, Assessment"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مدرسة الإبداع الأساسية (وهمية)",
-    "companyEn": "Al-Ibdaa Basic School (fictional)",
-    "role": "معلمة متدربة اجتماعيات",
-    "roleEn": "Social Studies Student Teacher",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "02/2025 – 05/2025",
-    "details": "تنفيذ 36 حصة للصفين السابع والثامن بأهداف واضحة وأنشطة خرائط ونقاش.\nتصميم أوراق عمل ولوحات خرائط ومخططات زمنية لتبسيط الأحداث التاريخية.\nإجراء تقويم تكويني أسبوعي وتعديل الخطة حسب النتائج.\nتنظيم رحلة تعليمية مصغرة لموقع تاريخي قريب.",
-    "detailsEn": "Delivered 36 classes for seventh and eighth grades with clear objectives, map activities and discussions.\nDesigned worksheets, map boards and timelines to simplify historical events.\nConducted weekly formative assessment and adjusted the plan based on results.\nOrganized a mini educational visit to a nearby historical site."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: مشروع تعلم قائم على التاريخ المحلي للمدينة",
-    "nameEn": "Graduation Project: Local History Project-Based Learning Unit",
-    "role": "مصممة المشروع ومنفذته",
-    "roleEn": "Project Designer & Facilitator",
-    "tech": "Project-Based Learning, Maps, Rubrics, Interviews",
-    "details": "تصميم مشروع يجمع فيه الطلاب مصادر ومقابلات عن معالم المدينة ويعدون عرضاً.\nتطبيق المشروع على 24 طالباً وتقييمه بمعايير أداء واضحة.\nإعداد دليل للمعلم وعرض ختامي أمام أولياء الأمور.",
-    "detailsEn": "Designed a project where students collect sources and interviews about city landmarks and prepare a presentation.\nApplied the project with 24 students and assessed it with clear performance rubrics.\nPrepared a teacher guide and a final presentation for parents."
-   }
-  ],
-  "skills": {
-   "technical": "تخطيط الدروس، التعلم القائم على المشاريع، قراءة الخرائط، تحليل المصادر التاريخية، التقويم التربوي، إدارة الصف",
-   "tools": "Google Earth، PowerPoint، Canva، Google Classroom، Word",
-   "soft": "التفكير الناقد، الإلقاء، تنظيم الوقت، الحوار، التعاون",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد — قراءة المصادر)"
-  },
-  "skillsEn": {
-   "technical": "Lesson planning, project-based learning, map reading, historical source analysis, educational assessment, classroom management",
-   "tools": "Google Earth, PowerPoint, Canva, Google Classroom, Word",
-   "soft": "Critical thinking, public speaking, time management, dialogue, collaboration",
-   "languages": "Arabic (native), English (good — reading sources)"
-  },
-  "certifications": [
-   {
-    "name": "دورة استراتيجيات التدريس الحديثة",
-    "nameEn": "Modern Teaching Strategies Course",
-    "issuer": "مديرية التربية (مثال)",
-    "issuerEn": "Directorate of Education (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة نظم المعلومات الجغرافية للمعلمين",
-    "nameEn": "GIS for Teachers Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "نظمت معرضاً مدرسياً عن تراث المدينة شارك فيه 60 طالباً (مثال)\nأعدت أطلساً مصوراً مبسطاً للصف الثامن\nمتطوعة في مبادرة دعم الطلاب المتأخرين دراسياً",
-  "achievementsEn": "Organized a school exhibition on city heritage with 60 students (example)\nPrepared a simple illustrated atlas for eighth grade\nVolunteer in a support initiative for students falling behind",
-  "email": "social.studies.student@example.com",
-  "phone": "0599001999",
-  "linkedin": "example.com/linkedin/social-studies",
-  "github": "example.com/portfolio/social-studies",
-  "website": "www.example.com/social-studies",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "special_edu": {
-  "id": "special_edu",
-  "collegeAr": "كلية العلوم التربوية",
-  "collegeEn": "Faculty of Educational Sciences",
-  "majorAr": "التربية الخاصة",
-  "majorEn": "Special Education",
-  "hours": 134,
-  "nameAr": "إسراء ماهر أحمد الشلالدة",
-  "nameEn": "Isra Maher Ahmad Al-Shalaldeh",
-  "titleAr": "معلمة تربية خاصة وغرفة مصادر",
-  "titleEn": "Special Education & Resource Room Teacher",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة التربية الخاصة من جامعة القدس المفتوحة، بخبرة تطبيقية في تقييم احتياجات الطلاب ذوي الإعاقة وصعوبات التعلم وإعداد الخطط التربوية الفردية.\nأستخدم استراتيجيات تعليمية متنوعة وأدوات مساندة وأتعاون مع الأسرة والمعلمين لدعم الدمج.\nنفذت مشروع تخرج لبرنامج تدخل لتحسين مهارات القراءة لدى طلاب لديهم صعوبات تعلم.\nأبحث عن عمل في مدرسة أو مركز تأهيل أقدم فيه دعماً فردياً محترماً يراعي كرامة الطالب وقدراته.",
-  "summaryEn": "Special Education graduate from Al-Quds Open University with applied experience assessing needs of students with disabilities and learning difficulties and preparing individualized education plans.\nUses varied teaching strategies and assistive tools and collaborates with families and teachers to support inclusion.\nCompleted a capstone project on an intervention program to improve reading skills for students with learning difficulties.\nSeeking a role in a school or rehabilitation center providing respectful, individual support that honors student dignity and abilities.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "التربية الخاصة (134 ساعة معتمدة)",
-    "majorEn": "Special Education (134 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "89.2% (ممتاز)",
-    "gpaEn": "89.2% (Excellent)",
-    "courses": "صعوبات التعلم، الإعاقة العقلية والتوحد، التقييم والتشخيص، الخطة التربوية الفردية IEP، تعديل السلوك، الدمج التربوي",
-    "coursesEn": "Learning Difficulties, Intellectual Disability & Autism, Assessment & Diagnosis, Individualized Education Plan (IEP), Behavior Modification, Inclusive Education"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مركز التأهيل والتعليم الخاص (وهمي)",
-    "companyEn": "Special Education & Rehabilitation Center (fictional)",
-    "role": "متدربة تربية خاصة",
-    "roleEn": "Special Education Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "02/2025 – 05/2025",
-    "details": "العمل مع 6 طلاب في جلسات فردية وجماعية على مهارات القراءة والحساب والتواصل.\nالمشاركة في إعداد خطط تربوية فردية بأهداف قصيرة المدى وقابلة للقياس.\nتوثيق تقدم الطلاب أسبوعياً بقوائم ملاحظة ومشاركة الملخص مع الأسرة.\nإعداد وسائل تعليمية حسية وبصرية مناسبة لاحتياجات كل طالب.",
-    "detailsEn": "Worked with 6 students in individual and group sessions on reading, math and communication skills.\nHelped prepare individualized education plans with short-term, measurable goals.\nDocumented student progress weekly with observation checklists and shared summaries with families.\nPrepared sensory and visual learning aids matching each student needs."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: برنامج تدخل لتحسين مهارات القراءة لدى طلاب صعوبات التعلم",
-    "nameEn": "Graduation Project: Reading Intervention Program for Students with Learning Difficulties",
-    "role": "مصممة البرنامج ومنفذته",
-    "roleEn": "Program Designer & Facilitator",
-    "tech": "IEP, Reading Assessments, Behavior Charts, Multisensory Methods",
-    "details": "تقييم مهارات القراءة لدى 8 طلاب قبل البرنامج وتحديد نقاط القوة والضعف.\nتنفيذ 16 جلسة بأساليب متعددة الحواس وألعاب تعليمية.\nقياس التحسن بعد البرنامج وإعداد تقرير للأسرة والمعلمين.",
-    "detailsEn": "Assessed reading skills of 8 students before the program and identified strengths and needs.\nDelivered 16 sessions using multisensory methods and learning games.\nMeasured improvement after the program and prepared a report for families and teachers."
-   }
-  ],
-  "skills": {
-   "technical": "إعداد الخطط التربوية الفردية، التقييم التربوي، استراتيجيات صعوبات التعلم، تعديل السلوك، التعليم متعدد الحواس، الدمج",
-   "tools": "أدوات الملاحظة، Word، Canva للوسائل التعليمية، تطبيقات تعليمية مساندة",
-   "soft": "الصبر، التعاطف، التواصل مع الأسر، التنظيم، العمل الجماعي",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد — قراءة المراجع المتخصصة)، أساسيات لغة الإشارة"
-  },
-  "skillsEn": {
-   "technical": "IEP development, educational assessment, learning difficulty strategies, behavior modification, multisensory teaching, inclusion",
-   "tools": "Observation tools, Word, Canva for learning aids, assistive learning apps",
-   "soft": "Patience, empathy, family communication, organization, teamwork",
-   "languages": "Arabic (native), English (good — reading specialized references), basic sign language"
-  },
-  "certifications": [
-   {
-    "name": "دورة أساسيات لغة الإشارة",
-    "nameEn": "Sign Language Fundamentals Course",
-    "issuer": "جمعية الصم (مثال)",
-    "issuerEn": "Association for the Deaf (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة التدخل المبكر لذوي التوحد",
-    "nameEn": "Early Intervention for Autism Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "نظمت يوماً توعوياً حول الدمج لطلبة مدرسة محلية (مثال)\nأعدت حقيبة وسائل تعليمية حسية استخدمها المركز\nمتطوعة في أنشطة صيفية لأطفال ذوي اضطراب التوحد",
-  "achievementsEn": "Organized an inclusion awareness day for a local school (example)\nPrepared a sensory learning aids kit used by the center\nVolunteer in summer activities for children with autism",
-  "email": "special.edu.student@example.com",
-  "phone": "0599002036",
-  "linkedin": "example.com/linkedin/special-edu",
-  "github": "example.com/portfolio/special-edu",
-  "website": "www.example.com/special-edu",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "sharia_judiciary": {
-  "id": "sharia_judiciary",
-  "collegeAr": "كلية العلوم التربوية",
-  "collegeEn": "Faculty of Educational Sciences",
-  "majorAr": "القضاء والسياسة الشرعية",
-  "majorEn": "Sharia Judiciary and Politics",
-  "hours": 135,
-  "nameAr": "أحمد فؤاد حسين الجعبري",
-  "nameEn": "Ahmad Fouad Hussein Al-Jabari",
-  "titleAr": "باحث شرعي وكاتب محكمة",
-  "titleEn": "Sharia Researcher & Court Clerk",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريج القضاء والسياسة الشرعية من جامعة القدس المفتوحة، بخلفية في الفقه وأصوله والقضاء وأحكام الأسرة والإجراءات القضائية.\nأجيد صياغة المذكرات والتقارير الشرعية وتوثيق الوقائع والبحث في المصادر الفقهية والقانونية.\nنفذت مشروع تخرج عن إجراءات التقاضي في قضايا الأسرة ودور الصلح.\nأبحث عن عمل في محكمة أو مكتب قانوني أو مؤسسة إرشاد أسري أتحلى فيه بالنزاهة والدقة والسرية.",
-  "summaryEn": "Sharia Judiciary and Politics graduate from Al-Quds Open University with a background in jurisprudence and its principles, judiciary, family law and judicial procedures.\nSkilled in drafting memoranda and Sharia reports, documenting facts and researching jurisprudential and legal sources.\nCompleted a capstone project on litigation procedures in family cases and the role of reconciliation.\nSeeking a role in a court, legal office or family counseling institution with integrity, accuracy and confidentiality.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "القضاء والسياسة الشرعية (135 ساعة معتمدة)",
-    "majorEn": "Sharia Judiciary and Politics (135 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "86.5% (ممتاز)",
-    "gpaEn": "86.5% (Excellent)",
-    "courses": "أصول الفقه، فقه الأحوال الشخصية، القضاء والإثبات، الإجراءات القضائية، السياسة الشرعية، المواريث",
-    "coursesEn": "Principles of Jurisprudence, Personal Status Jurisprudence, Judiciary & Evidence, Judicial Procedures, Sharia Politics, Inheritance"
-   }
-  ],
-  "experience": [
-   {
-    "company": "محكمة شرعية (وهمية)",
-    "companyEn": "Sharia Court (fictional)",
-    "role": "متدرب كتابة وإجراءات قضائية",
-    "roleEn": "Judicial Procedures & Clerk Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "المساعدة في ترتيب ملفات القضايا وفهرستها وفق التسلسل الإجرائي.\nكتابة محاضر الجلسات بإشراف الكاتب الأول وتدقيق البيانات قبل الاعتماد.\nإعداد مسودات مذكرات مختصرة بعد مراجعة النصوص الفقهية والتنظيمية.\nاستقبال المراجعين وتوجيههم للإجراءات الصحيحة مع الحفاظ على السرية.",
-    "detailsEn": "Helped organize and index case files according to procedural sequence.\nWrote hearing minutes under the senior clerk and verified details before approval.\nPrepared short memorandum drafts after reviewing jurisprudential and regulatory texts.\nReceived visitors and directed them to correct procedures while keeping confidentiality."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: إجراءات التقاضي في قضايا الأسرة ودور الصلح",
-    "nameEn": "Graduation Project: Litigation Procedures in Family Cases and the Role of Reconciliation",
-    "role": "باحث رئيسي",
-    "roleEn": "Lead Researcher",
-    "tech": "Legal Research, Case Analysis, Document Drafting",
-    "details": "تحليل المصادر الفقهية والنصوص التنظيمية المتعلقة بقضايا الأسرة.\nدراسة 15 حالة (بعد إخفاء الهويات) لتحديد أثر الصلح على سرعة إنجاز القضايا.\nكتابة بحث من 60 صفحة بتوصيات لتحسين الإجراءات وتبسيط التبليغات.",
-    "detailsEn": "Analyzed jurisprudential sources and regulatory texts related to family cases.\nStudied 15 cases (identities anonymized) to determine the effect of reconciliation on case completion speed.\nWrote a 60-page research paper with recommendations to improve procedures and simplify notifications."
-   }
-  ],
-  "skills": {
-   "technical": "البحث الفقهي والقانوني، صياغة المذكرات، تحليل القضايا، الإجراءات القضائية، التوثيق، أحكام الأسرة والمواريث",
-   "tools": "Word، Excel، قواعد بيانات التشريعات، البحث الإلكتروني، PowerPoint",
-   "soft": "النزاهة، السرية، الدقة، الإنصات، الإلقاء الواضح",
-   "languages": "العربية (اللغة الأم — فصاحة وصياغة قانونية)، الإنجليزية (جيد — قراءة النصوص)"
-  },
-  "skillsEn": {
-   "technical": "Jurisprudential and legal research, memo drafting, case analysis, judicial procedures, documentation, family and inheritance rulings",
-   "tools": "Word, Excel, legislation databases, online research, PowerPoint",
-   "soft": "Integrity, confidentiality, accuracy, listening, clear delivery",
-   "languages": "Arabic (native — fluent with legal drafting), English (good — reading texts)"
-  },
-  "certifications": [
-   {
-    "name": "دورة الصياغة القانونية",
-    "nameEn": "Legal Drafting Course",
-    "issuer": "معهد حقوقي (مثال)",
-    "issuerEn": "Legal Institute (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة الصلح والوساطة الأسرية",
-    "nameEn": "Family Mediation & Reconciliation Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "فاز بمسابقة المناظرات الشرعية على مستوى الفرع (مثال)\nقدم ورشة عن الوصية والمواريث لطلبة الفرع (مثال)\nعضو في لجنة التوعية القانونية الطلابية",
-  "achievementsEn": "Won the branch Sharia debate competition (example)\nDelivered a workshop on wills and inheritance for branch students (example)\nMember of the student legal awareness committee",
-  "email": "sharia.judiciary.student@example.com",
-  "phone": "0599002073",
-  "linkedin": "example.com/linkedin/sharia-judiciary",
-  "github": "example.com/portfolio/sharia-judiciary",
-  "website": "www.example.com/sharia-judiciary",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "counseling": {
-  "id": "counseling",
-  "collegeAr": "كلية العلوم التربوية",
-  "collegeEn": "Faculty of Educational Sciences",
-  "majorAr": "الإرشاد والصحة النفسية",
-  "majorEn": "Counseling and Mental Health",
-  "hours": 135,
-  "nameAr": "لينا أسامة عبد الله القواسمي",
-  "nameEn": "Lina Osama Abdullah Al-Qawasmi",
-  "titleAr": "مرشدة نفسية وتربوية",
-  "titleEn": "Psychological & School Counselor",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة الإرشاد والصحة النفسية من جامعة القدس المفتوحة، بخبرة تطبيقية في الاستماع والإرشاد الفردي والجماعي وتقديم الدعم النفسي الأولي.\nأجيد استخدام أدوات الملاحظة والمقاييس النفسية البسيطة وإعداد خطط إرشادية وتوثيق الجلسات مع الالتزام بأخلاقيات المهنة.\nنفذت مشروع تخرج لبرنامج إرشاد جماعي لخفض قلق الامتحانات لدى طلبة الثانوية.\nأبحث عن عمل في مدرسة أو مركز دعم نفسي أو مؤسسة مجتمعية أقدم فيه خدمة آمنة وسرية ومحترمة.",
-  "summaryEn": "Counseling and Mental Health graduate from Al-Quds Open University with applied experience in listening, individual and group counseling and providing initial psychosocial support.\nSkilled in observation tools, simple psychological scales, preparing counseling plans and documenting sessions in line with professional ethics.\nCompleted a capstone project on a group counseling program to reduce exam anxiety among high school students.\nSeeking a role in a school, psychosocial support center or community organization providing safe, confidential and respectful service.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الإرشاد والصحة النفسية (135 ساعة معتمدة)",
-    "majorEn": "Counseling and Mental Health (135 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "88.7% (ممتاز)",
-    "gpaEn": "88.7% (Excellent)",
-    "courses": "نظريات الإرشاد، علم النفس النمو، الصحة النفسية، الإرشاد المدرسي، القياس النفسي، أخلاقيات الإرشاد",
-    "coursesEn": "Counseling Theories, Developmental Psychology, Mental Health, School Counseling, Psychological Measurement, Counseling Ethics"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مدرسة الأقصى الثانوية للبنات (وهمية)",
-    "companyEn": "Al-Aqsa Girls Secondary School (fictional)",
-    "role": "متدربة إرشاد مدرسي",
-    "roleEn": "School Counseling Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "02/2025 – 05/2025",
-    "details": "المشاركة في جلسات إرشاد فردية وجماعية مع الطالبات تحت إشراف المرشدة الأولى.\nتطبيق استبانة مبسطة لتحديد الاحتياجات النفسية والدراسية لـ 60 طالبة.\nتنفيذ 5 أنشطة إرشادية عن إدارة الوقت والتوتر ومهارات التواصل.\nتوثيق الحالات ضمن الملفات السرية وإحالة الحالات التي تحتاج تدخلاً متخصصاً.",
-    "detailsEn": "Took part in individual and group counseling sessions with students under the senior counselor.\nApplied a simple questionnaire to identify psychological and study needs of 60 students.\nDelivered 5 counseling activities on time management, stress and communication skills.\nDocumented cases in confidential files and referred cases needing specialized intervention."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: برنامج إرشاد جماعي لخفض قلق الامتحانات",
-    "nameEn": "Graduation Project: Group Counseling Program to Reduce Exam Anxiety",
-    "role": "مصممة البرنامج ومنفذته",
-    "roleEn": "Program Designer & Facilitator",
-    "tech": "Counseling Techniques, Anxiety Scale, SPSS, Pre/Post Assessment",
-    "details": "تصميم برنامج من 8 جلسات يشمل الاسترخاء وإعادة البناء المعرفي وإدارة الوقت.\nتطبيق البرنامج على مجموعة من 12 طالبة وقياس مستوى القلق قبله وبعده.\nتحليل النتائج وإعداد تقرير يوضح الانخفاض في مستوى القلق وتوصيات للمدرسة.",
-    "detailsEn": "Designed an 8-session program covering relaxation, cognitive restructuring and time management.\nApplied the program with a group of 12 students and measured anxiety level before and after.\nAnalyzed results and prepared a report showing the decrease in anxiety level and recommendations for the school."
-   }
-  ],
-  "skills": {
-   "technical": "الإرشاد الفردي والجماعي، الدعم النفسي الأولي، مهارات الاستماع، المقاييس النفسية الأساسية، إعداد الخطط الإرشادية، الإحالة",
-   "tools": "SPSS، Word، Excel، نماذج الملاحظة، أدوات الأنشطة الجماعية",
-   "soft": "التعاطف، السرية، الإنصات، الصبر، التواصل",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً — قراءة المراجع النفسية)"
-  },
-  "skillsEn": {
-   "technical": "Individual and group counseling, psychological first aid, listening skills, basic psychological scales, counseling plan preparation, referral",
-   "tools": "SPSS, Word, Excel, observation forms, group activity tools",
-   "soft": "Empathy, confidentiality, listening, patience, communication",
-   "languages": "Arabic (native), English (very good — reading psychology references)"
-  },
-  "certifications": [
-   {
-    "name": "دورة الإسعاف النفسي الأولي",
-    "nameEn": "Psychological First Aid Course",
-    "issuer": "مؤسسة صحة نفسية (مثال)",
-    "issuerEn": "Mental Health Organization (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة مهارات الإرشاد الجماعي",
-    "nameEn": "Group Counseling Skills Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "نظمت أسبوع التوعية بالصحة النفسية في الفرع (مثال)\nأعدت دليلاً مبسطاً لإدارة قلق الامتحانات للطلبة\nمتطوعة في خط دعم نفسي طلابي بإشراف متخصص (مثال)",
-  "achievementsEn": "Organized the mental health awareness week at the branch (example)\nPrepared a simple guide to managing exam anxiety for students\nVolunteer in a student psychosocial support line under specialist supervision (example)",
-  "email": "counseling.student@example.com",
-  "phone": "0599002110",
-  "linkedin": "example.com/linkedin/counseling",
-  "github": "example.com/portfolio/counseling",
-  "website": "www.example.com/counseling",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "pr_ads": {
-  "id": "pr_ads",
-  "collegeAr": "كلية الإعلام",
-  "collegeEn": "Faculty of Media",
-  "majorAr": "العلاقات العامة والإعلان",
-  "majorEn": "Public Relations & Advertising",
-  "hours": 133,
-  "nameAr": "جود عماد فخري أبو رميلة",
-  "nameEn": "Joud Emad Fakhri Abu Rmeileh",
-  "titleAr": "أخصائية علاقات عامة وإعلان",
-  "titleEn": "Public Relations & Advertising Specialist",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة العلاقات العامة والإعلان من جامعة القدس المفتوحة، بخبرة في كتابة البيانات الصحفية وتنظيم الفعاليات وإعداد الحملات الإعلانية.\nأجيد صياغة الرسائل الاتصالية وإدارة علاقات الجمهور ورصد التغطية الإعلامية وتحليل صورة المؤسسة.\nنفذت مشروع تخرج لحملة علاقات عامة وإعلان لمبادرة مجتمعية مع قياس الأثر.\nأبحث عن عمل في مؤسسة أو وكالة أطور فيه الصورة الذهنية وأبني علاقات مهنية مع الإعلام والجمهور.",
-  "summaryEn": "Public Relations & Advertising graduate from Al-Quds Open University with experience in writing press releases, organizing events and preparing advertising campaigns.\nSkilled in drafting communication messages, managing public relations, monitoring media coverage and analyzing organizational image.\nCompleted a capstone project on a public relations and advertising campaign for a community initiative with impact measurement.\nSeeking a role in an organization or agency developing brand image and building professional relationships with media and audiences.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "العلاقات العامة والإعلان (133 ساعة معتمدة)",
-    "majorEn": "Public Relations & Advertising (133 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "86.3% (ممتاز)",
-    "gpaEn": "86.3% (Excellent)",
-    "courses": "مبادئ العلاقات العامة، الإعلان، كتابة الخبر والبيان الصحفي، إدارة الأزمات، تنظيم الفعاليات، بحوث الجمهور",
-    "coursesEn": "Principles of PR, Advertising, News & Press Release Writing, Crisis Management, Event Management, Audience Research"
-   }
-  ],
-  "experience": [
-   {
-    "company": "شركة اتصال وفعاليات (وهمية)",
-    "companyEn": "Communication & Events Company (fictional)",
-    "role": "متدربة علاقات عامة",
-    "roleEn": "Public Relations Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "كتابة 12 بياناً صحفياً وخبراً للعملاء ومتابعة نشرها في وسائل الإعلام المحلية.\nالمساعدة في تنظيم 3 فعاليات وإدارة قوائم الدعوات وتسجيل الحضور.\nرصد التغطية الإعلامية يومياً وإعداد ملخص أسبوعي.\nالمشاركة في إعداد تصاميم ونصوص إعلانية لحملة على مواقع التواصل.",
-    "detailsEn": "Wrote 12 press releases and news items for clients and followed their publication in local media.\nHelped organize 3 events, managing invitation lists and attendance registration.\nMonitored media coverage daily and prepared a weekly summary.\nHelped prepare ad designs and copy for a social media campaign."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: حملة علاقات عامة وإعلان لمبادرة مجتمعية",
-    "nameEn": "Graduation Project: PR & Advertising Campaign for a Community Initiative",
-    "role": "مديرة الحملة",
-    "roleEn": "Campaign Manager",
-    "tech": "Press Releases, Canva, Social Media, Surveys, Media Monitoring",
-    "details": "تحديد الجمهور المستهدف وصياغة الرسائل الرئيسية وخطة قنوات الاتصال.\nتنفيذ حملة لمدة 3 أسابيع تشمل بياناً صحفياً وفعالية افتتاحية ومحتوى رقمياً.\nقياس الأثر بالاستبانة ومؤشرات التفاعل وإعداد تقرير ختامي.",
-    "detailsEn": "Identified the target audience, drafted key messages and a communication channel plan.\nRan a 3-week campaign including a press release, an opening event and digital content.\nMeasured impact with a survey and engagement indicators and prepared a final report."
-   }
-  ],
-  "skills": {
-   "technical": "كتابة البيانات الصحفية، تخطيط الحملات، تنظيم الفعاليات، رصد وسائل الإعلام، الاتصال المؤسسي، إدارة الأزمات",
-   "tools": "Canva، Meta Business Suite، Excel، PowerPoint، Google Forms",
-   "soft": "الإقناع، الإلقاء، بناء العلاقات، الإبداع، العمل تحت الضغط",
-   "languages": "العربية (اللغة الأم — صياغة إعلامية)، الإنجليزية (جيد جداً — كتابة وترجمة بيانات)"
-  },
-  "skillsEn": {
-   "technical": "Press release writing, campaign planning, event management, media monitoring, corporate communication, crisis management",
-   "tools": "Canva, Meta Business Suite, Excel, PowerPoint, Google Forms",
-   "soft": "Persuasion, public speaking, relationship building, creativity, working under pressure",
-   "languages": "Arabic (native — media writing), English (very good — writing and translating statements)"
-  },
-  "certifications": [
-   {
-    "name": "دورة كتابة البيان الصحفي",
-    "nameEn": "Press Release Writing Course",
-    "issuer": "مؤسسة إعلامية (مثال)",
-    "issuerEn": "Media Institution (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة تنظيم الفعاليات",
-    "nameEn": "Event Management Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "قادت فريق تنظيم يوم الإعلام في الفرع بحضور 200 طالب (مثال)\nنشرت 5 تقارير عن أنشطة الفرع في مواقع إخبارية محلية (مثال)\nفازت بجائزة أفضل حملة طلابية (مثال)",
-  "achievementsEn": "Led the organizing team of the branch media day with 200 students attending (example)\nPublished 5 reports on branch activities on local news sites (example)\nWon best student campaign award (example)",
-  "email": "pr.ads.student@example.com",
-  "phone": "0599002147",
-  "linkedin": "example.com/linkedin/pr-ads",
-  "github": "example.com/portfolio/pr-ads",
-  "website": "www.example.com/pr-ads",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "turkish": {
-  "id": "turkish",
-  "collegeAr": "كلية الآداب",
-  "collegeEn": "Faculty of Arts",
-  "majorAr": "اللغة التركية وآدابها",
-  "majorEn": "Turkish Language & Literature",
-  "hours": 132,
-  "nameAr": "بشرى طارق أحمد الشريف",
-  "nameEn": "Bushra Tareq Ahmad Al-Sharif",
-  "titleAr": "مترجمة ومدرسة لغة تركية",
-  "titleEn": "Turkish Translator & Language Teacher",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة اللغة التركية وآدابها من جامعة القدس المفتوحة، بكفاءة في التحدث والكتابة والترجمة بين التركية والعربية.\nأدرّس مستويات اللغة الأساسية وأترجم الوثائق والمراسلات العامة وأفهم الثقافة والأدب التركي.\nنفذت مشروع تخرج لترجمة مختارات قصصية قصيرة مع دراسة تحليلية لتحديات الترجمة.\nأبحث عن عمل في الترجمة أو التدريس أو السياحة أو شركة تتعامل مع السوق التركي بدقة لغوية وحس ثقافي.",
-  "summaryEn": "Turkish Language & Literature graduate from Al-Quds Open University proficient in speaking, writing and translating between Turkish and Arabic.\nTeaches basic language levels, translates general documents and correspondence and understands Turkish culture and literature.\nCompleted a capstone project translating selected short stories with an analytical study of translation challenges.\nSeeking a translation, teaching, tourism or company role dealing with the Turkish market with linguistic accuracy and cultural sensitivity.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "اللغة التركية وآدابها (132 ساعة معتمدة)",
-    "majorEn": "Turkish Language & Literature (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "87.8% (ممتاز)",
-    "gpaEn": "87.8% (Excellent)",
-    "courses": "قواعد اللغة التركية، المحادثة والكتابة، الأدب التركي، الترجمة التركية العربية، علم اللغة، الثقافة التركية",
-    "coursesEn": "Turkish Grammar, Conversation & Writing, Turkish Literature, Turkish-Arabic Translation, Linguistics, Turkish Culture"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مركز لغات الشرق (وهمي)",
-    "companyEn": "Al-Sharq Language Center (fictional)",
-    "role": "متدربة تدريس لغة تركية وترجمة",
-    "roleEn": "Turkish Teaching & Translation Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "مساعدة في تدريس مستوى المبتدئين لمجموعة من 15 متعلماً وتحضير تمارين محادثة.\nترجمة 20 صفحة من نصوص ومراسلات عامة من التركية إلى العربية وبالعكس.\nمراجعة النصوص المترجمة وتصحيح المصطلحات وفق قاموس موحد.\nمرافقة وفد صغير كمترجمة في لقاء تعريفي (مثال).",
-    "detailsEn": "Helped teach a beginner level to a group of 15 learners and prepared conversation exercises.\nTranslated 20 pages of general texts and correspondence from Turkish to Arabic and vice versa.\nReviewed translated texts and corrected terminology according to a unified glossary.\nAccompanied a small delegation as an interpreter at an introductory meeting (example)."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: ترجمة مختارات قصصية تركية مع دراسة تحليلية",
-    "nameEn": "Graduation Project: Translation of Turkish Short Stories with an Analytical Study",
-    "role": "مترجمة وباحثة",
-    "roleEn": "Translator & Researcher",
-    "tech": "Translation, CAT Tools, Terminology Glossaries, Literary Analysis",
-    "details": "ترجمة 6 قصص قصيرة من التركية إلى العربية مع الحفاظ على الأسلوب والبيئة الثقافية.\nتوثيق 40 حالة صعبة في الترجمة (تعابير ثقافية وأمثال) وتحليل الحلول.\nكتابة دراسة تحليلية وعرضها أمام لجنة المناقشة.",
-    "detailsEn": "Translated 6 short stories from Turkish to Arabic while preserving style and cultural setting.\nDocumented 40 difficult translation cases (cultural expressions and proverbs) and analyzed solutions.\nWrote an analytical study and presented it before the examination committee."
-   }
-  ],
-  "skills": {
-   "technical": "الترجمة التركية العربية، التدريس اللغوي، الكتابة الأكاديمية، المحادثة، المراجعة اللغوية، الأدب التركي",
-   "tools": "Microsoft Word، أدوات الترجمة بمساعدة الحاسوب (CAT)، قواميس إلكترونية، Canva، Google Meet",
-   "soft": "الحس الثقافي، الدقة اللغوية، التواصل، الصبر في التدريس، إدارة الوقت",
-   "languages": "العربية (اللغة الأم)، التركية (متقدم — B2/C1)، الإنجليزية (جيد جداً)"
-  },
-  "skillsEn": {
-   "technical": "Turkish-Arabic translation, language teaching, academic writing, conversation, proofreading, Turkish literature",
-   "tools": "Microsoft Word, computer-assisted translation (CAT) tools, electronic dictionaries, Canva, Google Meet",
-   "soft": "Cultural sensitivity, linguistic accuracy, communication, teaching patience, time management",
-   "languages": "Arabic (native), Turkish (advanced — B2/C1), English (very good)"
-  },
-  "certifications": [
-   {
-    "name": "شهادة اللغة التركية للأجانب (مستوى B2) — مثال",
-    "nameEn": "Turkish for Foreigners Certificate (B2) — example",
-    "issuer": "مركز لغات معتمد (مثال)",
-    "issuerEn": "Accredited Language Center (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة الترجمة التحريرية",
-    "nameEn": "Written Translation Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "فازت بالمركز الأول في مسابقة الإلقاء التركي على مستوى الفرع (مثال)\nأسست نادي المحادثة التركية للطلبة (مثال)\nنشرت ترجمة مقالة ثقافية في مجلة الجامعة",
-  "achievementsEn": "Won first place in the branch Turkish recitation competition (example)\nFounded the Turkish conversation club for students (example)\nPublished a translated cultural article in the university magazine",
-  "email": "turkish.student@example.com",
-  "phone": "0599002184",
-  "linkedin": "example.com/linkedin/turkish",
-  "github": "example.com/portfolio/turkish",
-  "website": "www.example.com/turkish",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "arabic_lang": {
-  "id": "arabic_lang",
-  "collegeAr": "كلية الآداب",
-  "collegeEn": "Faculty of Arts",
-  "majorAr": "اللغة العربية وآدابها",
-  "majorEn": "Arabic Language & Literature",
-  "hours": 132,
-  "nameAr": "ياسمين مروان سليم الحمامدة",
-  "nameEn": "Yasmin Marwan Salim Al-Hamamdeh",
-  "titleAr": "معلمة لغة عربية ومحررة لغوية",
-  "titleEn": "Arabic Teacher & Language Editor",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريجة اللغة العربية وآدابها من جامعة القدس المفتوحة، بخبرة في تدريس النحو والبلاغة والأدب والتحرير اللغوي.\nأحرر النصوص وأدققها لغوياً وأكتب محتوى سليماً وواضحاً للمؤسسات والمنصات التعليمية.\nنفذت مشروع تخرج لدراسة تحليلية في الصورة الفنية في شعر المقاومة الفلسطيني الحديث.\nأبحث عن عمل في التدريس أو التحرير أو صناعة المحتوى أقدم فيه لغة دقيقة وأسلوباً مؤثراً.",
-  "summaryEn": "Arabic Language & Literature graduate from Al-Quds Open University with experience teaching grammar, rhetoric and literature and in language editing.\nEdits and proofreads texts and writes clear, correct content for institutions and educational platforms.\nCompleted a capstone project analyzing artistic imagery in modern Palestinian resistance poetry.\nSeeking a teaching, editing or content role providing precise language and an engaging style.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "اللغة العربية وآدابها (132 ساعة معتمدة)",
-    "majorEn": "Arabic Language & Literature (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "88.9% (ممتاز)",
-    "gpaEn": "88.9% (Excellent)",
-    "courses": "النحو والصرف، البلاغة، الأدب الحديث، النقد الأدبي، علم اللغة، مهارات الكتابة والتحرير",
-    "coursesEn": "Grammar & Morphology, Rhetoric, Modern Literature, Literary Criticism, Linguistics, Writing & Editing Skills"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مدرسة المنار الثانوية (وهمية)",
-    "companyEn": "Al-Manar Secondary School (fictional)",
-    "role": "معلمة متدربة لغة عربية",
-    "roleEn": "Arabic Student Teacher",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "02/2025 – 05/2025",
-    "details": "تنفيذ 38 حصة في النحو والتعبير والأدب لطلبة الصفين التاسع والعاشر.\nإعداد خطط دروس وأوراق عمل وأنشطة كتابة إبداعية.\nتصحيح 120 موضوع تعبير بتغذية راجعة فردية.\nالإشراف على مجلة الحائط المدرسية ونشر 15 نصاً طلابياً.",
-    "detailsEn": "Delivered 38 classes in grammar, composition and literature for ninth and tenth grades.\nPrepared lesson plans, worksheets and creative writing activities.\nMarked 120 composition assignments with individual feedback.\nSupervised the school wall magazine and published 15 student texts."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: الصورة الفنية في شعر المقاومة الفلسطيني الحديث",
-    "nameEn": "Graduation Project: Artistic Imagery in Modern Palestinian Resistance Poetry",
-    "role": "باحثة رئيسية",
-    "roleEn": "Lead Researcher",
-    "tech": "Literary Analysis, Rhetorical Analysis, Academic Writing, Citation",
-    "details": "تحليل 30 قصيدة لثلاثة شعراء وتصنيف أنماط الصورة الفنية.\nمقارنة التحولات الأسلوبية بين مرحلتين زمنيتين وتوثيق الأمثلة.\nكتابة بحث محكّم الأسلوب بتوثيق دقيق ومناقشته أمام لجنة.",
-    "detailsEn": "Analyzed 30 poems by three poets and classified patterns of artistic imagery.\nCompared stylistic shifts between two periods and documented examples.\nWrote a research paper in an academic style with accurate citation and defended it before a committee."
-   }
-  ],
-  "skills": {
-   "technical": "تدريس النحو والبلاغة، التحرير والتدقيق اللغوي، التحليل الأدبي، الكتابة الإبداعية، الإلقاء، إعداد المناهج والأنشطة",
-   "tools": "Microsoft Word، Google Docs، المعاجم الإلكترونية، Canva، Google Classroom",
-   "soft": "الدقة اللغوية، الإبداع، الصبر، الإقناع، التنظيم",
-   "languages": "العربية (اللغة الأم — فصاحة تامة)، الإنجليزية (جيد — قراءة النقد الأدبي)"
-  },
-  "skillsEn": {
-   "technical": "Teaching grammar and rhetoric, editing and proofreading, literary analysis, creative writing, public speaking, activity design",
-   "tools": "Microsoft Word, Google Docs, electronic dictionaries, Canva, Google Classroom",
-   "soft": "Linguistic accuracy, creativity, patience, persuasion, organization",
-   "languages": "Arabic (native — full fluency), English (good — reading literary criticism)"
-  },
-  "certifications": [
-   {
-    "name": "دورة التحرير اللغوي",
-    "nameEn": "Language Editing Course",
-    "issuer": "مؤسسة ثقافية (مثال)",
-    "issuerEn": "Cultural Institution (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة الكتابة الإبداعية",
-    "nameEn": "Creative Writing Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "فازت بالمركز الأول في مسابقة الإلقاء الشعري على مستوى الفرع (مثال)\nأشرفت على نادي القراءة الشهري للطلبة\nنشرت 4 مقالات أدبية في مجلة الجامعة (مثال)",
-  "achievementsEn": "Won first place in the branch poetry recitation competition (example)\nSupervised the monthly student reading club\nPublished 4 literary articles in the university magazine (example)",
-  "email": "arabic.lang.student@example.com",
-  "phone": "0599002221",
-  "linkedin": "example.com/linkedin/arabic-lang",
-  "github": "example.com/portfolio/arabic-lang",
-  "website": "www.example.com/arabic-lang",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "hebrew": {
-  "id": "hebrew",
-  "collegeAr": "كلية الآداب",
-  "collegeEn": "Faculty of Arts",
-  "majorAr": "اللغة العبرية وآدابها",
-  "majorEn": "Hebrew Language & Literature",
-  "hours": 132,
-  "nameAr": "مجد وسيم إبراهيم القاضي",
-  "nameEn": "Majd Waseem Ibrahim Al-Qadi",
-  "titleAr": "مترجم ومحلل إعلام عبري",
-  "titleEn": "Translator & Hebrew Media Analyst",
-  "cityAr": "الخليل",
-  "cityEn": "Hebron",
-  "summaryAr": "خريج اللغة العبرية وآدابها من جامعة القدس المفتوحة، بكفاءة في قراءة وكتابة العبرية وترجمة النصوص الإعلامية والعامة إلى العربية.\nأتابع الإعلام العبري وأحلل المصطلحات والسياقات وأعد ملخصات وتقارير دقيقة وموثقة المصدر.\nنفذت مشروع تخرج لدراسة مصطلحات الأخبار السياسية في الصحافة العبرية وترجمتها.\nأبحث عن عمل في الترجمة أو الرصد الإعلامي أو البحث أقدم فيه دقة لغوية وأمانة في نقل المعنى.",
-  "summaryEn": "Hebrew Language & Literature graduate from Al-Quds Open University proficient in reading and writing Hebrew and translating media and general texts into Arabic.\nFollows Hebrew media, analyzes terminology and context and prepares accurate, source-referenced summaries and reports.\nCompleted a capstone project studying political news terminology in the Hebrew press and its translation.\nSeeking a translation, media monitoring or research role providing linguistic accuracy and faithful meaning transfer.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "اللغة العبرية وآدابها (132 ساعة معتمدة)",
-    "majorEn": "Hebrew Language & Literature (132 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "85.7% (ممتاز)",
-    "gpaEn": "85.7% (Excellent)",
-    "courses": "قواعد اللغة العبرية، القراءة والكتابة، الأدب العبري، الترجمة العبرية العربية، الإعلام العبري، علم اللغة المقارن",
-    "coursesEn": "Hebrew Grammar, Reading & Writing, Hebrew Literature, Hebrew-Arabic Translation, Hebrew Media, Comparative Linguistics"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مركز رصد وترجمة إعلامي (وهمي)",
-    "companyEn": "Media Monitoring & Translation Center (fictional)",
-    "role": "متدرب ترجمة ورصد إعلامي",
-    "roleEn": "Translation & Media Monitoring Intern",
-    "city": "الخليل، فلسطين",
-    "cityEn": "Hebron, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "ترجمة 40 مقالاً وخبراً من العبرية إلى العربية مع توثيق المصدر والتاريخ.\nإعداد ملخصات يومية موجزة للأخبار المهمة وفق قالب محدد.\nبناء قاموس مصطلحات داخلي من 150 مصطلحاً سياسياً وإعلامياً.\nمراجعة ترجمات الزملاء وتصحيح الفروق في المعنى.",
-    "detailsEn": "Translated 40 articles and news items from Hebrew to Arabic with source and date documentation.\nPrepared short daily summaries of key news using a set template.\nBuilt an internal glossary of 150 political and media terms.\nReviewed colleagues' translations and corrected differences in meaning."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: مصطلحات الأخبار السياسية في الصحافة العبرية وترجمتها",
-    "nameEn": "Graduation Project: Political News Terminology in the Hebrew Press and Its Translation",
-    "role": "باحث رئيسي ومترجم",
-    "roleEn": "Lead Researcher & Translator",
-    "tech": "Corpus Analysis, Glossaries, Translation Analysis, Academic Writing",
-    "details": "جمع عينة من 200 خبر سياسي وتصنيف المصطلحات المتكررة.\nمقارنة خيارات الترجمة العربية وتحديد أدقها ومشكلات الالتباس.\nإعداد معجم مصغر وتقرير بالنتائج والتوصيات للمترجمين.",
-    "detailsEn": "Collected a sample of 200 political news items and classified recurring terms.\nCompared Arabic translation options and identified the most accurate option and the sources of ambiguity.\nPrepared a mini glossary and a report of results and recommendations for translators."
-   }
-  ],
-  "skills": {
-   "technical": "الترجمة العبرية العربية، الرصد الإعلامي، التحليل اللغوي، إعداد الملخصات، بناء المعاجم، البحث المصدري",
-   "tools": "Microsoft Word، أدوات CAT، قواميس إلكترونية، Excel، أدوات رصد الأخبار",
-   "soft": "الأمانة في النقل، الدقة، الصبر، سرعة القراءة، تنظيم الوقت",
-   "languages": "العربية (اللغة الأم)، العبرية (متقدم)، الإنجليزية (جيد جداً)"
-  },
-  "skillsEn": {
-   "technical": "Hebrew-Arabic translation, media monitoring, linguistic analysis, summary writing, glossary building, source research",
-   "tools": "Microsoft Word, CAT tools, electronic dictionaries, Excel, news monitoring tools",
-   "soft": "Faithful transfer, accuracy, patience, reading speed, time management",
-   "languages": "Arabic (native), Hebrew (advanced), English (very good)"
-  },
-  "certifications": [
-   {
-    "name": "دورة الترجمة الإعلامية",
-    "nameEn": "Media Translation Course",
-    "issuer": "معهد ترجمة (مثال)",
-    "issuerEn": "Translation Institute (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة المصطلحات السياسية",
-    "nameEn": "Political Terminology Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "تقدير الامتياز في مقرر الترجمة العبرية العربية (مثال)\nأعد قاموساً مصغراً للمصطلحات الإعلامية لزملاء الدفعة\nشارك في ندوة عن اللغات والإعلام في الجامعة (مثال)",
-  "achievementsEn": "Distinction in the Hebrew-Arabic Translation course (example)\nPrepared a mini media terminology dictionary for cohort colleagues\nTook part in a languages and media seminar at the university (example)",
-  "email": "hebrew.student@example.com",
-  "phone": "0599002258",
-  "linkedin": "example.com/linkedin/hebrew",
-  "github": "example.com/portfolio/hebrew",
-  "website": "www.example.com/hebrew",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- },
- "digital_diplomacy": {
-  "id": "digital_diplomacy",
-  "collegeAr": "كلية الآداب",
-  "collegeEn": "Faculty of Arts",
-  "majorAr": "الدبلوماسية الرقمية والعلاقات الدولية",
-  "majorEn": "Digital Diplomacy & International Relations",
-  "hours": 135,
-  "nameAr": "ندى سامر خليل أبو غوش",
-  "nameEn": "Nada Samer Khalil Abu Ghosh",
-  "titleAr": "محللة علاقات دولية ومنسقة اتصال دبلوماسي",
-  "titleEn": "International Relations Analyst & Diplomatic Communication Coordinator",
-  "cityAr": "رام الله",
-  "cityEn": "Ramallah",
-  "summaryAr": "خريجة الدبلوماسية الرقمية والعلاقات الدولية من جامعة القدس المفتوحة، بخلفية في العلاقات الدولية والقانون الدولي والاتصال الدبلوماسي الرقمي.\nأحلل التطورات السياسية وأكتب أوراق موقف وملخصات إعلامية وأدير محتوى مؤسسي بلغتين.\nنفذت مشروع تخرج لتحليل استخدام المنصات الرقمية في الدبلوماسية العامة لدولة صغيرة.\nأبحث عن دور في مؤسسة دولية أو دبلوماسية أو بحثية أقدم فيه تحليلاً موثقاً واتصالاً مهنياً.",
-  "summaryEn": "Digital Diplomacy & International Relations graduate from Al-Quds Open University with a background in international relations, international law and digital diplomatic communication.\nAnalyzes political developments, writes position papers and media briefs and manages bilingual institutional content.\nCompleted a capstone project analyzing use of digital platforms in public diplomacy of a small state.\nSeeking a role in an international, diplomatic or research institution providing documented analysis and professional communication.",
-  "education": [
-   {
-    "school": "جامعة القدس المفتوحة — فرع الخليل",
-    "schoolEn": "Al-Quds Open University — Hebron Branch",
-    "degree": "بكالوريوس",
-    "degreeEn": "Bachelor",
-    "major": "الدبلوماسية الرقمية والعلاقات الدولية (135 ساعة معتمدة)",
-    "majorEn": "Digital Diplomacy & International Relations (135 credit hours)",
-    "year": "2022 – 2026",
-    "gpa": "89.0% (ممتاز)",
-    "gpaEn": "89.0% (Excellent)",
-    "courses": "نظريات العلاقات الدولية، القانون الدولي، الدبلوماسية العامة والرقمية، السياسة الخارجية، أمن المعلومات للدبلوماسيين، كتابة التقارير السياسية",
-    "coursesEn": "International Relations Theories, International Law, Public & Digital Diplomacy, Foreign Policy, Information Security for Diplomats, Political Report Writing"
-   }
-  ],
-  "experience": [
-   {
-    "company": "مركز دراسات السياسات الدولية (وهمي)",
-    "companyEn": "International Policy Studies Center (fictional)",
-    "role": "متدربة بحث سياسي واتصال",
-    "roleEn": "Political Research & Communication Intern",
-    "city": "رام الله، فلسطين",
-    "cityEn": "Ramallah, Palestine",
-    "date": "06/2025 – 09/2025",
-    "details": "إعداد 10 ملخصات إعلامية أسبوعية عن تطورات سياسية إقليمية ودولية بالعربية والإنجليزية.\nالمساعدة في كتابة ورقة موقف عن المنظمات الدولية وحقوق الإنسان.\nإدارة محتوى منصات المركز الرقمية ورصد التفاعل الأسبوعي.\nدعم تنظيم ندوة عبر الإنترنت بمشاركة 80 مشاركاً.",
-    "detailsEn": "Prepared 10 weekly media briefs on regional and international political developments in Arabic and English.\nHelped write a position paper on international organizations and human rights.\nManaged the center digital platform content and monitored weekly engagement.\nSupported organizing an online seminar with 80 participants."
-   }
-  ],
-  "projects": [
-   {
-    "name": "مشروع التخرج: الدبلوماسية العامة الرقمية للدول الصغيرة",
-    "nameEn": "Graduation Project: Digital Public Diplomacy of Small States",
-    "role": "باحثة رئيسية",
-    "roleEn": "Lead Researcher",
-    "tech": "Content Analysis, Case Study, Social Media Analytics, Policy Writing",
-    "details": "تحليل محتوى حسابات رسمية لثلاث وزارات خارجية على 6 أشهر وتصنيف الرسائل.\nمقارنة أثر المحتوى بمؤشرات التفاعل وتحديد الممارسات الأكثر نجاحاً.\nإعداد ورقة سياسات بتوصيات لتحسين الاتصال الدبلوماسي الرقمي.",
-    "detailsEn": "Analyzed content from official accounts of three foreign ministries over 6 months and classified messages.\nCompared content impact with engagement indicators and identified the most successful practices.\nPrepared a policy paper with recommendations to improve digital diplomatic communication."
-   }
-  ],
-  "skills": {
-   "technical": "تحليل السياسات الدولية، كتابة أوراق الموقف، الاتصال الدبلوماسي، القانون الدولي (أساسيات)، تحليل المحتوى الرقمي، الأمن الرقمي الأساسي",
-   "tools": "Excel، Canva، أدوات تحليل وسائل التواصل، Word، PowerPoint",
-   "soft": "التفكير النقدي، الحياد المهني، التواصل، الكتابة الواضحة، العمل بين ثقافات",
-   "languages": "العربية (اللغة الأم)، الإنجليزية (متقدم — C1)، الفرنسية (أساسي)"
-  },
-  "skillsEn": {
-   "technical": "International policy analysis, position paper writing, diplomatic communication, international law (basics), digital content analysis, basic digital security",
-   "tools": "Excel, Canva, social media analytics tools, Word, PowerPoint",
-   "soft": "Critical thinking, professional neutrality, communication, clear writing, cross-cultural work",
-   "languages": "Arabic (native), English (advanced — C1), French (basic)"
-  },
-  "certifications": [
-   {
-    "name": "دورة الدبلوماسية الرقمية",
-    "nameEn": "Digital Diplomacy Course",
-    "issuer": "معهد دراسات دولية (مثال)",
-    "issuerEn": "International Studies Institute (example)",
-    "year": "2025"
-   },
-   {
-    "name": "دورة كتابة أوراق السياسات",
-    "nameEn": "Policy Paper Writing Course",
-    "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
-    "issuerEn": "Continuing Education Center — Al-Quds Open University",
-    "year": "2024"
-   }
-  ],
-  "achievementsAr": "شاركت في نموذج محاكاة الأمم المتحدة وحصلت على جائزة أفضل ورقة موقف (مثال)\nأدارت حساب نادي العلاقات الدولية الطلابي\nقدمت ندوة عن الدبلوماسية الرقمية لطلبة الفرع (مثال)",
-  "achievementsEn": "Took part in a Model UN and received best position paper (example)\nManaged the student international relations club account\nDelivered a seminar on digital diplomacy for branch students (example)",
-  "email": "digital.diplomacy.student@example.com",
-  "phone": "0599002295",
-  "linkedin": "example.com/linkedin/digital-diplomacy",
-  "github": "example.com/portfolio/digital-diplomacy",
-  "website": "www.example.com/digital-diplomacy",
-  "countryAr": "فلسطين",
-  "countryEn": "Palestine"
- }
+  "cis": {
+    "id": "cis",
+    "programId": "B1",
+    "groupKey": "bac_tech",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B1",
+      "program_name_ar": "أنظمة المعلومات والتطبيقات الحاسوبية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "أنظمة المعلومات والتطبيقات الحاسوبية",
+    "majorEn": "Computer Information Systems & Applications",
+    "nameAr": "أحمد إبراهيم عوض",
+    "nameEn": "Ahmad Ibrahim Awad",
+    "titleAr": "مطور تطبيقات ومحلل نظم معلومات",
+    "titleEn": "Application Developer & Systems Analyst",
+    "email": "cis@example.com",
+    "phone": "0592100100",
+    "cityAr": "رام الله",
+    "cityEn": "Ramallah",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/cis-qou",
+    "github": "github.com/cis-qou",
+    "website": "",
+    "summaryAr": "خريج في تخصص أنظمة المعلومات والتطبيقات الحاسوبية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في تحليل وتصميم النظم و قواعد بيانات SQL. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على VS Code لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Computer Information Systems & Applications from Al-Quds Open University with strong academic and hands-on competence in Systems Analysis & Design and SQL Databases. Completed an applied capstone project and applies VS Code to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع رام الله",
+        "schoolEn": "Al-Quds Open University — Ramallah Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Science",
+        "major": "أنظمة المعلومات والتطبيقات الحاسوبية",
+        "majorEn": "Computer Information Systems & Applications",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "تحليل وتصميم النظم، قواعد البيانات المتقدمة، هندسة البرمجيات، تطوير تطبيقات الويب، شبكات الحاسوب، أمن المعلومات",
+        "coursesEn": "Systems Analysis & Design, Advanced Databases, Software Engineering, Web Applications, Computer Networks, Information Security"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة برمجيات في رام الله",
+        "companyEn": "Software Company in Ramallah",
+        "role": "متدرب تطوير نظم وقواعد بيانات",
+        "roleEn": "Systems & Database Development Intern",
+        "city": "رام الله، فلسطين",
+        "cityEn": "Ramallah, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تحليل وتصميم النظم وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف VS Code في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core systems analysis & design workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized VS Code to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "نظام معلومات لإدارة المواعيد والسجلات لمؤسسة محلية",
+        "nameEn": "Appointment & Records Information System for a Local Institution",
+        "role": "مطور تطبيقات",
+        "roleEn": "Application Developer",
+        "tech": "JavaScript, Node.js, SQL, HTML5, CSS3",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (نظام معلومات لإدارة المواعيد والسجلات لمؤسسة محلية) باستخدام JavaScript, Node.js, SQL, HTML5, CSS3.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Appointment & Records Information System for a Local Institution) leveraging JavaScript, Node.js, SQL, HTML5, CSS3.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تحليل وتصميم النظم، قواعد بيانات SQL، تطوير الويب (HTML/CSS/JavaScript)، البرمجة بـ Java وPython وC#، أساسيات الشبكات",
+      "tools": "VS Code، Visual Studio، MySQL، SQL Server، Git & GitHub، Postman",
+      "soft": "التفكير التحليلي، حل المشكلات، العمل الجماعي، التوثيق الفني",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Systems Analysis & Design, SQL Databases, Web Development (HTML/CSS/JS), Java, Python, C#, Networking Fundamentals",
+      "tools": "VS Code, Visual Studio, MySQL, SQL Server, Git & GitHub, Postman",
+      "soft": "Analytical Thinking, Problem Solving, Teamwork, Technical Documentation",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة تطوير تطبيقات الويب المتكاملة",
+        "nameEn": "Full-Stack Web Development Certificate",
+        "issuer": "مركز تدريب تقني معتمد",
+        "issuerEn": "Accredited Technical Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال أنظمة المعلومات والتطبيقات الحاسوبية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Computer Information Systems & Applications.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "ict": {
+    "id": "ict",
+    "programId": "B2",
+    "groupKey": "bac_tech",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B2",
+      "program_name_ar": "تكنولوجيا المعلومات والاتصالات",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "تكنولوجيا المعلومات والاتصالات",
+    "majorEn": "Information & Communication Technology",
+    "nameAr": "محمود خليل سليمان",
+    "nameEn": "Mahmoud Khalil Suleiman",
+    "titleAr": "مسؤول شبكات ودعم فني لأنظمة المعلومات",
+    "titleEn": "Network Administrator & IT Support Specialist",
+    "email": "ict@example.com",
+    "phone": "0592108019",
+    "cityAr": "الخليل",
+    "cityEn": "Hebron",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/ict-qou",
+    "github": "github.com/ict-qou",
+    "website": "",
+    "summaryAr": "خريج في تخصص تكنولوجيا المعلومات والاتصالات من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في شبكات الحاسوب (TCP/IP و التوجيه والتبديل). أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Cisco Packet Tracer لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Information & Communication Technology from Al-Quds Open University with strong academic and hands-on competence in Computer Networks (TCP/IP and Routing & Switching). Completed an applied capstone project and applies Cisco Packet Tracer to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع الخليل",
+        "schoolEn": "Al-Quds Open University — Hebron Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Science",
+        "major": "تكنولوجيا المعلومات والاتصالات",
+        "majorEn": "Information & Communication Technology",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "شبكات الحاسوب المتقدمة، إدارة أنظمة التشغيل، أمن الشبكات، الاتصالات الرقمية، البنية التحتية لتقنية المعلومات",
+        "coursesEn": "Advanced Computer Networks, Operating Systems Admin, Network Security, Digital Communications, IT Infrastructure"
+      }
+    ],
+    "experience": [
+      {
+        "company": "قسم تقنية المعلومات في شركة اتصالات محلية",
+        "companyEn": "IT Department at a Local Telecom Company",
+        "role": "متدرب شبكات ودعم فني",
+        "roleEn": "Networking & IT Support Intern",
+        "city": "الخليل، فلسطين",
+        "cityEn": "Hebron, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام شبكات الحاسوب (TCP/IP وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Cisco Packet Tracer في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core computer networks (tcp/ip workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Cisco Packet Tracer to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم بنية شبكية ومراقبة أداء الخوادم لمؤسسة محلية",
+        "nameEn": "Enterprise Network Topology & Server Monitoring Setup",
+        "role": "مسؤول شبكات",
+        "roleEn": "Network Administrator",
+        "tech": "TCP/IP, Cisco Packet Tracer, Linux, Windows Server",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم بنية شبكية ومراقبة أداء الخوادم لمؤسسة محلية) باستخدام TCP/IP, Cisco Packet Tracer, Linux, Windows Server.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Enterprise Network Topology & Server Monitoring Setup) leveraging TCP/IP, Cisco Packet Tracer, Linux, Windows Server.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "شبكات الحاسوب (TCP/IP، التوجيه والتبديل)، إدارة أنظمة Windows وLinux، أساسيات أمن المعلومات، الدعم الفني، أساسيات الحوسبة السحابية",
+      "tools": "Cisco Packet Tracer، Windows Server، Linux Ubuntu، أدوات مراقبة الشبكات، Wireshark",
+      "soft": "تشخيص الأعطال بسرعة، خدمة المستخدمين، تنظيم المهام، التواصل التقني",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Computer Networks (TCP/IP, Routing & Switching), Windows & Linux Administration, Information Security Fundamentals, IT Support, Cloud Basics",
+      "tools": "Cisco Packet Tracer, Windows Server, Linux Ubuntu, Network Monitoring Tools, Wireshark",
+      "soft": "Rapid Troubleshooting, User Support, Task Organization, Technical Communication",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إعداد شبكات الحاسوب (CCNA التمهيدية)",
+        "nameEn": "Network Fundamentals & Routing Training (CCNA Prep)",
+        "issuer": "أكاديمية شبكات وتقنية معلومات",
+        "issuerEn": "Networking & IT Training Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال تكنولوجيا المعلومات والاتصالات.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Information & Communication Technology.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "math": {
+    "id": "math",
+    "programId": "B3",
+    "groupKey": "bac_tech",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B3",
+      "program_name_ar": "الرياضيات",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "الرياضيات",
+    "majorEn": "Mathematics",
+    "nameAr": "خالد جمال زهران",
+    "nameEn": "Khaled Jamal Zahran",
+    "titleAr": "محلل بيانات مبتدئ ومساعد إحصاء ورياضيات",
+    "titleEn": "Junior Data Analyst & Statistical Assistant",
+    "email": "math@example.com",
+    "phone": "0592115938",
+    "cityAr": "نابلس",
+    "cityEn": "Nablus",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/math-qou",
+    "github": "github.com/math-qou",
+    "website": "",
+    "summaryAr": "خريج في تخصص الرياضيات من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في الرياضيات التطبيقية والإحصاء الرياضي و التحليل الكمي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Microsoft Excel المتقدم لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Mathematics from Al-Quds Open University with strong academic and hands-on competence in Applied Mathematics and Mathematical Statistics. Completed an applied capstone project and applies Advanced Microsoft Excel to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع نابلس",
+        "schoolEn": "Al-Quds Open University — Nablus Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Science",
+        "major": "الرياضيات",
+        "majorEn": "Mathematics",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "التحليل الرياضي، الإحصاء والاحتمالات، الجبر الخطي، المعادلات التفاضلية، التحليل العددي، بحوث العمليات",
+        "coursesEn": "Mathematical Analysis, Probability & Statistics, Linear Algebra, Differential Equations, Numerical Analysis, Operations Research"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز إحصاء وأبحاث محلي في رام الله",
+        "companyEn": "Local Statistics & Research Center in Ramallah",
+        "role": "مساعد تحليل إحصائي وبيانات",
+        "roleEn": "Statistical & Data Analysis Assistant",
+        "city": "نابلس، فلسطين",
+        "cityEn": "Nablus, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام الرياضيات التطبيقية والإحصاء الرياضي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Microsoft Excel المتقدم في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core applied mathematics workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Advanced Microsoft Excel to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تحليل إحصائي ونمذجة رياضية لمؤشرات سوق العمل المحلي",
+        "nameEn": "Statistical Analysis & Mathematical Modeling of Local Labor Indicators",
+        "role": "محلل بيانات مبتدئ",
+        "roleEn": "Junior Data Analyst",
+        "tech": "Excel, SPSS, Python, GeoGebra",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تحليل إحصائي ونمذجة رياضية لمؤشرات سوق العمل المحلي) باستخدام Excel, SPSS, Python, GeoGebra.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Statistical Analysis & Mathematical Modeling of Local Labor Indicators) leveraging Excel, SPSS, Python, GeoGebra.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الرياضيات التطبيقية والإحصاء الرياضي، التحليل الكمي، النمذجة الرياضية، تحليل البيانات، أساسيات البرمجة بلغة Python، إعداد التقارير الرقمية",
+      "tools": "Microsoft Excel المتقدم، SPSS، R الأساسي، GeoGebra، Power BI الأساسي",
+      "soft": "الدقة الرقمية، التفكير المنطقي، العرض والشرح، حل المشكلات المعقدة",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Applied Mathematics, Mathematical Statistics, Quantitative Analysis, Mathematical Modeling, Python Basics, Quantitative Reporting",
+      "tools": "Advanced Microsoft Excel, SPSS, R Basics, GeoGebra, Power BI Basics",
+      "soft": "Numerical Accuracy, Logical Reasoning, Presentation Skills, Complex Problem Solving",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة تحليل البيانات والإحصاء التطبيقي",
+        "nameEn": "Applied Statistics & Data Analysis Course",
+        "issuer": "مركز تدريب إحصائي ومهني",
+        "issuerEn": "Statistical & Professional Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الرياضيات.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Mathematics.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "ai_apps": {
+    "id": "ai_apps",
+    "programId": "B4",
+    "groupKey": "bac_tech",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B4",
+      "program_name_ar": "الذكاء الاصطناعي وتطبيقاته",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "الذكاء الاصطناعي وتطبيقاته",
+    "majorEn": "Artificial Intelligence & Its Applications",
+    "nameAr": "عمر عادل الزعبي",
+    "nameEn": "Omar Adel Al-Zoubi",
+    "titleAr": "مهندس ذكاء اصطناعي وتعلم آلي مبتدئ",
+    "titleEn": "Junior Artificial Intelligence & Machine Learning Engineer",
+    "email": "ai-apps@example.com",
+    "phone": "0592123857",
+    "cityAr": "بيت لحم",
+    "cityEn": "Bethlehem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/ai-apps-qou",
+    "github": "github.com/ai-apps-qou",
+    "website": "",
+    "summaryAr": "خريج في تخصص الذكاء الاصطناعي وتطبيقاته من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في برمجة Python و أساسيات التعلم الآلي والتعلم العميق. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على NumPy لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Artificial Intelligence & Its Applications from Al-Quds Open University with strong academic and hands-on competence in Python Programming and Machine Learning & Deep Learning Fundamentals. Completed an applied capstone project and applies NumPy to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع بيت لحم",
+        "schoolEn": "Al-Quds Open University — Bethlehem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Science",
+        "major": "الذكاء الاصطناعي وتطبيقاته",
+        "majorEn": "Artificial Intelligence & Its Applications",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "تعلم الآلة، الشبكات العصبية، معالجة اللغة العربية آلياً، الرؤية الحاسوبية، تنقيب البيانات، الإحصاء التطبيقي",
+        "coursesEn": "Machine Learning, Neural Networks, Arabic NLP, Computer Vision, Data Mining, Applied Statistics"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة برمجيات ناشئة في رام الله",
+        "companyEn": "Tech Startup in Ramallah",
+        "role": "متدرب تعلم آلي وعلوم بيانات",
+        "roleEn": "Machine Learning & Data Science Intern",
+        "city": "بيت لحم، فلسطين",
+        "cityEn": "Bethlehem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام برمجة Python وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف NumPy في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core python programming workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized NumPy to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تطبيق ذكاء اصطناعي لتصنيف النصوص والصور لخدمة المجتمع المحلي",
+        "nameEn": "AI Text & Image Classification System for Local Community Services",
+        "role": "مهندس ذكاء اصطناعي",
+        "roleEn": "Junior Artificial Intelligence",
+        "tech": "Python, scikit-learn, Pandas, Jupyter, TensorFlow",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تطبيق ذكاء اصطناعي لتصنيف النصوص والصور لخدمة المجتمع المحلي) باستخدام Python, scikit-learn, Pandas, Jupyter, TensorFlow.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (AI Text & Image Classification System for Local Community Services) leveraging Python, scikit-learn, Pandas, Jupyter, TensorFlow.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "برمجة Python، أساسيات التعلم الآلي والتعلم العميق، معالجة البيانات وتنظيفها، الرياضيات للذكاء الاصطناعي، أساسيات معالجة اللغة الطبيعية (NLP)",
+      "tools": "NumPy، Pandas، scikit-learn، Jupyter Notebook، TensorFlow، PyTorch، Git",
+      "soft": "البحث العلمي التطبيقي، التحليل النقدي، التعلم الذاتي السريع، العمل ضمن فرق هندسية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Python Programming, Machine Learning & Deep Learning Fundamentals, Data Preprocessing, Mathematics for AI, NLP Fundamentals",
+      "tools": "NumPy, Pandas, scikit-learn, Jupyter Notebook, TensorFlow, PyTorch, Git",
+      "soft": "Applied Research, Critical Analysis, Rapid Self-Learning, Engineering Teamwork",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة تعلم الآلة وعلوم البيانات بلغة Python",
+        "nameEn": "Machine Learning & Python Data Science Certificate",
+        "issuer": "أكاديمية الذكاء الاصطناعي والبيانات",
+        "issuerEn": "AI & Data Engineering Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الذكاء الاصطناعي وتطبيقاته.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Artificial Intelligence & Its Applications.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "cs": {
+    "id": "cs",
+    "programId": "B5",
+    "groupKey": "bac_tech",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B5",
+      "program_name_ar": "علم الحاسوب",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "علم الحاسوب",
+    "majorEn": "Computer Science",
+    "nameAr": "طارق منير كيلاني",
+    "nameEn": "Tariq Munir Kilani",
+    "titleAr": "مطور برمجيات ومختبر جودة أنظمة (QA)",
+    "titleEn": "Junior Software Developer & QA Engineer",
+    "email": "cs@example.com",
+    "phone": "0592131776",
+    "cityAr": "جنين",
+    "cityEn": "Jenin",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/cs-qou",
+    "github": "github.com/cs-qou",
+    "website": "",
+    "summaryAr": "خريج في تخصص علم الحاسوب من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في الخوارزميات وبنى البيانات و البرمجة بلغة Python وJava. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على VS Code لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Computer Science from Al-Quds Open University with strong academic and hands-on competence in Algorithms & Data Structures and Python & Java Programming. Completed an applied capstone project and applies VS Code to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع جنين",
+        "schoolEn": "Al-Quds Open University — Jenin Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Science",
+        "major": "علم الحاسوب",
+        "majorEn": "Computer Science",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "تراكيب البيانات والخوارزميات، هندسة البرمجيات، أنظمة التشغيل، قواعد البيانات، البرمجة الكائنية، شبكات الحاسوب",
+        "coursesEn": "Data Structures & Algorithms, Software Engineering, Operating Systems, Databases, Object-Oriented Programming, Computer Networks"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة تطوير برمجيات في الخليل",
+        "companyEn": "Software Development Company in Hebron",
+        "role": "متدرب تطوير واختبار برمجيات",
+        "roleEn": "Software Development & QA Intern",
+        "city": "جنين، فلسطين",
+        "cityEn": "Jenin, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام الخوارزميات وبنى البيانات وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف VS Code في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core algorithms & data structures workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized VS Code to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تطبيق متعدد المنصات لإدارة المهام وحل مشكلات الجدولة الخوارزمية",
+        "nameEn": "Cross-Platform Task & Algorithmic Scheduling Application",
+        "role": "مطور برمجيات",
+        "roleEn": "Junior Software Developer",
+        "tech": "Python, Java, MySQL, Linux, Git",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تطبيق متعدد المنصات لإدارة المهام وحل مشكلات الجدولة الخوارزمية) باستخدام Python, Java, MySQL, Linux, Git.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Cross-Platform Task & Algorithmic Scheduling Application) leveraging Python, Java, MySQL, Linux, Git.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الخوارزميات وبنى البيانات، البرمجة بلغة Python وJava، أنظمة التشغيل، قواعد البيانات العلائقية، أساسيات هندسة البرمجيات واختبارها",
+      "tools": "VS Code، Git & GitHub، Linux، MySQL، أدوات اختبار البرمجيات",
+      "soft": "التفكير الخوارزمي، كتابة كود نظيف، التعاون البرمجي، إدارة الوقت",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Algorithms & Data Structures, Python & Java Programming, Operating Systems, Relational Databases, Software Engineering & Testing",
+      "tools": "VS Code, Git & GitHub, Linux, MySQL, Software Testing Tools",
+      "soft": "Algorithmic Thinking, Clean Code Practices, Collaborative Coding, Time Management",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة تطوير التطبيقات وضمان جودة البرمجيات",
+        "nameEn": "Application Development & Software QA Course",
+        "issuer": "معهد التدريب البرمجي المهني",
+        "issuerEn": "Professional Coding Training Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال علم الحاسوب.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Computer Science.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "sciences": {
+    "id": "sciences",
+    "programId": "B35",
+    "groupKey": "bac_tech",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B35",
+      "program_name_ar": "العلوم",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "العلوم",
+    "majorEn": "General Sciences",
+    "nameAr": "يوسف سعيد حمدان",
+    "nameEn": "Yousef Saeed Hamdan",
+    "titleAr": "مساعد مختبر علوم وفني تحليل مخبري",
+    "titleEn": "Science Laboratory Assistant & Lab Technician",
+    "email": "sciences@example.com",
+    "phone": "0592139695",
+    "cityAr": "طولكرم",
+    "cityEn": "Tulkarm",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/sciences-qou",
+    "github": "github.com/sciences-qou",
+    "website": "",
+    "summaryAr": "خريج في تخصص العلوم من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في مبادئ الفيزياء والكيمياء والأحياء و إجراءات السلامة المخبرية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أجهزة القياس المخبرية لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in General Sciences from Al-Quds Open University with strong academic and hands-on competence in Physics and Chemistry & Biology Principles. Completed an applied capstone project and applies Laboratory Instruments to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع طولكرم",
+        "schoolEn": "Al-Quds Open University — Tulkarm Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Science",
+        "major": "العلوم",
+        "majorEn": "General Sciences",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "الكيمياء العامة والتحليلية، الفيزياء العامة، الأحياء العامة، منهجية البحث العلمي، تقنيات المختبرات العلمية",
+        "coursesEn": "General & Analytical Chemistry, General Physics, General Biology, Scientific Research Methods, Lab Techniques"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مختبر فحص وتحاليل علمية في نابلس",
+        "companyEn": "Scientific Testing Laboratory in Nablus",
+        "role": "متدرب مساعد مختبر علمي",
+        "roleEn": "Science Lab Assistant Intern",
+        "city": "طولكرم، فلسطين",
+        "cityEn": "Tulkarm, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام مبادئ الفيزياء والكيمياء والأحياء وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أجهزة القياس المخبرية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core physics workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Laboratory Instruments to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "دليل تجارب مخبرية وتحليل قياسات جودة المياه المحلية",
+        "nameEn": "Laboratory Experiment Guide & Local Water Quality Analysis",
+        "role": "مساعد مختبر علوم",
+        "roleEn": "Science Laboratory Assistant",
+        "tech": "Lab Instruments, Excel, Scientific Documentation",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (دليل تجارب مخبرية وتحليل قياسات جودة المياه المحلية) باستخدام Lab Instruments, Excel, Scientific Documentation.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Laboratory Experiment Guide & Local Water Quality Analysis) leveraging Lab Instruments, Excel, Scientific Documentation.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "مبادئ الفيزياء والكيمياء والأحياء، إجراءات السلامة المخبرية، تحضير العينات والمحاليل، تسجيل وتحليل النتائج العلمية، توثيق التجارب",
+      "tools": "أجهزة القياس المخبرية، المجاهر الضوئية، Microsoft Excel، برامج الرسوم البيانية العلمية",
+      "soft": "الدقة المخبرية، الالتزام بمعايير السلامة، التنظيم، العمل التعاوني",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Physics, Chemistry & Biology Principles, Lab Safety Procedures, Sample & Solution Preparation, Scientific Data Analysis, Experiment Documentation",
+      "tools": "Laboratory Instruments, Optical Microscopes, Microsoft Excel, Scientific Graphing Software",
+      "soft": "Laboratory Precision, Safety Compliance, Organization, Collaborative Work",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة السلامة المخبرية وإدارة المختبرات العلمية",
+        "nameEn": "Laboratory Safety & Scientific Lab Management Course",
+        "issuer": "مركز العلوم والتدريب المخبري",
+        "issuerEn": "Science & Laboratory Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال العلوم.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in General Sciences.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "plant_prod": {
+    "id": "plant_prod",
+    "programId": "B6",
+    "groupKey": "bac_agri",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B6",
+      "program_name_ar": "الإنتاج النباتي والوقاية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الزراعة",
+    "collegeEn": "Faculty of Agriculture",
+    "majorAr": "الإنتاج النباتي والوقاية",
+    "majorEn": "Plant Production & Protection",
+    "nameAr": "بلال يوسف أبو عيشة",
+    "nameEn": "Bilal Yousef Abu Aisha",
+    "titleAr": "مهندس زراعي — إنتاج نباتي ووقاية مزروعات",
+    "titleEn": "Agricultural Engineer — Plant Production & Protection",
+    "email": "plant-prod@example.com",
+    "phone": "0592147614",
+    "cityAr": "قلقيلية",
+    "cityEn": "Qalqilya",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/plant-prod-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص الإنتاج النباتي والوقاية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في إدارة المحاصيل الحقلية والمحمية و تشخيص الآفات والأمراض النباتية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على برامج إدارة المزارع لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Plant Production & Protection from Al-Quds Open University with strong academic and hands-on competence in Field & Protected Crop Management and Pest & Plant Disease Diagnosis. Completed an applied capstone project and applies Farm Management Software to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع قلقيلية",
+        "schoolEn": "Al-Quds Open University — Qalqilya Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Science",
+        "major": "الإنتاج النباتي والوقاية",
+        "majorEn": "Plant Production & Protection",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "وقاية النبات، أمراض النبات، أنظمة الري الحديثة، خصوبة التربة، الزراعة المحمية، المكافحة المتكاملة للآفات",
+        "coursesEn": "Plant Protection, Plant Pathology, Modern Irrigation, Soil Fertility, Greenhouse Farming, Integrated Pest Management"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة إرشاد وخدمات زراعية في طولكرم",
+        "companyEn": "Agricultural Extension Institution in Tulkarm",
+        "role": "متدرب مهندس إنتاج نباتي ووقاية",
+        "roleEn": "Plant Production & Protection Intern",
+        "city": "قلقيلية، فلسطين",
+        "cityEn": "Qalqilya, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إدارة المحاصيل الحقلية والمحمية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف برامج إدارة المزارع في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core field & protected crop management workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Farm Management Software to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "خطة إنتاج ومكافحة متكاملة لآفة زراعية محلية في البيوت البلاستيكية",
+        "nameEn": "Crop Production & Integrated Pest Management Plan for Local Greenhouses",
+        "role": "مهندس زراعي — إنتاج نباتي",
+        "roleEn": "Agricultural Engineer — Plant Production",
+        "tech": "Modern Irrigation, IPM, Soil Testing, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (خطة إنتاج ومكافحة متكاملة لآفة زراعية محلية في البيوت البلاستيكية) باستخدام Modern Irrigation, IPM, Soil Testing, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Crop Production & Integrated Pest Management Plan for Local Greenhouses) leveraging Modern Irrigation, IPM, Soil Testing, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إدارة المحاصيل الحقلية والمحمية، تشخيص الآفات والأمراض النباتية، تصميم أنظمة الري الحديث، خصوبة التربة والتسميد، السلامة في استخدام المبيدات",
+      "tools": "برامج إدارة المزارع، Microsoft Excel، تطبيقات تشخيص الآفات النباتية، أجهزة قياس رطوبة التربة",
+      "soft": "العمل الميداني، الإرشاد الزراعي، التواصل مع المزارعين، حل المشكلات الحقلية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Field & Protected Crop Management, Pest & Plant Disease Diagnosis, Modern Irrigation Systems, Soil Fertility, Safe Pesticide Handling",
+      "tools": "Farm Management Software, Microsoft Excel, Pest Diagnostic Apps, Soil Moisture Meters",
+      "soft": "Fieldwork Readiness, Agricultural Extension, Farmer Communication, Field Problem Solving",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة المكافحة المتكاملة للآفات والري الحديث",
+        "nameEn": "Integrated Pest Management & Modern Irrigation Course",
+        "issuer": "مركز التدريب والإرشاد الزراعي",
+        "issuerEn": "Agricultural Extension & Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإنتاج النباتي والوقاية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Plant Production & Protection.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "animal_prod": {
+    "id": "animal_prod",
+    "programId": "B7",
+    "groupKey": "bac_agri",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B7",
+      "program_name_ar": "الإنتاج الحيواني",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الزراعة",
+    "collegeEn": "Faculty of Agriculture",
+    "majorAr": "الإنتاج الحيواني",
+    "majorEn": "Animal Production",
+    "nameAr": "رامي كمال درويش",
+    "nameEn": "Rami Kamal Darwish",
+    "titleAr": "مهندس زراعي — إنتاج حيواني وإدارة مزارع",
+    "titleEn": "Agricultural Engineer — Animal Production & Farm Management",
+    "email": "animal-prod@example.com",
+    "phone": "0592155533",
+    "cityAr": "أريحا",
+    "cityEn": "Jericho",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/animal-prod-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص الإنتاج الحيواني من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في التغذية الحيوانية وتصميم علائق الأعلاف و إدارة قطعان الأغنام والأبقار. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على برامج إدارة القطعان لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Animal Production from Al-Quds Open University with strong academic and hands-on competence in Animal Nutrition & Feed Formulation and Livestock Herd Management. Completed an applied capstone project and applies Herd Management Software to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع أريحا",
+        "schoolEn": "Al-Quds Open University — Jericho Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Science",
+        "major": "الإنتاج الحيواني",
+        "majorEn": "Animal Production",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "تغذية الحيوان، إنتاج الدواجن، فسيولوجيا الحيوان، إدارة مزارع الألبان، الصحة والوقاية الحيوانية، تصنيع الأعلاف",
+        "coursesEn": "Animal Nutrition, Poultry Production, Animal Physiology, Dairy Farm Management, Animal Biosecurity, Feed Processing"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مزرعة دواجن وإنتاج حيواني في الخليل",
+        "companyEn": "Poultry & Livestock Farm in Hebron",
+        "role": "متدرب إشراف إنتاج حيواني وتغذية",
+        "roleEn": "Animal Production & Nutrition Intern",
+        "city": "أريحا، فلسطين",
+        "cityEn": "Jericho, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التغذية الحيوانية وتصميم علائق الأعلاف وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف برامج إدارة القطعان في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core animal nutrition & feed formulation workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Herd Management Software to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "خطة تحسين كفاءة التحويل الغذائي وإدارة مزرعة دواجن محلية",
+        "nameEn": "Feed Conversion Efficiency & Local Poultry Farm Management Plan",
+        "role": "مهندس زراعي — إنتاج حيواني",
+        "roleEn": "Agricultural Engineer — Animal Production",
+        "tech": "Feed Formulation, Herd Logs, Excel, Biosecurity",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (خطة تحسين كفاءة التحويل الغذائي وإدارة مزرعة دواجن محلية) باستخدام Feed Formulation, Herd Logs, Excel, Biosecurity.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Feed Conversion Efficiency & Local Poultry Farm Management Plan) leveraging Feed Formulation, Herd Logs, Excel, Biosecurity.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التغذية الحيوانية وتصميم علائق الأعلاف، إدارة قطعان الأغنام والأبقار، إدارة مزارع الدواجن والألبان، الصحة الحيوانية الأساسية والوقاية الحيوية",
+      "tools": "برامج إدارة القطعان، Microsoft Excel، سجلات الإنتاج والتحويل الغذائي، أدوات مراقبة حرارة الحظائر",
+      "soft": "المتابعة الميدانية اليومية، الإشراف على العمال، الانضباط التشغيلي، تحليل الإنتاجية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Animal Nutrition & Feed Formulation, Livestock Herd Management, Poultry & Dairy Farm Operations, Basic Animal Health & Biosecurity",
+      "tools": "Herd Management Software, Microsoft Excel, Feed Conversion & Production Logs, Barn Climate Monitors",
+      "soft": "Daily Field Monitoring, Crew Supervision, Operational Discipline, Productivity Analysis",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إدارة مزارع الدواجن والصحة الحيوانية",
+        "nameEn": "Poultry Farm Management & Animal Health Certificate",
+        "issuer": "مركز الإرشاد الزراعي والبيطري",
+        "issuerEn": "Agricultural & Veterinary Extension Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإنتاج الحيواني.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Animal Production.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "nutrition": {
+    "id": "nutrition",
+    "programId": "B8",
+    "groupKey": "bac_agri",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B8",
+      "program_name_ar": "التغذية والتصنيع الغذائي",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الزراعة",
+    "collegeEn": "Faculty of Agriculture",
+    "majorAr": "التغذية والتصنيع الغذائي",
+    "majorEn": "Nutrition & Food Processing",
+    "nameAr": "سامي مازن صباح",
+    "nameEn": "Sami Mazen Sabbah",
+    "titleAr": "أخصائي جودة وسلامة غذائية وتصنيع غذائي",
+    "titleEn": "Food Quality, Safety & Processing Specialist",
+    "email": "nutrition@example.com",
+    "phone": "0592163452",
+    "cityAr": "سلفيت",
+    "cityEn": "Salfit",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/nutrition-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص التغذية والتصنيع الغذائي من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في سلامة وجودة الغذاء و تقنيات التصنيع والحفظ الغذائي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أدوات مختبرات التحليل الغذائي لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Nutrition & Food Processing from Al-Quds Open University with strong academic and hands-on competence in Food Safety & Quality Assurance and Food Processing & Preservation. Completed an applied capstone project and applies Food Analysis Lab Instruments to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع سلفيت",
+        "schoolEn": "Al-Quds Open University — Salfit Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Science",
+        "major": "التغذية والتصنيع الغذائي",
+        "majorEn": "Nutrition & Food Processing",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "سلامة الأغذية ونظام HACCP، تكنولوجيا حفظ الأغذية، كيمياء الغذاء، التغذية البشرية، ضبط جودة التصنيع الغذائي",
+        "coursesEn": "Food Safety & HACCP, Food Preservation Technology, Food Chemistry, Human Nutrition, Food Manufacturing QA"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مصنع أغذية ومنتجات غذائية في نابلس",
+        "companyEn": "Food Processing Factory in Nablus",
+        "role": "متدرب مراقبة جودة وسلامة غذائية",
+        "roleEn": "Food Quality Control & Safety Intern",
+        "city": "سلفيت، فلسطين",
+        "cityEn": "Salfit, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام سلامة وجودة الغذاء وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات مختبرات التحليل الغذائي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core food safety & quality assurance workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Food Analysis Lab Instruments to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "خطة ضبط جودة وتحسين مدة صلاحية منتج غذائي تراثي محلي",
+        "nameEn": "Quality Assurance & Shelf-Life Optimization Plan for a Local Heritage Food Product",
+        "role": "أخصائي جودة",
+        "roleEn": "Food Quality, Safety",
+        "tech": "HACCP, ISO 22000 Basics, Food Lab Analysis, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (خطة ضبط جودة وتحسين مدة صلاحية منتج غذائي تراثي محلي) باستخدام HACCP, ISO 22000 Basics, Food Lab Analysis, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Quality Assurance & Shelf-Life Optimization Plan for a Local Heritage Food Product) leveraging HACCP, ISO 22000 Basics, Food Lab Analysis, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "سلامة وجودة الغذاء، تقنيات التصنيع والحفظ الغذائي، التحليل الكيميائي والميكروبي للأغذية، أساسيات نظام HACCP، التقييم الحسي للمنتجات",
+      "tools": "أدوات مختبرات التحليل الغذائي، Microsoft Excel، نماذج وبرامج إدارة الجودة والسلامة",
+      "soft": "الدقة في الرقابة، الالتزام بالمعايير الصحية، كتابة تقارير الجودة، العمل ضمن خطوط الإنتاج",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Food Safety & Quality Assurance, Food Processing & Preservation, Nutritional & Microbiological Analysis, HACCP Fundamentals, Sensory Evaluation",
+      "tools": "Food Analysis Lab Instruments, Microsoft Excel, Quality & Safety Management Systems",
+      "soft": "Inspection Rigor, Health Standard Compliance, Quality Reporting, Production Line Teamwork",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة نظام تحليل المخاطر HACCP وسلامة الغذاء",
+        "nameEn": "HACCP & Food Safety Management Training",
+        "issuer": "معهد الجودة وسلامة الأغذية",
+        "issuerEn": "Food Quality & Safety Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال التغذية والتصنيع الغذائي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Nutrition & Food Processing.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "social_work": {
+    "id": "social_work",
+    "programId": "B9",
+    "groupKey": "bac_social",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B9",
+      "program_name_ar": "الخدمة الاجتماعية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التنمية الاجتماعية والأسرية",
+    "collegeEn": "Faculty of Social & Family Development",
+    "majorAr": "الخدمة الاجتماعية",
+    "majorEn": "Social Work",
+    "nameAr": "فادي فؤاد نصر الله",
+    "nameEn": "Fadi Fuad Nasrallah",
+    "titleAr": "أخصائي خدمة اجتماعية ومنسق إدارة حالات",
+    "titleEn": "Social Worker & Case Management Coordinator",
+    "email": "social-work@example.com",
+    "phone": "0592171371",
+    "cityAr": "طوباس",
+    "cityEn": "Tubas",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/social-work-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص الخدمة الاجتماعية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في دراسة الحالة الاجتماعية و المقابلات المهنية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على نماذج دراسة الحالة المعتمدة لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Social Work from Al-Quds Open University with strong academic and hands-on competence in Social Case Studies and Professional Interviewing. Completed an applied capstone project and applies Standard Case Study Forms to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع طوباس",
+        "schoolEn": "Al-Quds Open University — Tubas Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "الخدمة الاجتماعية",
+        "majorEn": "Social Work",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "مبادئ الخدمة الاجتماعية، خدمة الفرد والأسرة، إدارة الحالة، حماية الطفولة، العمل الميداني الاجتماعي، علم النفس الاجتماعي",
+        "coursesEn": "Principles of Social Work, Individual & Family Work, Case Management, Child Protection, Social Fieldwork, Social Psychology"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة أهلية للخدمات الاجتماعية في بيت لحم",
+        "companyEn": "Community Social Services NGO in Bethlehem",
+        "role": "متدرب أخصائي اجتماعي وإدارة حالات",
+        "roleEn": "Social Work & Case Management Intern",
+        "city": "طوباس، فلسطين",
+        "cityEn": "Tubas, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام دراسة الحالة الاجتماعية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف نماذج دراسة الحالة المعتمدة في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core social case studies workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Standard Case Study Forms to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "دراسة ميدانية وخطة تدخل اجتماعي لدعم الأسر في المجتمع المحلي",
+        "nameEn": "Field Study & Social Intervention Plan for Local Family Support",
+        "role": "أخصائي خدمة اجتماعية",
+        "roleEn": "Social Worker",
+        "tech": "Case Management, Field Surveys, Excel, Social Reporting",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (دراسة ميدانية وخطة تدخل اجتماعي لدعم الأسر في المجتمع المحلي) باستخدام Case Management, Field Surveys, Excel, Social Reporting.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Field Study & Social Intervention Plan for Local Family Support) leveraging Case Management, Field Surveys, Excel, Social Reporting.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "دراسة الحالة الاجتماعية، المقابلات المهنية، إدارة الحالة وخطط التدخل، الإحالة والمتابعة الميدانية، كتابة التقارير الاجتماعية بدقة وسرية",
+      "tools": "نماذج دراسة الحالة المعتمدة، أنظمة إدارة الحالات، Microsoft Excel، أدوات التوثيق الميداني",
+      "soft": "الإصغاء الفعال، التعاطف المهني، السرية والأخلاقيات، إدارة الأزمات الأسرية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Social Case Studies, Professional Interviewing, Case Management & Intervention Planning, Field Referrals & Follow-Up, Confidential Social Reporting",
+      "tools": "Standard Case Study Forms, Case Management Systems, Microsoft Excel, Field Documentation Tools",
+      "soft": "Active Listening, Professional Empathy, Confidentiality & Ethics, Family Crisis Support",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إدارة الحالة والإسعاف النفسي الأولي وحماية الطفولة",
+        "nameEn": "Case Management, Psychological First Aid & Child Protection Training",
+        "issuer": "مركز تنمية قدرات الأخصائيين الاجتماعيين",
+        "issuerEn": "Social Workers Capacity Building Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الخدمة الاجتماعية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Social Work.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "community_dev": {
+    "id": "community_dev",
+    "programId": "B10",
+    "groupKey": "bac_social",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B10",
+      "program_name_ar": "تنمية المجتمع المحلي",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التنمية الاجتماعية والأسرية",
+    "collegeEn": "Faculty of Social & Family Development",
+    "majorAr": "تنمية المجتمع المحلي",
+    "majorEn": "Local Community Development",
+    "nameAr": "زيد محمود منصور",
+    "nameEn": "Zaid Mahmoud Mansour",
+    "titleAr": "منسق مشاريع مجتمعية وتطوير برامج تنموية",
+    "titleEn": "Community Projects Coordinator & Development Officer",
+    "email": "community-dev@example.com",
+    "phone": "0592179290",
+    "cityAr": "القدس",
+    "cityEn": "Jerusalem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/community-dev-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص تنمية المجتمع المحلي من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في إدارة المشاريع المجتمعية و تقييم احتياجات المجتمع المحلي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أدوات تخطيط ومتابعة المشاريع لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Local Community Development from Al-Quds Open University with strong academic and hands-on competence in Community Project Management and Local Needs Assessment. Completed an applied capstone project and applies Project Planning & Monitoring Tools to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع القدس",
+        "schoolEn": "Al-Quds Open University — Jerusalem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "تنمية المجتمع المحلي",
+        "majorEn": "Local Community Development",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "التنمية المحلية، إدارة المشاريع التنموية، تقييم الاحتياجات المجتمعية، العمل التطوعي، السياسات الاجتماعية",
+        "coursesEn": "Local Development, Development Project Management, Community Needs Assessment, Volunteer Mobilization, Social Policy"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة تنموية أهلية في جنين",
+        "companyEn": "Community Development NGO in Jenin",
+        "role": "متدرب تنسيق برامج ومبادرات مجتمعية",
+        "roleEn": "Community Programs & Initiatives Intern",
+        "city": "القدس، فلسطين",
+        "cityEn": "Jerusalem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إدارة المشاريع المجتمعية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات تخطيط ومتابعة المشاريع في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core community project management workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Project Planning & Monitoring Tools to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "خطة تنموية ودراسة احتياجات شبابية لبلدة محلية",
+        "nameEn": "Youth Needs Assessment & Local Community Development Plan",
+        "role": "منسق مشاريع مجتمعية",
+        "roleEn": "Community Projects Coordinator",
+        "tech": "PMD, Needs Assessment, Proposal Writing, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (خطة تنموية ودراسة احتياجات شبابية لبلدة محلية) باستخدام PMD, Needs Assessment, Proposal Writing, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Youth Needs Assessment & Local Community Development Plan) leveraging PMD, Needs Assessment, Proposal Writing, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إدارة المشاريع المجتمعية، تقييم احتياجات المجتمع المحلي، كتابة مقترحات المشاريع، تيسير الورشات واللقاءات، المناصرة والتشبيك المجتمعي",
+      "tools": "أدوات تخطيط ومتابعة المشاريع، Microsoft Excel، نماذج الاستبانات والتقييم (Kobo/Forms)",
+      "soft": "التيسير والقيادة المجتمعية، بناء الشراكات، التواصل مع الهيئات المحلية، التخطيط التشاركي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Community Project Management, Local Needs Assessment, Proposal Writing, Workshop Facilitation, Advocacy & Community Networking",
+      "tools": "Project Planning & Monitoring Tools, Microsoft Excel, Survey & Evaluation Tools (Kobo/Forms)",
+      "soft": "Community Facilitation, Partnership Building, Local Governance Liaison, Participatory Planning",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إدارة المشاريع التنموية (PMD) وكتابة المقترحات",
+        "nameEn": "Development Project Management (PMD) & Proposal Writing Certificate",
+        "issuer": "أكاديمية العمل الأهلي والتنموي",
+        "issuerEn": "Civil Society & Development Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال تنمية المجتمع المحلي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Local Community Development.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "childcare": {
+    "id": "childcare",
+    "programId": "B11",
+    "groupKey": "bac_social",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B11",
+      "program_name_ar": "رعاية الطفل",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التنمية الاجتماعية والأسرية",
+    "collegeEn": "Faculty of Social & Family Development",
+    "majorAr": "رعاية الطفل",
+    "majorEn": "Child Care & Development",
+    "nameAr": "سجى حسن التميمي",
+    "nameEn": "Saja Hasan Al-Tamimi",
+    "titleAr": "أخصائية رعاية طفولة مبكرة ومنسقة أنشطة أطفال",
+    "titleEn": "Early Childhood Care Specialist & Activities Coordinator",
+    "email": "childcare@example.com",
+    "phone": "0592187209",
+    "cityAr": "غزة",
+    "cityEn": "Gaza",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/childcare-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص رعاية الطفل من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في فهم مراحل نمو وتطور الطفل و تخطيط الأنشطة التعليمية باللعب. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على خطط الأنشطة التفاعلية لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Child Care & Development from Al-Quds Open University with strong academic and hands-on competence in Child Growth & Development and Play-Based Activity Planning. Completed an applied capstone project and applies Interactive Activity Plans to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع غزة",
+        "schoolEn": "Al-Quds Open University — Gaza Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "رعاية الطفل",
+        "majorEn": "Child Care & Development",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "نمو الطفل وتطوره، الطفولة المبكرة، التعلم باللعب، حماية الطفل، التغذية الصحية للأطفال، إرشاد الأسرة",
+        "coursesEn": "Child Development, Early Childhood Care, Play-Based Learning, Child Protection, Child Nutrition, Family Guidance"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز طفولة وروضة أطفال في قلقيلية",
+        "companyEn": "Early Childhood Center & Kindergarten in Qalqilya",
+        "role": "متدربة رعاية طفولة وأنشطة تعليمية",
+        "roleEn": "Early Childhood Care & Activities Intern",
+        "city": "غزة، فلسطين",
+        "cityEn": "Gaza, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام فهم مراحل نمو وتطور الطفل وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف خطط الأنشطة التفاعلية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core child growth & development workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Interactive Activity Plans to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "حقيبة أنشطة إثرائية باللعب لتنمية المهارات الحركية واللغوية للأطفال",
+        "nameEn": "Play-Based Enrichment Toolkit for Early Motor & Language Development",
+        "role": "أخصائية رعاية طفولة مبكرة",
+        "roleEn": "Early Childhood Care Specialist",
+        "tech": "Activity Design, Observation Logs, Child Protection",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (حقيبة أنشطة إثرائية باللعب لتنمية المهارات الحركية واللغوية للأطفال) باستخدام Activity Design, Observation Logs, Child Protection.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Play-Based Enrichment Toolkit for Early Motor & Language Development) leveraging Activity Design, Observation Logs, Child Protection.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "فهم مراحل نمو وتطور الطفل، تخطيط الأنشطة التعليمية باللعب، سلامة وحماية الطفل، التواصل البناء مع الأهل، الملاحظة والتقييم النمائي",
+      "tools": "خطط الأنشطة التفاعلية، سجلات الملاحظة اليومية، تصميم الوسائل التعليمية اليدوية",
+      "soft": "الصبر والمرونة، التواصل مع الأطفال والأسر، الإبداع التربوي، العمل بروح الفريق",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Child Growth & Development, Play-Based Activity Planning, Child Safety & Protection, Parent Engagement, Developmental Observation",
+      "tools": "Interactive Activity Plans, Daily Observation Logs, Hands-On Educational Aids Design",
+      "soft": "Patience & Adaptability, Child & Family Communication, Pedagogical Creativity, Teamwork",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الإسعافات الأولية للأطفال وحماية الطفولة المبكرة",
+        "nameEn": "Pediatric First Aid & Early Childhood Protection Certificate",
+        "issuer": "مركز تدريب الطفولة والأسرة",
+        "issuerEn": "Childhood & Family Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال رعاية الطفل.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Child Care & Development.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "business_admin": {
+    "id": "business_admin",
+    "programId": "B12",
+    "groupKey": "bac_admin",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B12",
+      "program_name_ar": "إدارة الأعمال",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "إدارة الأعمال",
+    "majorEn": "Business Administration",
+    "nameAr": "معاذ ناصر عبيد",
+    "nameEn": "Moath Nasser Obeid",
+    "titleAr": "منسق عمليات إدارية ومساعد إدارة أعمال",
+    "titleEn": "Operations Coordinator & Business Administration Assistant",
+    "email": "business-admin@example.com",
+    "phone": "0592195128",
+    "cityAr": "رام الله",
+    "cityEn": "Ramallah",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/business-admin-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص إدارة الأعمال من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في التخطيط والتنظيم الإداري و تنسيق فرق العمل. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Microsoft Excel لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Business Administration from Al-Quds Open University with strong academic and hands-on competence in Administrative Planning & Organization and Team Coordination. Completed an applied capstone project and applies Microsoft Excel to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع رام الله",
+        "schoolEn": "Al-Quds Open University — Ramallah Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "إدارة الأعمال",
+        "majorEn": "Business Administration",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "مبادئ الإدارة، السلوك التنظيمي، إدارة العمليات، إدارة الموارد البشرية، الإدارة الاستراتيجية، ريادة الأعمال",
+        "coursesEn": "Principles of Management, Organizational Behavior, Operations Management, HRM, Strategic Management, Entrepreneurship"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة تجارية وإدارية في رام الله",
+        "companyEn": "Commercial & Services Company in Ramallah",
+        "role": "متدرب تنسيق إداري وعمليات",
+        "roleEn": "Business Operations & Admin Intern",
+        "city": "رام الله، فلسطين",
+        "cityEn": "Ramallah, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التخطيط والتنظيم الإداري وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Microsoft Excel في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core administrative planning & organization workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Microsoft Excel to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "خطة عمل ودراسة جدوى وتحليل أداء تشغيلي لمشروع تجاري محلي",
+        "nameEn": "Business Plan, Feasibility Study & Operational Analysis for a Local Venture",
+        "role": "منسق عمليات إدارية",
+        "roleEn": "Operations Coordinator",
+        "tech": "Excel, PowerPoint, Business Planning, KPI Tracking",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (خطة عمل ودراسة جدوى وتحليل أداء تشغيلي لمشروع تجاري محلي) باستخدام Excel, PowerPoint, Business Planning, KPI Tracking.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Business Plan, Feasibility Study & Operational Analysis for a Local Venture) leveraging Excel, PowerPoint, Business Planning, KPI Tracking.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التخطيط والتنظيم الإداري، تنسيق فرق العمل، مبادئ التسويق والمالية، تحليل العمليات التجارية، إعداد خطط العمل ودراسات الجدوى",
+      "tools": "Microsoft Excel، PowerPoint، Word، أنظمة إدارة المهام والمبيعات",
+      "soft": "القيادة التنظيمية، التفاوض، خدمة العملاء، اتخاذ القرار وإدارة الوقت",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Administrative Planning & Organization, Team Coordination, Marketing & Finance Fundamentals, Business Operations Analysis, Feasibility Studies",
+      "tools": "Microsoft Excel, PowerPoint, Word, Task & Sales Management Tools",
+      "soft": "Organizational Leadership, Negotiation, Customer Service, Decision Making & Time Management",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إدارة المشاريع وخدمة العملاء والمهارات الإدارية",
+        "nameEn": "Project Management & Customer Operations Certificate",
+        "issuer": "مركز تطوير الأعمال والإدارة",
+        "issuerEn": "Business & Management Development Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال إدارة الأعمال.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Business Administration.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "accounting": {
+    "id": "accounting",
+    "programId": "B13",
+    "groupKey": "bac_admin",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B13",
+      "program_name_ar": "المحاسبة",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "المحاسبة",
+    "majorEn": "Accounting",
+    "nameAr": "شهد وليد البيطار",
+    "nameEn": "Shahd Walid Al-Bitar",
+    "titleAr": "محاسب مالي ومساعد تدقيق حسابات",
+    "titleEn": "Financial Accountant & Audit Assistant",
+    "email": "accounting@example.com",
+    "phone": "0592203047",
+    "cityAr": "الخليل",
+    "cityEn": "Hebron",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/accounting-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص المحاسبة من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في إعداد القيود اليومية والتقارير المالية و ضريبة القيمة المضافة والامتثال الضريبي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على برامج المحاسبة (ERP وأنظمة المحاسبة المحلية) لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Accounting from Al-Quds Open University with strong academic and hands-on competence in Journal Entries & Financial Reporting and VAT & Tax Compliance. Completed an applied capstone project and applies Accounting ERP & Local Accounting Software to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع الخليل",
+        "schoolEn": "Al-Quds Open University — Hebron Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "المحاسبة",
+        "majorEn": "Accounting",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "المحاسبة المالية المتقدمة، معايير المحاسبة الدولية IFRS، تدقيق الحسابات، محاسبة التكاليف، المحاسبة الضريبية، نظم المعلومات المحاسبية",
+        "coursesEn": "Advanced Financial Accounting, IFRS Standards, Auditing, Cost Accounting, Tax Accounting, Accounting Information Systems"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مكتب تدقيق حسابات واستشارات مالية في الخليل",
+        "companyEn": "Auditing & Financial Advisory Office in Hebron",
+        "role": "متدربة محاسبة مالية وتدقيق حسابات",
+        "roleEn": "Financial Accounting & Audit Intern",
+        "city": "الخليل، فلسطين",
+        "cityEn": "Hebron, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إعداد القيود اليومية والتقارير المالية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف برامج المحاسبة (ERP وأنظمة المحاسبة المحلية) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core journal entries & financial reporting workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Accounting ERP & Local Accounting Software to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد قوائم مالية كاملة وتحليل نسب مالية لشركة تجارية",
+        "nameEn": "Full Financial Statements Preparation & Financial Ratio Analysis",
+        "role": "محاسب مالي",
+        "roleEn": "Financial Accountant",
+        "tech": "Excel, ERP Accounting, IFRS, Bank Reconciliation",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد قوائم مالية كاملة وتحليل نسب مالية لشركة تجارية) باستخدام Excel, ERP Accounting, IFRS, Bank Reconciliation.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Full Financial Statements Preparation & Financial Ratio Analysis) leveraging Excel, ERP Accounting, IFRS, Bank Reconciliation.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إعداد القيود اليومية والتقارير المالية، ضريبة القيمة المضافة والامتثال الضريبي، أساسيات التدقيق المالي، التسويات البنكية، إدارة الذمم والرواتب",
+      "tools": "برامج المحاسبة (ERP وأنظمة المحاسبة المحلية)، Microsoft Excel المتقدم (الجداول المحورية والمعادلات المالية)",
+      "soft": "الدقة الرقمية العالية، النزاهة والسرية المالية، التنظيم، الالتزام بالمواعيد الختامية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Journal Entries & Financial Reporting, VAT & Tax Compliance, Auditing Fundamentals, Bank Reconciliations, Receivables & Payroll Accounting",
+      "tools": "Accounting ERP & Local Accounting Software, Advanced Microsoft Excel (PivotTables & Financial Formulas)",
+      "soft": "High Numerical Accuracy, Financial Integrity, Organization, Deadline Discipline",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة المحاسبة المحوسبة والضرائب الفلسطينية",
+        "nameEn": "Computerized Accounting & Palestinian Tax Compliance Course",
+        "issuer": "أكاديمية المحاسبة والتدقيق المالي",
+        "issuerEn": "Accounting & Auditing Training Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال المحاسبة.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Accounting.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "banking_finance": {
+    "id": "banking_finance",
+    "programId": "B14",
+    "groupKey": "bac_admin",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B14",
+      "program_name_ar": "العلوم المالية والمصرفية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "العلوم المالية والمصرفية",
+    "majorEn": "Finance & Banking Sciences",
+    "nameAr": "أنس سمير جرار",
+    "nameEn": "Anas Samir Jarrar",
+    "titleAr": "محلل مالي مبتدئ وموظف خدمات مصرفية وائتمان",
+    "titleEn": "Junior Financial Analyst & Banking Credit Officer",
+    "email": "banking-finance@example.com",
+    "phone": "0592210966",
+    "cityAr": "نابلس",
+    "cityEn": "Nablus",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/banking-finance-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص العلوم المالية والمصرفية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في التحليل المالي وتقييم الأداء و أساسيات الائتمان وإدارة المخاطر المصرفية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Microsoft Excel للتحليل المالي لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Finance & Banking Sciences from Al-Quds Open University with strong academic and hands-on competence in Financial Analysis and Credit Evaluation & Banking Risk Fundamentals. Completed an applied capstone project and applies Microsoft Excel Financial Modeling to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع نابلس",
+        "schoolEn": "Al-Quds Open University — Nablus Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "العلوم المالية والمصرفية",
+        "majorEn": "Finance & Banking Sciences",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "إدارة المصارف، التحليل المالي، الأسواق والمؤسسات المالية، الائتمان المصرفي، إدارة المخاطر المالية، التمويل الإسلامي",
+        "coursesEn": "Bank Management, Financial Analysis, Financial Markets, Banking Credit, Financial Risk Management, Islamic Finance"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة تمويل وخدمات مالية في نابلس",
+        "companyEn": "Financial Services & Microfinance Institution in Nablus",
+        "role": "متدرب ائتمان وعمليات مصرفية",
+        "roleEn": "Credit & Banking Operations Intern",
+        "city": "نابلس، فلسطين",
+        "cityEn": "Nablus, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التحليل المالي وتقييم الأداء وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Microsoft Excel للتحليل المالي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core financial analysis workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Microsoft Excel Financial Modeling to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "دراسة تحليل ائتماني وتقييم مؤشرات الأداء لمؤسسة إقراض محلية",
+        "nameEn": "Credit Analysis & Performance Evaluation Study for a Local Lending Institution",
+        "role": "محلل مالي مبتدئ",
+        "roleEn": "Junior Financial Analyst",
+        "tech": "Financial Ratios, Excel, Credit Risk Analysis",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (دراسة تحليل ائتماني وتقييم مؤشرات الأداء لمؤسسة إقراض محلية) باستخدام Financial Ratios, Excel, Credit Risk Analysis.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Credit Analysis & Performance Evaluation Study for a Local Lending Institution) leveraging Financial Ratios, Excel, Credit Risk Analysis.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التحليل المالي وتقييم الأداء، أساسيات الائتمان وإدارة المخاطر المصرفية، العمليات المصرفية وخدمة العملاء، أساسيات الامتثال ومكافحة غسل الأموال",
+      "tools": "Microsoft Excel للتحليل المالي، أنظمة البنوك والتمويل، أدوات إعداد التقارير المالية",
+      "soft": "الدقة التحليلية، لباقة خدمة العملاء، الأمانة المهنية، العمل تحت الضغط",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Financial Analysis, Credit Evaluation & Banking Risk Fundamentals, Banking Operations & Client Service, Compliance & AML Basics",
+      "tools": "Microsoft Excel Financial Modeling, Banking Operations Systems, Financial Reporting Tools",
+      "soft": "Analytical Rigor, Client Service Etiquette, Professional Integrity, Working Under Pressure",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة مبادئ العمل المصرفي ومكافحة غسل الأموال (AML)",
+        "nameEn": "Banking Operations & Anti-Money Laundering (AML) Course",
+        "issuer": "معهد الدراسات المصرفية والمالية",
+        "issuerEn": "Banking & Financial Studies Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال العلوم المالية والمصرفية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Finance & Banking Sciences.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "digital_marketing": {
+    "id": "digital_marketing",
+    "programId": "B15",
+    "groupKey": "bac_admin",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B15",
+      "program_name_ar": "التسويق الرقمي",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "التسويق الرقمي",
+    "majorEn": "Digital Marketing",
+    "nameAr": "بيان نبيل صلاح",
+    "nameEn": "Bayan Nabil Salah",
+    "titleAr": "أخصائي تسويق رقمي وإدارة حملات ومحتوى",
+    "titleEn": "Digital Marketing & Campaigns Specialist",
+    "email": "digital-marketing@example.com",
+    "phone": "0592218885",
+    "cityAr": "بيت لحم",
+    "cityEn": "Bethlehem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/digital-marketing-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص التسويق الرقمي من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في إدارة الإعلانات المدفوعة و تحسين محركات البحث (SEO). أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Meta Ads Manager لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Digital Marketing from Al-Quds Open University with strong academic and hands-on competence in Paid Advertising and Search Engine Optimization (SEO). Completed an applied capstone project and applies Meta Ads Manager to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع بيت لحم",
+        "schoolEn": "Al-Quds Open University — Bethlehem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "التسويق الرقمي",
+        "majorEn": "Digital Marketing",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "التسويق الرقمي، سلوك المستهلك الإلكتروني، استراتيجيات التواصل الاجتماعي، تحليلات الويب، التجارة الإلكترونية، إدارة العلامة التجارية",
+        "coursesEn": "Digital Marketing, Online Consumer Behavior, Social Media Strategy, Web Analytics, E-Commerce, Brand Management"
+      }
+    ],
+    "experience": [
+      {
+        "company": "وكالة إعلان وتسويق رقمي في رام الله",
+        "companyEn": "Digital Marketing Agency in Ramallah",
+        "role": "متدربة تسويق رقمي وإدارة حسابات",
+        "roleEn": "Digital Marketing & Social Media Intern",
+        "city": "بيت لحم، فلسطين",
+        "cityEn": "Bethlehem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إدارة الإعلانات المدفوعة وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Meta Ads Manager في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core paid advertising workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Meta Ads Manager to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "استراتيجية تسويق رقمي وحملة إعلانية متكاملة لمتجر محلي",
+        "nameEn": "Integrated Digital Marketing Strategy & Paid Campaign for a Local Store",
+        "role": "أخصائي تسويق رقمي",
+        "roleEn": "Digital Marketing",
+        "tech": "Meta Ads, Google Analytics, SEO, Canva",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (استراتيجية تسويق رقمي وحملة إعلانية متكاملة لمتجر محلي) باستخدام Meta Ads, Google Analytics, SEO, Canva.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Integrated Digital Marketing Strategy & Paid Campaign for a Local Store) leveraging Meta Ads, Google Analytics, SEO, Canva.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إدارة الإعلانات المدفوعة، تحسين محركات البحث (SEO)، تحليل أداء الحملات الرقمية، كتابة المحتوى التسويقي، التسويق عبر البريد الإلكتروني ومنصات التواصل",
+      "tools": "Meta Ads Manager، Google Analytics، Canva، Google Search Console، أدوات جدولة المحتوى",
+      "soft": "الإبداع التسويقي، قراءة البيانات، سرعة الاستجابة للجمهور، إدارة الحملات",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Paid Advertising, Search Engine Optimization (SEO), Campaign Analytics, Marketing Copywriting, Email & Social Media Marketing",
+      "tools": "Meta Ads Manager, Google Analytics, Canva, Google Search Console, Content Scheduling Tools",
+      "soft": "Marketing Creativity, Data Interpretation, Audience Engagement, Campaign Execution",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة أساسيات التسويق الرقمي وتحليلات الحملات",
+        "nameEn": "Digital Marketing Fundamentals & Analytics Certificate",
+        "issuer": "أكاديمية التسويق الرقمي والإعلام",
+        "issuerEn": "Digital Marketing Training Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال التسويق الرقمي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Digital Marketing.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "health_admin": {
+    "id": "health_admin",
+    "programId": "B16",
+    "groupKey": "bac_admin",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B16",
+      "program_name_ar": "الإدارة الصحية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "الإدارة الصحية",
+    "majorEn": "Health Management",
+    "nameAr": "لؤي إبراهيم بركات",
+    "nameEn": "Loay Ibrahim Barakat",
+    "titleAr": "منسق خدمات صحية ومساعد إدارة جودة المستشفيات",
+    "titleEn": "Healthcare Services Coordinator & Hospital Quality Assistant",
+    "email": "health-admin@example.com",
+    "phone": "0592226804",
+    "cityAr": "جنين",
+    "cityEn": "Jenin",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/health-admin-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص الإدارة الصحية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في إدارة المرافق والعيادات الصحية و تنظيم السجلات الطبية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أنظمة السجلات الصحية الإلكترونية (HIS) لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Health Management from Al-Quds Open University with strong academic and hands-on competence in Healthcare Facility Administration and Medical Records Organization. Completed an applied capstone project and applies Hospital Information Systems (HIS) to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع جنين",
+        "schoolEn": "Al-Quds Open University — Jenin Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "الإدارة الصحية",
+        "majorEn": "Health Management",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "إدارة المستشفيات، جودة الخدمات الصحية، السجلات الطبية، اقتصاديات الصحة، التأمين الصحي، السلامة المهنية في المرافق الصحية",
+        "coursesEn": "Hospital Administration, Healthcare Quality, Medical Records, Health Economics, Health Insurance, Healthcare Occupational Safety"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز طبي ومستشفى أهلي في الخليل",
+        "companyEn": "Community Medical Center & Hospital in Hebron",
+        "role": "متدرب إدارة خدمات صحية وتسجيل مرضى",
+        "roleEn": "Healthcare Operations & Patient Registration Intern",
+        "city": "جنين، فلسطين",
+        "cityEn": "Jenin, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إدارة المرافق والعيادات الصحية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة السجلات الصحية الإلكترونية (HIS) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core healthcare facility administration workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Hospital Information Systems (HIS) to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "دراسة رضا المرضى وتحسين تدفق الانتظار في عيادة خارجية",
+        "nameEn": "Patient Satisfaction Study & Outpatient Waiting-Flow Improvement",
+        "role": "منسق خدمات صحية",
+        "roleEn": "Healthcare Services Coordinator",
+        "tech": "HIS, Quality Metrics, Excel, Patient Flow Analysis",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (دراسة رضا المرضى وتحسين تدفق الانتظار في عيادة خارجية) باستخدام HIS, Quality Metrics, Excel, Patient Flow Analysis.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Patient Satisfaction Study & Outpatient Waiting-Flow Improvement) leveraging HIS, Quality Metrics, Excel, Patient Flow Analysis.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إدارة المرافق والعيادات الصحية، تنظيم السجلات الطبية، معايير الجودة وسلامة المرضى، تنسيق المواعيد، أساسيات التأمين الصحي والفوترة",
+      "tools": "أنظمة السجلات الصحية الإلكترونية (HIS)، Microsoft Excel، نماذج تقييم رضا المرضى",
+      "soft": "اللباقة والرحمة في التعامل، الدقة التنظيمية، السرية الطبية، إدارة ضغط العمل",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Healthcare Facility Administration, Medical Records Organization, Patient Safety & Quality Standards, Scheduling Coordination, Health Insurance Basics",
+      "tools": "Hospital Information Systems (HIS), Microsoft Excel, Patient Satisfaction Survey Tools",
+      "soft": "Compassionate Communication, Organizational Precision, Medical Confidentiality, Stress Management",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إدارة الجودة الصحية وسلامة المرضى",
+        "nameEn": "Healthcare Quality Management & Patient Safety Course",
+        "issuer": "مركز التدريب الإداري والصحي",
+        "issuerEn": "Health Administration Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإدارة الصحية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Health Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "tourism_admin": {
+    "id": "tourism_admin",
+    "programId": "B17",
+    "groupKey": "bac_admin",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B17",
+      "program_name_ar": "الإدارة السياحية التطبيقية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "الإدارة السياحية التطبيقية",
+    "majorEn": "Applied Tourism Management",
+    "nameAr": "ملاك خليل الشريف",
+    "nameEn": "Malak Khalil Al-Sharif",
+    "titleAr": "منسق برامج سياحية وحجوزات وخدمات ضيافة",
+    "titleEn": "Tourism Programs, Reservations & Hospitality Coordinator",
+    "email": "tourism-admin@example.com",
+    "phone": "0592234723",
+    "cityAr": "طولكرم",
+    "cityEn": "Tulkarm",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/tourism-admin-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص الإدارة السياحية التطبيقية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في تنظيم البرامج والرحلات السياحية و خدمة العملاء والضيافة. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أنظمة الحجوزات السياحية (GDS) لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Applied Tourism Management from Al-Quds Open University with strong academic and hands-on competence in Tour Program Planning and Hospitality & Guest Services. Completed an applied capstone project and applies Travel Reservation Systems (GDS) to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع طولكرم",
+        "schoolEn": "Al-Quds Open University — Tulkarm Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "الإدارة السياحية التطبيقية",
+        "majorEn": "Applied Tourism Management",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "إدارة مكاتب السياحة والسفر، التسويق السياحي، إدارة الضيافة والفنادق، السياحة الثقافية والتراثية، أنظمة الحجز الإلكتروني",
+        "coursesEn": "Travel Agency Management, Tourism Marketing, Hospitality & Hotel Operations, Cultural Heritage Tourism, E-Booking Systems"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مكتب سياحة وسفر في بيت لحم",
+        "companyEn": "Travel & Tourism Agency in Bethlehem",
+        "role": "متدربة حجوزات وتنسيق رحلات سياحية",
+        "roleEn": "Tour Coordination & Reservations Intern",
+        "city": "طولكرم، فلسطين",
+        "cityEn": "Tulkarm, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تنظيم البرامج والرحلات السياحية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة الحجوزات السياحية (GDS) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core tour program planning workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Travel Reservation Systems (GDS) to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تطوير مسار سياحي ثقافي وتراثي داخلي مع برنامج حجوزات متكامل",
+        "nameEn": "Domestic Cultural Heritage Trail & Integrated Tour Itinerary Plan",
+        "role": "منسق برامج سياحية",
+        "roleEn": "Tourism Programs, Reservations",
+        "tech": "GDS Booking, Itinerary Design, Tourism Marketing",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تطوير مسار سياحي ثقافي وتراثي داخلي مع برنامج حجوزات متكامل) باستخدام GDS Booking, Itinerary Design, Tourism Marketing.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Domestic Cultural Heritage Trail & Integrated Tour Itinerary Plan) leveraging GDS Booking, Itinerary Design, Tourism Marketing.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تنظيم البرامج والرحلات السياحية، خدمة العملاء والضيافة، إدارة الحجوزات الفندقية وتذاكر السفر، التسويق السياحي التراثي، التواصل متعدد اللغات",
+      "tools": "أنظمة الحجوزات السياحية (GDS)، برامج تنظيم الرحلات، Microsoft Office، Canva للترويج السياحي",
+      "soft": "اللباقة والضيافة، حل المشكلات الميدانية، الوعي الثقافي والتراثي، التنظيم الدقيق",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Tour Program Planning, Hospitality & Guest Services, Hotel & Travel Reservations, Heritage Tourism Marketing, Multilingual Communication",
+      "tools": "Travel Reservation Systems (GDS), Itinerary Planning Tools, Microsoft Office, Canva",
+      "soft": "Hospitality Etiquette, On-Site Problem Solving, Cultural & Heritage Awareness, Detail Orientation",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة أنظمة الحجوزات السياحية وإدارة الضيافة",
+        "nameEn": "Travel Reservation Systems & Hospitality Management Course",
+        "issuer": "معهد التدريب السياحي والفندقي",
+        "issuerEn": "Tourism & Hospitality Training Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإدارة السياحية التطبيقية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Applied Tourism Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "insurance": {
+    "id": "insurance",
+    "programId": "B18",
+    "groupKey": "bac_admin",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B18",
+      "program_name_ar": "علوم التأمين",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "علوم التأمين",
+    "majorEn": "Insurance Sciences",
+    "nameAr": "إياد جمال عودة",
+    "nameEn": "Eyad Jamal Odeh",
+    "titleAr": "منسق وثائق تأمين ومقيّم مطالبات مبتدئ",
+    "titleEn": "Insurance Policy Coordinator & Junior Claims Assessor",
+    "email": "insurance@example.com",
+    "phone": "0592242642",
+    "cityAr": "قلقيلية",
+    "cityEn": "Qalqilya",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/insurance-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص علوم التأمين من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في أنواع التأمين (مركبات و صحي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أنظمة إدارة وثائق التأمين لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Insurance Sciences from Al-Quds Open University with strong academic and hands-on competence in Insurance Lines (Motor and Health. Completed an applied capstone project and applies Insurance Policy Management Systems to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع قلقيلية",
+        "schoolEn": "Al-Quds Open University — Qalqilya Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "علوم التأمين",
+        "majorEn": "Insurance Sciences",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "مبادئ التأمين، إدارة المخاطر، تأمين الممتلكات والمسؤوليات، التأمين الصحي والاجتماعي، تسوية المطالبات، التشريعات التأمينية",
+        "coursesEn": "Principles of Insurance, Risk Management, Property & Liability Insurance, Health Insurance, Claims Settlement, Insurance Law"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة تأمين وخدمات مالية في رام الله",
+        "companyEn": "Insurance & Financial Services Company in Ramallah",
+        "role": "متدرب مطالبات ووثائق تأمين",
+        "roleEn": "Insurance Claims & Policies Intern",
+        "city": "قلقيلية، فلسطين",
+        "cityEn": "Qalqilya, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام أنواع التأمين (مركبات وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة إدارة وثائق التأمين في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core insurance lines (motor workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Insurance Policy Management Systems to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تحليل بيانات مطالبات المركبات ودراسة اتجاهات سوق التأمين المحلي",
+        "nameEn": "Motor Claims Analytics & Local Insurance Market Study",
+        "role": "منسق",
+        "roleEn": "Insurance Policy Coordinator",
+        "tech": "Excel, Risk Assessment, Claims Workflow",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تحليل بيانات مطالبات المركبات ودراسة اتجاهات سوق التأمين المحلي) باستخدام Excel, Risk Assessment, Claims Workflow.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Motor Claims Analytics & Local Insurance Market Study) leveraging Excel, Risk Assessment, Claims Workflow.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "أنواع التأمين (مركبات، صحي، ممتلكات، حياة)، تقييم المخاطر والاكتتاب الأساسي، معالجة وتدقيق المطالبات، خدمة المؤمَّن لهم، متابعة الوثائق والتجديدات",
+      "tools": "أنظمة إدارة وثائق التأمين، Microsoft Excel، قواعد بيانات المطالبات",
+      "soft": "التحليل الدقيق للمخاطر، التفاوض، الأمانة المهنية، خدمة العملاء بوضوح",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Insurance Lines (Motor, Health, Property, Life), Risk Assessment & Basic Underwriting, Claims Processing & Review, Policyholder Service, Renewals",
+      "tools": "Insurance Policy Management Systems, Microsoft Excel, Claims Tracking Databases",
+      "soft": "Risk Analysis Rigor, Negotiation, Ethical Accountability, Clear Client Service",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة مبادئ التأمين وإدارة المخاطر وتسوية المطالبات",
+        "nameEn": "Insurance Fundamentals, Risk Management & Claims Course",
+        "issuer": "أكاديمية التأمين والعلوم المالية",
+        "issuerEn": "Insurance & Financial Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال علوم التأمين.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Insurance Sciences.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "public_admin": {
+    "id": "public_admin",
+    "programId": "B19",
+    "groupKey": "bac_admin",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B19",
+      "program_name_ar": "الإدارة والسياسات العامة",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "الإدارة والسياسات العامة",
+    "majorEn": "Public Administration & Public Policy",
+    "nameAr": "باسل عادل الخطيب",
+    "nameEn": "Basel Adel Al-Khatib",
+    "titleAr": "منسق إداري وباحث سياسات عامة مبتدئ",
+    "titleEn": "Public Administration Coordinator & Junior Policy Researcher",
+    "email": "public-admin@example.com",
+    "phone": "0592250561",
+    "cityAr": "أريحا",
+    "cityEn": "Jericho",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/public-admin-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص الإدارة والسياسات العامة من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في تحليل السياسات العامة و إعداد التقارير والأوراق الإدارية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Microsoft Word وExcel لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Public Administration & Public Policy from Al-Quds Open University with strong academic and hands-on competence in Public Policy Analysis and Administrative Reporting. Completed an applied capstone project and applies Microsoft Word & Excel to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع أريحا",
+        "schoolEn": "Al-Quds Open University — Jericho Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "الإدارة والسياسات العامة",
+        "majorEn": "Public Administration & Public Policy",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "مبادئ الإدارة العامة، تحليل السياسات العامة، الإدارة المحلية والبلديات، القانون الإداري، المالية العامة والموازنات، الحوكمة الرشيدة",
+        "coursesEn": "Public Administration, Public Policy Analysis, Local Governance, Administrative Law, Public Finance & Budgeting, Good Governance"
+      }
+    ],
+    "experience": [
+      {
+        "company": "بلدية وهيئة محلية في نابلس",
+        "companyEn": "Municipality & Local Governance Body in Nablus",
+        "role": "متدرب إدارة عامة ومتابعة خدمات",
+        "roleEn": "Public Administration & Services Intern",
+        "city": "أريحا، فلسطين",
+        "cityEn": "Jericho, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تحليل السياسات العامة وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Microsoft Word وExcel في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core public policy analysis workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Microsoft Word & Excel to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "ورقة سياسات وتقييم كفاءة تقديم الخدمات الإدارية في هيئة محلية",
+        "nameEn": "Policy Brief & Public Service Delivery Assessment for a Local Authority",
+        "role": "منسق إداري",
+        "roleEn": "Public Administration Coordinator",
+        "tech": "Policy Analysis, Administrative Reporting, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (ورقة سياسات وتقييم كفاءة تقديم الخدمات الإدارية في هيئة محلية) باستخدام Policy Analysis, Administrative Reporting, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Policy Brief & Public Service Delivery Assessment for a Local Authority) leveraging Policy Analysis, Administrative Reporting, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تحليل السياسات العامة، إعداد التقارير والأوراق الإدارية، مبادئ الإدارة العامة والحوكمة، أساسيات القانون الإداري، التخطيط المؤسسي وتقييم الخدمات",
+      "tools": "Microsoft Word وExcel، أدوات تحليل السياسات والاستبانات، قواعد البيانات الإدارية",
+      "soft": "الكتابة الرسمية المتقنة، التحليل المؤسسي، الشفافية والنزاهة، التنسيق بين الدوائر",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Public Policy Analysis, Administrative Reporting, Public Governance & Administration, Administrative Law Basics, Institutional Planning",
+      "tools": "Microsoft Word & Excel, Policy Analysis & Survey Tools, Administrative Databases",
+      "soft": "Formal Policy Writing, Institutional Analysis, Integrity & Transparency, Inter-Departmental Liaison",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الإدارة الحكومية وكتابة أوراق السياسات العامة",
+        "nameEn": "Public Sector Management & Policy Brief Writing Course",
+        "issuer": "معهد الإدارة العامة والسياسات",
+        "issuerEn": "Institute of Public Administration & Policy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإدارة والسياسات العامة.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Public Administration & Public Policy.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "digital_biz": {
+    "id": "digital_biz",
+    "programId": "B20",
+    "groupKey": "bac_admin",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B20",
+      "program_name_ar": "إدارة الأعمال الرقمية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "إدارة الأعمال الرقمية",
+    "majorEn": "Digital Business Management",
+    "nameAr": "جهاد منير النجار",
+    "nameEn": "Jihad Munir Al-Najjar",
+    "titleAr": "محلل أعمال رقمية ومنسق تجارة إلكترونية",
+    "titleEn": "Digital Business Analyst & E-Commerce Coordinator",
+    "email": "digital-biz@example.com",
+    "phone": "0592258480",
+    "cityAr": "سلفيت",
+    "cityEn": "Salfit",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/digital-biz-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص إدارة الأعمال الرقمية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في إدارة عمليات التجارة الإلكترونية و أدوات التحول الرقمي للمؤسسات. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على منصات التجارة الإلكترونية لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Digital Business Management from Al-Quds Open University with strong academic and hands-on competence in E-Commerce Operations and Digital Transformation Workflows. Completed an applied capstone project and applies E-Commerce Platforms to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع سلفيت",
+        "schoolEn": "Al-Quds Open University — Salfit Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "إدارة الأعمال الرقمية",
+        "majorEn": "Digital Business Management",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "إدارة الأعمال الإلكترونية، التحول الرقمي، تحليلات الأعمال، أنظمة المعلومات الإدارية، التسويق الإلكتروني، إدارة علاقات العملاء",
+        "coursesEn": "E-Business Management, Digital Transformation, Business Analytics, MIS, Digital Marketing, Customer Relationship Management"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة تجارة إلكترونية وخدمات رقمية في رام الله",
+        "companyEn": "E-Commerce & Digital Services Company in Ramallah",
+        "role": "متدرب عمليات أعمال رقمية وتجارة إلكترونية",
+        "roleEn": "Digital Business & E-Commerce Intern",
+        "city": "سلفيت، فلسطين",
+        "cityEn": "Salfit, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إدارة عمليات التجارة الإلكترونية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف منصات التجارة الإلكترونية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core e-commerce operations workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized E-Commerce Platforms to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "خطة تحول رقمي وإطلاق متجر إلكتروني متكامل لشركة محلية",
+        "nameEn": "Digital Transformation Roadmap & E-Commerce Store Launch Plan",
+        "role": "محلل أعمال رقمية",
+        "roleEn": "Digital Business Analyst",
+        "tech": "E-Commerce, CRM, Google Analytics, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (خطة تحول رقمي وإطلاق متجر إلكتروني متكامل لشركة محلية) باستخدام E-Commerce, CRM, Google Analytics, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Digital Transformation Roadmap & E-Commerce Store Launch Plan) leveraging E-Commerce, CRM, Google Analytics, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إدارة عمليات التجارة الإلكترونية، أدوات التحول الرقمي للمؤسسات، تحليل بيانات العملاء والمبيعات، إدارة المنتجات الرقمية، أنظمة علاقات العملاء (CRM)",
+      "tools": "منصات التجارة الإلكترونية، Google Analytics، أنظمة CRM، Microsoft Excel، Trello/Notion",
+      "soft": "التفكير الريادي الرقمي، حل مشكلات الأعمال، التنسيق بين الفرق التقنية والإدارية، التركيز على تجربة العميل",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "E-Commerce Operations, Digital Transformation Workflows, Sales & Customer Analytics, Digital Product Coordination, CRM Management",
+      "tools": "E-Commerce Platforms, Google Analytics, CRM Systems, Microsoft Excel, Trello/Notion",
+      "soft": "Digital Entrepreneurship, Business Problem Solving, Tech-Business Liaison, Customer Experience Focus",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إدارة التجارة الإلكترونية وتحليل بيانات الأعمال",
+        "nameEn": "E-Commerce Management & Business Data Analytics Certificate",
+        "issuer": "مركز ريادة الأعمال الرقمية",
+        "issuerEn": "Digital Entrepreneurship Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال إدارة الأعمال الرقمية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Digital Business Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "elementary_edu": {
+    "id": "elementary_edu",
+    "programId": "B21",
+    "groupKey": "bac_edu",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B21",
+      "program_name_ar": "المرحلة الأساسية الأولى (معلم صف)",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "المرحلة الأساسية الأولى (معلم صف)",
+    "majorEn": "Primary Education (Grades 1–4 Class Teacher)",
+    "nameAr": "سلمى سعيد العملة",
+    "nameEn": "Salma Saeed Al-Amleh",
+    "titleAr": "معلمة صف للمرحلة الأساسية الأولى (الصفوف 1–4)",
+    "titleEn": "Primary School Class Teacher (Grades 1–4)",
+    "email": "elementary-edu@example.com",
+    "phone": "0592266399",
+    "cityAr": "طوباس",
+    "cityEn": "Tubas",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/elementary-edu-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص المرحلة الأساسية الأولى (معلم صف) من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في إدارة الصف التفاعلية و تخطيط الدروس اليومية والفصلية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على الوسائل التعليمية التفاعلية لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Primary Education (Grades 1–4 Class Teacher) from Al-Quds Open University with strong academic and hands-on competence in Interactive Classroom Management and Daily & Unit Lesson Planning. Completed an applied capstone project and applies Interactive Teaching Aids to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع طوباس",
+        "schoolEn": "Al-Quds Open University — Tubas Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "المرحلة الأساسية الأولى (معلم صف)",
+        "majorEn": "Primary Education (Grades 1–4 Class Teacher)",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "طرق تدريس المرحلة الأساسية، علم النفس التربوي، إدارة الصف، صعوبات التعلم المبكرة، تكنولوجيا التعليم، التربية العملية",
+        "coursesEn": "Primary Teaching Methods, Educational Psychology, Classroom Management, Early Learning Difficulties, EdTech, Teaching Practicum"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة أساسية في الخليل",
+        "companyEn": "Primary School in Hebron",
+        "role": "متدربة تربية عملية (معلمة صف)",
+        "roleEn": "Primary Classroom Teaching Practicum Intern",
+        "city": "طوباس، فلسطين",
+        "cityEn": "Tubas, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إدارة الصف التفاعلية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف الوسائل التعليمية التفاعلية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core interactive classroom management workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Interactive Teaching Aids to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وحدة تعليمية تفاعلية ودراسة أثر التعلم النشط في تحصيل الطلبة",
+        "nameEn": "Interactive Instructional Unit & Active Learning Achievement Study",
+        "role": "معلمة صف للمرحلة الأساسية الأولى (الصفوف 1–4)",
+        "roleEn": "Primary School Class Teacher (Grades 1–4)",
+        "tech": "Lesson Planning, Active Learning, Formative Assessment",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وحدة تعليمية تفاعلية ودراسة أثر التعلم النشط في تحصيل الطلبة) باستخدام Lesson Planning, Active Learning, Formative Assessment.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Interactive Instructional Unit & Active Learning Achievement Study) leveraging Lesson Planning, Active Learning, Formative Assessment.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إدارة الصف التفاعلية، تخطيط الدروس اليومية والفصلية، القياس والتقويم التربوي، تعليم القراءة والكتابة والحساب المبكر، استراتيجيات التعلم النشط",
+      "tools": "الوسائل التعليمية التفاعلية، PowerPoint، Canva للأنشطة الصفية، أدوات التقويم التشخيصي",
+      "soft": "التواصل التربوي الدافئ، الصبر والتحفيز، مراعاة الفروق الفردية، التعاون مع أولياء الأمور",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Interactive Classroom Management, Daily & Unit Lesson Planning, Educational Assessment, Early Literacy & Numeracy Instruction, Active Learning",
+      "tools": "Interactive Teaching Aids, PowerPoint, Canva Classroom Activities, Diagnostic Assessment Tools",
+      "soft": "Warm Pedagogical Communication, Patience & Motivation, Differentiated Instruction, Parent Collaboration",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة استراتيجيات التعلم النشط وإدارة الصف الفاعل",
+        "nameEn": "Active Learning Strategies & Classroom Management Certificate",
+        "issuer": "مركز التطوير التربوي وتدريب المعلمين",
+        "issuerEn": "Educational Development & Teacher Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال المرحلة الأساسية الأولى (معلم صف).\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Primary Education (Grades 1–4 Class Teacher).\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "islamic_edu": {
+    "id": "islamic_edu",
+    "programId": "B22",
+    "groupKey": "bac_edu",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B22",
+      "program_name_ar": "تعليم التربية الإسلامية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "تعليم التربية الإسلامية",
+    "majorEn": "Islamic Education Teaching",
+    "nameAr": "علاء يوسف موسى",
+    "nameEn": "Alaa Yousef Mousa",
+    "titleAr": "معلم تربية إسلامية ومناهج شرعية",
+    "titleEn": "Islamic Education Teacher",
+    "email": "islamic-edu@example.com",
+    "phone": "0592274318",
+    "cityAr": "القدس",
+    "cityEn": "Jerusalem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/islamic-edu-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص تعليم التربية الإسلامية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في تدريس العلوم الشرعية والتربية الإسلامية و أحكام التلاوة والتجويد. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على العروض التعليمية التفاعلية لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Islamic Education Teaching from Al-Quds Open University with strong academic and hands-on competence in Islamic Studies Instruction and Quran Recitation & Tajweed. Completed an applied capstone project and applies Interactive Educational Presentations to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع القدس",
+        "schoolEn": "Al-Quds Open University — Jerusalem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "تعليم التربية الإسلامية",
+        "majorEn": "Islamic Education Teaching",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "طرق تدريس التربية الإسلامية، التفسير وعلوم القرآن، الحديث الشريف، الفقه وأصوله، السيرة النبوية، القياس والتقويم التربوي",
+        "coursesEn": "Islamic Teaching Methodology, Quranic Studies, Hadith, Islamic Jurisprudence, Prophetic Biography, Educational Evaluation"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة أساسية وثانوية في نابلس",
+        "companyEn": "Primary & Secondary School in Nablus",
+        "role": "متدرب تدريس تربية إسلامية (تربية عملية)",
+        "roleEn": "Islamic Education Teaching Intern",
+        "city": "القدس، فلسطين",
+        "cityEn": "Jerusalem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تدريس العلوم الشرعية والتربية الإسلامية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف العروض التعليمية التفاعلية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core islamic studies instruction workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Interactive Educational Presentations to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وحدة تعليمية رقمية وتوظيف الوسائط التفاعلية في تدريس التربية الإسلامية",
+        "nameEn": "Digital Instructional Unit Integrating Multimedia in Islamic Education",
+        "role": "معلم تربية إسلامية",
+        "roleEn": "Islamic Education Teacher",
+        "tech": "Lesson Design, Educational Multimedia, Assessment",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وحدة تعليمية رقمية وتوظيف الوسائط التفاعلية في تدريس التربية الإسلامية) باستخدام Lesson Design, Educational Multimedia, Assessment.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Digital Instructional Unit Integrating Multimedia in Islamic Education) leveraging Lesson Design, Educational Multimedia, Assessment.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تدريس العلوم الشرعية والتربية الإسلامية، أحكام التلاوة والتجويد، تخطيط الدروس والوحدات التعليمية، التقويم التربوي وبناء الاختبارات، القيم التربوية",
+      "tools": "العروض التعليمية التفاعلية، Microsoft Word وPowerPoint، المنصات التعليمية الرقمية",
+      "soft": "القدوة التربوية، فصاحة الإلقاء، إدارة الحوار الصفي، التواصل مع الطلبة والأسر",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Islamic Studies Instruction, Quran Recitation & Tajweed, Lesson & Unit Planning, Educational Assessment, Values Education",
+      "tools": "Interactive Educational Presentations, Microsoft Word & PowerPoint, Digital Learning Platforms",
+      "soft": "Educational Role Modeling, Clear Oratory, Classroom Dialogue Facilitation, Student & Parent Communication",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة طرائق التدريس الحديثة وأحكام التلاوة والتجويد",
+        "nameEn": "Modern Teaching Methods & Tajweed Certificate",
+        "issuer": "مركز التأهيل التربوي والشرعي",
+        "issuerEn": "Educational & Sharia Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال تعليم التربية الإسلامية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Islamic Education Teaching.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "social_studies": {
+    "id": "social_studies",
+    "programId": "B23",
+    "groupKey": "bac_edu",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B23",
+      "program_name_ar": "تعليم الاجتماعيات",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "تعليم الاجتماعيات",
+    "majorEn": "Social Studies Teaching",
+    "nameAr": "نضال كمال الريماوي",
+    "nameEn": "Nidal Kamal Al-Rimawi",
+    "titleAr": "معلم اجتماعيات (تاريخ وجغرافيا وتربية وطنية)",
+    "titleEn": "Social Studies Teacher (History, Geography & Civic Education)",
+    "email": "social-studies@example.com",
+    "phone": "0592282237",
+    "cityAr": "غزة",
+    "cityEn": "Gaza",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/social-studies-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص تعليم الاجتماعيات من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في تدريس التاريخ والجغرافيا والتربية الوطنية و توظيف الخرائط والوثائق التاريخية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على الخرائط الرقمية التفاعلية لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Social Studies Teaching from Al-Quds Open University with strong academic and hands-on competence in History and Geography & Civic Instruction. Completed an applied capstone project and applies Interactive Digital Maps to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع غزة",
+        "schoolEn": "Al-Quds Open University — Gaza Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "تعليم الاجتماعيات",
+        "majorEn": "Social Studies Teaching",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "أساليب تدريس الاجتماعيات، تاريخ فلسطين الحديث، الجغرافيا الطبيعية والبشرية، التربية المدنية، تقنيات التعليم، التربية العملية",
+        "coursesEn": "Social Studies Methods, Modern History of Palestine, Physical & Human Geography, Civic Education, EdTech, Teaching Practicum"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة حكومية في طولكرم",
+        "companyEn": "Public School in Tulkarm",
+        "role": "متدرب تدريس اجتماعيات (تربية عملية)",
+        "roleEn": "Social Studies Teaching Intern",
+        "city": "غزة، فلسطين",
+        "cityEn": "Gaza, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تدريس التاريخ والجغرافيا والتربية الوطنية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف الخرائط الرقمية التفاعلية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core history workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Interactive Digital Maps to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تطوير وحدة دراسية تفاعلية بالخرائط والوثائق حول التاريخ والجغرافيا المحلية",
+        "nameEn": "Interactive Map & Archive Learning Unit on Local History and Geography",
+        "role": "معلم اجتماعيات (تاريخ",
+        "roleEn": "Social Studies Teacher (History, Geography",
+        "tech": "Digital Maps, Cooperative Learning, PowerPoint",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تطوير وحدة دراسية تفاعلية بالخرائط والوثائق حول التاريخ والجغرافيا المحلية) باستخدام Digital Maps, Cooperative Learning, PowerPoint.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Interactive Map & Archive Learning Unit on Local History and Geography) leveraging Digital Maps, Cooperative Learning, PowerPoint.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تدريس التاريخ والجغرافيا والتربية الوطنية، توظيف الخرائط والوثائق التاريخية، التخطيط الدراسي، استراتيجيات التعلم التعاوني، التقويم التربوي",
+      "tools": "الخرائط الرقمية التفاعلية، PowerPoint، Canva، أدوات إعداد الأنشطة والاختبارات",
+      "soft": "السرد التعليمي المشوق، إدارة النقاش الصفي، التفكير النقدي، التواصل الفعال",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "History, Geography & Civic Instruction, Map & Historical Document Integration, Lesson Planning, Cooperative Learning, Assessment",
+      "tools": "Interactive Digital Maps, PowerPoint, Canva, Assessment & Activity Tools",
+      "soft": "Engaging Storytelling, Classroom Discussion Leadership, Critical Thinking, Effective Communication",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة التعلم النشط وتوظيف تقنيات التعليم في الاجتماعيات",
+        "nameEn": "Active Learning & EdTech in Social Studies Course",
+        "issuer": "مركز تدريب وتأهيل المعلمين",
+        "issuerEn": "Teacher Training & Qualification Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال تعليم الاجتماعيات.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Social Studies Teaching.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "special_edu": {
+    "id": "special_edu",
+    "programId": "B24",
+    "groupKey": "bac_edu",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B24",
+      "program_name_ar": "التربية الخاصة",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "التربية الخاصة",
+    "majorEn": "Special Education",
+    "nameAr": "ندى مازن عوض",
+    "nameEn": "Nada Mazen Awad",
+    "titleAr": "أخصائية تربية خاصة ودعم صعوبات التعلم",
+    "titleEn": "Special Education Teacher & Learning Support Specialist",
+    "email": "special-edu@example.com",
+    "phone": "0592290156",
+    "cityAr": "رام الله",
+    "cityEn": "Ramallah",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/special-edu-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص التربية الخاصة من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في إعداد الخطط التربوية الفردية (IEP) و استراتيجيات تعديل السلوك. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أدوات التقييم التربوي والتشخيصي لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Special Education from Al-Quds Open University with strong academic and hands-on competence in Individualized Education Plans (IEP) and Behavior Modification. Completed an applied capstone project and applies Diagnostic Educational Assessments to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع رام الله",
+        "schoolEn": "Al-Quds Open University — Ramallah Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "التربية الخاصة",
+        "majorEn": "Special Education",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "مقدمة في التربية الخاصة، صعوبات التعلم، اضطراب طيف التوحد، تعديل السلوك، تصميم الخطط التربوية الفردية، التدخل المبكر",
+        "coursesEn": "Intro to Special Education, Learning Disabilities, Autism Spectrum, Behavior Modification, IEP Design, Early Intervention"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز تربية خاصة ومدرسة دمج في بيت لحم",
+        "companyEn": "Special Education & Inclusion Center in Bethlehem",
+        "role": "متدربة تربية خاصة ودعم فردي",
+        "roleEn": "Special Education & Individual Support Intern",
+        "city": "رام الله، فلسطين",
+        "cityEn": "Ramallah, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إعداد الخطط التربوية الفردية (IEP) وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات التقييم التربوي والتشخيصي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core individualized education plans (iep) workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Diagnostic Educational Assessments to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة تربوية فردية (IEP) وبرنامج تدخل لصعوبات القراءة والانتباه",
+        "nameEn": "Individualized Education Plan (IEP) & Reading-Attention Intervention Program",
+        "role": "أخصائية تربية خاصة",
+        "roleEn": "Special Education Teacher",
+        "tech": "IEP Design, Behavior Tracking, Multisensory Tools",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة تربوية فردية (IEP) وبرنامج تدخل لصعوبات القراءة والانتباه) باستخدام IEP Design, Behavior Tracking, Multisensory Tools.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Individualized Education Plan (IEP) & Reading-Attention Intervention Program) leveraging IEP Design, Behavior Tracking, Multisensory Tools.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إعداد الخطط التربوية الفردية (IEP)، استراتيجيات تعديل السلوك، تقييم وتشخيص صعوبات التعلم، الدمج التربوي، الإرشاد والتعاون مع الأهل",
+      "tools": "أدوات التقييم التربوي والتشخيصي، وسائل تعليمية حسية وتفاعلية، سجلات المتابعة الفردية",
+      "soft": "الصبر والتعاطف العالي، الملاحظة الدقيقة، التكيف مع احتياجات كل طالب، العمل متعدد التخصصات",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Individualized Education Plans (IEP), Behavior Modification, Learning Disabilities Assessment, Inclusive Education, Family Collaboration",
+      "tools": "Diagnostic Educational Assessments, Multisensory Teaching Aids, Individual Progress Logs",
+      "soft": "High Patience & Empathy, Keen Observation, Individualized Adaptation, Multidisciplinary Teamwork",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة استراتيجيات التعامل مع صعوبات التعلم والتوحد ولغة الإشارة",
+        "nameEn": "Learning Disabilities, Autism Support & Sign Language Training",
+        "issuer": "مركز التربية الخاصة والتأهيل الشامل",
+        "issuerEn": "Special Education & Rehabilitation Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال التربية الخاصة.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Special Education.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "creative_edtech": {
+    "id": "creative_edtech",
+    "programId": "B25",
+    "groupKey": "bac_edu",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B25",
+      "program_name_ar": "التعلم الإبداعي وتكنولوجيا التعليم",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "التعلم الإبداعي وتكنولوجيا التعليم",
+    "majorEn": "Creative Learning & Educational Technology",
+    "nameAr": "رائد فؤاد سليمان",
+    "nameEn": "Raed Fuad Suleiman",
+    "titleAr": "مصمم تعليمي ومنسق تعلم إلكتروني وتكنولوجيا تعليم",
+    "titleEn": "Instructional Designer & E-Learning Coordinator",
+    "email": "creative-edtech@example.com",
+    "phone": "0592298075",
+    "cityAr": "الخليل",
+    "cityEn": "Hebron",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/creative-edtech-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص التعلم الإبداعي وتكنولوجيا التعليم من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في التصميم التعليمي للمقررات الرقمية و إدارة أنظمة التعلم الإلكتروني (Moodle). أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Moodle لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Creative Learning & Educational Technology from Al-Quds Open University with strong academic and hands-on competence in Instructional Design and Learning Management Systems (Moodle). Completed an applied capstone project and applies Moodle to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع الخليل",
+        "schoolEn": "Al-Quds Open University — Hebron Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "التعلم الإبداعي وتكنولوجيا التعليم",
+        "majorEn": "Creative Learning & Educational Technology",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "التصميم التعليمي، إنتاج الوسائط المتعددة التعليمية، التعلم الإلكتروني، التفكير الإبداعي، تقنيات التعليم الحديثة",
+        "coursesEn": "Instructional Design, Educational Multimedia Production, E-Learning Systems, Creative Thinking, Modern EdTech"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز تعلم إلكتروني وتدريب في رام الله",
+        "companyEn": "E-Learning & Training Center in Ramallah",
+        "role": "متدرب تصميم تعليمي وتقنيات تعلم",
+        "roleEn": "Instructional Design & EdTech Intern",
+        "city": "الخليل، فلسطين",
+        "cityEn": "Hebron, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التصميم التعليمي للمقررات الرقمية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Moodle في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core instructional design workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Moodle to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "بناء مقرر إلكتروني تفاعلي متكامل بأنشطة H5P واختبارات إلكترونية على Moodle",
+        "nameEn": "Interactive E-Learning Course with H5P Activities & Moodle Assessments",
+        "role": "مصمم تعليمي",
+        "roleEn": "Instructional Designer",
+        "tech": "Moodle, H5P, Canva, Instructional Design",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (بناء مقرر إلكتروني تفاعلي متكامل بأنشطة H5P واختبارات إلكترونية على Moodle) باستخدام Moodle, H5P, Canva, Instructional Design.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Interactive E-Learning Course with H5P Activities & Moodle Assessments) leveraging Moodle, H5P, Canva, Instructional Design.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التصميم التعليمي للمقررات الرقمية، إدارة أنظمة التعلم الإلكتروني (Moodle)، إنتاج الوسائط التفاعلية، استراتيجيات التعلم الإبداعي والرقمي، التقويم الإلكتروني",
+      "tools": "Moodle، Articulate / H5P، Canva، أدوات إنتاج الفيديو التعليمي، Google Classroom",
+      "soft": "الابتكار التربوي، حل المشكلات التقنية التعليمية، التدريب وتيسير الورشات، التنظيم البصري",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Instructional Design, Learning Management Systems (Moodle), Interactive Media Production, Creative Digital Learning, E-Assessment",
+      "tools": "Moodle, Articulate / H5P, Canva, Educational Video Tools, Google Classroom",
+      "soft": "Pedagogical Innovation, EdTech Troubleshooting, Workshop Facilitation, Visual Organization",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة التصميم التعليمي وتأليف المحتوى الإلكتروني التفاعلي",
+        "nameEn": "Instructional Design & Interactive E-Content Authoring Course",
+        "issuer": "أكاديمية تكنولوجيا التعليم والتعلم الرقمي",
+        "issuerEn": "EdTech & Digital Learning Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال التعلم الإبداعي وتكنولوجيا التعليم.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Creative Learning & Educational Technology.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "counseling": {
+    "id": "counseling",
+    "programId": "B26",
+    "groupKey": "bac_edu",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B26",
+      "program_name_ar": "الإرشاد والصحة النفسية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "الإرشاد والصحة النفسية",
+    "majorEn": "Counseling & Mental Health",
+    "nameAr": "جنى محمود زهران",
+    "nameEn": "Jana Mahmoud Zahran",
+    "titleAr": "مرشدة تربوية وأخصائية دعم نفسي واجتماعي",
+    "titleEn": "Educational Counselor & Psychosocial Support Specialist",
+    "email": "counseling@example.com",
+    "phone": "0592305994",
+    "cityAr": "نابلس",
+    "cityEn": "Nablus",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/counseling-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص الإرشاد والصحة النفسية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في الإرشاد الفردي والجمعي و تطبيق الاختبارات والمقاييس النفسية الأساسية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على المقاييس والاختبارات النفسية التربوية لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Counseling & Mental Health from Al-Quds Open University with strong academic and hands-on competence in Individual & Group Counseling and Basic Psychological Testing. Completed an applied capstone project and applies Educational Psychological Scales to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع نابلس",
+        "schoolEn": "Al-Quds Open University — Nablus Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "الإرشاد والصحة النفسية",
+        "majorEn": "Counseling & Mental Health",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "نظريات الإرشاد النفسي، الصحة النفسية، القياس النفسي، الإرشاد المدرسي والأسري، تعديل السلوك، التدريب الميداني الإرشادي",
+        "coursesEn": "Counseling Theories, Mental Health, Psychological Measurement, School & Family Counseling, Behavior Modification, Counseling Practicum"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة ومركز دعم نفسي مجتمعي في جنين",
+        "companyEn": "School & Community Mental Health Center in Jenin",
+        "role": "متدربة إرشاد تربوي ودعم نفسي",
+        "roleEn": "Educational Counseling & Psychosocial Intern",
+        "city": "نابلس، فلسطين",
+        "cityEn": "Nablus, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام الإرشاد الفردي والجمعي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف المقاييس والاختبارات النفسية التربوية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core individual & group counseling workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Educational Psychological Scales to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم برنامج إرشاد جمعي لتعزيز مهارات التكيف وخفض قلق الامتحانات لدى الطلبة",
+        "nameEn": "Group Counseling Program for Student Coping Skills & Exam Anxiety Reduction",
+        "role": "مرشدة تربوية",
+        "roleEn": "Educational Counselor",
+        "tech": "Group Counseling, Psychological Scales, Case Plans",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم برنامج إرشاد جمعي لتعزيز مهارات التكيف وخفض قلق الامتحانات لدى الطلبة) باستخدام Group Counseling, Psychological Scales, Case Plans.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Group Counseling Program for Student Coping Skills & Exam Anxiety Reduction) leveraging Group Counseling, Psychological Scales, Case Plans.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الإرشاد الفردي والجمعي، تطبيق الاختبارات والمقاييس النفسية الأساسية، الدعم النفسي الأولي، إدارة الأزمات المدرسية، الالتزام التام بالسرية المهنية",
+      "tools": "المقاييس والاختبارات النفسية التربوية، نماذج دراسة الحالة، أدوات التوثيق الإرشادي الآمن",
+      "soft": "الإصغاء العميق، الاتزان الانفعالي، بناء الثقة، أخلاقيات المهنة الإرشادية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Individual & Group Counseling, Basic Psychological Testing, Psychological First Aid, School Crisis Support, Strict Professional Confidentiality",
+      "tools": "Educational Psychological Scales, Case Study Protocols, Secure Counseling Documentation",
+      "soft": "Deep Listening, Emotional Composure, Trust Building, Counseling Ethics",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الإسعاف النفسي الأولي ومهارات الإرشاد الأسري والمدرسي",
+        "nameEn": "Psychological First Aid & School-Family Counseling Certificate",
+        "issuer": "مركز الصحة النفسية والتدريب الإرشادي",
+        "issuerEn": "Mental Health & Counseling Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإرشاد والصحة النفسية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Counseling & Mental Health.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "sharia_judiciary": {
+    "id": "sharia_judiciary",
+    "programId": "B27",
+    "groupKey": "bac_edu",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B27",
+      "program_name_ar": "القضاء والسياسة الشرعية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "القضاء والسياسة الشرعية",
+    "majorEn": "Sharia Judiciary & Islamic Policy",
+    "nameAr": "وائل حسن الزعبي",
+    "nameEn": "Wael Hasan Al-Zoubi",
+    "titleAr": "باحث شرعي ومساعد توثيق وإجراءات محاكم شرعية",
+    "titleEn": "Sharia Legal Researcher & Sharia Court Documentation Assistant",
+    "email": "sharia-judiciary@example.com",
+    "phone": "0592313913",
+    "cityAr": "بيت لحم",
+    "cityEn": "Bethlehem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/sharia-judiciary-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص القضاء والسياسة الشرعية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في فقه وأحكام الأسرة والأحوال الشخصية و صياغة اللوائح والمذكرات الشرعية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على قواعد البيانات الفقهية والقانونية لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Sharia Judiciary & Islamic Policy from Al-Quds Open University with strong academic and hands-on competence in Family Jurisprudence & Personal Status Law and Legal & Sharia Drafting. Completed an applied capstone project and applies Legal & Jurisprudential Databases to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع بيت لحم",
+        "schoolEn": "Al-Quds Open University — Bethlehem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "القضاء والسياسة الشرعية",
+        "majorEn": "Sharia Judiciary & Islamic Policy",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "أحكام الأحوال الشخصية، أصول المحاكمات الشرعية، السياسة الشرعية، الفقه المقارن، القضاء والإثبات، صياغة اللوائح والقرارات",
+        "coursesEn": "Personal Status Law, Sharia Court Procedures, Islamic Legal Policy, Comparative Fiqh, Judicial Evidence, Legal Drafting"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مكتب استشارات قانونية وشرعية في الخليل",
+        "companyEn": "Legal & Sharia Advisory Office in Hebron",
+        "role": "متدرب بحث شرعي وتوثيق معاملات",
+        "roleEn": "Sharia Research & Legal Documentation Intern",
+        "city": "بيت لحم، فلسطين",
+        "cityEn": "Bethlehem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام فقه وأحكام الأسرة والأحوال الشخصية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف قواعد البيانات الفقهية والقانونية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core family jurisprudence & personal status law workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Legal & Jurisprudential Databases to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "بحث شرعي قانوني تطبيقي في إجراءات الإثبات والتوثيق في قضايا الأحوال الشخصية",
+        "nameEn": "Applied Sharia-Legal Study on Documentation & Evidence in Personal Status Cases",
+        "role": "باحث شرعي",
+        "roleEn": "Sharia Legal Researcher",
+        "tech": "Legal Research, Sharia Drafting, Judicial Archiving",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (بحث شرعي قانوني تطبيقي في إجراءات الإثبات والتوثيق في قضايا الأحوال الشخصية) باستخدام Legal Research, Sharia Drafting, Judicial Archiving.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Applied Sharia-Legal Study on Documentation & Evidence in Personal Status Cases) leveraging Legal Research, Sharia Drafting, Judicial Archiving.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "فقه وأحكام الأسرة والأحوال الشخصية، صياغة اللوائح والمذكرات الشرعية، البحث القانوني والشرعي المقارن، التوثيق والأرشفة القضائية، أصول المحاكمات الشرعية",
+      "tools": "قواعد البيانات الفقهية والقانونية، Microsoft Word للتنسيق القضائي، أنظمة الأرشفة",
+      "soft": "الدقة اللغوية والقانونية، الأمانة والحياد، التحليل المنطقي للنصوص، الالتزام الإجرائي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Family Jurisprudence & Personal Status Law, Legal & Sharia Drafting, Comparative Legal-Sharia Research, Judicial Documentation, Sharia Court Procedures",
+      "tools": "Legal & Jurisprudential Databases, Microsoft Word Legal Formatting, Archiving Systems",
+      "soft": "Legal & Linguistic Precision, Impartiality & Integrity, Textual Logic, Procedural Discipline",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة قانون الأحوال الشخصية وأصول الصياغة القضائية الشرعية",
+        "nameEn": "Personal Status Law & Sharia Legal Drafting Course",
+        "issuer": "معهد الدراسات القضائية والشرعية",
+        "issuerEn": "Judicial & Sharia Studies Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال القضاء والسياسة الشرعية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Sharia Judiciary & Islamic Policy.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "new_media": {
+    "id": "new_media",
+    "programId": "B28",
+    "groupKey": "bac_media",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B28",
+      "program_name_ar": "الإعلام الجديد",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الإعلام",
+    "collegeEn": "Faculty of Media",
+    "majorAr": "الإعلام الجديد",
+    "majorEn": "New Media",
+    "nameAr": "يزن ناصر كيلاني",
+    "nameEn": "Yazan Nasser Kilani",
+    "titleAr": "صحفي رقمي ومحرر محتوى ومنتج فيديو",
+    "titleEn": "Digital Journalist, Content Editor & Video Producer",
+    "email": "new-media@example.com",
+    "phone": "0592321832",
+    "cityAr": "جنين",
+    "cityEn": "Jenin",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/new-media-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص الإعلام الجديد من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في الكتابة والتحرير الصحفي الرقمي و التصوير والمونتاج. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Adobe Premiere Pro لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in New Media from Al-Quds Open University with strong academic and hands-on competence in Digital Journalism & Copyediting and Video Shooting & Editing. Completed an applied capstone project and applies Adobe Premiere Pro to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع جنين",
+        "schoolEn": "Al-Quds Open University — Jenin Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "الإعلام الجديد",
+        "majorEn": "New Media",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "الصحافة الرقمية، إنتاج الفيديو والوسائط المتعددة، التحقق من المعلومات، كتابة المحتوى الرقمي، أخلاقيات وتشريعات الإعلام",
+        "coursesEn": "Digital Journalism, Video & Multimedia Production, Fact-Checking, Digital Content Writing, Media Ethics & Law"
+      }
+    ],
+    "experience": [
+      {
+        "company": "منصة إخبارية وإذاعة محلية في رام الله",
+        "companyEn": "Local News Platform & Radio Station in Ramallah",
+        "role": "متدرب تحرير رقمي وإنتاج تقارير مصورة",
+        "roleEn": "Digital Editorial & Video Reporting Intern",
+        "city": "جنين، فلسطين",
+        "cityEn": "Jenin, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام الكتابة والتحرير الصحفي الرقمي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Adobe Premiere Pro في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core digital journalism & copyediting workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Adobe Premiere Pro to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "بناء منصة إخبارية رقمية وإنتاج فيلم وثائقي قصير حول المبادرات المجتمعية",
+        "nameEn": "Digital News Portal & Short Documentary on Local Community Initiatives",
+        "role": "صحفي رقمي",
+        "roleEn": "Digital Journalist, Content Editor",
+        "tech": "Premiere Pro, CapCut, WordPress, Photoshop",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (بناء منصة إخبارية رقمية وإنتاج فيلم وثائقي قصير حول المبادرات المجتمعية) باستخدام Premiere Pro, CapCut, WordPress, Photoshop.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Digital News Portal & Short Documentary on Local Community Initiatives) leveraging Premiere Pro, CapCut, WordPress, Photoshop.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الكتابة والتحرير الصحفي الرقمي، التصوير والمونتاج، إدارة منصات التواصل الاجتماعي، التحقق من الأخبار والمصادر، السرد القصصي متعدد الوسائط",
+      "tools": "Adobe Premiere Pro، CapCut، Photoshop، WordPress، أدوات التحقق الرقمي",
+      "soft": "سرعة التغطية الدقيقة، أخلاقيات الصحافة، الإبداع البصري، العمل تحت ضغط المواعيد",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Digital Journalism & Copyediting, Video Shooting & Editing, Social Media Management, Fact-Checking & Verification, Multimedia Storytelling",
+      "tools": "Adobe Premiere Pro, CapCut, Photoshop, WordPress, Digital Verification Tools",
+      "soft": "Accurate Fast Reporting, Journalism Ethics, Visual Creativity, Deadline Performance",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الصحافة الرقمية والتحقق من الأخبار وإنتاج الفيديو",
+        "nameEn": "Digital Journalism, Fact-Checking & Video Production Certificate",
+        "issuer": "مركز تطوير الإعلام والصحافة الرقمية",
+        "issuerEn": "Media Development & Digital Journalism Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإعلام الجديد.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in New Media.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "pr_ads": {
+    "id": "pr_ads",
+    "programId": "B29",
+    "groupKey": "bac_media",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B29",
+      "program_name_ar": "العلاقات العامة والإعلان",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الإعلام",
+    "collegeEn": "Faculty of Media",
+    "majorAr": "العلاقات العامة والإعلان",
+    "majorEn": "Public Relations & Advertising",
+    "nameAr": "فرح وليد حمدان",
+    "nameEn": "Farah Walid Hamdan",
+    "titleAr": "أخصائية علاقات عامة وتنظيم فعاليات وحملات إعلانية",
+    "titleEn": "Public Relations, Events & Advertising Specialist",
+    "email": "pr-ads@example.com",
+    "phone": "0592329751",
+    "cityAr": "طولكرم",
+    "cityEn": "Tulkarm",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/pr-ads-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص العلاقات العامة والإعلان من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في صياغة البيانات الصحفية و تنظيم المؤتمرات والفعاليات. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Canva لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Public Relations & Advertising from Al-Quds Open University with strong academic and hands-on competence in Press Release Writing and Event & Conference Organization. Completed an applied capstone project and applies Canva to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع طولكرم",
+        "schoolEn": "Al-Quds Open University — Tulkarm Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "العلاقات العامة والإعلان",
+        "majorEn": "Public Relations & Advertising",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "مبادئ العلاقات العامة، تخطيط الحملات الإعلانية، الكتابة للعلاقات العامة، إدارة الأزمات الإعلامية، سلوك الجمهور، تنظيم الفعاليات",
+        "coursesEn": "PR Principles, Advertising Campaign Planning, PR Writing, Media Crisis Management, Audience Behavior, Event Management"
+      }
+    ],
+    "experience": [
+      {
+        "company": "وكالة علاقات عامة وإعلان في نابلس",
+        "companyEn": "Public Relations & Advertising Agency in Nablus",
+        "role": "متدربة علاقات عامة وتنسيق حملات إعلانية",
+        "roleEn": "PR & Advertising Campaigns Intern",
+        "city": "طولكرم، فلسطين",
+        "cityEn": "Tulkarm, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام صياغة البيانات الصحفية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Canva في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core press release writing workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Canva to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تخطيط وتنفيذ حملة إعلانية وعلاقات عامة متكاملة لمؤسسة خدمات محلية",
+        "nameEn": "Integrated PR & Advertising Campaign for a Local Services Organization",
+        "role": "أخصائية علاقات عامة",
+        "roleEn": "Public Relations, Events",
+        "tech": "Canva, Photoshop, Press Releases, Event Planning",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تخطيط وتنفيذ حملة إعلانية وعلاقات عامة متكاملة لمؤسسة خدمات محلية) باستخدام Canva, Photoshop, Press Releases, Event Planning.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Integrated PR & Advertising Campaign for a Local Services Organization) leveraging Canva, Photoshop, Press Releases, Event Planning.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "صياغة البيانات الصحفية، تنظيم المؤتمرات والفعاليات، تصميم وتنفيذ الحملات الإعلانية، إدارة السمعة المؤسسية، التواصل مع الجمهور ووسائل الإعلام",
+      "tools": "Canva، Adobe Photoshop، أدوات الرصد الإعلامي، Microsoft Office، منصات التواصل",
+      "soft": "اللباقة والبروتوكول، الإقناع والتفاوض، التنظيم الدقيق للفعاليات، العمل تحت الضغط",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Press Release Writing, Event & Conference Organization, Advertising Campaign Execution, Corporate Reputation Management, Media Relations",
+      "tools": "Canva, Adobe Photoshop, Media Monitoring Tools, Microsoft Office, Social Platforms",
+      "soft": "Protocol & Diplomacy, Persuasion & Negotiation, Event Precision, Composure Under Pressure",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة تخطيط حملات العلاقات العامة وتصميم الإعلانات",
+        "nameEn": "PR Campaign Planning & Advertising Design Course",
+        "issuer": "أكاديمية الإعلام والعلاقات العامة",
+        "issuerEn": "Media & Public Relations Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال العلاقات العامة والإعلان.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Public Relations & Advertising.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "arabic_lang": {
+    "id": "arabic_lang",
+    "programId": "B30",
+    "groupKey": "bac_arts",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B30",
+      "program_name_ar": "اللغة العربية وآدابها",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الآداب",
+    "collegeEn": "Faculty of Arts",
+    "majorAr": "اللغة العربية وآدابها",
+    "majorEn": "Arabic Language & Literature",
+    "nameAr": "أحمد سمير أبو عيشة",
+    "nameEn": "Ahmad Samir Abu Aisha",
+    "titleAr": "مدقق لغوي ومحرر نصوص ومعلم لغة عربية",
+    "titleEn": "Arabic Proofreader, Text Editor & Arabic Language Specialist",
+    "email": "arabic-lang@example.com",
+    "phone": "0592337670",
+    "cityAr": "قلقيلية",
+    "cityEn": "Qalqilya",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/arabic-lang-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص اللغة العربية وآدابها من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في النحو والصرف والبلاغة العربية و التدقيق اللغوي والإملائي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على المعاجم الرقمية لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Arabic Language & Literature from Al-Quds Open University with strong academic and hands-on competence in Arabic Grammar & Rhetoric and Proofreading & Copyediting. Completed an applied capstone project and applies Digital Arabic Dictionaries to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع قلقيلية",
+        "schoolEn": "Al-Quds Open University — Qalqilya Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "اللغة العربية وآدابها",
+        "majorEn": "Arabic Language & Literature",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "النحو العربي، البلاغة والنقد الأدبي، علم الصرف، الأدب العربي الحديث، فقه اللغة، التحرير والتدقيق اللغوي",
+        "coursesEn": "Arabic Syntax, Rhetoric & Literary Criticism, Morphology, Modern Arabic Literature, Philology, Proofreading & Editing"
+      }
+    ],
+    "experience": [
+      {
+        "company": "دار نشر وتحرير ثقافي في رام الله",
+        "companyEn": "Publishing & Editorial House in Ramallah",
+        "role": "متدرب تدقيق لغوي وتحرير نصوص",
+        "roleEn": "Arabic Proofreading & Editorial Intern",
+        "city": "قلقيلية، فلسطين",
+        "cityEn": "Qalqilya, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام النحو والصرف والبلاغة العربية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف المعاجم الرقمية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core arabic grammar & rhetoric workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Digital Arabic Dictionaries to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تحقيق وتدقيق نص أدبي وإعداد دليل أسلوب للتحرير العربي المعاصر",
+        "nameEn": "Literary Text Verification & Modern Arabic Editorial Style Guide",
+        "role": "مدقق لغوي",
+        "roleEn": "Arabic Proofreader, Text Editor",
+        "tech": "Arabic Proofreading, MS Word, Editorial Standards",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تحقيق وتدقيق نص أدبي وإعداد دليل أسلوب للتحرير العربي المعاصر) باستخدام Arabic Proofreading, MS Word, Editorial Standards.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Literary Text Verification & Modern Arabic Editorial Style Guide) leveraging Arabic Proofreading, MS Word, Editorial Standards.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "النحو والصرف والبلاغة العربية، التدقيق اللغوي والإملائي، الكتابة الإبداعية والتحرير الصحفي والأكاديمي، تحليل النصوص الأدبية، مهارات التدريس",
+      "tools": "المعاجم الرقمية، Microsoft Word المتقدم للتدقيق والتنسيق، أدوات التحرير والنشر",
+      "soft": "الدقة اللغوية الفائقة، الفصاحة وحسن البيان، الأمانة النصية، الالتزام بمواعيد النشر",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Arabic Grammar & Rhetoric, Proofreading & Copyediting, Creative & Academic Writing, Literary Text Analysis, Language Instruction",
+      "tools": "Digital Arabic Dictionaries, Advanced Microsoft Word Editing, Publishing Tools",
+      "soft": "Exceptional Linguistic Precision, Eloquence, Textual Fidelity, Publishing Deadlines",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة التدقيق اللغوي والتحرير الإبداعي والصحفي",
+        "nameEn": "Arabic Proofreading & Editorial Craft Certificate",
+        "issuer": "مركز اللغة العربية والتحرير الثقافي",
+        "issuerEn": "Arabic Language & Editorial Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال اللغة العربية وآدابها.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Arabic Language & Literature.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "english_lit": {
+    "id": "english_lit",
+    "programId": "B31",
+    "groupKey": "bac_arts",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B31",
+      "program_name_ar": "اللغة الإنجليزية وآدابها",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الآداب",
+    "collegeEn": "Faculty of Arts",
+    "majorAr": "اللغة الإنجليزية وآدابها",
+    "majorEn": "English Language & Literature",
+    "nameAr": "لينا نبيل درويش",
+    "nameEn": "Lina Nabil Darwish",
+    "titleAr": "مترجمة ومنسقة محتوى ومعلمة لغة إنجليزية",
+    "titleEn": "English Translator, Content Coordinator & Language Instructor",
+    "email": "english-lit@example.com",
+    "phone": "0592345589",
+    "cityAr": "أريحا",
+    "cityEn": "Jericho",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/english-lit-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص اللغة الإنجليزية وآدابها من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في الكتابة الأكاديمية والمهنية بالإنجليزية و الترجمة بين العربية والإنجليزية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أدوات الترجمة بمساعدة الحاسوب (CAT Tools) لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in English Language & Literature from Al-Quds Open University with strong academic and hands-on competence in Academic & Professional English Writing and Arabic–English Translation. Completed an applied capstone project and applies CAT Tools to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع أريحا",
+        "schoolEn": "Al-Quds Open University — Jericho Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "اللغة الإنجليزية وآدابها",
+        "majorEn": "English Language & Literature",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "الأدب الإنجليزي، اللغويات التطبيقية، الكتابة المتقدمة، الترجمة التحريرية، الصوتيات، مناهج البحث الأدبي",
+        "coursesEn": "English Literature, Applied Linguistics, Advanced Composition, Written Translation, Phonetics, Literary Research Methods"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز لغات وترجمة في بيت لحم",
+        "companyEn": "Languages & Translation Center in Bethlehem",
+        "role": "متدربة ترجمة وتنسيق محتوى ثنائي اللغة",
+        "roleEn": "Bilingual Translation & Content Intern",
+        "city": "أريحا، فلسطين",
+        "cityEn": "Jericho, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام الكتابة الأكاديمية والمهنية بالإنجليزية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات الترجمة بمساعدة الحاسوب (CAT Tools) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core academic & professional english writing workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized CAT Tools to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "ترجمة وتحرير مجموعة نصوص ثقافية ومؤسسية مع مسرد مصطلحات متكامل",
+        "nameEn": "Bilingual Institutional & Cultural Translation Portfolio with Glossary",
+        "role": "مترجمة",
+        "roleEn": "English Translator, Content Coordinator",
+        "tech": "CAT Tools, Bilingual Editing, Academic English",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (ترجمة وتحرير مجموعة نصوص ثقافية ومؤسسية مع مسرد مصطلحات متكامل) باستخدام CAT Tools, Bilingual Editing, Academic English.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Bilingual Institutional & Cultural Translation Portfolio with Glossary) leveraging CAT Tools, Bilingual Editing, Academic English.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الكتابة الأكاديمية والمهنية بالإنجليزية، الترجمة بين العربية والإنجليزية، التحليل الأدبي والنقدي، تدريس مهارات اللغة، التحرير والتدقيق اللغوي",
+      "tools": "أدوات الترجمة بمساعدة الحاسوب (CAT Tools)، Grammarly، Microsoft Office، القواميس المتخصصة",
+      "soft": "الطلاقة التواصلية، الدقة الثقافية في الترجمة، البحث والتحرير، إدارة الوقت",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Academic & Professional English Writing, Arabic–English Translation, Literary Analysis, English Instruction, Copyediting & Proofreading",
+      "tools": "CAT Tools, Grammarly, Microsoft Office, Specialized Bilingual Dictionaries",
+      "soft": "Communication Fluency, Cultural Nuance in Translation, Research & Editing, Time Management",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة متقدمة في مهارات اللغة الإنجليزية والترجمة التحريرية",
+        "nameEn": "Advanced English Proficiency & Written Translation Certificate",
+        "issuer": "معهد اللغات والترجمة المعتمد",
+        "issuerEn": "Accredited Languages & Translation Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال اللغة الإنجليزية وآدابها.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in English Language & Literature.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "hebrew": {
+    "id": "hebrew",
+    "programId": "B32",
+    "groupKey": "bac_arts",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B32",
+      "program_name_ar": "اللغة العبرية وآدابها",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الآداب",
+    "collegeEn": "Faculty of Arts",
+    "majorAr": "اللغة العبرية وآدابها",
+    "majorEn": "Hebrew Language & Literature",
+    "nameAr": "خالد إبراهيم صباح",
+    "nameEn": "Khaled Ibrahim Sabbah",
+    "titleAr": "مترجم لغة عبرية وباحث رصد إعلامي وتواصل",
+    "titleEn": "Hebrew Translator & Media Monitoring Researcher",
+    "email": "hebrew@example.com",
+    "phone": "0592353508",
+    "cityAr": "سلفيت",
+    "cityEn": "Salfit",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/hebrew-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص اللغة العبرية وآدابها من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في الترجمة التحريرية والشفوية (عبري/عربي) و فهم وتحليل الإعلام العبري. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على القواميس العبرية المتخصصة لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Hebrew Language & Literature from Al-Quds Open University with strong academic and hands-on competence in Hebrew–Arabic Written & Oral Translation and Hebrew Media Analysis. Completed an applied capstone project and applies Specialized Hebrew Dictionaries to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع سلفيت",
+        "schoolEn": "Al-Quds Open University — Salfit Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "اللغة العبرية وآدابها",
+        "majorEn": "Hebrew Language & Literature",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "قواعد اللغة العبرية، الترجمة الإعلامية والقانونية، الأدب العبري الحديث، المحادثة والاستماع، تحليل النصوص الصحفية",
+        "coursesEn": "Hebrew Grammar, Media & Legal Translation, Modern Hebrew Literature, Conversation, Press Text Analysis"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز أبحاث ودراسات إعلامية في رام الله",
+        "companyEn": "Media & Policy Research Center in Ramallah",
+        "role": "متدرب ترجمة ورصد إعلامي عبري",
+        "roleEn": "Hebrew Translation & Media Monitoring Intern",
+        "city": "سلفيت، فلسطين",
+        "cityEn": "Salfit, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام الترجمة التحريرية والشفوية (عبري/عربي) وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف القواميس العبرية المتخصصة في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core hebrew–arabic written & oral translation workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Specialized Hebrew Dictionaries to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "ترجمة وتحليل ملف مقالات إعلامية وإعداد معجم مصطلحات صحفية عبري–عربي",
+        "nameEn": "Translated Media Dossier & Hebrew–Arabic Press Terminology Glossary",
+        "role": "مترجم لغة عبرية",
+        "roleEn": "Hebrew Translator",
+        "tech": "Hebrew-Arabic Translation, Media Monitoring, MS Word",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (ترجمة وتحليل ملف مقالات إعلامية وإعداد معجم مصطلحات صحفية عبري–عربي) باستخدام Hebrew-Arabic Translation, Media Monitoring, MS Word.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Translated Media Dossier & Hebrew–Arabic Press Terminology Glossary) leveraging Hebrew-Arabic Translation, Media Monitoring, MS Word.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الترجمة التحريرية والشفوية (عبري/عربي)، فهم وتحليل الإعلام العبري، الصياغة والتقارير، تدريس أساسيات اللغة العبرية، التدقيق المصطلحي",
+      "tools": "القواميس العبرية المتخصصة، أدوات الرصد والترجمة، Microsoft Word وExcel",
+      "soft": "الموضوعية التحليلية، الدقة في نقل المعنى، سرعة القراءة والتلخيص، العمل البحثي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)، العبرية (متقدم)"
+    },
+    "skillsEn": {
+      "technical": "Hebrew–Arabic Written & Oral Translation, Hebrew Media Analysis, Report Drafting, Hebrew Language Instruction, Terminology Verification",
+      "tools": "Specialized Hebrew Dictionaries, Media Monitoring & Translation Tools, MS Word & Excel",
+      "soft": "Analytical Objectivity, Fidelity of Meaning, Rapid Reading & Summarization, Research Discipline",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency), Hebrew (Advanced)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الترجمة الإعلامية والصحفية من اللغة العبرية",
+        "nameEn": "Hebrew Media & Press Translation Course",
+        "issuer": "مركز اللغات والترجمة المتخصصة",
+        "issuerEn": "Specialized Languages & Translation Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال اللغة العبرية وآدابها.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Hebrew Language & Literature.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "turkish": {
+    "id": "turkish",
+    "programId": "B33",
+    "groupKey": "bac_arts",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B33",
+      "program_name_ar": "اللغة التركية وآدابها",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الآداب",
+    "collegeEn": "Faculty of Arts",
+    "majorAr": "اللغة التركية وآدابها",
+    "majorEn": "Turkish Language & Literature",
+    "nameAr": "دانا خليل نصر الله",
+    "nameEn": "Dana Khalil Nasrallah",
+    "titleAr": "مترجمة لغة تركية ومنسقة مراسلات تجارية",
+    "titleEn": "Turkish Translator & Commercial Correspondence Coordinator",
+    "email": "turkish@example.com",
+    "phone": "0592361427",
+    "cityAr": "طوباس",
+    "cityEn": "Tubas",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/turkish-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص اللغة التركية وآدابها من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في الترجمة بين التركية والعربية و المراسلات التجارية والاستيراد والتصدير. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على القواميس التركية المتخصصة لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Turkish Language & Literature from Al-Quds Open University with strong academic and hands-on competence in Turkish–Arabic Translation and Trade & Import-Export Correspondence. Completed an applied capstone project and applies Specialized Turkish Dictionaries to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع طوباس",
+        "schoolEn": "Al-Quds Open University — Tubas Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "اللغة التركية وآدابها",
+        "majorEn": "Turkish Language & Literature",
+        "year": "2022 – 2026",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "قواعد اللغة التركية، الترجمة التجارية والأدبية، المحادثة بالتركية، الأدب والثقافة التركية، المراسلات المهنية",
+        "coursesEn": "Turkish Grammar, Commercial & Literary Translation, Turkish Conversation, Turkish Literature & Culture, Professional Correspondence"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة استيراد وتصدير وتبادل تجاري في الخليل",
+        "companyEn": "Import-Export & Trade Company in Hebron",
+        "role": "متدربة ترجمة ومراسلات تجارية تركية",
+        "roleEn": "Turkish Translation & Trade Liaison Intern",
+        "city": "طوباس، فلسطين",
+        "cityEn": "Tubas, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام الترجمة بين التركية والعربية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف القواميس التركية المتخصصة في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core turkish–arabic translation workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Specialized Turkish Dictionaries to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد دليل مصطلحات ومراسلات تجارية تركي–عربي لقطاع الاستيراد والتصدير",
+        "nameEn": "Turkish–Arabic Commercial Correspondence & Trade Terminology Guide",
+        "role": "مترجمة لغة تركية",
+        "roleEn": "Turkish Translator",
+        "tech": "Turkish-Arabic Translation, Trade Docs, MS Office",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد دليل مصطلحات ومراسلات تجارية تركي–عربي لقطاع الاستيراد والتصدير) باستخدام Turkish-Arabic Translation, Trade Docs, MS Office.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Turkish–Arabic Commercial Correspondence & Trade Terminology Guide) leveraging Turkish-Arabic Translation, Trade Docs, MS Office.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الترجمة بين التركية والعربية، المراسلات التجارية والاستيراد والتصدير، التواصل السياحي والثقافي، تدريس أساسيات اللغة التركية، إعداد المسارد التجارية",
+      "tools": "القواميس التركية المتخصصة، Microsoft Office، أدوات الترجمة والمراسلات التجارية",
+      "soft": "التواصل بين الثقافات، اللباقة التجارية، الدقة اللغوية، التنظيم والمتابعة",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)، التركية (متقدم)"
+    },
+    "skillsEn": {
+      "technical": "Turkish–Arabic Translation, Trade & Import-Export Correspondence, Tourism & Cultural Liaison, Basic Turkish Teaching, Commercial Glossaries",
+      "tools": "Specialized Turkish Dictionaries, Microsoft Office, Trade Correspondence & Translation Tools",
+      "soft": "Intercultural Communication, Commercial Etiquette, Linguistic Accuracy, Follow-Up Organization",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency), Turkish (Advanced)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة إتقان اللغة التركية والترجمة التجارية",
+        "nameEn": "Turkish Language Proficiency & Commercial Translation Certificate",
+        "issuer": "مركز تعليم اللغة التركية والترجمة",
+        "issuerEn": "Turkish Language & Translation Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال اللغة التركية وآدابها.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Turkish Language & Literature.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "digital_diplomacy": {
+    "id": "digital_diplomacy",
+    "programId": "B34",
+    "groupKey": "bac_arts",
+    "level": "bachelor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "B34",
+      "program_name_ar": "الدبلوماسية الرقمية والعلاقات الدولية",
+      "level": "bachelor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الآداب",
+    "collegeEn": "Faculty of Arts",
+    "majorAr": "الدبلوماسية الرقمية والعلاقات الدولية",
+    "majorEn": "Digital Diplomacy & International Relations",
+    "nameAr": "طارق جمال منصور",
+    "nameEn": "Tariq Jamal Mansour",
+    "titleAr": "باحث علاقات دولية ومنسق إعلام دبلوماسي رقمي",
+    "titleEn": "International Relations Researcher & Digital Diplomacy Coordinator",
+    "email": "digital-diplomacy@example.com",
+    "phone": "0592369346",
+    "cityAr": "القدس",
+    "cityEn": "Jerusalem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/digital-diplomacy-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص الدبلوماسية الرقمية والعلاقات الدولية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في التحليل السياسي والعلاقات الدولية و كتابة تقارير وأوراق المواقف. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أدوات الرصد الإعلامي الدولي لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Digital Diplomacy & International Relations from Al-Quds Open University with strong academic and hands-on competence in Political & International Relations Analysis and Policy Briefs & Reporting. Completed an applied capstone project and applies International Media Monitoring Tools to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع القدس",
+        "schoolEn": "Al-Quds Open University — Jerusalem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "الدبلوماسية الرقمية والعلاقات الدولية",
+        "majorEn": "Digital Diplomacy & International Relations",
+        "year": "2022 – 2026",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "العلاقات الدولية، الدبلوماسية الرقمية، القانون الدولي العام، المنظمات الدولية، البروتوكول والإتيكيت الدبلوماسي، كتابة التقارير السياسية",
+        "coursesEn": "International Relations, Digital Diplomacy, Public International Law, International Organizations, Diplomatic Protocol, Policy Writing"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز أبحاث علاقات دولية ومؤسسة حقوقية في رام الله",
+        "companyEn": "International Relations Research & Rights Center in Ramallah",
+        "role": "متدرب أبحاث دولية وإعلام دبلوماسي",
+        "roleEn": "International Relations & Digital Diplomacy Intern",
+        "city": "القدس، فلسطين",
+        "cityEn": "Jerusalem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التحليل السياسي والعلاقات الدولية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات الرصد الإعلامي الدولي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core political & international relations analysis workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized International Media Monitoring Tools to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد ورقة سياسات واستراتيجية تواصل دبلوماسي رقمي لمبادرة دولية",
+        "nameEn": "Policy Paper & Digital Public Diplomacy Communication Strategy",
+        "role": "باحث علاقات دولية",
+        "roleEn": "International Relations Researcher",
+        "tech": "Policy Writing, Media Monitoring, Protocol, Digital Strategy",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد ورقة سياسات واستراتيجية تواصل دبلوماسي رقمي لمبادرة دولية) باستخدام Policy Writing, Media Monitoring, Protocol, Digital Strategy.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Policy Paper & Digital Public Diplomacy Communication Strategy) leveraging Policy Writing, Media Monitoring, Protocol, Digital Strategy.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التحليل السياسي والعلاقات الدولية، كتابة تقارير وأوراق المواقف، إدارة الحسابات والخطاب الرقمي الرسمي، أساسيات البروتوكول والمراسم، الدبلوماسية العامة",
+      "tools": "أدوات الرصد الإعلامي الدولي، منصات التواصل المؤسسي، Microsoft Office، قواعد بيانات الأبحاث",
+      "soft": "الاتزان الدبلوماسي، الصياغة المحكمة، التواصل متعدد الثقافات، التحليل الاستراتيجي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Political & International Relations Analysis, Policy Briefs & Reporting, Official Digital Communications, Protocol Fundamentals, Public Diplomacy",
+      "tools": "International Media Monitoring Tools, Institutional Social Platforms, MS Office, Research Databases",
+      "soft": "Diplomatic Poise, Concise Drafting, Intercultural Communication, Strategic Analysis",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الدبلوماسية العامة وإدارة الخطاب الرقمي الدولي",
+        "nameEn": "Public Diplomacy & Digital International Communications Course",
+        "issuer": "معهد الدراسات الدبلوماسية والدولية",
+        "issuerEn": "Diplomatic & International Studies Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوماسية الرقمية والعلاقات الدولية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Digital Diplomacy & International Relations.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_multimedia": {
+    "id": "minor_multimedia",
+    "programId": "S1",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S1",
+      "program_name_ar": "أنظمة المعلومات والتطبيقات الحاسوبية مع فرعي الوسائط المتعددة والتصميم الجرافيكي",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "أنظمة المعلومات والتطبيقات الحاسوبية مع فرعي الوسائط المتعددة والتصميم الجرافيكي",
+    "majorEn": "Computer Information Systems (Minor: Multimedia & Graphic Design)",
+    "nameAr": "يوسف عادل التميمي",
+    "nameEn": "Yousef Adel Al-Tamimi",
+    "titleAr": "مصمم جرافيك ووسائط متعددة ومطور واجهات بصرية",
+    "titleEn": "Graphic & Multimedia Designer and Visual UI Specialist",
+    "email": "minor-multimedia@example.com",
+    "phone": "0592377265",
+    "cityAr": "غزة",
+    "cityEn": "Gaza",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-multimedia-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص أنظمة المعلومات والتطبيقات الحاسوبية مع فرعي الوسائط المتعددة والتصميم الجرافيكي من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في التصميم الجرافيكي و بناء الهويات البصرية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Adobe Photoshop لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Computer Information Systems (Minor: Multimedia & Graphic Design) from Al-Quds Open University with strong academic and hands-on competence in Graphic Design and Visual Brand Identity. Completed an applied capstone project and applies Adobe Photoshop to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع غزة",
+        "schoolEn": "Al-Quds Open University — Gaza Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "أنظمة المعلومات والتطبيقات الحاسوبية مع فرعي الوسائط المتعددة والتصميم الجرافيكي",
+        "majorEn": "Computer Information Systems (Minor: Multimedia & Graphic Design)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "تصميم الجرافيك، إنتاج الوسائط المتعددة، تحرير الفيديو الرقمي، التصميم التفاعلي، أنظمة المعلومات",
+        "coursesEn": "Graphic Design, Multimedia Production, Digital Video Editing, Interactive Design, Information Systems"
+      }
+    ],
+    "experience": [
+      {
+        "company": "وكالة إعلان وتصميم بصري في رام الله",
+        "companyEn": "Advertising & Visual Design Agency in Ramallah",
+        "role": "متدرب تصميم جرافيك ووسائط متعددة",
+        "roleEn": "Graphic & Multimedia Design Intern",
+        "city": "غزة، فلسطين",
+        "cityEn": "Gaza, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التصميم الجرافيكي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Adobe Photoshop في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core graphic design workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Adobe Photoshop to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم هوية بصرية كاملة ومواد إعلانية وفيديو تعريفي لمتجر محلي",
+        "nameEn": "Complete Visual Brand Identity & Promotional Video Package for a Local Store",
+        "role": "مصمم جرافيك",
+        "roleEn": "Graphic",
+        "tech": "Photoshop, Illustrator, Premiere Pro, Figma",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم هوية بصرية كاملة ومواد إعلانية وفيديو تعريفي لمتجر محلي) باستخدام Photoshop, Illustrator, Premiere Pro, Figma.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Complete Visual Brand Identity & Promotional Video Package for a Local Store) leveraging Photoshop, Illustrator, Premiere Pro, Figma.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التصميم الجرافيكي، بناء الهويات البصرية، المونتاج وتحرير الفيديو، تصميم واجهات ومحتوى رقمي، تطوير الويب الأساسي",
+      "tools": "Adobe Photoshop، Adobe Illustrator، Adobe Premiere Pro، Figma، Canva",
+      "soft": "الحس البصري الرفيع، الإبداع التصميمي، الالتزام بالهوية البصرية، إدارة المشاريع الإبداعية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Graphic Design, Visual Brand Identity, Video Editing & Motion, Digital Content Design, Foundational Web Development",
+      "tools": "Adobe Photoshop, Adobe Illustrator, Adobe Premiere Pro, Figma, Canva",
+      "soft": "Visual Aesthetics, Creative Problem Solving, Brand Consistency, Creative Project Delivery",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة التصميم الجرافيكي وبناء الهويات البصرية (Adobe)",
+        "nameEn": "Adobe Graphic Design & Visual Identity Course",
+        "issuer": "أكاديمية التصميم والوسائط الرقمية",
+        "issuerEn": "Design & Digital Media Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال أنظمة المعلومات والتطبيقات الحاسوبية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Computer Information Systems.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_web_tech": {
+    "id": "minor_web_tech",
+    "programId": "S2",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S2",
+      "program_name_ar": "علم الحاسوب مع فرعي تقنيات الويب",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "علم الحاسوب مع فرعي تقنيات الويب",
+    "majorEn": "Computer Science (Minor: Web Technologies)",
+    "nameAr": "بلال منير عبيد",
+    "nameEn": "Bilal Munir Obeid",
+    "titleAr": "مطور واجهات ومواقع ويب متجاوبة",
+    "titleEn": "Responsive Web & Front-End Developer",
+    "email": "minor-web-tech@example.com",
+    "phone": "0592385184",
+    "cityAr": "رام الله",
+    "cityEn": "Ramallah",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-web-tech-qou",
+    "github": "github.com/minor-web-tech-qou",
+    "website": "",
+    "summaryAr": "خريج في تخصص علم الحاسوب مع فرعي تقنيات الويب من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في تطوير الويب (HTML5 و CSS3. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على VS Code لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Computer Science (Minor: Web Technologies) from Al-Quds Open University with strong academic and hands-on competence in Web Development (HTML5 and CSS3. Completed an applied capstone project and applies VS Code to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع رام الله",
+        "schoolEn": "Al-Quds Open University — Ramallah Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "علم الحاسوب مع فرعي تقنيات الويب",
+        "majorEn": "Computer Science (Minor: Web Technologies)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "تقنيات الويب المتقدمة، تطوير واجهات المستخدم، أنظمة إدارة المحتوى، قواعد البيانات، تراكيب البيانات",
+        "coursesEn": "Advanced Web Technologies, UI Development, CMS Platforms, Databases, Data Structures"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة تصميم وتطوير مواقع في نابلس",
+        "companyEn": "Web Design & Development Studio in Nablus",
+        "role": "متدرب تطوير مواقع وواجهات ويب",
+        "roleEn": "Web Development Intern",
+        "city": "رام الله، فلسطين",
+        "cityEn": "Ramallah, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تطوير الويب (HTML5 وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف VS Code في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core web development (html5 workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized VS Code to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تطوير موقع تعريفي وحجز مواعيد متجاوب لعيادة طبية محلية",
+        "nameEn": "Responsive Informational & Appointment Website for a Local Clinic",
+        "role": "مطور",
+        "roleEn": "Responsive Web",
+        "tech": "HTML5, CSS3, JavaScript, WordPress, SEO",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تطوير موقع تعريفي وحجز مواعيد متجاوب لعيادة طبية محلية) باستخدام HTML5, CSS3, JavaScript, WordPress, SEO.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Responsive Informational & Appointment Website for a Local Clinic) leveraging HTML5, CSS3, JavaScript, WordPress, SEO.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تطوير الويب (HTML5، CSS3، JavaScript)، بناء مواقع WordPress، التصميم المتجاوب لجميع الشاشات، أساسيات تحسين محركات البحث (SEO)",
+      "tools": "VS Code، WordPress، Git & GitHub، Chrome DevTools، Figma",
+      "soft": "الاهتمام بتجربة المستخدم، الدقة البرمجية، تسليم المواقع في موعدها، التواصل مع العملاء",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Web Development (HTML5, CSS3, JavaScript), WordPress Development, Responsive Design, Technical SEO Fundamentals",
+      "tools": "VS Code, WordPress, Git & GitHub, Chrome DevTools, Figma",
+      "soft": "UX Attention, Coding Precision, On-Time Delivery, Client Communication",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة تطوير المواقع المتجاوبة وتقنيات الواجهة الأمامية",
+        "nameEn": "Responsive Web & Front-End Engineering Course",
+        "issuer": "مركز التدريب التقني وتطوير الويب",
+        "issuerEn": "Web Engineering Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال علم الحاسوب.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Computer Science.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_infosec": {
+    "id": "minor_infosec",
+    "programId": "S3",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S3",
+      "program_name_ar": "تكنولوجيا المعلومات والاتصالات مع فرعي أمن المعلومات",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "تكنولوجيا المعلومات والاتصالات مع فرعي أمن المعلومات",
+    "majorEn": "ICT (Minor: Information Security)",
+    "nameAr": "رامي سعيد البيطار",
+    "nameEn": "Rami Saeed Al-Bitar",
+    "titleAr": "محلل أمن معلومات مبتدئ ومسؤول حماية شبكات",
+    "titleEn": "Junior Information Security & Network Protection Analyst",
+    "email": "minor-infosec@example.com",
+    "phone": "0592393103",
+    "cityAr": "الخليل",
+    "cityEn": "Hebron",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-infosec-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص تكنولوجيا المعلومات والاتصالات مع فرعي أمن المعلومات من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في أساسيات أمن الشبكات و التقييم الأولي للثغرات. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Wireshark لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in ICT (Minor: Information Security) from Al-Quds Open University with strong academic and hands-on competence in Network Security Fundamentals and Initial Vulnerability Assessment. Completed an applied capstone project and applies Wireshark to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع الخليل",
+        "schoolEn": "Al-Quds Open University — Hebron Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "تكنولوجيا المعلومات والاتصالات مع فرعي أمن المعلومات",
+        "majorEn": "ICT (Minor: Information Security)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "أمن المعلومات، أمن الشبكات، التشفير التطبيقي، إدارة مخاطر أمن المعلومات، شبكات الحاسوب",
+        "coursesEn": "Information Security, Network Security, Applied Cryptography, InfoSec Risk Management, Computer Networks"
+      }
+    ],
+    "experience": [
+      {
+        "company": "قسم أمن وتقنية المعلومات في مؤسسة مالية في رام الله",
+        "companyEn": "IT & Security Unit at a Financial Institution in Ramallah",
+        "role": "متدرب أمن معلومات وحماية شبكات",
+        "roleEn": "Information Security Intern",
+        "city": "الخليل، فلسطين",
+        "cityEn": "Hebron, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام أساسيات أمن الشبكات وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Wireshark في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core network security fundamentals workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Wireshark to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد تقرير تقييم مخاطر وسياسة أمن معلومات لشبكة مكتب محلي",
+        "nameEn": "Risk Assessment Report & InfoSec Policy for a Small Office Network",
+        "role": "محلل أمن معلومات مبتدئ",
+        "roleEn": "Junior Information Security",
+        "tech": "Network Security, Wireshark, Risk Policies, Linux",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد تقرير تقييم مخاطر وسياسة أمن معلومات لشبكة مكتب محلي) باستخدام Network Security, Wireshark, Risk Policies, Linux.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Risk Assessment Report & InfoSec Policy for a Small Office Network) leveraging Network Security, Wireshark, Risk Policies, Linux.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "أساسيات أمن الشبكات، التقييم الأولي للثغرات، إعداد وتطبيق سياسات أمن المعلومات، حماية الأنظمة والصلاحيات، التوعية الأمنية",
+      "tools": "Wireshark، Nmap الأساسي، Linux، أدوات فحص الشبكات، Windows Server",
+      "soft": "السرية والموثوقية، اليقظة التحليلية، التوثيق المنهجي للمخاطر، الالتزام بالمعايير",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Network Security Fundamentals, Initial Vulnerability Assessment, Information Security Policies, Access Control, Security Awareness",
+      "tools": "Wireshark, Basic Nmap, Linux, Network Auditing Tools, Windows Server",
+      "soft": "Confidentiality & Trust, Analytical Vigilance, Systematic Risk Documentation, Compliance",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة أساسيات أمن المعلومات والشبكات (Security+ التمهيدية)",
+        "nameEn": "Information Security Fundamentals Training (Security+ Prep)",
+        "issuer": "أكاديمية أمن المعلومات والشبكات",
+        "issuerEn": "Information Security Training Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال تكنولوجيا المعلومات والاتصالات.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in ICT.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_gender_dev": {
+    "id": "minor_gender_dev",
+    "programId": "S4",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S4",
+      "program_name_ar": "تنمية المجتمع المحلي مع فرعي النوع الاجتماعي وقضايا التنمية",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التنمية الاجتماعية والأسرية",
+    "collegeEn": "Faculty of Social & Family Development",
+    "majorAr": "تنمية المجتمع المحلي مع فرعي النوع الاجتماعي وقضايا التنمية",
+    "majorEn": "Local Community Development (Minor: Gender & Development Issues)",
+    "nameAr": "رنا يوسف جرار",
+    "nameEn": "Rana Yousef Jarrar",
+    "titleAr": "منسقة برامج تنمية ومناصرة وتحليل نوع اجتماعي",
+    "titleEn": "Development, Advocacy & Gender Analysis Coordinator",
+    "email": "minor-gender-dev@example.com",
+    "phone": "0592401022",
+    "cityAr": "نابلس",
+    "cityEn": "Nablus",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-gender-dev-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص تنمية المجتمع المحلي مع فرعي النوع الاجتماعي وقضايا التنمية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في تحليل النوع الاجتماعي في المشاريع و المناصرة المجتمعية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أدوات تحليل النوع الاجتماعي لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Local Community Development (Minor: Gender & Development Issues) from Al-Quds Open University with strong academic and hands-on competence in Gender Analysis in Projects and Community Advocacy. Completed an applied capstone project and applies Gender Analysis Frameworks to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع نابلس",
+        "schoolEn": "Al-Quds Open University — Nablus Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "تنمية المجتمع المحلي مع فرعي النوع الاجتماعي وقضايا التنمية",
+        "majorEn": "Local Community Development (Minor: Gender & Development Issues)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "النوع الاجتماعي والتنمية، قضايا المرأة والمجتمع، تخطيط البرامج التنموية، حقوق الإنسان، العمل المجتمعي",
+        "coursesEn": "Gender & Development, Social Inclusion, Development Program Planning, Human Rights, Community Organizing"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة أهلية تنموية في بيت لحم",
+        "companyEn": "Community Development NGO in Bethlehem",
+        "role": "متدربة تيسير ورشات وبرامج تنمية ومناصرة",
+        "roleEn": "Gender & Development Programs Intern",
+        "city": "نابلس، فلسطين",
+        "cityEn": "Nablus, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تحليل النوع الاجتماعي في المشاريع وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات تحليل النوع الاجتماعي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core gender analysis in projects workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Gender Analysis Frameworks to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وتنفيذ سلسلة ورشات توعية وتمكين مجتمعي لمجموعات شبابية",
+        "nameEn": "Youth Community Awareness & Inclusion Workshop Series",
+        "role": "منسقة برامج تنمية",
+        "roleEn": "Development, Advocacy",
+        "tech": "Gender Analysis, Workshop Facilitation, M&E Surveys",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وتنفيذ سلسلة ورشات توعية وتمكين مجتمعي لمجموعات شبابية) باستخدام Gender Analysis, Workshop Facilitation, M&E Surveys.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Youth Community Awareness & Inclusion Workshop Series) leveraging Gender Analysis, Workshop Facilitation, M&E Surveys.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تحليل النوع الاجتماعي في المشاريع، المناصرة المجتمعية، تصميم وتنفيذ الورشات التوعوية، تقييم الاحتياجات التنموية، كتابة التقارير الميدانية",
+      "tools": "أدوات تحليل النوع الاجتماعي، Microsoft Office، نماذج الاستبانات والتقييم المجتمعي",
+      "soft": "الحساسية الثقافية والمجتمعية، التيسير الحواري، كتابة المقترحات، التشبيك المؤسسي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Gender Analysis in Projects, Community Advocacy, Awareness Workshop Facilitation, Needs Assessment, Field Reporting",
+      "tools": "Gender Analysis Frameworks, Microsoft Office, Community Survey & M&E Forms",
+      "soft": "Cultural Sensitivity, Inclusive Facilitation, Proposal Drafting, Institutional Networking",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إدماج النوع الاجتماعي في المشاريع التنموية والمناصرة",
+        "nameEn": "Gender Mainstreaming & Advocacy in Development Course",
+        "issuer": "مركز التنمية المجتمعية وحقوق الإنسان",
+        "issuerEn": "Community Development & Human Rights Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال تنمية المجتمع المحلي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Local Community Development.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_education": {
+    "id": "minor_education",
+    "programId": "S5",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S5",
+      "program_name_ar": "الرياضيات مع فرعي تربية",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "الرياضيات مع فرعي تربية",
+    "majorEn": "Mathematics (Minor: Education)",
+    "nameAr": "فادي كمال صلاح",
+    "nameEn": "Fadi Kamal Salah",
+    "titleAr": "معلم رياضيات وتخطيط تربوي للصفوف الأساسية والثانوية",
+    "titleEn": "Mathematics Teacher & Curriculum Planner",
+    "email": "minor-education@example.com",
+    "phone": "0592408941",
+    "cityAr": "بيت لحم",
+    "cityEn": "Bethlehem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-education-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص الرياضيات مع فرعي تربية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في طرائق التدريس الحديثة و إدارة الصف. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على GeoGebra لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Mathematics (Minor: Education) from Al-Quds Open University with strong academic and hands-on competence in Modern Teaching Methods and Classroom Management. Completed an applied capstone project and applies GeoGebra to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع بيت لحم",
+        "schoolEn": "Al-Quds Open University — Bethlehem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الرياضيات مع فرعي تربية",
+        "majorEn": "Mathematics (Minor: Education)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "مبادئ التربية، طرق التدريس العامة، القياس والتقويم التربوي، علم النفس التربوي، التحليل الرياضي والإحصاء",
+        "coursesEn": "Principles of Education, General Teaching Methods, Educational Assessment, Educational Psychology, Math & Statistics"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة حكومية في الخليل",
+        "companyEn": "Public School in Hebron",
+        "role": "متدرب تدريس رياضيات وتخطيط دروس",
+        "roleEn": "Mathematics Teaching & Lesson Planning Intern",
+        "city": "بيت لحم، فلسطين",
+        "cityEn": "Bethlehem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام طرائق التدريس الحديثة وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف GeoGebra في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core modern teaching methods workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized GeoGebra to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة وحدة دراسية تفاعلية في الجبر والهندسة مع أوراق عمل وتقويم",
+        "nameEn": "Interactive Algebra & Geometry Instructional Unit with Assessments",
+        "role": "معلم رياضيات",
+        "roleEn": "Mathematics Teacher",
+        "tech": "Lesson Planning, GeoGebra, Active Learning",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة وحدة دراسية تفاعلية في الجبر والهندسة مع أوراق عمل وتقويم) باستخدام Lesson Planning, GeoGebra, Active Learning.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Interactive Algebra & Geometry Instructional Unit with Assessments) leveraging Lesson Planning, GeoGebra, Active Learning.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "طرائق التدريس الحديثة، إدارة الصف، تخطيط الدروس والوحدات، بناء الاختبارات والتقويم التربوي، تبسيط المفاهيم الرياضية",
+      "tools": "GeoGebra، Microsoft PowerPoint، أدوات التقويم الصفي والمنصات التعليمية",
+      "soft": "الشرح المبسط، الصبر التربوي، تحفيز الطلبة، التواصل مع أولياء الأمور",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Modern Teaching Methods, Classroom Management, Lesson & Unit Planning, Assessment Design, Simplifying Mathematical Concepts",
+      "tools": "GeoGebra, Microsoft PowerPoint, Classroom Assessment & LMS Tools",
+      "soft": "Clear Explanation, Pedagogical Patience, Student Motivation, Parent Communication",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة استراتيجيات التدريس الفاعل وإدارة الصف",
+        "nameEn": "Effective Teaching Strategies & Classroom Management Course",
+        "issuer": "مركز التطوير التربوي للمعلمين",
+        "issuerEn": "Teacher Educational Development Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الرياضيات.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Mathematics.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_special_edu": {
+    "id": "minor_special_edu",
+    "programId": "S6",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S6",
+      "program_name_ar": "الخدمة الاجتماعية مع فرعي تربية خاصة",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "الخدمة الاجتماعية مع فرعي تربية خاصة",
+    "majorEn": "Social Work (Minor: Special Education)",
+    "nameAr": "حنين مازن بركات",
+    "nameEn": "Haneen Mazen Barakat",
+    "titleAr": "أخصائية دمج ودعم صعوبات تعلم وحالات أسرية",
+    "titleEn": "Inclusive Support & Learning Disabilities Specialist",
+    "email": "minor-special-edu@example.com",
+    "phone": "0592416860",
+    "cityAr": "جنين",
+    "cityEn": "Jenin",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-special-edu-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص الخدمة الاجتماعية مع فرعي تربية خاصة من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في التعرف على صعوبات التعلم و استراتيجيات الدمج التربوي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على نماذج التقييم التربوي والاجتماعي لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Social Work (Minor: Special Education) from Al-Quds Open University with strong academic and hands-on competence in Learning Difficulties Identification and Inclusive Education Strategies. Completed an applied capstone project and applies Social & Educational Assessment Forms to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع جنين",
+        "schoolEn": "Al-Quds Open University — Jenin Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الخدمة الاجتماعية مع فرعي تربية خاصة",
+        "majorEn": "Social Work (Minor: Special Education)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "مقدمة في التربية الخاصة، صعوبات التعلم، الدمج التربوي، خدمة الفرد والأسرة، التدخل المبكر",
+        "coursesEn": "Special Education Fundamentals, Learning Disabilities, Educational Inclusion, Casework, Early Intervention"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز دمج وتأهيل تربوي في نابلس",
+        "companyEn": "Inclusive Education & Rehabilitation Center in Nablus",
+        "role": "متدربة دمج ودعم تعليمي فردي",
+        "roleEn": "Inclusion & Individual Support Intern",
+        "city": "جنين، فلسطين",
+        "cityEn": "Jenin, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التعرف على صعوبات التعلم وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف نماذج التقييم التربوي والاجتماعي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core learning difficulties identification workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Social & Educational Assessment Forms to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "دراسة حالة وتصميم خطة تدخل مبكر مبسطة لدمج طالب في الصف العادي",
+        "nameEn": "Early Intervention Case Study & Classroom Inclusion Plan",
+        "role": "أخصائية دمج",
+        "roleEn": "Inclusive Support",
+        "tech": "Simplified IEP, Case Study, Inclusion Strategies",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (دراسة حالة وتصميم خطة تدخل مبكر مبسطة لدمج طالب في الصف العادي) باستخدام Simplified IEP, Case Study, Inclusion Strategies.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Early Intervention Case Study & Classroom Inclusion Plan) leveraging Simplified IEP, Case Study, Inclusion Strategies.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التعرف على صعوبات التعلم، استراتيجيات الدمج التربوي، إعداد خطط تعليم فردية مبسطة، دعم الأسر، دراسة الحالة والمتابعة",
+      "tools": "نماذج التقييم التربوي والاجتماعي، بطاقات الأنشطة الفردية، Microsoft Office",
+      "soft": "التعاطف والمرونة، التواصل الأسري الداعم، الملاحظة السلوكية الدقيقة، التعاون المدرسي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Learning Difficulties Identification, Inclusive Education Strategies, Simplified IEP Planning, Family Support, Case Follow-Up",
+      "tools": "Social & Educational Assessment Forms, Individual Activity Kits, Microsoft Office",
+      "soft": "Empathy & Flexibility, Supportive Family Liaison, Behavioral Observation, School Collaboration",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الدمج التربوي والتدخل المبكر لصعوبات التعلم",
+        "nameEn": "Educational Inclusion & Early Intervention Training",
+        "issuer": "مركز التأهيل التربوي والدمج",
+        "issuerEn": "Educational Inclusion Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الخدمة الاجتماعية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Social Work.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_ai_edu": {
+    "id": "minor_ai_edu",
+    "programId": "S7",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S7",
+      "program_name_ar": "التعلم الإبداعي وتكنولوجيا التعليم مع فرعي الذكاء الاصطناعي في التعليم والتعلم",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "التعلم الإبداعي وتكنولوجيا التعليم مع فرعي الذكاء الاصطناعي في التعليم والتعلم",
+    "majorEn": "Creative Learning & EdTech (Minor: AI in Teaching & Learning)",
+    "nameAr": "نديم فؤاد الشريف",
+    "nameEn": "Nadeem Fuad Al-Sharif",
+    "titleAr": "أخصائي توظيف الذكاء الاصطناعي في التعليم والتصميم التعليمي",
+    "titleEn": "AI in Education & Instructional Technology Specialist",
+    "email": "minor-ai-edu@example.com",
+    "phone": "0592424779",
+    "cityAr": "طولكرم",
+    "cityEn": "Tulkarm",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-ai-edu-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص التعلم الإبداعي وتكنولوجيا التعليم مع فرعي الذكاء الاصطناعي في التعليم والتعلم من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في توظيف أدوات الذكاء الاصطناعي في التدريس و هندسة الأوامر التعليمية (Prompt Engineering). أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Moodle لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Creative Learning & EdTech (Minor: AI in Teaching & Learning) from Al-Quds Open University with strong academic and hands-on competence in AI Tools Integration in Teaching and Educational Prompt Engineering. Completed an applied capstone project and applies Moodle to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع طولكرم",
+        "schoolEn": "Al-Quds Open University — Tulkarm Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "التعلم الإبداعي وتكنولوجيا التعليم مع فرعي الذكاء الاصطناعي في التعليم والتعلم",
+        "majorEn": "Creative Learning & EdTech (Minor: AI in Teaching & Learning)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "الذكاء الاصطناعي في التعليم، هندسة الأوامر التربوية، أخلاقيات التقنية التعليمية، التصميم التعليمي، التعلم الإلكتروني",
+        "coursesEn": "AI in Education, Educational Prompt Engineering, EdTech Ethics, Instructional Design, E-Learning"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة تعليمية ومركز تدريب معلمين في رام الله",
+        "companyEn": "Educational Institution & Teacher Hub in Ramallah",
+        "role": "متدرب تقنيات ذكاء اصطناعي تعليمية",
+        "roleEn": "Educational AI & EdTech Intern",
+        "city": "طولكرم، فلسطين",
+        "cityEn": "Tulkarm, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام توظيف أدوات الذكاء الاصطناعي في التدريس وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Moodle في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core ai tools integration in teaching workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Moodle to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد دليل أنشطة صفية معززة بالذكاء الاصطناعي وضوابط استخدامه الأخلاقي للمعلمين",
+        "nameEn": "Teacher Guide for AI-Enhanced Classroom Activities & Academic Ethics",
+        "role": "أخصائي توظيف الذكاء الاصطناعي في التعليم",
+        "roleEn": "AI in Education",
+        "tech": "Prompt Engineering, Moodle, H5P, AI Ethics",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد دليل أنشطة صفية معززة بالذكاء الاصطناعي وضوابط استخدامه الأخلاقي للمعلمين) باستخدام Prompt Engineering, Moodle, H5P, AI Ethics.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Teacher Guide for AI-Enhanced Classroom Activities & Academic Ethics) leveraging Prompt Engineering, Moodle, H5P, AI Ethics.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "توظيف أدوات الذكاء الاصطناعي في التدريس، هندسة الأوامر التعليمية (Prompt Engineering)، أخلاقيات الاستخدام الأكاديمي للذكاء الاصطناعي، تصميم أنشطة صفية ذكية",
+      "tools": "Moodle، H5P، أدوات الذكاء الاصطناعي التوليدي التعليمية، Canva، Google Workspace for Education",
+      "soft": "التجديد التربوي، التفكير النقدي في التقنية، تدريب المعلمين، التوجيه الأخلاقي الرقمي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "AI Tools Integration in Teaching, Educational Prompt Engineering, Academic AI Ethics, Smart Classroom Activity Design",
+      "tools": "Moodle, H5P, Generative AI Teaching Tools, Canva, Google Workspace for Education",
+      "soft": "Pedagogical Innovation, Critical Tech Evaluation, Teacher Coaching, Digital Ethics Guidance",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة توظيف الذكاء الاصطناعي وتصميم الأنشطة التفاعلية في التعليم",
+        "nameEn": "AI Integration & Interactive Lesson Design Certificate",
+        "issuer": "أكاديمية الابتكار وتكنولوجيا التعليم",
+        "issuerEn": "EdTech & Innovation Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال التعلم الإبداعي وتكنولوجيا التعليم.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Creative Learning & EdTech.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_diplomatic_media": {
+    "id": "minor_diplomatic_media",
+    "programId": "S8",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S8",
+      "program_name_ar": "العلاقات العامة والإعلان مع فرعي الإعلام الدبلوماسي",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الإعلام",
+    "collegeEn": "Faculty of Media",
+    "majorAr": "العلاقات العامة والإعلان مع فرعي الإعلام الدبلوماسي",
+    "majorEn": "PR & Advertising (Minor: Diplomatic Media)",
+    "nameAr": "معاذ محمود عودة",
+    "nameEn": "Moath Mahmoud Odeh",
+    "titleAr": "منسق إعلام دبلوماسي وصياغة بيانات رسمية",
+    "titleEn": "Diplomatic Media & Official Communications Coordinator",
+    "email": "minor-diplomatic-media@example.com",
+    "phone": "0592432698",
+    "cityAr": "قلقيلية",
+    "cityEn": "Qalqilya",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-diplomatic-media-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص العلاقات العامة والإعلان مع فرعي الإعلام الدبلوماسي من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في صياغة البيانات الرسمية والصحفية و المراقبة والرصد الإعلامي الدولي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على أدوات الرصد الإعلامي الدولي لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in PR & Advertising (Minor: Diplomatic Media) from Al-Quds Open University with strong academic and hands-on competence in Official Statement & Press Release Drafting and International Media Monitoring. Completed an applied capstone project and applies International Media Monitoring Tools to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع قلقيلية",
+        "schoolEn": "Al-Quds Open University — Qalqilya Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "العلاقات العامة والإعلان مع فرعي الإعلام الدبلوماسي",
+        "majorEn": "PR & Advertising (Minor: Diplomatic Media)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "الإعلام الدبلوماسي، الرأي العام الدولي، الكتابة الإعلامية الرسمية، العلاقات العامة الدولية، الرصد الإعلامي",
+        "coursesEn": "Diplomatic Media, International Public Opinion, Official Media Writing, International PR, Media Monitoring"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة حقوقية وإعلامية في رام الله",
+        "companyEn": "Human Rights & Media Organization in Ramallah",
+        "role": "متدرب رصد إعلامي وصياغة بيانات",
+        "roleEn": "Media Monitoring & Official Drafting Intern",
+        "city": "قلقيلية، فلسطين",
+        "cityEn": "Qalqilya, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام صياغة البيانات الرسمية والصحفية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات الرصد الإعلامي الدولي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core official statement & press release drafting workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized International Media Monitoring Tools to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد نشرة مراقبة إعلامية دولية أسبوعية وملف بيانات رسمية ثنائية اللغة",
+        "nameEn": "Weekly International Media Monitoring Bulletin & Bilingual Press Kit",
+        "role": "منسق إعلام دبلوماسي",
+        "roleEn": "Diplomatic Media",
+        "tech": "Media Monitoring, Official Statements, PR Strategy",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد نشرة مراقبة إعلامية دولية أسبوعية وملف بيانات رسمية ثنائية اللغة) باستخدام Media Monitoring, Official Statements, PR Strategy.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Weekly International Media Monitoring Bulletin & Bilingual Press Kit) leveraging Media Monitoring, Official Statements, PR Strategy.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "صياغة البيانات الرسمية والصحفية، المراقبة والرصد الإعلامي الدولي، إدارة الرسائل المؤسسية في الأزمات، التحليل الإعلامي، التواصل مع الجهات الدولية",
+      "tools": "أدوات الرصد الإعلامي الدولي، Microsoft Office، منصات النشر المؤسسي",
+      "soft": "اللباقة الدبلوماسية، الدقة في انتقاء المصطلحات، التحليل الهادئ، العمل تحت الضغط",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Official Statement & Press Release Drafting, International Media Monitoring, Institutional Crisis Messaging, Media Analysis, International Liaison",
+      "tools": "International Media Monitoring Tools, Microsoft Office, Institutional Publishing Platforms",
+      "soft": "Diplomatic Tact, Terminological Precision, Calm Analysis, Performance Under Pressure",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الإعلام الدبلوماسي وصياغة البيانات المؤسسية",
+        "nameEn": "Diplomatic Media & Official Communications Course",
+        "issuer": "معهد الإعلام والدراسات الدبلوماسية",
+        "issuerEn": "Media & Diplomatic Studies Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال العلاقات العامة والإعلان.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in PR & Advertising.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_mobile_cinema": {
+    "id": "minor_mobile_cinema",
+    "programId": "S9",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S9",
+      "program_name_ar": "الإعلام الجديد مع فرعي سينما الهاتف المحمول",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الإعلام",
+    "collegeEn": "Faculty of Media",
+    "majorAr": "الإعلام الجديد مع فرعي سينما الهاتف المحمول",
+    "majorEn": "New Media (Minor: Mobile Cinema)",
+    "nameAr": "حسام حسن الخطيب",
+    "nameEn": "Hossam Hasan Al-Khatib",
+    "titleAr": "منتج محتوى بصري وصانع أفلام قصيرة بالهاتف المحمول",
+    "titleEn": "Mobile Filmmaker & Visual Content Producer",
+    "email": "minor-mobile-cinema@example.com",
+    "phone": "0592440617",
+    "cityAr": "أريحا",
+    "cityEn": "Jericho",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-mobile-cinema-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص الإعلام الجديد مع فرعي سينما الهاتف المحمول من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في التصوير السينمائي بالهاتف المحمول و السرد البصري وكتابة السيناريو القصير. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على CapCut لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in New Media (Minor: Mobile Cinema) from Al-Quds Open University with strong academic and hands-on competence in Mobile Cinematography and Visual Storytelling & Short Scripting. Completed an applied capstone project and applies CapCut to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع أريحا",
+        "schoolEn": "Al-Quds Open University — Jericho Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الإعلام الجديد مع فرعي سينما الهاتف المحمول",
+        "majorEn": "New Media (Minor: Mobile Cinema)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "سينما الهاتف المحمول، التصوير الرقمي، المونتاج والسرد البصري، الإنتاج الإعلامي الجديد، الإضاءة والصوت",
+        "coursesEn": "Mobile Cinema, Digital Cinematography, Video Editing & Storytelling, New Media Production, Lighting & Audio"
+      }
+    ],
+    "experience": [
+      {
+        "company": "منصة محتوى رقمي وإنتاج مرئي في بيت لحم",
+        "companyEn": "Digital Content & Video Production Platform in Bethlehem",
+        "role": "متدرب تصوير ومونتاج سينما الهاتف",
+        "roleEn": "Mobile Cinema & Video Production Intern",
+        "city": "أريحا، فلسطين",
+        "cityEn": "Jericho, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التصوير السينمائي بالهاتف المحمول وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف CapCut في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core mobile cinematography workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized CapCut to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إخراج وتصوير ومونتاج فيلم قصير بالهاتف المحمول يوثق حرفاً محلية",
+        "nameEn": "Short Documentary Shot & Edited Entirely on Mobile Depicting Local Crafts",
+        "role": "منتج محتوى بصري",
+        "roleEn": "Mobile Filmmaker",
+        "tech": "Mobile Cinema, CapCut, Premiere Pro, Visual Storytelling",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إخراج وتصوير ومونتاج فيلم قصير بالهاتف المحمول يوثق حرفاً محلية) باستخدام Mobile Cinema, CapCut, Premiere Pro, Visual Storytelling.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Short Documentary Shot & Edited Entirely on Mobile Depicting Local Crafts) leveraging Mobile Cinema, CapCut, Premiere Pro, Visual Storytelling.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التصوير السينمائي بالهاتف المحمول، السرد البصري وكتابة السيناريو القصير، المونتاج وتصحيح الألوان، هندسة الصوت الميداني، إنتاج قصص لمنصات المحتوى",
+      "tools": "CapCut، Adobe Premiere Pro، تطبيقات التصوير الاحترافي بالهاتف، أدوات الإضاءة والتثبيت (Gimbal)",
+      "soft": "الرؤية البصرية الإبداعية، سرعة التنفيذ الميداني، سرد القصص الإنسانية، العمل الجماعي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Mobile Cinematography, Visual Storytelling & Short Scripting, Video Editing & Color Grading, Field Audio Basics, Social Video Production",
+      "tools": "CapCut, Adobe Premiere Pro, Pro Mobile Camera Apps, Gimbal & Lighting Gear",
+      "soft": "Creative Visual Eye, Agile Field Execution, Human-Centered Storytelling, Teamwork",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة صناعة الأفلام القصيرة والتصوير الاحترافي بالهاتف المحمول",
+        "nameEn": "Mobile Filmmaking & Visual Storytelling Certificate",
+        "issuer": "مركز الفنون البصرية والإعلام الرقمي",
+        "issuerEn": "Visual Arts & Digital Media Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإعلام الجديد.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in New Media.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_french": {
+    "id": "minor_french",
+    "programId": "S10",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S10",
+      "program_name_ar": "الإدارة السياحية التطبيقية مع فرعي اللغة الفرنسية",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الآداب",
+    "collegeEn": "Faculty of Arts",
+    "majorAr": "الإدارة السياحية التطبيقية مع فرعي اللغة الفرنسية",
+    "majorEn": "Applied Tourism Management (Minor: French Language)",
+    "nameAr": "ياسمين ناصر النجار",
+    "nameEn": "Yasmine Nasser Al-Najjar",
+    "titleAr": "منسقة تواصل سياحي ومراسلات باللغة الفرنسية",
+    "titleEn": "Tourism Liaison & French Correspondence Coordinator",
+    "email": "minor-french@example.com",
+    "phone": "0592448536",
+    "cityAr": "سلفيت",
+    "cityEn": "Salfit",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-french-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص الإدارة السياحية التطبيقية مع فرعي اللغة الفرنسية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في المراسلات المهنية باللغة الفرنسية و الترجمة العملية بين العربية والفرنسية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على القواميس الفرنسية المتخصصة لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Applied Tourism Management (Minor: French Language) from Al-Quds Open University with strong academic and hands-on competence in Professional French Correspondence and Practical Arabic–French Translation. Completed an applied capstone project and applies Specialized French Dictionaries to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع سلفيت",
+        "schoolEn": "Al-Quds Open University — Salfit Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الإدارة السياحية التطبيقية مع فرعي اللغة الفرنسية",
+        "majorEn": "Applied Tourism Management (Minor: French Language)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "قواعد اللغة الفرنسية، المحادثة والكتابة بالفرنسية، الترجمة العملية، الإدارة السياحية، التواصل الثقافي",
+        "coursesEn": "French Grammar, French Conversation & Composition, Practical Translation, Tourism Management, Cultural Communication"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز ثقافي ومكتب سياحة في بيت لحم",
+        "companyEn": "Cultural Center & Tourism Office in Bethlehem",
+        "role": "متدربة مراسلات وتنسيق برامج بالفرنسية",
+        "roleEn": "French Correspondence & Tourism Liaison Intern",
+        "city": "سلفيت، فلسطين",
+        "cityEn": "Salfit, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام المراسلات المهنية باللغة الفرنسية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف القواميس الفرنسية المتخصصة في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core professional french correspondence workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Specialized French Dictionaries to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد دليل سياحي وتراثي ثنائي اللغة (عربي–فرنسي) لمواقع تاريخية محلية",
+        "nameEn": "Bilingual (Arabic–French) Cultural & Heritage Tourism Guide",
+        "role": "منسقة تواصل سياحي",
+        "roleEn": "Tourism Liaison",
+        "tech": "French Correspondence, Bilingual Translation, Tourism Planning",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد دليل سياحي وتراثي ثنائي اللغة (عربي–فرنسي) لمواقع تاريخية محلية) باستخدام French Correspondence, Bilingual Translation, Tourism Planning.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Bilingual (Arabic–French) Cultural & Heritage Tourism Guide) leveraging French Correspondence, Bilingual Translation, Tourism Planning.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "المراسلات المهنية باللغة الفرنسية، الترجمة العملية بين العربية والفرنسية، التواصل السياحي والثقافي مع الوفود الفرنكوفونية، تنظيم البرامج والإرشاد المساعد",
+      "tools": "القواميس الفرنسية المتخصصة، Microsoft Office، أنظمة الحجوزات السياحية",
+      "soft": "اللباقة متعددة الثقافات، التواصل السلس، التنظيم والضيافة، المرونة اللغوية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)، الفرنسية (جيد جداً)"
+    },
+    "skillsEn": {
+      "technical": "Professional French Correspondence, Practical Arabic–French Translation, Francophone Tourism & Cultural Liaison, Tour Coordination",
+      "tools": "Specialized French Dictionaries, Microsoft Office, Tourism Booking Systems",
+      "soft": "Multicultural Etiquette, Smooth Communication, Hospitality Organization, Linguistic Adaptability",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency), French (Upper-Intermediate)"
+    },
+    "certifications": [
+      {
+        "name": "دورة اللغة الفرنسية للتواصل المهني والسياحي",
+        "nameEn": "French for Professional & Tourism Communication Course",
+        "issuer": "مركز اللغات والتبادل الثقافي",
+        "issuerEn": "Languages & Cultural Exchange Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإدارة السياحية التطبيقية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Applied Tourism Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_eng_trans": {
+    "id": "minor_eng_trans",
+    "programId": "S11",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S11",
+      "program_name_ar": "اللغة الإنجليزية وآدابها مع فرعي الترجمة في اللغة الإنجليزية",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الآداب",
+    "collegeEn": "Faculty of Arts",
+    "majorAr": "اللغة الإنجليزية وآدابها مع فرعي الترجمة في اللغة الإنجليزية",
+    "majorEn": "English Language & Literature (Minor: English Translation)",
+    "nameAr": "كريم وليد العملة",
+    "nameEn": "Kareem Walid Al-Amleh",
+    "titleAr": "مترجم تحريري (عربي / إنجليزي) ومدقق نصوص",
+    "titleEn": "Arabic–English Written Translator & Proofreader",
+    "email": "minor-eng-trans@example.com",
+    "phone": "0592456455",
+    "cityAr": "طوباس",
+    "cityEn": "Tubas",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-eng-trans-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص اللغة الإنجليزية وآدابها مع فرعي الترجمة في اللغة الإنجليزية من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في الترجمة التحريرية (عربي/إنجليزي وإنجليزي/عربي) و التدقيق والمراجعة اللغوية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على SDL Trados / OmegaT (CAT Tools) لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in English Language & Literature (Minor: English Translation) from Al-Quds Open University with strong academic and hands-on competence in Bidirectional Arabic–English Translation and Bilingual Proofreading & QA. Completed an applied capstone project and applies SDL Trados / OmegaT (CAT Tools) to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع طوباس",
+        "schoolEn": "Al-Quds Open University — Tubas Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "اللغة الإنجليزية وآدابها مع فرعي الترجمة في اللغة الإنجليزية",
+        "majorEn": "English Language & Literature (Minor: English Translation)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "نظريات الترجمة، الترجمة القانونية والإعلامية، الترجمة بمساعدة الحاسوب (CAT)، التحرير والتدقيق، اللغويات المقارنة",
+        "coursesEn": "Translation Theories, Legal & Media Translation, Computer-Assisted Translation (CAT), Editing, Contrastive Linguistics"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مكتب ترجمة معتمد في رام الله",
+        "companyEn": "Accredited Translation Office in Ramallah",
+        "role": "متدرب ترجمة تحريرية ومراجعة لغوية",
+        "roleEn": "Written Translation & QA Intern",
+        "city": "طوباس، فلسطين",
+        "cityEn": "Tubas, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام الترجمة التحريرية (عربي/إنجليزي وإنجليزي/عربي) وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف SDL Trados / OmegaT (CAT Tools) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core bidirectional arabic–english translation workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized SDL Trados / OmegaT (CAT Tools) to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "ترجمة ومراجعة نشرة تعريفية وتقرير سنوي ثنائي اللغة لمؤسسة أهلية",
+        "nameEn": "Bilingual Translation & Proofreading of an NGO Annual Report & Brochure",
+        "role": "مترجم تحريري (عربي / إنجليزي)",
+        "roleEn": "Arabic–English Written Translator",
+        "tech": "CAT Tools, Arabic-English Translation, Proofreading",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (ترجمة ومراجعة نشرة تعريفية وتقرير سنوي ثنائي اللغة لمؤسسة أهلية) باستخدام CAT Tools, Arabic-English Translation, Proofreading.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Bilingual Translation & Proofreading of an NGO Annual Report & Brochure) leveraging CAT Tools, Arabic-English Translation, Proofreading.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الترجمة التحريرية (عربي/إنجليزي وإنجليزي/عربي)، التدقيق والمراجعة اللغوية، بناء مسارد المصطلحات، الترجمة المؤسسية والإعلامية، استخدام أدوات CAT",
+      "tools": "SDL Trados / OmegaT (CAT Tools)، Microsoft Word، القواميس والمعاجم المتخصصة",
+      "soft": "الأمانة في نقل المعنى، الدقة النحوية والأسلوبية، البحث المصطلحي، الالتزام بالمواعيد",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Bidirectional Arabic–English Translation, Bilingual Proofreading & QA, Terminology Glossaries, Institutional & Media Translation, CAT Tools",
+      "tools": "SDL Trados / OmegaT (CAT Tools), Microsoft Word, Specialized Dictionaries",
+      "soft": "Meaning Fidelity, Stylistic & Grammatical Accuracy, Terminology Research, Deadline Reliability",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الترجمة الاحترافية واستخدام أدوات الترجمة المساعدة (CAT)",
+        "nameEn": "Professional Translation & CAT Tools Certificate",
+        "issuer": "معهد الترجمة واللغات التطبيقية",
+        "issuerEn": "Applied Translation & Languages Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال اللغة الإنجليزية وآدابها.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in English Language & Literature.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_economics": {
+    "id": "minor_economics",
+    "programId": "S12",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S12",
+      "program_name_ar": "إدارة الأعمال مع فرعي الاقتصاد",
+      "level": "minor",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "إدارة الأعمال مع فرعي الاقتصاد",
+    "majorEn": "Business Administration (Minor: Economics)",
+    "nameAr": "لؤي سمير موسى",
+    "nameEn": "Loay Samir Mousa",
+    "titleAr": "محلل أعمال ومؤشرات اقتصادية مبتدئ",
+    "titleEn": "Junior Business & Economic Indicators Analyst",
+    "email": "minor-economics@example.com",
+    "phone": "0592464374",
+    "cityAr": "القدس",
+    "cityEn": "Jerusalem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-economics-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص إدارة الأعمال مع فرعي الاقتصاد من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في مبادئ الاقتصاد الجزئي والكلي و الإحصاء الاقتصادي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Microsoft Excel المتقدم لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Business Administration (Minor: Economics) from Al-Quds Open University with strong academic and hands-on competence in Microeconomics & Macroeconomics and Economic Statistics. Completed an applied capstone project and applies Advanced Microsoft Excel to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع القدس",
+        "schoolEn": "Al-Quds Open University — Jerusalem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "إدارة الأعمال مع فرعي الاقتصاد",
+        "majorEn": "Business Administration (Minor: Economics)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "الاقتصاد الجزئي، الاقتصاد الكلي، الإحصاء الاقتصادي، التحليل المالي، إدارة الأعمال، دراسات الجدوى",
+        "coursesEn": "Microeconomics, Macroeconomics, Economic Statistics, Financial Analysis, Business Administration, Feasibility Studies"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة استشارات اقتصادية وإدارية في رام الله",
+        "companyEn": "Economic & Business Advisory Firm in Ramallah",
+        "role": "متدرب تحليل بيانات ومؤشرات اقتصادية",
+        "roleEn": "Economic Indicators & Business Analysis Intern",
+        "city": "القدس، فلسطين",
+        "cityEn": "Jerusalem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام مبادئ الاقتصاد الجزئي والكلي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Microsoft Excel المتقدم في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core microeconomics & macroeconomics workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Advanced Microsoft Excel to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تحليل تغيرات أسعار السلة الغذائية الأساسية واتجاهات الإنفاق في مدينة محلية",
+        "nameEn": "Basic Food Basket Price Trends & Household Spending Analysis",
+        "role": "محلل أعمال",
+        "roleEn": "Junior Business",
+        "tech": "Excel, SPSS, Micro/Macro Analysis, Reporting",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تحليل تغيرات أسعار السلة الغذائية الأساسية واتجاهات الإنفاق في مدينة محلية) باستخدام Excel, SPSS, Micro/Macro Analysis, Reporting.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Basic Food Basket Price Trends & Household Spending Analysis) leveraging Excel, SPSS, Micro/Macro Analysis, Reporting.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "مبادئ الاقتصاد الجزئي والكلي، الإحصاء الاقتصادي، تحليل الأسعار والأسواق، إعداد التقارير المالية والإدارية، استخدام جداول البيانات في التحليل",
+      "tools": "Microsoft Excel المتقدم، SPSS الأساسي، PowerPoint لعرض المؤشرات الاقتصادية",
+      "soft": "التفكير الاقتصادي التحليلي، قراءة اتجاهات السوق، الدقة البيانية، إعداد التقارير",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Microeconomics & Macroeconomics, Economic Statistics, Price & Market Analysis, Business & Economic Reporting, Spreadsheet Analysis",
+      "tools": "Advanced Microsoft Excel, Basic SPSS, PowerPoint Economic Dashboards",
+      "soft": "Analytical Economic Thinking, Market Trend Reading, Data Precision, Structured Reporting",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة التحليل الاقتصادي الإحصائي باستخدام Excel",
+        "nameEn": "Economic Data Analysis with Excel Course",
+        "issuer": "مركز الدراسات الاقتصادية والإدارية",
+        "issuerEn": "Economic & Management Studies Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال إدارة الأعمال.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Business Administration.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_creative_edtech": {
+    "id": "minor_creative_edtech",
+    "programId": "S13",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S13",
+      "program_name_ar": "اللغة العربية وآدابها مع فرعي التعلم الإبداعي وتكنولوجيا التعليم",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "اللغة العربية وآدابها مع فرعي التعلم الإبداعي وتكنولوجيا التعليم",
+    "majorEn": "Arabic Language & Literature (Minor: Creative Learning & EdTech)",
+    "nameAr": "ملاك نبيل الريماوي",
+    "nameEn": "Malak Nabil Al-Rimawi",
+    "titleAr": "مصممة أنشطة تعلم تفاعلية ومحتوى تعليمي عربي",
+    "titleEn": "Interactive Learning Activities & Arabic EdTech Designer",
+    "email": "minor-creative-edtech@example.com",
+    "phone": "0592472293",
+    "cityAr": "غزة",
+    "cityEn": "Gaza",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-creative-edtech-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص اللغة العربية وآدابها مع فرعي التعلم الإبداعي وتكنولوجيا التعليم من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في تصميم أنشطة التعلم النشط و توظيف أدوات العرض التفاعلي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Canva لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Arabic Language & Literature (Minor: Creative Learning & EdTech) from Al-Quds Open University with strong academic and hands-on competence in Active Learning Activity Design and Interactive Presentation Tools. Completed an applied capstone project and applies Canva to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع غزة",
+        "schoolEn": "Al-Quds Open University — Gaza Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "اللغة العربية وآدابها مع فرعي التعلم الإبداعي وتكنولوجيا التعليم",
+        "majorEn": "Arabic Language & Literature (Minor: Creative Learning & EdTech)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "تكنولوجيا التعليم، تصميم الأنشطة التفاعلية، التعلم الإبداعي، النحو والأدب العربي، طرائق التدريس",
+        "coursesEn": "Educational Technology, Interactive Activity Design, Creative Learning, Arabic Grammar & Literature, Teaching Methods"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة ومركز تطوير محتوى تعليمي في نابلس",
+        "companyEn": "School & Educational Content Studio in Nablus",
+        "role": "متدربة تصميم وحدات تعلم تفاعلية",
+        "roleEn": "Interactive Learning Unit Design Intern",
+        "city": "غزة، فلسطين",
+        "cityEn": "Gaza, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تصميم أنشطة التعلم النشط وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Canva في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core active learning activity design workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Canva to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وحدة درس تفاعلية رقمية في مهارات القراءة والكتابة العربية",
+        "nameEn": "Interactive Digital Lesson Unit for Arabic Literacy Skills",
+        "role": "مصممة أنشطة تعلم تفاعلية",
+        "roleEn": "Interactive Learning Activities",
+        "tech": "H5P, Canva, Moodle, Active Learning",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وحدة درس تفاعلية رقمية في مهارات القراءة والكتابة العربية) باستخدام H5P, Canva, Moodle, Active Learning.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Interactive Digital Lesson Unit for Arabic Literacy Skills) leveraging H5P, Canva, Moodle, Active Learning.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تصميم أنشطة التعلم النشط، توظيف أدوات العرض التفاعلي، بناء وحدات درس رقمية، دمج التكنولوجيا في تدريس اللغة، التحرير التعليمي",
+      "tools": "Canva، H5P، PowerPoint التفاعلي، Moodle، أدوات الاختبارات الرقمية",
+      "soft": "الإبداع في تبسيط الدروس، التنظيم البصري، التواصل التربوي، العمل التشاركي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Active Learning Activity Design, Interactive Presentation Tools, Digital Lesson Units, Language EdTech Integration, Educational Editing",
+      "tools": "Canva, H5P, Interactive PowerPoint, Moodle, Digital Quiz Tools",
+      "soft": "Creative Lesson Simplification, Visual Clarity, Pedagogical Communication, Collaboration",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة تصميم الأنشطة التعليمية الرقمية والتعلم النشط",
+        "nameEn": "Digital Learning Activities & Active Learning Course",
+        "issuer": "مركز الابتكار التربوي والتقني",
+        "issuerEn": "Educational Innovation Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال اللغة العربية وآدابها.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Arabic Language & Literature.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "minor_cybersecurity": {
+    "id": "minor_cybersecurity",
+    "programId": "S14",
+    "groupKey": "minors",
+    "level": "minor",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "S14",
+      "program_name_ar": "أنظمة المعلومات والتطبيقات الحاسوبية مع فرعي الأمن السيبراني",
+      "level": "minor",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "أنظمة المعلومات والتطبيقات الحاسوبية مع فرعي الأمن السيبراني",
+    "majorEn": "Computer Information Systems (Minor: Cybersecurity)",
+    "nameAr": "إياد إبراهيم عوض",
+    "nameEn": "Eyad Ibrahim Awad",
+    "titleAr": "محلل أمن سيبراني مبتدئ وأمن تطبيقات الويب",
+    "titleEn": "Junior Cybersecurity & Web Application Security Analyst",
+    "email": "minor-cybersecurity@example.com",
+    "phone": "0592480212",
+    "cityAr": "رام الله",
+    "cityEn": "Ramallah",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/minor-cybersecurity-qou",
+    "github": "github.com/minor-cybersecurity-qou",
+    "website": "",
+    "summaryAr": "خريج في تخصص أنظمة المعلومات والتطبيقات الحاسوبية مع فرعي الأمن السيبراني من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في أمن تطبيقات الويب (OWASP) و أساسيات اختبار الاختراق الأخلاقي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على Burp Suite الأساسي لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Computer Information Systems (Minor: Cybersecurity) from Al-Quds Open University with strong academic and hands-on competence in Web Application Security (OWASP) and Ethical Penetration Testing Fundamentals. Completed an applied capstone project and applies Basic Burp Suite to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع رام الله",
+        "schoolEn": "Al-Quds Open University — Ramallah Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "أنظمة المعلومات والتطبيقات الحاسوبية مع فرعي الأمن السيبراني",
+        "majorEn": "Computer Information Systems (Minor: Cybersecurity)",
+        "year": "2022 – 2026",
+        "gpa": "85.8% (جيد جداً)",
+        "gpaEn": "85.8% (Very Good)",
+        "courses": "الأمن السيبراني، أمن تطبيقات الويب، أساسيات اختبار الاختراق، تحليل السجلات الأمنية، قواعد البيانات، هندسة البرمجيات",
+        "coursesEn": "Cybersecurity, Web Application Security, Penetration Testing Basics, Security Log Analysis, Databases, Software Engineering"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة حلول تقنية وأمن سيبراني في رام الله",
+        "companyEn": "Technology & Cybersecurity Solutions Firm in Ramallah",
+        "role": "متدرب أمن تطبيقات ويب وفحص ثغرات",
+        "roleEn": "Web Security & Vulnerability Assessment Intern",
+        "city": "رام الله، فلسطين",
+        "cityEn": "Ramallah, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام أمن تطبيقات الويب (OWASP) وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Burp Suite الأساسي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core web application security (owasp) workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Basic Burp Suite to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "مراجعة أمنية شاملة وتقرير معالجة ثغرات لتطبيق ويب مؤسسي",
+        "nameEn": "Comprehensive Web Application Security Review & Remediation Report",
+        "role": "محلل أمن سيبراني مبتدئ",
+        "roleEn": "Junior Cybersecurity",
+        "tech": "OWASP, Burp Suite, Linux, Wireshark, SQL",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (مراجعة أمنية شاملة وتقرير معالجة ثغرات لتطبيق ويب مؤسسي) باستخدام OWASP, Burp Suite, Linux, Wireshark, SQL.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive Web Application Security Review & Remediation Report) leveraging OWASP, Burp Suite, Linux, Wireshark, SQL.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "أمن تطبيقات الويب (OWASP)، أساسيات اختبار الاختراق الأخلاقي، تحليل السجلات والتنبيهات الأمنية، تقوية قواعد البيانات والخوادم، تطوير أنظمة آمنة",
+      "tools": "Burp Suite الأساسي، Wireshark، Linux، أدوات تحليل السجلات، Git، SQL",
+      "soft": "التفكير الدفاعي التحليلي، الأمانة المهنية، التوثيق الأمني الدقيق، التعلم المستمر",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Web Application Security (OWASP), Ethical Penetration Testing Fundamentals, Log & Alert Analysis, Database & Server Hardening, Secure Development",
+      "tools": "Basic Burp Suite, Wireshark, Linux, Log Analysis Tools, Git, SQL",
+      "soft": "Defensive Analytical Mindset, Ethical Integrity, Precise Security Reporting, Continuous Learning",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة أمن تطبيقات الويب وأساسيات اختبار الاختراق الأخلاقي",
+        "nameEn": "Web App Security & Ethical Hacking Fundamentals Course",
+        "issuer": "أكاديمية الأمن السيبراني التطبيقي",
+        "issuerEn": "Applied Cybersecurity Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال أنظمة المعلومات والتطبيقات الحاسوبية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Computer Information Systems.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "frozen_library_it": {
+    "id": "frozen_library_it",
+    "programId": "F1",
+    "groupKey": "frozen",
+    "level": "bachelor",
+    "status": "frozen",
+    "meta": {
+      "mode": "demo",
+      "program_id": "F1",
+      "program_name_ar": "المكتبات وتقنية المعلومات",
+      "level": "bachelor",
+      "status": "frozen",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية التكنولوجيا والعلوم التطبيقية",
+    "collegeEn": "Faculty of Technology & Applied Sciences",
+    "majorAr": "المكتبات وتقنية المعلومات",
+    "majorEn": "Library & Information Technology",
+    "nameAr": "باسل خليل سليمان",
+    "nameEn": "Basel Khalil Suleiman",
+    "titleAr": "أمين مكتبة وأخصائي فهرسة وأرشفة رقمية",
+    "titleEn": "Librarian & Digital Archiving Specialist",
+    "email": "frozen-library-it@example.com",
+    "phone": "0592488131",
+    "cityAr": "الخليل",
+    "cityEn": "Hebron",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/frozen-library-it-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج سابق في تخصص المكتبات وتقنية المعلومات من جامعة القدس المفتوحة، بأساس أكاديمي وميداني متين في الفهرسة والتصنيف المكتبي و إدارة أنظمة المكتبات الآلية. أمتلك خبرة عملية في استخدام أنظمة إدارة المكتبات (Koha) وتنفيذ الأعمال التخصصية بجودة وتنظيم عالٍ.",
+    "summaryEn": "Former graduate in Library & Information Technology from Al-Quds Open University with solid academic and field foundation in Cataloging & Library Classification and Integrated Library Systems. Experienced in applying Integrated Library Systems (Koha) to execute specialized workflows with high accuracy and discipline.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع الخليل",
+        "schoolEn": "Al-Quds Open University — Hebron Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "المكتبات وتقنية المعلومات",
+        "majorEn": "Library & Information Technology",
+        "year": "2017 – 2021",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "الفهرسة والتصنيف، أنظمة المعلومات المكتبية، الأرشفة الإلكترونية، مصادر المعلومات، إدارة المكتبات الرقمية",
+        "coursesEn": "Cataloging & Classification, Library Information Systems, Electronic Archiving, Information Sources, Digital Libraries"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مكتبة بلدية ومركز أرشيف في نابلس",
+        "companyEn": "Municipal Library & Archive Center in Nablus",
+        "role": "مساعد أمين مكتبة وفهرسة رقمية",
+        "roleEn": "Assistant Librarian & Digital Cataloging Officer",
+        "city": "الخليل، فلسطين",
+        "cityEn": "Hebron, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام الفهرسة والتصنيف المكتبي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة إدارة المكتبات (Koha) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core cataloging & library classification workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Integrated Library Systems (Koha) to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "فهرسة مجموعة كتب ووثائق محلية وبناء قاعدة بحث إلكترونية للمستفيدين",
+        "nameEn": "Cataloging Local Collection & Building a Searchable Digital Library Database",
+        "role": "أمين مكتبة",
+        "roleEn": "Librarian",
+        "tech": "Koha ILS, Digital Archiving, Cataloging Standards",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (فهرسة مجموعة كتب ووثائق محلية وبناء قاعدة بحث إلكترونية للمستفيدين) باستخدام Koha ILS, Digital Archiving, Cataloging Standards.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Cataloging Local Collection & Building a Searchable Digital Library Database) leveraging Koha ILS, Digital Archiving, Cataloging Standards.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الفهرسة والتصنيف المكتبي، إدارة أنظمة المكتبات الآلية، الأرشفة الرقمية وتنظيم الوثائق، استرجاع المعلومات وبناء قواعد البيانات الببليوغرافية",
+      "tools": "أنظمة إدارة المكتبات (Koha)، أدوات الفهرسة والأرشفة الرقمية، Microsoft Access وExcel",
+      "soft": "التنظيم الدقيق، مساعدة الباحثين والمستفيدين، الصبر والترتيب، الأمانة التوثيقية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Cataloging & Library Classification, Integrated Library Systems, Digital Archiving & Records Management, Information Retrieval & Bibliographic Databases",
+      "tools": "Integrated Library Systems (Koha), Digital Archiving Tools, Microsoft Access & Excel",
+      "soft": "Meticulous Organization, Researcher Support, Orderliness, Documentary Integrity",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الأرشفة الإلكترونية وإدارة أنظمة المكتبات الحديثة",
+        "nameEn": "Electronic Archiving & Modern Library Systems Course",
+        "issuer": "مركز علوم المكتبات والمعلومات",
+        "issuerEn": "Library & Information Science Center",
+        "year": "2021"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال المكتبات وتقنية المعلومات.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Library & Information Technology.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "frozen_agri_marketing": {
+    "id": "frozen_agri_marketing",
+    "programId": "F2",
+    "groupKey": "frozen",
+    "level": "bachelor",
+    "status": "frozen",
+    "meta": {
+      "mode": "demo",
+      "program_id": "F2",
+      "program_name_ar": "التسويق والإرشاد الزراعي",
+      "level": "bachelor",
+      "status": "frozen",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الزراعة",
+    "collegeEn": "Faculty of Agriculture",
+    "majorAr": "التسويق والإرشاد الزراعي",
+    "majorEn": "Agricultural Marketing & Extension",
+    "nameAr": "جهاد جمال زهران",
+    "nameEn": "Jihad Jamal Zahran",
+    "titleAr": "مرشد زراعي ومنسق تسويق محاصيل ومنتجات زراعية",
+    "titleEn": "Agricultural Extension Officer & Agribusiness Marketing Coordinator",
+    "email": "frozen-agri-marketing@example.com",
+    "phone": "0592496050",
+    "cityAr": "نابلس",
+    "cityEn": "Nablus",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/frozen-agri-marketing-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج سابق في تخصص التسويق والإرشاد الزراعي من جامعة القدس المفتوحة، بأساس أكاديمي وميداني متين في إرشاد وتدريب المزارعين و تسويق المحاصيل والمنتجات الزراعية. أمتلك خبرة عملية في استخدام Microsoft Excel وتنفيذ الأعمال التخصصية بجودة وتنظيم عالٍ.",
+    "summaryEn": "Former graduate in Agricultural Marketing & Extension from Al-Quds Open University with solid academic and field foundation in Farmer Extension & Training and Agricultural Crop Marketing. Experienced in applying Microsoft Excel to execute specialized workflows with high accuracy and discipline.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع نابلس",
+        "schoolEn": "Al-Quds Open University — Nablus Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "التسويق والإرشاد الزراعي",
+        "majorEn": "Agricultural Marketing & Extension",
+        "year": "2017 – 2021",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "التسويق الزراعي، الإرشاد الزراعي، التعاونيات الزراعية، اقتصاديات الإنتاج الزراعي، إدارة المشاريع الزراعية",
+        "coursesEn": "Agricultural Marketing, Agricultural Extension, Agricultural Cooperatives, Farm Economics, Agribusiness Management"
+      }
+    ],
+    "experience": [
+      {
+        "company": "جمعية وتعاونية تسويق زراعي في طولكرم",
+        "companyEn": "Agricultural Marketing Cooperative in Tulkarm",
+        "role": "مرشد ومنسق تسويق منتجات زراعية",
+        "roleEn": "Agricultural Extension & Produce Marketing Officer",
+        "city": "نابلس، فلسطين",
+        "cityEn": "Nablus, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام إرشاد وتدريب المزارعين وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Microsoft Excel في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core farmer extension & training workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Microsoft Excel to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة تسويق موسمية وربط مزارعي تعاونية زراعية بالأسواق المحلية",
+        "nameEn": "Seasonal Crop Marketing Plan & Local Market Linkage for a Farmers Cooperative",
+        "role": "مرشد زراعي",
+        "roleEn": "Agricultural Extension Officer",
+        "tech": "Agri-Marketing, Extension Workshops, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة تسويق موسمية وربط مزارعي تعاونية زراعية بالأسواق المحلية) باستخدام Agri-Marketing, Extension Workshops, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Seasonal Crop Marketing Plan & Local Market Linkage for a Farmers Cooperative) leveraging Agri-Marketing, Extension Workshops, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إرشاد وتدريب المزارعين، تسويق المحاصيل والمنتجات الزراعية، تنظيم سلاسل الإمداد الزراعي، دراسة أسعار السوق الزراعي، العمل مع التعاونيات",
+      "tools": "Microsoft Excel، نماذج تتبع الإنتاج والتسويق، أدوات إعداد نشرات الإرشاد الزراعي",
+      "soft": "التواصل الميداني مع المزارعين، التفاوض التجاري، التنظيم اللوجستي، الإقناع",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Farmer Extension & Training, Agricultural Crop Marketing, Agri-Supply Chain Coordination, Agricultural Market Pricing, Cooperative Support",
+      "tools": "Microsoft Excel, Crop Production & Marketing Trackers, Extension Bulletin Tools",
+      "soft": "Field Communication with Farmers, Commercial Negotiation, Logistics Organization, Persuasion",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة سلاسل القيمة والتسويق التعاوني للمنتجات الزراعية",
+        "nameEn": "Agricultural Value Chains & Cooperative Marketing Course",
+        "issuer": "مركز الإرشاد والتسويق الزراعي",
+        "issuerEn": "Agricultural Extension & Marketing Center",
+        "year": "2021"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال التسويق والإرشاد الزراعي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Agricultural Marketing & Extension.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "frozen_rural_dev": {
+    "id": "frozen_rural_dev",
+    "programId": "F3",
+    "groupKey": "frozen",
+    "level": "bachelor",
+    "status": "frozen",
+    "meta": {
+      "mode": "demo",
+      "program_id": "F3",
+      "program_name_ar": "التنمية الريفية",
+      "level": "bachelor",
+      "status": "frozen",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية الزراعة",
+    "collegeEn": "Faculty of Agriculture",
+    "majorAr": "التنمية الريفية",
+    "majorEn": "Rural Development",
+    "nameAr": "شادي عادل الزعبي",
+    "nameEn": "Shadi Adel Al-Zoubi",
+    "titleAr": "منسق تنمية ريفية وبرامج دعم التجمعات الزراعية",
+    "titleEn": "Rural Development & Community Livelihoods Coordinator",
+    "email": "frozen-rural-dev@example.com",
+    "phone": "0592503969",
+    "cityAr": "بيت لحم",
+    "cityEn": "Bethlehem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/frozen-rural-dev-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج سابق في تخصص التنمية الريفية من جامعة القدس المفتوحة، بأساس أكاديمي وميداني متين في تقييم احتياجات التجمعات الريفية و تخطيط ومتابعة المشاريع الريفية الصغيرة. أمتلك خبرة عملية في استخدام أدوات المسح الميداني وتنفيذ الأعمال التخصصية بجودة وتنظيم عالٍ.",
+    "summaryEn": "Former graduate in Rural Development from Al-Quds Open University with solid academic and field foundation in Rural Community Needs Assessment and Small Rural Project Management. Experienced in applying Field Survey Tools to execute specialized workflows with high accuracy and discipline.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع بيت لحم",
+        "schoolEn": "Al-Quds Open University — Bethlehem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "التنمية الريفية",
+        "majorEn": "Rural Development",
+        "year": "2016 – 2020",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "التنمية الريفية المستدامة، تقييم الاحتياجات المجتمعية، إدارة المشاريع الريفية، التعاونيات، الإرشاد الريفي",
+        "coursesEn": "Sustainable Rural Development, Needs Assessment, Rural Project Management, Cooperatives, Rural Extension"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة تنمية ريفية وأهلية في جنين",
+        "companyEn": "Rural Development NGO in Jenin",
+        "role": "منسق ميداني لمشاريع التنمية الريفية",
+        "roleEn": "Rural Development Field Coordinator",
+        "city": "بيت لحم، فلسطين",
+        "cityEn": "Bethlehem, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تقييم احتياجات التجمعات الريفية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات المسح الميداني في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core rural community needs assessment workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Field Survey Tools to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "دراسة احتياجات تنموية شاملة ومقترح مشاريع إنتاجية أسرية لقرية ريفية",
+        "nameEn": "Comprehensive Rural Needs Assessment & Family Livelihood Proposal",
+        "role": "منسق تنمية ريفية",
+        "roleEn": "Rural Development",
+        "tech": "Needs Assessment, Rural M&E, Excel, Proposal Writing",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (دراسة احتياجات تنموية شاملة ومقترح مشاريع إنتاجية أسرية لقرية ريفية) باستخدام Needs Assessment, Rural M&E, Excel, Proposal Writing.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive Rural Needs Assessment & Family Livelihood Proposal) leveraging Needs Assessment, Rural M&E, Excel, Proposal Writing.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تقييم احتياجات التجمعات الريفية، تخطيط ومتابعة المشاريع الريفية الصغيرة، دعم سبل العيش والزراعة الأسرية، التنسيق مع المجالس القروية والجمعيات",
+      "tools": "أدوات المسح الميداني، Microsoft Excel، نماذج المتابعة والتقييم التنموي (M&E)",
+      "soft": "العمل الميداني الريفي، التيسير المجتمعي، كتابة التقارير التنموية، بناء الثقة",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Rural Community Needs Assessment, Small Rural Project Management, Family Farming & Livelihoods Support, Village Council Liaison",
+      "tools": "Field Survey Tools, Microsoft Excel, Development M&E Frameworks",
+      "soft": "Rural Fieldwork, Community Facilitation, Development Reporting, Trust Building",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إدارة مشاريع التنمية الريفية المستدامة",
+        "nameEn": "Sustainable Rural Development Project Management Course",
+        "issuer": "مركز التنمية الريفية والزراعية",
+        "issuerEn": "Rural & Agricultural Development Center",
+        "year": "2021"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال التنمية الريفية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Rural Development.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "frozen_economics": {
+    "id": "frozen_economics",
+    "programId": "F4",
+    "groupKey": "frozen",
+    "level": "bachelor",
+    "status": "frozen",
+    "meta": {
+      "mode": "demo",
+      "program_id": "F4",
+      "program_name_ar": "الاقتصاد",
+      "level": "bachelor",
+      "status": "frozen",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "الاقتصاد",
+    "majorEn": "Economics",
+    "nameAr": "علاء منير كيلاني",
+    "nameEn": "Alaa Munir Kilani",
+    "titleAr": "محلل اقتصادي وإحصائي مبتدئ",
+    "titleEn": "Junior Economic & Statistical Analyst",
+    "email": "frozen-economics@example.com",
+    "phone": "0592511888",
+    "cityAr": "جنين",
+    "cityEn": "Jenin",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/frozen-economics-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج سابق في تخصص الاقتصاد من جامعة القدس المفتوحة، بأساس أكاديمي وميداني متين في التحليل الاقتصادي الجزئي والكلي و الإحصاء والقياس الاقتصادي. أمتلك خبرة عملية في استخدام Microsoft Excel المتقدم وتنفيذ الأعمال التخصصية بجودة وتنظيم عالٍ.",
+    "summaryEn": "Former graduate in Economics from Al-Quds Open University with solid academic and field foundation in Micro & Macroeconomic Analysis and Economic Statistics & Econometrics. Experienced in applying Advanced Microsoft Excel to execute specialized workflows with high accuracy and discipline.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع جنين",
+        "schoolEn": "Al-Quds Open University — Jenin Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "الاقتصاد",
+        "majorEn": "Economics",
+        "year": "2017 – 2021",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "النظرية الاقتصادية الجزئية والكلية، الاقتصاد القياسي، الإحصاء التطبيقي، المالية العامة، التجارة الدولية، اقتصاديات التنمية",
+        "coursesEn": "Micro & Macroeconomic Theory, Econometrics, Applied Statistics, Public Finance, International Trade, Development Economics"
+      }
+    ],
+    "experience": [
+      {
+        "company": "وحدة دراسات اقتصادية ومالية في رام الله",
+        "companyEn": "Economic & Financial Studies Unit in Ramallah",
+        "role": "باحث ومحلل اقتصادي مساعد",
+        "roleEn": "Assistant Economic Analyst",
+        "city": "جنين، فلسطين",
+        "cityEn": "Jenin, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام التحليل الاقتصادي الجزئي والكلي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Microsoft Excel المتقدم في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core micro & macroeconomic analysis workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Advanced Microsoft Excel to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد تقرير تحليلي حول مؤشرات التضخم والقدرة الشرائية في السوق المحلي",
+        "nameEn": "Analytical Report on Local Inflation Trends & Purchasing Power",
+        "role": "محلل اقتصادي",
+        "roleEn": "Junior Economic",
+        "tech": "Excel, SPSS, Econometrics, Macroeconomic Reporting",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد تقرير تحليلي حول مؤشرات التضخم والقدرة الشرائية في السوق المحلي) باستخدام Excel, SPSS, Econometrics, Macroeconomic Reporting.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Analytical Report on Local Inflation Trends & Purchasing Power) leveraging Excel, SPSS, Econometrics, Macroeconomic Reporting.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التحليل الاقتصادي الجزئي والكلي، الإحصاء والقياس الاقتصادي، تحليل مؤشرات التضخم والأسواق، إعداد التقارير الاقتصادية ودراسات الجدوى",
+      "tools": "Microsoft Excel المتقدم، SPSS، أدوات عرض البيانات والرسوم الإحصائية",
+      "soft": "التفكير النقدي الكمي، الدقة في قراءة البيانات، الصياغة التحليلية، العرض المهني",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Micro & Macroeconomic Analysis, Economic Statistics & Econometrics, Inflation & Market Indicators Analysis, Economic & Feasibility Reporting",
+      "tools": "Advanced Microsoft Excel, SPSS, Statistical Visualization Tools",
+      "soft": "Quantitative Critical Thinking, Data Interpretation, Analytical Writing, Professional Presentation",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة التحليل الاقتصادي والقياس الإحصائي باستخدام SPSS وExcel",
+        "nameEn": "Economic Analysis & Statistics with SPSS and Excel Course",
+        "issuer": "معهد الدراسات الاقتصادية والمالية",
+        "issuerEn": "Economic & Financial Studies Institute",
+        "year": "2021"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الاقتصاد.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Economics.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "frozen_accounting_en": {
+    "id": "frozen_accounting_en",
+    "programId": "F5",
+    "groupKey": "frozen",
+    "level": "bachelor",
+    "status": "frozen",
+    "meta": {
+      "mode": "demo",
+      "program_id": "F5",
+      "program_name_ar": "المحاسبة (مسار لغة إنجليزية)",
+      "level": "bachelor",
+      "status": "frozen",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم الإدارية والاقتصادية",
+    "collegeEn": "Faculty of Administrative & Economic Sciences",
+    "majorAr": "المحاسبة (مسار لغة إنجليزية)",
+    "majorEn": "Accounting (English Track)",
+    "nameAr": "نضال سعيد حمدان",
+    "nameEn": "Nidal Saeed Hamdan",
+    "titleAr": "محاسب مالي وتقارير دولية (مسار إنجليزي)",
+    "titleEn": "Financial Accountant & IFRS Reporting Specialist",
+    "email": "frozen-accounting-en@example.com",
+    "phone": "0592519807",
+    "cityAr": "طولكرم",
+    "cityEn": "Tulkarm",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/frozen-accounting-en-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج سابق في تخصص المحاسبة (مسار لغة إنجليزية) من جامعة القدس المفتوحة، بأساس أكاديمي وميداني متين في المحاسبة المالية باللغة الإنجليزية و إعداد القوائم المالية وفق IFRS. أمتلك خبرة عملية في استخدام برامج المحاسبة (ERP) وتنفيذ الأعمال التخصصية بجودة وتنظيم عالٍ.",
+    "summaryEn": "Former graduate in Accounting (English Track) from Al-Quds Open University with solid academic and field foundation in Financial Accounting in English and IFRS Financial Statements. Experienced in applying Accounting ERP Systems to execute specialized workflows with high accuracy and discipline.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع طولكرم",
+        "schoolEn": "Al-Quds Open University — Tulkarm Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "المحاسبة (مسار لغة إنجليزية)",
+        "majorEn": "Accounting (English Track)",
+        "year": "2018 – 2022",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "Financial Accounting, Managerial Accounting, Auditing & Assurance, IFRS Standards, Cost Accounting, Financial Statement Analysis",
+        "coursesEn": "Financial Accounting, Managerial Accounting, Auditing & Assurance, IFRS Standards, Cost Accounting, Financial Statement Analysis"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة تدقيق ومحاسبة دولية في رام الله",
+        "companyEn": "Accounting & Audit Firm in Ramallah",
+        "role": "محاسب مالي وتقارير بالإنجليزية",
+        "roleEn": "English-Track Financial Accountant",
+        "city": "طولكرم، فلسطين",
+        "cityEn": "Tulkarm, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام المحاسبة المالية باللغة الإنجليزية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف برامج المحاسبة (ERP) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core financial accounting in english workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Accounting ERP Systems to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تنفيذ دورة محاسبية كاملة وإعداد قوائم مالية سنوية باللغة الإنجليزية لشركة خدمات",
+        "nameEn": "End-to-End Accounting Cycle & Annual IFRS Statements in English",
+        "role": "محاسب مالي",
+        "roleEn": "Financial Accountant",
+        "tech": "IFRS, Excel Financial Modeling, ERP, English Reporting",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تنفيذ دورة محاسبية كاملة وإعداد قوائم مالية سنوية باللغة الإنجليزية لشركة خدمات) باستخدام IFRS, Excel Financial Modeling, ERP, English Reporting.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (End-to-End Accounting Cycle & Annual IFRS Statements in English) leveraging IFRS, Excel Financial Modeling, ERP, English Reporting.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "المحاسبة المالية باللغة الإنجليزية، إعداد القوائم المالية وفق IFRS، تسوية الحسابات والذمم، تحليل التكاليف والموازنات، استخدام الأنظمة المحاسبية",
+      "tools": "برامج المحاسبة (ERP)، Microsoft Excel المتقدم، QuickBooks الأساسي",
+      "soft": "الطلاقة المحاسبية بالإنجليزية، الدقة الرقمية، الأمانة المهنية، الالتزام بالمواعيد",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Financial Accounting in English, IFRS Financial Statements, Reconciliations & Receivables, Cost & Budget Analysis, Accounting ERP Systems",
+      "tools": "Accounting ERP Systems, Advanced Microsoft Excel, QuickBooks Basics",
+      "soft": "Bilingual Accounting Fluency, Numerical Precision, Ethical Integrity, Deadline Discipline",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إعداد التقارير المالية وفق المعايير الدولية (IFRS)",
+        "nameEn": "International Financial Reporting Standards (IFRS) Training",
+        "issuer": "أكاديمية المحاسبة المهنية الدولية",
+        "issuerEn": "International Professional Accounting Academy",
+        "year": "2021"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال المحاسبة (مسار لغة إنجليزية).\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Accounting (English Track).\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "frozen_arabic_teaching": {
+    "id": "frozen_arabic_teaching",
+    "programId": "F6",
+    "groupKey": "frozen",
+    "level": "bachelor",
+    "status": "frozen",
+    "meta": {
+      "mode": "demo",
+      "program_id": "F6",
+      "program_name_ar": "اللغة العربية وأساليب تدريسها",
+      "level": "bachelor",
+      "status": "frozen",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "اللغة العربية وأساليب تدريسها",
+    "majorEn": "Arabic Language & Teaching Methods",
+    "nameAr": "ندى يوسف أبو عيشة",
+    "nameEn": "Nada Yousef Abu Aisha",
+    "titleAr": "معلمة لغة عربية وأساليب تدريس وتقويم تربوي",
+    "titleEn": "Arabic Language Teacher & Pedagogy Specialist",
+    "email": "frozen-arabic-teaching@example.com",
+    "phone": "0592527726",
+    "cityAr": "قلقيلية",
+    "cityEn": "Qalqilya",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/frozen-arabic-teaching-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة سابقة في تخصص اللغة العربية وأساليب تدريسها من جامعة القدس المفتوحة، بأساس أكاديمي وميداني متين في تدريس النحو والبلاغة والتعبير و تخطيط الدروس والوحدات النحوية والأدبية. أمتلك خبرة عملية في استخدام الوسائل التعليمية اللغوية وتنفيذ الأعمال التخصصية بجودة وتنظيم عالٍ.",
+    "summaryEn": "Former graduate in Arabic Language & Teaching Methods from Al-Quds Open University with solid academic and field foundation in Arabic Grammar and Rhetoric & Composition Instruction. Experienced in applying Language Teaching Aids to execute specialized workflows with high accuracy and discipline.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع قلقيلية",
+        "schoolEn": "Al-Quds Open University — Qalqilya Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "اللغة العربية وأساليب تدريسها",
+        "majorEn": "Arabic Language & Teaching Methods",
+        "year": "2017 – 2021",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "طرق تدريس اللغة العربية، النحو والصرف، البلاغة العربية، القياس والتقويم، علم النفس التربوي، التربية العملية",
+        "coursesEn": "Arabic Teaching Methods, Syntax & Morphology, Arabic Rhetoric, Assessment, Educational Psychology, Teaching Practicum"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة أساسية وثانوية في الخليل",
+        "companyEn": "Primary & Secondary School in Hebron",
+        "role": "معلمة لغة عربية",
+        "roleEn": "Arabic Language Teacher",
+        "city": "قلقيلية، فلسطين",
+        "cityEn": "Qalqilya, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تدريس النحو والبلاغة والتعبير وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف الوسائل التعليمية اللغوية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core arabic grammar workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Language Teaching Aids to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم خطة وحدة نحوية تفاعلية وأوراق تقويم لتنمية مهارات الإعراب والتعبير",
+        "nameEn": "Interactive Arabic Grammar Instructional Unit & Assessment Pack",
+        "role": "معلمة لغة عربية",
+        "roleEn": "Arabic Language Teacher",
+        "tech": "Arabic Pedagogy, Lesson Planning, Formative Assessment",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم خطة وحدة نحوية تفاعلية وأوراق تقويم لتنمية مهارات الإعراب والتعبير) باستخدام Arabic Pedagogy, Lesson Planning, Formative Assessment.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Interactive Arabic Grammar Instructional Unit & Assessment Pack) leveraging Arabic Pedagogy, Lesson Planning, Formative Assessment.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تدريس النحو والبلاغة والتعبير، تخطيط الدروس والوحدات النحوية والأدبية، التقويم التشخيصي والختامي، معالجة ضعف القراءة والكتابة",
+      "tools": "الوسائل التعليمية اللغوية، Microsoft Word وPowerPoint، أوراق العمل التفاعلية",
+      "soft": "فصاحة التعبير، إدارة الصف، الصبر التربوي، التواصل الفعال مع الطلبة والأهل",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Arabic Grammar, Rhetoric & Composition Instruction, Unit & Lesson Planning, Diagnostic & Summative Assessment, Literacy Remediation",
+      "tools": "Language Teaching Aids, MS Word & PowerPoint, Interactive Worksheets",
+      "soft": "Linguistic Eloquence, Classroom Management, Patience, Effective Student-Parent Liaison",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة أساليب تدريس اللغة العربية والتقويم التربوي الحديث",
+        "nameEn": "Modern Arabic Pedagogy & Assessment Certificate",
+        "issuer": "مركز تدريب المعلمين والتطوير التربوي",
+        "issuerEn": "Teacher Training & Development Center",
+        "year": "2021"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال اللغة العربية وأساليب تدريسها.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Arabic Language & Teaching Methods.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "frozen_english_teaching": {
+    "id": "frozen_english_teaching",
+    "programId": "F7",
+    "groupKey": "frozen",
+    "level": "bachelor",
+    "status": "frozen",
+    "meta": {
+      "mode": "demo",
+      "program_id": "F7",
+      "program_name_ar": "اللغة الإنجليزية وأساليب تدريسها",
+      "level": "bachelor",
+      "status": "frozen",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "اللغة الإنجليزية وأساليب تدريسها",
+    "majorEn": "English Language & Teaching Methods",
+    "nameAr": "رائد كمال درويش",
+    "nameEn": "Raed Kamal Darwish",
+    "titleAr": "معلم لغة إنجليزية وأساليب تدريس المهارات الأربع",
+    "titleEn": "English Language Teacher (TEFL Pedagogy)",
+    "email": "frozen-english-teaching@example.com",
+    "phone": "0592535645",
+    "cityAr": "أريحا",
+    "cityEn": "Jericho",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/frozen-english-teaching-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج سابق في تخصص اللغة الإنجليزية وأساليب تدريسها من جامعة القدس المفتوحة، بأساس أكاديمي وميداني متين في تدريس مهارات اللغة الإنجليزية الأربع (القراءة و الكتابة. أمتلك خبرة عملية في استخدام الوسائل السمعية والبصرية وتنفيذ الأعمال التخصصية بجودة وتنظيم عالٍ.",
+    "summaryEn": "Former graduate in English Language & Teaching Methods from Al-Quds Open University with solid academic and field foundation in Teaching Four English Skills (Reading and Writing. Experienced in applying Audio-Visual Teaching Aids to execute specialized workflows with high accuracy and discipline.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع أريحا",
+        "schoolEn": "Al-Quds Open University — Jericho Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "اللغة الإنجليزية وأساليب تدريسها",
+        "majorEn": "English Language & Teaching Methods",
+        "year": "2017 – 2021",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "أساليب تدريس اللغة الإنجليزية (TEFL)، اللغويات التطبيقية، الصوتيات، القياس والتقويم، إدارة الصف، التربية العملية",
+        "coursesEn": "TEFL Methodology, Applied Linguistics, Phonetics, Language Testing, Classroom Management, Practicum"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة ومركز لغات في بيت لحم",
+        "companyEn": "School & Language Center in Bethlehem",
+        "role": "معلم لغة إنجليزية للمرحلتين الأساسية والثانوية",
+        "roleEn": "English Language Teacher",
+        "city": "أريحا، فلسطين",
+        "cityEn": "Jericho, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تدريس مهارات اللغة الإنجليزية الأربع (القراءة وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف الوسائل السمعية والبصرية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core teaching four english skills (reading workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Audio-Visual Teaching Aids to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وحدة محادثة تفاعلية وأنشطة استماع لتطوير الطلاقة الشفوية للطلبة",
+        "nameEn": "Communicative Speaking & Listening Unit for Student Oral Fluency",
+        "role": "معلم لغة إنجليزية",
+        "roleEn": "English Language Teacher (TEFL Pedagogy)",
+        "tech": "TEFL, Lesson Planning, Communicative Activities",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وحدة محادثة تفاعلية وأنشطة استماع لتطوير الطلاقة الشفوية للطلبة) باستخدام TEFL, Lesson Planning, Communicative Activities.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Communicative Speaking & Listening Unit for Student Oral Fluency) leveraging TEFL, Lesson Planning, Communicative Activities.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تدريس مهارات اللغة الإنجليزية الأربع (القراءة، الكتابة، الاستماع، المحادثة)، تخطيط الدروس التواصلية، بناء الاختبارات وتقويم الأداء اللغوي، إدارة الصف التفاعلي",
+      "tools": "الوسائل السمعية والبصرية، PowerPoint، بطاقات المحادثة، المنصات التعليمية الرقمية",
+      "soft": "الطلاقة التدريسية، تشجيع المشاركة الصفية، مراعاة الفروق الفردية، التواصل الإيجابي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Teaching Four English Skills (Reading, Writing, Listening, Speaking), Communicative Lesson Planning, Language Assessment, Interactive Classroom Management",
+      "tools": "Audio-Visual Teaching Aids, PowerPoint, Conversation Flashcards, Digital LMS",
+      "soft": "Instructional Fluency, Student Engagement, Differentiated Teaching, Positive Communication",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة طرائق تدريس اللغة الإنجليزية التفاعلية (TEFL)",
+        "nameEn": "Communicative English Teaching (TEFL) Course",
+        "issuer": "مركز اللغات والتطوير التربوي",
+        "issuerEn": "Languages & Educational Development Center",
+        "year": "2021"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال اللغة الإنجليزية وأساليب تدريسها.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in English Language & Teaching Methods.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "frozen_science_teaching": {
+    "id": "frozen_science_teaching",
+    "programId": "F8",
+    "groupKey": "frozen",
+    "level": "bachelor",
+    "status": "frozen",
+    "meta": {
+      "mode": "demo",
+      "program_id": "F8",
+      "program_name_ar": "تعليم العلوم",
+      "level": "bachelor",
+      "status": "frozen",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "تعليم العلوم",
+    "majorEn": "Science Teaching",
+    "nameAr": "جنى مازن صباح",
+    "nameEn": "Jana Mazen Sabbah",
+    "titleAr": "معلمة علوم وتجارب مخبرية مدرسية",
+    "titleEn": "Science Teacher & School Lab Instructor",
+    "email": "frozen-science-teaching@example.com",
+    "phone": "0592543564",
+    "cityAr": "سلفيت",
+    "cityEn": "Salfit",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/frozen-science-teaching-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة سابقة في تخصص تعليم العلوم من جامعة القدس المفتوحة، بأساس أكاديمي وميداني متين في تدريس العلوم العامة والفيزياء والكيمياء والأحياء المدرسية و إعداد وتنفيذ التجارب المخبرية الآمنة. أمتلك خبرة عملية في استخدام أدوات ومختبرات العلوم المدرسية وتنفيذ الأعمال التخصصية بجودة وتنظيم عالٍ.",
+    "summaryEn": "Former graduate in Science Teaching from Al-Quds Open University with solid academic and field foundation in General Science Instruction and Safe School Lab Experiments. Experienced in applying School Science Lab Apparatus to execute specialized workflows with high accuracy and discipline.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع سلفيت",
+        "schoolEn": "Al-Quds Open University — Salfit Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "تعليم العلوم",
+        "majorEn": "Science Teaching",
+        "year": "2016 – 2020",
+        "gpa": "86.4% (جيد جداً)",
+        "gpaEn": "86.4% (Very Good)",
+        "courses": "طرق تدريس العلوم، تقنيات المختبرات المدرسية، الفيزياء والكيمياء والأحياء العامة، القياس والتقويم، التربية العملية",
+        "coursesEn": "Science Teaching Methods, School Lab Techniques, General Physics/Chemistry/Biology, Assessment, Practicum"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة أساسية وثانوية في نابلس",
+        "companyEn": "Primary & Secondary School in Nablus",
+        "role": "معلمة علوم ومشرفة مختبر مدرسي",
+        "roleEn": "Science Teacher & School Lab Supervisor",
+        "city": "سلفيت، فلسطين",
+        "cityEn": "Salfit, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تدريس العلوم العامة والفيزياء والكيمياء والأحياء المدرسية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات ومختبرات العلوم المدرسية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core general science instruction workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized School Science Lab Apparatus to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد دليل تجارب صفية ومخبرية آمنة لمناهج العلوم الأساسية",
+        "nameEn": "Safe Classroom & Lab Experiments Guide for Primary Science",
+        "role": "معلمة علوم",
+        "roleEn": "Science Teacher",
+        "tech": "Inquiry-Based Learning, School Labs, Safety Protocols",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد دليل تجارب صفية ومخبرية آمنة لمناهج العلوم الأساسية) باستخدام Inquiry-Based Learning, School Labs, Safety Protocols.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Safe Classroom & Lab Experiments Guide for Primary Science) leveraging Inquiry-Based Learning, School Labs, Safety Protocols.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تدريس العلوم العامة والفيزياء والكيمياء والأحياء المدرسية، إعداد وتنفيذ التجارب المخبرية الآمنة، تخطيط الدروس الاستقصائية، القياس والتقويم العملي",
+      "tools": "أدوات ومختبرات العلوم المدرسية، المحاكاة التفاعلية للتجارب، PowerPoint",
+      "soft": "إثارة الفضول العلمي، السلامة المخبرية، التبسيط العملي، التنظيم الصفي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "General Science Instruction, Safe School Lab Experiments, Inquiry-Based Lesson Planning, Practical & Written Assessment",
+      "tools": "School Science Lab Apparatus, Interactive Lab Simulations, PowerPoint",
+      "soft": "Scientific Curiosity Building, Lab Safety, Practical Simplification, Classroom Organization",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الاستقصاء العلمي وإدارة المختبرات المدرسية",
+        "nameEn": "Scientific Inquiry & School Lab Management Course",
+        "issuer": "مركز التطوير التربوي والعلمي",
+        "issuerEn": "Science & Educational Development Center",
+        "year": "2021"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال تعليم العلوم.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Science Teaching.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "frozen_math_teaching": {
+    "id": "frozen_math_teaching",
+    "programId": "F9",
+    "groupKey": "frozen",
+    "level": "bachelor",
+    "status": "frozen",
+    "meta": {
+      "mode": "demo",
+      "program_id": "F9",
+      "program_name_ar": "الرياضيات وأساليب تدريسها",
+      "level": "bachelor",
+      "status": "frozen",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "الرياضيات وأساليب تدريسها",
+    "majorEn": "Mathematics & Teaching Methods",
+    "nameAr": "وائل فؤاد نصر الله",
+    "nameEn": "Wael Fuad Nasrallah",
+    "titleAr": "معلم رياضيات وتصميم أنشطة هندسية تفاعلية",
+    "titleEn": "Mathematics Teacher & Interactive Geometry Educator",
+    "email": "frozen-math-teaching@example.com",
+    "phone": "0592551483",
+    "cityAr": "طوباس",
+    "cityEn": "Tubas",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/frozen-math-teaching-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج سابق في تخصص الرياضيات وأساليب تدريسها من جامعة القدس المفتوحة، بأساس أكاديمي وميداني متين في تدريس مسائل الرياضيات والجبر والهندسة و تبسيط المفاهيم المجردة. أمتلك خبرة عملية في استخدام GeoGebra وتنفيذ الأعمال التخصصية بجودة وتنظيم عالٍ.",
+    "summaryEn": "Former graduate in Mathematics & Teaching Methods from Al-Quds Open University with solid academic and field foundation in Algebra and Geometry & Problem-Solving Instruction. Experienced in applying GeoGebra to execute specialized workflows with high accuracy and discipline.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — فرع طوباس",
+        "schoolEn": "Al-Quds Open University — Tubas Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor of Arts",
+        "major": "الرياضيات وأساليب تدريسها",
+        "majorEn": "Mathematics & Teaching Methods",
+        "year": "2017 – 2021",
+        "gpa": "89.1% (ممتاز)",
+        "gpaEn": "89.1% (Excellent)",
+        "courses": "طرق تدريس الرياضيات، الجبر والهندسة، التفاضل والتكامل، القياس والتقويم، تكنولوجيا التعليم، التربية العملية",
+        "coursesEn": "Math Teaching Methods, Algebra & Geometry, Calculus, Assessment, EdTech, Teaching Practicum"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة ثانوية وأساسية في جنين",
+        "companyEn": "Secondary & Primary School in Jenin",
+        "role": "معلم رياضيات",
+        "roleEn": "Mathematics Teacher",
+        "city": "طوباس، فلسطين",
+        "cityEn": "Tubas, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تدريس مسائل الرياضيات والجبر والهندسة وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف GeoGebra في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core algebra workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized GeoGebra to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم سلسلة أنشطة هندسية تفاعلية عبر GeoGebra لتعزيز الفهم البصري للطلبة",
+        "nameEn": "Interactive GeoGebra Geometry Activities for Visual Conceptual Mastery",
+        "role": "معلم رياضيات",
+        "roleEn": "Mathematics Teacher",
+        "tech": "GeoGebra, Math Pedagogy, Diagnostic Assessment",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم سلسلة أنشطة هندسية تفاعلية عبر GeoGebra لتعزيز الفهم البصري للطلبة) باستخدام GeoGebra, Math Pedagogy, Diagnostic Assessment.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Interactive GeoGebra Geometry Activities for Visual Conceptual Mastery) leveraging GeoGebra, Math Pedagogy, Diagnostic Assessment.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تدريس مسائل الرياضيات والجبر والهندسة، تبسيط المفاهيم المجردة، توظيف البرمجيات الهندسية التفاعلية، تخطيط الدروس وبناء الاختبارات التشخيصية",
+      "tools": "GeoGebra، Microsoft PowerPoint، أوراق عمل تفاعلية، أدوات التقويم الرياضي",
+      "soft": "التفكير المنطقي المنظم، الصبر في الشرح، تحفيز مهارات حل المسائل، التواصل التربوي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Algebra, Geometry & Problem-Solving Instruction, Concept Simplification, Interactive Geometry Software, Lesson Planning & Diagnostic Testing",
+      "tools": "GeoGebra, Microsoft PowerPoint, Interactive Worksheets, Math Assessment Tools",
+      "soft": "Structured Logical Thinking, Patient Instruction, Problem-Solving Coaching, Pedagogical Communication",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة توظيف GeoGebra واستراتيجيات حل المسائل في تدريس الرياضيات",
+        "nameEn": "GeoGebra & Problem-Solving Math Pedagogy Course",
+        "issuer": "مركز تدريب معلمي الرياضيات والعلوم",
+        "issuerEn": "Math & Science Teachers Training Center",
+        "year": "2021"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الرياضيات وأساليب تدريسها.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Mathematics & Teaching Methods.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_sharia_judiciary": {
+    "id": "m_sharia_judiciary",
+    "programId": "M1",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M1",
+      "program_name_ar": "القضاء الشرعي والسياسة الشرعية",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "القضاء الشرعي والسياسة الشرعية",
+    "majorEn": "Sharia Judiciary & Islamic Policy",
+    "nameAr": "يزن محمود منصور",
+    "nameEn": "Yazan Mahmoud Mansour",
+    "titleAr": "باحث شرعي ومستشار أسري متخصص في المحاكم الشرعية",
+    "titleEn": "Senior Sharia Legal Researcher & Family Advisory Specialist",
+    "email": "m-sharia-judiciary@example.com",
+    "phone": "0592559402",
+    "cityAr": "القدس",
+    "cityEn": "Jerusalem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-sharia-judiciary-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في القضاء الشرعي والسياسة الشرعية من جامعة القدس المفتوحة، مع خبرة تطبيقية في صياغة لوائح الدعاوى والمذكرات القانونية و أصول المحاكمات الشرعية. أوظّف أدوات قواعد البيانات الفقهية والقضائية ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Sharia Judiciary & Islamic Policy from Al-Quds Open University with applied expertise in Legal Pleadings & Memoranda Drafting and Sharia Court Procedures. Applies Jurisprudential & Judicial Databases and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "القضاء الشرعي والسياسة الشرعية",
+        "majorEn": "Sharia Judiciary & Islamic Policy",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "أصول المحاكمات الشرعية المتقدمة، السياسة الشرعية، فقه الأسرة المقارن، مناهج البحث الفقهي والقضائي",
+        "coursesEn": "Advanced Sharia Court Procedures, Islamic Legal Policy, Comparative Family Fiqh, Legal Research Methodology"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع القدس",
+        "schoolEn": "Al-Quds Open University — Jerusalem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "القضاء والسياسة الشرعية",
+        "majorEn": "Sharia Judiciary & Islamic Policy",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مكتب استشارات قانونية وشرعية في الخليل",
+        "companyEn": "Sharia Legal Advisory Office in Hebron",
+        "role": "باحث شرعي ومساعد مستشار أسري",
+        "roleEn": "Sharia Legal Researcher & Family Advisor",
+        "city": "القدس، فلسطين",
+        "cityEn": "Jerusalem, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام صياغة لوائح الدعاوى والمذكرات القانونية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف قواعد البيانات الفقهية والقضائية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core legal pleadings & memoranda drafting workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Jurisprudential & Judicial Databases to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "دراسة حالة بحثية في إجراءات الإثبات والنفقة في القضاء الشرعي المعاصر",
+        "nameEn": "Applied Research Case Study on Evidence & Maintenance Procedures in Sharia Courts",
+        "role": "باحث شرعي",
+        "roleEn": "Senior Sharia Legal Researcher",
+        "tech": "Comparative Fiqh, Legal Drafting, Court Procedures",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (دراسة حالة بحثية في إجراءات الإثبات والنفقة في القضاء الشرعي المعاصر) باستخدام Comparative Fiqh, Legal Drafting, Court Procedures.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Applied Research Case Study on Evidence & Maintenance Procedures in Sharia Courts) leveraging Comparative Fiqh, Legal Drafting, Court Procedures.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "صياغة لوائح الدعاوى والمذكرات القانونية، أصول المحاكمات الشرعية، البحث الفقهي المقارن، الاستشارات الأسرية، التحليل القضائي والسياسة الشرعية",
+      "tools": "قواعد البيانات الفقهية والقضائية، Microsoft Word، أدوات الأرشفة والبحث الأكاديمي",
+      "soft": "الحياد والرزانة القضائية، الصياغة القانونية الدقيقة، مهارات الإصلاح الأسري، التحليل المقارن",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Legal Pleadings & Memoranda Drafting, Sharia Court Procedures, Comparative Fiqh Research, Family Legal Advisory, Judicial Policy Analysis",
+      "tools": "Jurisprudential & Judicial Databases, Microsoft Word, Academic Research Tools",
+      "soft": "Judicial Composure, Legal Drafting Precision, Family Mediation, Comparative Analysis",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة متقدمة في صياغة المذكرات القضائية والوساطة الأسرية",
+        "nameEn": "Advanced Judicial Drafting & Family Mediation Course",
+        "issuer": "معهد الدراسات القضائية والشرعية",
+        "issuerEn": "Judicial & Sharia Studies Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال القضاء الشرعي والسياسة الشرعية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Sharia Judiciary & Islamic Policy.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_child_care": {
+    "id": "m_child_care",
+    "programId": "M2",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M2",
+      "program_name_ar": "رعاية الطفل وتنميته",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "رعاية الطفل وتنميته",
+    "majorEn": "Child Care & Development",
+    "nameAr": "فرح حسن التميمي",
+    "nameEn": "Farah Hasan Al-Tamimi",
+    "titleAr": "منسقة برامج طفولة ومديرة مركز تنمية طفل",
+    "titleEn": "Childhood Programs Coordinator & Child Development Center Manager",
+    "email": "m-child-care@example.com",
+    "phone": "0592567321",
+    "cityAr": "غزة",
+    "cityEn": "Gaza",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-child-care-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على درجة الماجستير في رعاية الطفل وتنميته من جامعة القدس المفتوحة، مع خبرة تطبيقية في تقييم نمو الطفل الشامل و تصميم برامج التدخل المبكر. أوظّف أدوات مقاييس النمو المبكر ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Child Care & Development from Al-Quds Open University with applied expertise in Comprehensive Child Development Assessment and Early Intervention Program Design. Applies Early Development Scales and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "رعاية الطفل وتنميته",
+        "majorEn": "Child Care & Development",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "نظريات نمو الطفل المتقدمة، التدخل المبكر، حماية الطفولة، إدارة برامج الطفولة، مناهج البحث التربوي",
+        "coursesEn": "Advanced Child Development Theories, Early Intervention, Child Protection, Program Management, Research Methods"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع غزة",
+        "schoolEn": "Al-Quds Open University — Gaza Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "رعاية الطفل",
+        "majorEn": "Child Care",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة أهلية لبرامج الطفولة في بيت لحم",
+        "companyEn": "Childhood Programs NGO in Bethlehem",
+        "role": "منسقة برامج طفولة وتدخل مبكر",
+        "roleEn": "Childhood & Early Intervention Coordinator",
+        "city": "غزة، فلسطين",
+        "cityEn": "Gaza, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تقييم نمو الطفل الشامل وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف مقاييس النمو المبكر في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core comprehensive child development assessment workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Early Development Scales to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم برنامج دعم نفسي اجتماعي وتدخل مبكر لأطفال الحضانات والأسر",
+        "nameEn": "Psychosocial Support & Early Intervention Program for Nursery Children & Families",
+        "role": "منسقة برامج طفولة",
+        "roleEn": "Childhood Programs Coordinator",
+        "tech": "Early Intervention, Child Protection, Program M&E",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم برنامج دعم نفسي اجتماعي وتدخل مبكر لأطفال الحضانات والأسر) باستخدام Early Intervention, Child Protection, Program M&E.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Psychosocial Support & Early Intervention Program for Nursery Children & Families) leveraging Early Intervention, Child Protection, Program M&E.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تقييم نمو الطفل الشامل، تصميم برامج التدخل المبكر، العمل الإرشادي مع الأسر، سياسات حماية الطفل، إدارة مراكز الطفولة والفرق التربوية",
+      "tools": "مقاييس النمو المبكر، أدوات المتابعة والتقييم (M&E)، Microsoft Office",
+      "soft": "القيادة التربوية، التخطيط البرامجي، التشبيك مع المؤسسات، الحساسية لاحتياجات الطفل",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Comprehensive Child Development Assessment, Early Intervention Program Design, Family Engagement, Child Protection Policy, Center Management",
+      "tools": "Early Development Scales, Program M&E Tools, Microsoft Office",
+      "soft": "Pedagogical Leadership, Program Planning, Institutional Networking, Child-Centered Sensitivity",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة إدارة برامج الطفولة المبكرة وحماية الطفل",
+        "nameEn": "Early Childhood Program Management & Protection Certificate",
+        "issuer": "مركز تنمية الطفولة والأسرة",
+        "issuerEn": "Childhood & Family Development Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال رعاية الطفل وتنميته.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Child Care & Development.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_english_lit": {
+    "id": "m_english_lit",
+    "programId": "M3",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M3",
+      "program_name_ar": "الأدب الإنجليزي",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "الأدب الإنجليزي",
+    "majorEn": "English Literature",
+    "nameAr": "سارة ناصر عبيد",
+    "nameEn": "Sara Nasser Obeid",
+    "titleAr": "محاضرة لغة وأدب إنجليزي ومترجمة ومحررة أكاديمية",
+    "titleEn": "English Language & Literature Lecturer and Academic Editor",
+    "email": "m-english-lit@example.com",
+    "phone": "0592575240",
+    "cityAr": "رام الله",
+    "cityEn": "Ramallah",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-english-lit-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على درجة الماجستير في الأدب الإنجليزي من جامعة القدس المفتوحة، مع خبرة تطبيقية في النقد الأدبي الحديث و الكتابة الأكاديمية والبحثية بالإنجليزية. أوظّف أدوات قواعد البيانات البحثية (JSTOR/MLA) ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in English Literature from Al-Quds Open University with applied expertise in Modern Literary Criticism and Academic Writing & Research. Applies Academic Databases (JSTOR/MLA) and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "الأدب الإنجليزي",
+        "majorEn": "English Literature",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "النقد الأدبي المعاصر، الأدب المقارن، الرواية والشعر الإنجليزي الحديث، مناهج البحث الأدبي",
+        "coursesEn": "Contemporary Literary Criticism, Comparative Literature, Modern English Fiction & Poetry, Literary Research Methods"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع رام الله",
+        "schoolEn": "Al-Quds Open University — Ramallah Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "اللغة الإنجليزية وآدابها",
+        "majorEn": "English Language & Literature",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز لغات وتدريب جامعي في رام الله",
+        "companyEn": "University Languages & Training Center in Ramallah",
+        "role": "محاضرة لغة إنجليزية ومحررة محتوى أكاديمي",
+        "roleEn": "English Instructor & Academic Content Editor",
+        "city": "رام الله، فلسطين",
+        "cityEn": "Ramallah, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام النقد الأدبي الحديث وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف قواعد البيانات البحثية (JSTOR/MLA) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core modern literary criticism workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Academic Databases (JSTOR/MLA) to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "دراسة بحثية تحليلية حول تمثيلات الهوية الثقافية في الرواية الفلسطينية المترجمة",
+        "nameEn": "Research Paper on Cultural Identity Representation in Translated Palestinian Fiction",
+        "role": "محاضرة لغة",
+        "roleEn": "English Language",
+        "tech": "Literary Criticism, Academic Writing, MLA, Translation",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (دراسة بحثية تحليلية حول تمثيلات الهوية الثقافية في الرواية الفلسطينية المترجمة) باستخدام Literary Criticism, Academic Writing, MLA, Translation.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Research Paper on Cultural Identity Representation in Translated Palestinian Fiction) leveraging Literary Criticism, Academic Writing, MLA, Translation.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "النقد الأدبي الحديث، الكتابة الأكاديمية والبحثية بالإنجليزية، التحرير والمراجعة النصية، الترجمة الأدبية، تدريس الأدب ومهارات الكتابة الجامعية",
+      "tools": "قواعد البيانات البحثية (JSTOR/MLA)، أدوات التحرير الأكاديمي، أنظمة التعلم الإلكتروني",
+      "soft": "التحليل النقدي العميق، البلاغة الأكاديمية، الإرشاد الطلابي، الإلقاء الجامعي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Modern Literary Criticism, Academic Writing & Research, Textual Editing, Literary Translation, University-Level Literature & Composition Instruction",
+      "tools": "Academic Databases (JSTOR/MLA), Academic Editing Tools, LMS Platforms",
+      "soft": "Deep Critical Analysis, Academic Eloquence, Student Mentoring, Lecturing",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة تصميم المساقات الجامعية والتحرير الأكاديمي بالإنجليزية",
+        "nameEn": "University Course Design & Academic English Editing Course",
+        "issuer": "معهد الدراسات الأدبية واللغوية",
+        "issuerEn": "Institute of Literary & Linguistic Studies",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الأدب الإنجليزي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in English Literature.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_csr_sustainability": {
+    "id": "m_csr_sustainability",
+    "programId": "M4",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M4",
+      "program_name_ar": "المسؤولية المجتمعية والتنمية المستدامة",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "المسؤولية المجتمعية والتنمية المستدامة",
+    "majorEn": "Corporate Social Responsibility & Sustainable Development",
+    "nameAr": "محمود وليد البيطار",
+    "nameEn": "Mahmoud Walid Al-Bitar",
+    "titleAr": "منسق مسؤولية مجتمعية واستدامة مؤسسية (CSR / ESG)",
+    "titleEn": "CSR & Corporate Sustainability Coordinator",
+    "email": "m-csr-sustainability@example.com",
+    "phone": "0592583159",
+    "cityAr": "الخليل",
+    "cityEn": "Hebron",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-csr-sustainability-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في المسؤولية المجتمعية والتنمية المستدامة من جامعة القدس المفتوحة، مع خبرة تطبيقية في تقييم الأثر الاجتماعي و إعداد تقارير الاستدامة. أوظّف أدوات أطر تقارير الاستدامة (GRI/SDGs) ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Corporate Social Responsibility & Sustainable Development from Al-Quds Open University with applied expertise in Social Impact Assessment and Sustainability Reporting. Applies Sustainability Reporting Frameworks (GRI/SDGs) and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "المسؤولية المجتمعية والتنمية المستدامة",
+        "majorEn": "Corporate Social Responsibility & Sustainable Development",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "المسؤولية المجتمعية للمؤسسات، التنمية المستدامة ومؤشرات SDGs، تقييم الأثر الاجتماعي، الحوكمة البيئية والاجتماعية",
+        "coursesEn": "Corporate Social Responsibility, Sustainable Development & SDGs, Social Impact Evaluation, ESG Governance"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع الخليل",
+        "schoolEn": "Al-Quds Open University — Hebron Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "إدارة الأعمال",
+        "majorEn": "Business Administration",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة خدمات وشركة وطنية في رام الله",
+        "companyEn": "Corporate & Services Organization in Ramallah",
+        "role": "منسق برامج مسؤولية مجتمعية واستدامة",
+        "roleEn": "CSR & Sustainability Programs Coordinator",
+        "city": "الخليل، فلسطين",
+        "cityEn": "Hebron, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تقييم الأثر الاجتماعي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أطر تقارير الاستدامة (GRI/SDGs) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core social impact assessment workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Sustainability Reporting Frameworks (GRI/SDGs) to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد تقرير قياس أثر اجتماعي ومبادرة استدامة متوافقة مع أهداف التنمية المستدامة",
+        "nameEn": "Social Impact Assessment Report & SDG-Aligned Corporate Initiative",
+        "role": "منسق مسؤولية مجتمعية",
+        "roleEn": "CSR",
+        "tech": "SDG Indicators, Social Impact, GRI Reporting, Partnerships",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد تقرير قياس أثر اجتماعي ومبادرة استدامة متوافقة مع أهداف التنمية المستدامة) باستخدام SDG Indicators, Social Impact, GRI Reporting, Partnerships.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Social Impact Assessment Report & SDG-Aligned Corporate Initiative) leveraging SDG Indicators, Social Impact, GRI Reporting, Partnerships.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تقييم الأثر الاجتماعي، إعداد تقارير الاستدامة، إدارة الشراكات المجتمعية، مواءمة مؤشرات أهداف التنمية المستدامة (SDGs)، حوكمة المبادرات",
+      "tools": "أطر تقارير الاستدامة (GRI/SDGs)، Microsoft Excel وPowerPoint، أدوات قياس الأثر",
+      "soft": "بناء الشراكات الاستراتيجية، التواصل المؤسسي، القيادة المجتمعية، التفكير المستدام",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Social Impact Assessment, Sustainability Reporting, Community Partnership Management, SDG Indicators Alignment, Initiative Governance",
+      "tools": "Sustainability Reporting Frameworks (GRI/SDGs), MS Excel & PowerPoint, Impact Measurement Tools",
+      "soft": "Strategic Partnerships, Corporate Communications, Community Leadership, Sustainability Mindset",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إعداد تقارير الاستدامة وتقييم الأثر الاجتماعي",
+        "nameEn": "Sustainability Reporting & Social Impact Assessment Course",
+        "issuer": "مركز الحوكمة والتنمية المستدامة",
+        "issuerEn": "Governance & Sustainable Development Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال المسؤولية المجتمعية والتنمية المستدامة.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Corporate Social Responsibility & Sustainable Development.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_digital_biz": {
+    "id": "m_digital_biz",
+    "programId": "M5",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M5",
+      "program_name_ar": "إدارة الأعمال الرقمية",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "إدارة الأعمال الرقمية",
+    "majorEn": "Digital Business Management",
+    "nameAr": "خالد سمير جرار",
+    "nameEn": "Khaled Samir Jarrar",
+    "titleAr": "أخصائي تحول رقمي وإدارة منتجات ومنصات رقمية",
+    "titleEn": "Digital Transformation & Digital Product Specialist",
+    "email": "m-digital-biz@example.com",
+    "phone": "0592591078",
+    "cityAr": "نابلس",
+    "cityEn": "Nablus",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-digital-biz-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في إدارة الأعمال الرقمية من جامعة القدس المفتوحة، مع خبرة تطبيقية في تصميم نماذج الأعمال الرقمية و تحليلات البيانات والأداء. أوظّف أدوات Google Analytics ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Digital Business Management from Al-Quds Open University with applied expertise in Digital Business Models and Business & Product Analytics. Applies Google Analytics and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "إدارة الأعمال الرقمية",
+        "majorEn": "Digital Business Management",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "استراتيجيات التحول الرقمي، نماذج الأعمال الرقمية، تحليلات الأعمال المتقدمة، إدارة الابتكار الرقمي، القيادة الرقمية",
+        "coursesEn": "Digital Transformation Strategy, Digital Business Models, Advanced Business Analytics, Digital Innovation, Digital Leadership"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع نابلس",
+        "schoolEn": "Al-Quds Open University — Nablus Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "إدارة الأعمال الرقمية",
+        "majorEn": "Digital Business Management",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة حلول رقمية وخدمات مالية في رام الله",
+        "companyEn": "Digital Solutions & Financial Services Firm in Ramallah",
+        "role": "منسق تحول رقمي وتطوير منتجات",
+        "roleEn": "Digital Transformation & Product Coordinator",
+        "city": "نابلس، فلسطين",
+        "cityEn": "Nablus, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تصميم نماذج الأعمال الرقمية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Google Analytics في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core digital business models workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Google Analytics to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خارطة طريق رقمنة وتحول تجاري متكاملة لشركة متوسطة الحجم",
+        "nameEn": "End-to-End Digital Transformation Roadmap for a Mid-Sized Enterprise",
+        "role": "أخصائي تحول رقمي",
+        "roleEn": "Digital Transformation",
+        "tech": "Agile, Power BI, Digital Strategy, CRM, E-Commerce",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خارطة طريق رقمنة وتحول تجاري متكاملة لشركة متوسطة الحجم) باستخدام Agile, Power BI, Digital Strategy, CRM, E-Commerce.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (End-to-End Digital Transformation Roadmap for a Mid-Sized Enterprise) leveraging Agile, Power BI, Digital Strategy, CRM, E-Commerce.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تصميم نماذج الأعمال الرقمية، تحليلات البيانات والأداء، إدارة العمل بمنهجية Agile، إدارة منصات التجارة الإلكترونية، قيادة مبادرات التحول الرقمي",
+      "tools": "Google Analytics، Power BI، Jira / Trello، أنظمة CRM ومنصات التجارة الإلكترونية",
+      "soft": "الرؤية الرقمية الاستراتيجية، قيادة الفرق متعددة التخصصات، حل المشكلات المعقدة، التوجيه نحو العميل",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Digital Business Models, Business & Product Analytics, Agile Delivery, E-Commerce Platform Management, Digital Transformation Leadership",
+      "tools": "Google Analytics, Power BI, Jira / Trello, CRM & E-Commerce Platforms",
+      "soft": "Strategic Digital Vision, Cross-Functional Leadership, Complex Problem Solving, Customer Focus",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة إدارة المنتجات الرقمية ومنهجيات Agile",
+        "nameEn": "Digital Product Management & Agile Delivery Certificate",
+        "issuer": "أكاديمية التحول الرقمي والأعمال",
+        "issuerEn": "Digital Transformation & Business Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال إدارة الأعمال الرقمية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Digital Business Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_family_counseling": {
+    "id": "m_family_counseling",
+    "programId": "M6",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M6",
+      "program_name_ar": "الإرشاد الأسري",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "الإرشاد الأسري",
+    "majorEn": "Family Counseling",
+    "nameAr": "دانا نبيل صلاح",
+    "nameEn": "Dana Nabil Salah",
+    "titleAr": "مرشدة أسرية وزواجية وإدارة أزمات أسرية",
+    "titleEn": "Family & Marital Counselor",
+    "email": "m-family-counseling@example.com",
+    "phone": "0592598997",
+    "cityAr": "بيت لحم",
+    "cityEn": "Bethlehem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-family-counseling-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على درجة الماجستير في الإرشاد الأسري من جامعة القدس المفتوحة، مع خبرة تطبيقية في الإرشاد الزواجي والأسري و إدارة الأزمات الأسرية. أوظّف أدوات بروتوكولات المقابلة الإرشادية ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Family Counseling from Al-Quds Open University with applied expertise in Marital & Family Counseling and Family Crisis Management. Applies Counseling Interview Protocols and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "الإرشاد الأسري",
+        "majorEn": "Family Counseling",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "نظريات الإرشاد الأسري، الإرشاد الزواجي، إدارة الأزمات الأسرية، التشريعات الأسرية، التدريب الإكلينيكي الميداني",
+        "coursesEn": "Family Counseling Theories, Marital Counseling, Family Crisis Intervention, Family Regulations, Clinical Practicum"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع بيت لحم",
+        "schoolEn": "Al-Quds Open University — Bethlehem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الإرشاد والصحة النفسية",
+        "majorEn": "Counseling & Mental Health",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز إرشاد ودعم أسري في نابلس",
+        "companyEn": "Family Counseling & Support Center in Nablus",
+        "role": "مرشدة أسرية ومنسقة جلسات دعم",
+        "roleEn": "Family Counselor & Support Coordinator",
+        "city": "بيت لحم، فلسطين",
+        "cityEn": "Bethlehem, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام الإرشاد الزواجي والأسري وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف بروتوكولات المقابلة الإرشادية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core marital & family counseling workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Counseling Interview Protocols to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم برنامج إرشادي جمعي لتعزيز مهارات التواصل وحل الخلافات الأسرية",
+        "nameEn": "Group Family Counseling Program for Healthy Communication & Conflict Resolution",
+        "role": "مرشدة أسرية",
+        "roleEn": "Family",
+        "tech": "Family Counseling, Crisis Intervention, Assessment Scales",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم برنامج إرشادي جمعي لتعزيز مهارات التواصل وحل الخلافات الأسرية) باستخدام Family Counseling, Crisis Intervention, Assessment Scales.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Group Family Counseling Program for Healthy Communication & Conflict Resolution) leveraging Family Counseling, Crisis Intervention, Assessment Scales.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الإرشاد الزواجي والأسري، إدارة الأزمات الأسرية، إجراء المقابلات الإرشادية المتخصصة، الإحالة والتشبيك، تصميم برامج التوعية والوقاية الأسرية",
+      "tools": "بروتوكولات المقابلة الإرشادية، مقاييس التوافق الأسري، أنظمة التوثيق الآمن للحالات",
+      "soft": "الاحتواء والحياد المهني، السرية التامة، مهارات التوسط الأسري، الاتزان النفسي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Marital & Family Counseling, Family Crisis Management, Clinical Counseling Interviews, Referral & Coordination, Preventive Family Programs",
+      "tools": "Counseling Interview Protocols, Family Adjustment Scales, Confidential Case Documentation",
+      "soft": "Professional Neutrality, Strict Confidentiality, Family Mediation, Emotional Balance",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة متقدمة في الإرشاد الزواجي وإدارة الأزمات الأسرية",
+        "nameEn": "Advanced Marital Counseling & Family Crisis Training",
+        "issuer": "معهد الإرشاد والصحة الأسرية",
+        "issuerEn": "Family Counseling & Health Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإرشاد الأسري.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Family Counseling.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_edtech_elearning": {
+    "id": "m_edtech_elearning",
+    "programId": "M7",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M7",
+      "program_name_ar": "تكنولوجيا التعليم والتعلم الإلكتروني",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "تكنولوجيا التعليم والتعلم الإلكتروني",
+    "majorEn": "Educational Technology & E-Learning",
+    "nameAr": "طارق إبراهيم بركات",
+    "nameEn": "Tariq Ibrahim Barakat",
+    "titleAr": "مصمم تعليمي أول ومدير أنظمة تعلم إلكتروني",
+    "titleEn": "Senior Instructional Designer & E-Learning Manager",
+    "email": "m-edtech-elearning@example.com",
+    "phone": "0592606916",
+    "cityAr": "جنين",
+    "cityEn": "Jenin",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-edtech-elearning-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في تكنولوجيا التعليم والتعلم الإلكتروني من جامعة القدس المفتوحة، مع خبرة تطبيقية في تطبيق نموذج ADDIE للتصميم التعليمي و إدارة وتطوير منصات Moodle. أوظّف أدوات Moodle ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Educational Technology & E-Learning from Al-Quds Open University with applied expertise in ADDIE Instructional Design and Moodle LMS Administration. Applies Moodle and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "تكنولوجيا التعليم والتعلم الإلكتروني",
+        "majorEn": "Educational Technology & E-Learning",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "نماذج التصميم التعليمي، إدارة بيئات التعلم الإلكتروني، تصميم الوسائط التفاعلية، التقويم الإلكتروني، مناهج البحث التربوي",
+        "coursesEn": "Instructional Design Models, E-Learning Environments, Interactive Media Design, E-Assessment, Educational Research"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع جنين",
+        "schoolEn": "Al-Quds Open University — Jenin Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "التعلم الإبداعي وتكنولوجيا التعليم",
+        "majorEn": "Creative Learning & EdTech",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز تعلم إلكتروني وتطوير مهني في رام الله",
+        "companyEn": "E-Learning & Professional Development Center in Ramallah",
+        "role": "مصمم تعليمي ومطور مقررات إلكترونية",
+        "roleEn": "Instructional Designer & E-Course Developer",
+        "city": "جنين، فلسطين",
+        "cityEn": "Jenin, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تطبيق نموذج ADDIE للتصميم التعليمي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Moodle في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core addie instructional design workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Moodle to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وبناء مقرر إلكتروني متكامل وفق نموذج ADDIE مع تقييمات تفاعلية",
+        "nameEn": "Full ADDIE-Based Interactive E-Learning Course with Automated Assessments",
+        "role": "مصمم تعليمي أول",
+        "roleEn": "Senior Instructional Designer",
+        "tech": "ADDIE, Moodle, Articulate, H5P, Learning Analytics",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وبناء مقرر إلكتروني متكامل وفق نموذج ADDIE مع تقييمات تفاعلية) باستخدام ADDIE, Moodle, Articulate, H5P, Learning Analytics.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Full ADDIE-Based Interactive E-Learning Course with Automated Assessments) leveraging ADDIE, Moodle, Articulate, H5P, Learning Analytics.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تطبيق نموذج ADDIE للتصميم التعليمي، إدارة وتطوير منصات Moodle، تأليف المقررات الإلكترونية التفاعلية، تصميم أنظمة التقويم الإلكتروني، تدريب الهيئات التدريسية",
+      "tools": "Moodle، Articulate Storyline / Rise، H5P، Adobe Captivate، Canva، أدوات تحليل التعلم",
+      "soft": "القيادة التربوية الرقمية، الإبداع البصري التعليمي، إدارة المشاريع التدريبية، التواصل التقني",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "ADDIE Instructional Design, Moodle LMS Administration, Interactive E-Course Authoring, E-Assessment Systems, Faculty Training",
+      "tools": "Moodle, Articulate Storyline / Rise, H5P, Adobe Captivate, Canva, Learning Analytics",
+      "soft": "Digital Pedagogical Leadership, Visual Instructional Craft, Training Project Management, Tech Liaison",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة التصميم التعليمي المتقدم وإدارة أنظمة التعلم (LMS)",
+        "nameEn": "Advanced Instructional Design & LMS Management Certificate",
+        "issuer": "أكاديمية التعلم الإلكتروني والتقنيات",
+        "issuerEn": "E-Learning & EdTech Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال تكنولوجيا التعليم والتعلم الإلكتروني.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Educational Technology & E-Learning.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_political_science": {
+    "id": "m_political_science",
+    "programId": "M8",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M8",
+      "program_name_ar": "العلوم السياسية",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "العلوم السياسية",
+    "majorEn": "Political Science",
+    "nameAr": "يوسف خليل الشريف",
+    "nameEn": "Yousef Khalil Al-Sharif",
+    "titleAr": "باحث سياسات ومحلل شؤون سياسية وعلاقات دولية",
+    "titleEn": "Policy Researcher & Political Affairs Analyst",
+    "email": "m-political-science@example.com",
+    "phone": "0592614835",
+    "cityAr": "طولكرم",
+    "cityEn": "Tulkarm",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-political-science-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في العلوم السياسية من جامعة القدس المفتوحة، مع خبرة تطبيقية في تحليل السياسات العامة والدولية و منهجية البحث السياسي. أوظّف أدوات قواعد البيانات البحثية ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Political Science from Al-Quds Open University with applied expertise in Public & International Policy Analysis and Political Research Methodology. Applies Academic & Policy Research Databases and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "العلوم السياسية",
+        "majorEn": "Political Science",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "النظرية السياسية المعاصرة، العلاقات الدولية، تحليل السياسات، منهجية البحث السياسي، تحليل الخطاب، النظم السياسية المقارنة",
+        "coursesEn": "Contemporary Political Theory, International Relations, Policy Analysis, Political Research Methods, Discourse Analysis, Comparative Politics"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع طولكرم",
+        "schoolEn": "Al-Quds Open University — Tulkarm Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الدبلوماسية الرقمية والعلاقات الدولية",
+        "majorEn": "Digital Diplomacy & International Relations",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز أبحاث ودراسات سياسية في رام الله",
+        "companyEn": "Political Studies & Policy Research Center in Ramallah",
+        "role": "باحث ومحلل سياسات",
+        "roleEn": "Policy Researcher & Analyst",
+        "city": "طولكرم، فلسطين",
+        "cityEn": "Tulkarm, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تحليل السياسات العامة والدولية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف قواعد البيانات البحثية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core public & international policy analysis workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Academic & Policy Research Databases to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد ورقة سياسات تحليلية حول آليات تعزيز المشاركة المجتمعية والحوكمة المحلية",
+        "nameEn": "Policy Paper on Strengthening Civic Participation & Local Governance",
+        "role": "باحث سياسات",
+        "roleEn": "Policy Researcher",
+        "tech": "Policy Analysis, Discourse Analysis, Research Methodology",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد ورقة سياسات تحليلية حول آليات تعزيز المشاركة المجتمعية والحوكمة المحلية) باستخدام Policy Analysis, Discourse Analysis, Research Methodology.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Policy Paper on Strengthening Civic Participation & Local Governance) leveraging Policy Analysis, Discourse Analysis, Research Methodology.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تحليل السياسات العامة والدولية، منهجية البحث السياسي، كتابة أوراق الموقف والتقارير التحليلية، تحليل الخطاب السياسي والإعلامي، دراسات النظم السياسية",
+      "tools": "قواعد البيانات البحثية، أدوات تحليل المحتوى والخطاب، Microsoft Office",
+      "soft": "التفكير النقدي الموضوعي، الصياغة التحليلية المحكمة، العرض البحثي، إدارة الندوات",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Public & International Policy Analysis, Political Research Methodology, Position Papers & Analytical Briefs, Discourse Analysis, Political Systems",
+      "tools": "Academic & Policy Research Databases, Content & Discourse Analysis Tools, MS Office",
+      "soft": "Objective Critical Thinking, Concise Policy Writing, Research Presentation, Seminar Moderation",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة كتابة أوراق السياسات ومنهجيات البحث السياسي المتقدمة",
+        "nameEn": "Policy Paper Writing & Political Research Methods Course",
+        "issuer": "معهد السياسات والدراسات الدولية",
+        "issuerEn": "Institute of Politics & International Studies",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال العلوم السياسية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Political Science.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_applied_marketing": {
+    "id": "m_applied_marketing",
+    "programId": "M9",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M9",
+      "program_name_ar": "إدارة التسويق التطبيقية",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "إدارة التسويق التطبيقية",
+    "majorEn": "Applied Marketing Management",
+    "nameAr": "آية جمال عودة",
+    "nameEn": "Aya Jamal Odeh",
+    "titleAr": "أخصائية استراتيجية تسويق وأبحاث سوق وإدارة علامة",
+    "titleEn": "Marketing Strategy, Market Research & Brand Manager",
+    "email": "m-applied-marketing@example.com",
+    "phone": "0592622754",
+    "cityAr": "قلقيلية",
+    "cityEn": "Qalqilya",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-applied-marketing-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على درجة الماجستير في إدارة التسويق التطبيقية من جامعة القدس المفتوحة، مع خبرة تطبيقية في بناء استراتيجيات التسويق و تصميم وتنفيذ أبحاث السوق. أوظّف أدوات Google Analytics ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Applied Marketing Management from Al-Quds Open University with applied expertise in Marketing Strategy and Market Research & Consumer Insights. Applies Google Analytics and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "إدارة التسويق التطبيقية",
+        "majorEn": "Applied Marketing Management",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "إدارة التسويق الاستراتيجي، أبحاث التسويق التطبيقية، إدارة العلامة التجارية، التسويق الرقمي المتقدم، سلوك المستهلك",
+        "coursesEn": "Strategic Marketing Management, Applied Market Research, Brand Management, Advanced Digital Marketing, Consumer Behavior"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع قلقيلية",
+        "schoolEn": "Al-Quds Open University — Qalqilya Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "التسويق الرقمي",
+        "majorEn": "Digital Marketing",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة خدمات وتسويق تجاري في رام الله",
+        "companyEn": "Commercial Services & Marketing Firm in Ramallah",
+        "role": "منسقة استراتيجيات تسويق وأبحاث سوق",
+        "roleEn": "Marketing Strategy & Research Coordinator",
+        "city": "قلقيلية، فلسطين",
+        "cityEn": "Qalqilya, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام بناء استراتيجيات التسويق وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Google Analytics في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core marketing strategy workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Google Analytics to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة تسويق استراتيجية شاملة بميزانية ومؤشرات أداء لإطلاق منتج محلي",
+        "nameEn": "Comprehensive Go-To-Market Strategy, Budget & KPI Plan for a Local Product",
+        "role": "أخصائية استراتيجية تسويق",
+        "roleEn": "Marketing Strategy, Market Research",
+        "tech": "Market Research, Brand Strategy, Google Analytics, SPSS",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة تسويق استراتيجية شاملة بميزانية ومؤشرات أداء لإطلاق منتج محلي) باستخدام Market Research, Brand Strategy, Google Analytics, SPSS.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive Go-To-Market Strategy, Budget & KPI Plan for a Local Product) leveraging Market Research, Brand Strategy, Google Analytics, SPSS.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "بناء استراتيجيات التسويق، تصميم وتنفيذ أبحاث السوق، إدارة التسويق الرقمي والتقليدي، بناء وإدارة العلامة التجارية، تخطيط ميزانيات التسويق وقياس العائد",
+      "tools": "Google Analytics، Meta Ads، SPSS لأبحاث السوق، Power BI، Microsoft Excel",
+      "soft": "التفكير الاستراتيجي التجاري، القيادة الإبداعية، الإقناع والتقديم، تحليل سلوك السوق",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Marketing Strategy, Market Research & Consumer Insights, Integrated Digital Marketing, Brand Management, Marketing Budgeting & ROI",
+      "tools": "Google Analytics, Meta Ads, SPSS Market Research, Power BI, Microsoft Excel",
+      "soft": "Commercial Strategy, Creative Leadership, Persuasive Pitching, Market Intelligence",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة التخطيط التسويقي الاستراتيجي وتحليل السوق",
+        "nameEn": "Strategic Marketing Planning & Market Analytics Certificate",
+        "issuer": "أكاديمية إدارة الأعمال والتسويق",
+        "issuerEn": "Business & Marketing Management Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال إدارة التسويق التطبيقية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Applied Marketing Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_special_edu": {
+    "id": "m_special_edu",
+    "programId": "M10",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M10",
+      "program_name_ar": "التربية الخاصة",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "التربية الخاصة",
+    "majorEn": "Special Education",
+    "nameAr": "مريم عادل الخطيب",
+    "nameEn": "Mariam Adel Al-Khatib",
+    "titleAr": "منسقة تربية خاصة ومشرفة برامج دمج وتدريب معلمين",
+    "titleEn": "Special Education Coordinator & Inclusion Supervisor",
+    "email": "m-special-edu@example.com",
+    "phone": "0592630673",
+    "cityAr": "أريحا",
+    "cityEn": "Jericho",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-special-edu-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على درجة الماجستير في التربية الخاصة من جامعة القدس المفتوحة، مع خبرة تطبيقية في التقييم التربوي الشامل و تصميم ومراجعة الخطط التربوية الفردية (IEP). أوظّف أدوات بطاريات التقييم التربوي ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Special Education from Al-Quds Open University with applied expertise in Comprehensive Educational Assessment and IEP Supervision. Applies Educational Assessment Batteries and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "التربية الخاصة",
+        "majorEn": "Special Education",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "التقييم والتشخيص في التربية الخاصة، استراتيجيات الدمج المتقدمة، تعديل السلوك التطبيقي، إدارة برامج التربية الخاصة",
+        "coursesEn": "Assessment & Diagnosis in Special Education, Advanced Inclusion Strategies, Applied Behavior Analysis, Program Administration"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع أريحا",
+        "schoolEn": "Al-Quds Open University — Jericho Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "التربية الخاصة",
+        "majorEn": "Special Education",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز تربية خاصة ومؤسسة تعليمية دامجة في الخليل",
+        "companyEn": "Special Education & Inclusive School Network in Hebron",
+        "role": "منسقة برامج دمج ومشرفة خطط فردية",
+        "roleEn": "Inclusion Program & IEP Coordinator",
+        "city": "أريحا، فلسطين",
+        "cityEn": "Jericho, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام التقييم التربوي الشامل وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف بطاريات التقييم التربوي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core comprehensive educational assessment workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Educational Assessment Batteries to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد دليل عملي شامل لتطبيق الدمج التربوي وتدريب المعلمين في المدارس الأساسية",
+        "nameEn": "Comprehensive School Inclusion Implementation & Teacher Coaching Guide",
+        "role": "منسقة تربية خاصة",
+        "roleEn": "Special Education Coordinator",
+        "tech": "IEP Supervision, Inclusion Frameworks, Teacher Training",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد دليل عملي شامل لتطبيق الدمج التربوي وتدريب المعلمين في المدارس الأساسية) باستخدام IEP Supervision, Inclusion Frameworks, Teacher Training.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive School Inclusion Implementation & Teacher Coaching Guide) leveraging IEP Supervision, Inclusion Frameworks, Teacher Training.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التقييم التربوي الشامل، تصميم ومراجعة الخطط التربوية الفردية (IEP)، استراتيجيات الدمج المدرسي، تدريب وتأهيل المعلمين، الإشراف على فرق الدعم",
+      "tools": "بطاريات التقييم التربوي، أدوات تخطيط برامج الدمج، Microsoft Office",
+      "soft": "القيادة التربوية الشاملة، الإشراف المهني، التدريب والتوجيه، التعاون الأسري والمؤسسي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Comprehensive Educational Assessment, IEP Supervision, School Inclusion Frameworks, Teacher Coaching & Training, Support Team Leadership",
+      "tools": "Educational Assessment Batteries, Inclusion Program Planning Tools, MS Office",
+      "soft": "Inclusive Educational Leadership, Professional Supervision, Coaching, Institutional Collaboration",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الإشراف التربوي وتطوير برامج الدمج المدرسي الشامل",
+        "nameEn": "Educational Supervision & Inclusive School Programs Course",
+        "issuer": "مركز التربية الخاصة والقيادة التربوية",
+        "issuerEn": "Special Education & Leadership Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال التربية الخاصة.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Special Education.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_social_studies_prisoners": {
+    "id": "m_social_studies_prisoners",
+    "programId": "M11",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M11",
+      "program_name_ar": "تعليم الاجتماعيات (للأسرى الفلسطينيين)",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "تعليم الاجتماعيات (للأسرى الفلسطينيين)",
+    "majorEn": "Teaching Social Studies (Palestinian Prisoners Program)",
+    "nameAr": "سامي منير النجار",
+    "nameEn": "Sami Munir Al-Najjar",
+    "titleAr": "معلم اجتماعيات وباحث تطوير مناهج دراسية",
+    "titleEn": "Social Studies Educator & Curriculum Analysis Specialist",
+    "email": "m-social-studies-prisoners@example.com",
+    "phone": "0592638592",
+    "cityAr": "سلفيت",
+    "cityEn": "Salfit",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-social-studies-prisoners-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في تعليم الاجتماعيات (للأسرى الفلسطينيين) من جامعة القدس المفتوحة، مع خبرة تطبيقية في تخطيط الدروس والوحدات التعليمية في التاريخ والجغرافيا و تحليل وتقويم المناهج المدرسية. أوظّف أدوات أدوات التخطيط التربوي ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Teaching Social Studies (Palestinian Prisoners Program) from Al-Quds Open University with applied expertise in History & Geography Unit Planning and Curriculum Analysis & Evaluation. Applies Instructional Planning Tools and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "تعليم الاجتماعيات (للأسرى الفلسطينيين)",
+        "majorEn": "Teaching Social Studies (Palestinian Prisoners Program)",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "تحليل مناهج الاجتماعيات، طرائق تدريس الاجتماعيات المتقدمة، القياس والتقويم التربوي، مناهج البحث التربوي",
+        "coursesEn": "Social Studies Curriculum Analysis, Advanced Social Studies Pedagogy, Educational Evaluation, Educational Research Methods"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع سلفيت",
+        "schoolEn": "Al-Quds Open University — Salfit Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "تعليم الاجتماعيات",
+        "majorEn": "Social Studies Teaching",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة تعليمية ومدرسة في نابلس",
+        "companyEn": "Educational Institution & School in Nablus",
+        "role": "معلم اجتماعيات ومنسق أنشطة تعليمية",
+        "roleEn": "Social Studies Teacher & Instructional Coordinator",
+        "city": "سلفيت، فلسطين",
+        "cityEn": "Salfit, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تخطيط الدروس والوحدات التعليمية في التاريخ والجغرافيا وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات التخطيط التربوي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core history & geography unit planning workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Instructional Planning Tools to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تطوير وحدة دراسية تحليلية متكاملة في الاجتماعيات مع أدوات تقويم متنوعة",
+        "nameEn": "Comprehensive Social Studies Instructional Unit & Assessment Framework",
+        "role": "معلم اجتماعيات",
+        "roleEn": "Social Studies Educator",
+        "tech": "Curriculum Analysis, Lesson Design, Educational Assessment",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تطوير وحدة دراسية تحليلية متكاملة في الاجتماعيات مع أدوات تقويم متنوعة) باستخدام Curriculum Analysis, Lesson Design, Educational Assessment.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive Social Studies Instructional Unit & Assessment Framework) leveraging Curriculum Analysis, Lesson Design, Educational Assessment.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تخطيط الدروس والوحدات التعليمية في التاريخ والجغرافيا، تحليل وتقويم المناهج المدرسية، بناء أدوات التقويم التربوي، تصميم استراتيجيات التعلم النشط",
+      "tools": "أدوات التخطيط التربوي، الخرائط والوثائق التعليمية، Microsoft Office",
+      "soft": "الالتزام التربوي، تحليل المحتوى التعليمي، التنظيم الأكاديمي، التواصل الواضح",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "History & Geography Unit Planning, Curriculum Analysis & Evaluation, Educational Assessment Design, Active Learning Pedagogy",
+      "tools": "Instructional Planning Tools, Educational Maps & Documents, MS Office",
+      "soft": "Pedagogical Commitment, Curriculum Content Analysis, Academic Discipline, Clear Communication",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة تحليل المناهج وتصميم استراتيجيات التقويم التربوي",
+        "nameEn": "Curriculum Analysis & Educational Assessment Course",
+        "issuer": "مركز التطوير التربوي والمناهج",
+        "issuerEn": "Curriculum & Educational Development Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال تعليم الاجتماعيات (للأسرى الفلسطينيين).\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Teaching Social Studies (Palestinian Prisoners Program).\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_it": {
+    "id": "m_it",
+    "programId": "M12",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M12",
+      "program_name_ar": "تكنولوجيا المعلومات",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "تكنولوجيا المعلومات",
+    "majorEn": "Information Technology",
+    "nameAr": "فادي سعيد العملة",
+    "nameEn": "Fadi Saeed Al-Amleh",
+    "titleAr": "مهندس أنظمة وبنية تحتية سحابية وأمن شبكات",
+    "titleEn": "Systems, Cloud Infrastructure & Network Security Engineer",
+    "email": "m-it@example.com",
+    "phone": "0592646511",
+    "cityAr": "طوباس",
+    "cityEn": "Tubas",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-it-qou",
+    "github": "github.com/m-it-qou",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في تكنولوجيا المعلومات من جامعة القدس المفتوحة، مع خبرة تطبيقية في هندسة الشبكات والخوادم و إدارة البنية التحتية السحابية. أوظّف أدوات Linux Server ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Information Technology from Al-Quds Open University with applied expertise in Network & Server Architecture and Cloud Infrastructure Management. Applies Linux Server and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "تكنولوجيا المعلومات",
+        "majorEn": "Information Technology",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "أمن الشبكات المتقدم، الحوسبة السحابية، إدارة مشاريع تقنية المعلومات، نظم المعلومات الموزعة، مناهج البحث العلمي",
+        "coursesEn": "Advanced Network Security, Cloud Computing, IT Project Management, Distributed Systems, Scientific Research Methods"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع طوباس",
+        "schoolEn": "Al-Quds Open University — Tubas Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "تكنولوجيا المعلومات والاتصالات",
+        "majorEn": "ICT",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة اتصالات وبنية تحتية تقنية في رام الله",
+        "companyEn": "Telecom & IT Infrastructure Company in Ramallah",
+        "role": "مهندس أنظمة وشبكات ومشاريع تقنية",
+        "roleEn": "Systems, Networks & IT Projects Engineer",
+        "city": "طوباس، فلسطين",
+        "cityEn": "Tubas, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام هندسة الشبكات والخوادم وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Linux Server في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core network & server architecture workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Linux Server to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم بنية شبكية وسحابية آمنة عالية التوافر لمؤسسة متعددة الفروع",
+        "nameEn": "High-Availability Secure Network & Cloud Architecture for a Multi-Branch Institution",
+        "role": "مهندس أنظمة",
+        "roleEn": "Systems, Cloud Infrastructure",
+        "tech": "Linux, Cloud, Network Security, Docker, IT Management",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم بنية شبكية وسحابية آمنة عالية التوافر لمؤسسة متعددة الفروع) باستخدام Linux, Cloud, Network Security, Docker, IT Management.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (High-Availability Secure Network & Cloud Architecture for a Multi-Branch Institution) leveraging Linux, Cloud, Network Security, Docker, IT Management.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "هندسة الشبكات والخوادم، إدارة البنية التحتية السحابية، أمن المعلومات والشبكات، إدارة مشاريع تقنية المعلومات، استمرارية الأعمال والنسخ الاحتياطي",
+      "tools": "Linux Server، Windows Server، Docker، أدوات السحابة (AWS/Azure الأساسيات)، Cisco، Git",
+      "soft": "القيادة التقنية، حل المشكلات المعمارية، إدارة المشاريع والفرق، التوثيق الهندسي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Network & Server Architecture, Cloud Infrastructure Management, Information & Network Security, IT Project Management, Business Continuity",
+      "tools": "Linux Server, Windows Server, Docker, Cloud Platforms (AWS/Azure), Cisco, Git",
+      "soft": "Technical Leadership, Architectural Problem Solving, IT Project Delivery, Engineering Documentation",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة إدارة مشاريع تقنية المعلومات وأمن البنية التحتية",
+        "nameEn": "IT Infrastructure Security & Project Management Certificate",
+        "issuer": "معهد الهندسة وتقنية المعلومات",
+        "issuerEn": "Engineering & IT Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال تكنولوجيا المعلومات.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Information Technology.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_islamic_dawa_ir": {
+    "id": "m_islamic_dawa_ir",
+    "programId": "M13",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M13",
+      "program_name_ar": "الدعوة الإسلامية والعلاقات الدولية في الإسلام",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "الدعوة الإسلامية والعلاقات الدولية في الإسلام",
+    "majorEn": "Islamic Dawa & International Relations in Islam",
+    "nameAr": "زيد يوسف موسى",
+    "nameEn": "Zaid Yousef Mousa",
+    "titleAr": "باحث شرعي ومنسق علاقات ثقافية وحوار حضاري",
+    "titleEn": "Islamic Studies Researcher & Intercultural Relations Coordinator",
+    "email": "m-islamic-dawa-ir@example.com",
+    "phone": "0592654430",
+    "cityAr": "القدس",
+    "cityEn": "Jerusalem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-islamic-dawa-ir-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في الدعوة الإسلامية والعلاقات الدولية في الإسلام من جامعة القدس المفتوحة، مع خبرة تطبيقية في البحث الشرعي الأكاديمي و مهارات الخطابة والتوجيه الثقافي. أوظّف أدوات قواعد البيانات الشرعية والبحثية ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Islamic Dawa & International Relations in Islam from Al-Quds Open University with applied expertise in Academic Islamic Research and Public Speaking & Cultural Guidance. Applies Islamic & Academic Research Databases and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "الدعوة الإسلامية والعلاقات الدولية في الإسلام",
+        "majorEn": "Islamic Dawa & International Relations in Islam",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "العلاقات الدولية في الإسلام، منهجية الدعوة المعاصرة، حوار الحضارات، الفقه الدولي المقارن، مناهج البحث العلمي",
+        "coursesEn": "International Relations in Islam, Contemporary Dawa Methodology, Civilizational Dialogue, Comparative International Fiqh, Research Methods"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع القدس",
+        "schoolEn": "Al-Quds Open University — Jerusalem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "تعليم التربية الإسلامية",
+        "majorEn": "Islamic Education",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة ثقافية وبحثية إسلامية في القدس",
+        "companyEn": "Islamic Cultural & Research Institution in Jerusalem",
+        "role": "باحث شرعي ومنسق برامج ثقافية وعلاقات",
+        "roleEn": "Islamic Researcher & Cultural Relations Coordinator",
+        "city": "القدس، فلسطين",
+        "cityEn": "Jerusalem, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام البحث الشرعي الأكاديمي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف قواعد البيانات الشرعية والبحثية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core academic islamic research workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Islamic & Academic Research Databases to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "ورقة بحثية محكمة في ضوابط العلاقات الدولية والتعايش الحضاري في الفكر الإسلامي",
+        "nameEn": "Research Paper on International Relations Principles & Coexistence in Islamic Thought",
+        "role": "باحث شرعي",
+        "roleEn": "Islamic Studies Researcher",
+        "tech": "Islamic Research, Intercultural Dialogue, Policy Analysis",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (ورقة بحثية محكمة في ضوابط العلاقات الدولية والتعايش الحضاري في الفكر الإسلامي) باستخدام Islamic Research, Intercultural Dialogue, Policy Analysis.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Research Paper on International Relations Principles & Coexistence in Islamic Thought) leveraging Islamic Research, Intercultural Dialogue, Policy Analysis.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "البحث الشرعي الأكاديمي، مهارات الخطابة والتوجيه الثقافي، حوار الأديان والثقافات، تحليل العلاقات الدولية من منظور فقهي وقانوني، إعداد الدراسات والتقارير",
+      "tools": "قواعد البيانات الشرعية والبحثية، Microsoft Word وPowerPoint، أدوات التوثيق الأكاديمي",
+      "soft": "الحكمة والحوار البناء، فصاحة الخطاب، الانفتاح الثقافي المنضبط، البحث المنهجي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Academic Islamic Research, Public Speaking & Cultural Guidance, Interfaith & Intercultural Dialogue, International Relations Analysis, Research Reports",
+      "tools": "Islamic & Academic Research Databases, MS Word & PowerPoint, Academic Citation Tools",
+      "soft": "Constructive Dialogue, Eloquent Public Speaking, Grounded Cultural Openness, Methodical Research",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة مهارات التواصل الثقافي وإعداد الأوراق البحثية المحكمة",
+        "nameEn": "Intercultural Communication & Academic Research Paper Course",
+        "issuer": "مركز الدراسات الإسلامية والحضارية",
+        "issuerEn": "Islamic & Civilizational Studies Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدعوة الإسلامية والعلاقات الدولية في الإسلام.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Islamic Dawa & International Relations in Islam.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_applied_hr": {
+    "id": "m_applied_hr",
+    "programId": "M14",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M14",
+      "program_name_ar": "إدارة الموارد البشرية التطبيقية",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "إدارة الموارد البشرية التطبيقية",
+    "majorEn": "Applied Human Resource Management",
+    "nameAr": "سجى كمال الريماوي",
+    "nameEn": "Saja Kamal Al-Rimawi",
+    "titleAr": "أخصائية أولى موارد بشرية وتطوير تنظيمي",
+    "titleEn": "Senior Human Resources & Organizational Development Specialist",
+    "email": "m-applied-hr@example.com",
+    "phone": "0592662349",
+    "cityAr": "غزة",
+    "cityEn": "Gaza",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-applied-hr-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على درجة الماجستير في إدارة الموارد البشرية التطبيقية من جامعة القدس المفتوحة، مع خبرة تطبيقية في استقطاب واختيار الكفاءات و تصميم أنظمة تقييم الأداء. أوظّف أدوات أنظمة إدارة الموارد البشرية (HRIS) ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Applied Human Resource Management from Al-Quds Open University with applied expertise in Talent Acquisition & Selection and Performance Appraisal Systems. Applies HR Information Systems (HRIS) and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "إدارة الموارد البشرية التطبيقية",
+        "majorEn": "Applied Human Resource Management",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "استراتيجيات الموارد البشرية، إدارة الأداء والتعويضات، قانون العمل وعلاقات الموظفين، التطوير التنظيمي، مناهج البحث الإداري",
+        "coursesEn": "Strategic HRM, Performance & Compensation, Labor Law & Employee Relations, Organizational Development, Management Research"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع غزة",
+        "schoolEn": "Al-Quds Open University — Gaza Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "إدارة الأعمال",
+        "majorEn": "Business Administration",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة خدمات ومؤسسة مالية في رام الله",
+        "companyEn": "Financial & Corporate Services Firm in Ramallah",
+        "role": "أخصائية موارد بشرية وتقييم أداء",
+        "roleEn": "HR & Performance Management Specialist",
+        "city": "غزة، فلسطين",
+        "cityEn": "Gaza, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام استقطاب واختيار الكفاءات وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة إدارة الموارد البشرية (HRIS) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core talent acquisition & selection workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized HR Information Systems (HRIS) to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم نظام متكامل لتقييم الأداء ومؤشرات الكفاءة الوظيفية لشركة محلية",
+        "nameEn": "Comprehensive Employee Performance Appraisal & KPI Framework",
+        "role": "أخصائية أولى موارد بشرية",
+        "roleEn": "Senior Human Resources",
+        "tech": "HRIS, Performance Management, Labor Law, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم نظام متكامل لتقييم الأداء ومؤشرات الكفاءة الوظيفية لشركة محلية) باستخدام HRIS, Performance Management, Labor Law, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive Employee Performance Appraisal & KPI Framework) leveraging HRIS, Performance Management, Labor Law, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "استقطاب واختيار الكفاءات، تصميم أنظمة تقييم الأداء، إدارة الرواتب والتعويضات، صياغة سياسات ولوائح الموارد البشرية، تطبيق قانون العمل الفلسطيني",
+      "tools": "أنظمة إدارة الموارد البشرية (HRIS)، Microsoft Excel المتقدم، أدوات التقييم الوظيفي",
+      "soft": "العدالة والسرية المؤسسية، التفاوض وحل النزاعات، القيادة التنظيمية، تطوير الموظفين",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Talent Acquisition & Selection, Performance Appraisal Systems, Compensation & Payroll, HR Policy Drafting, Palestinian Labor Law Compliance",
+      "tools": "HR Information Systems (HRIS), Advanced Microsoft Excel, Job Evaluation Tools",
+      "soft": "Organizational Fairness & Confidentiality, Conflict Resolution, Leadership, Employee Development",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة إدارة الموارد البشرية التطبيقية وقانون العمل",
+        "nameEn": "Applied HRM & Labor Law Compliance Certificate",
+        "issuer": "أكاديمية الموارد البشرية والتطوير الإداري",
+        "issuerEn": "HR & Management Development Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال إدارة الموارد البشرية التطبيقية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Applied Human Resource Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_media_mgmt": {
+    "id": "m_media_mgmt",
+    "programId": "M15",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M15",
+      "program_name_ar": "إدارة المؤسسات الإعلامية",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "إدارة المؤسسات الإعلامية",
+    "majorEn": "Media Institutions Management",
+    "nameAr": "معاذ مازن عوض",
+    "nameEn": "Moath Mazen Awad",
+    "titleAr": "منسق تحرير وإدارة مؤسسات إعلامية وتحول رقمي",
+    "titleEn": "Editorial Operations & Media Institution Manager",
+    "email": "m-media-mgmt@example.com",
+    "phone": "0592670268",
+    "cityAr": "رام الله",
+    "cityEn": "Ramallah",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-media-mgmt-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في إدارة المؤسسات الإعلامية من جامعة القدس المفتوحة، مع خبرة تطبيقية في إدارة غرف الأخبار والفرق التحريرية و تطوير نماذج الإيرادات والاستدامة الإعلامية. أوظّف أدوات أدوات تحليلات الجمهور والمنصات ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Media Institutions Management from Al-Quds Open University with applied expertise in Newsroom & Editorial Operations Management and Media Revenue & Sustainability Models. Applies Audience Analytics Platforms and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "إدارة المؤسسات الإعلامية",
+        "majorEn": "Media Institutions Management",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "إدارة المؤسسات الإعلامية، اقتصاديات الإعلام، التحول الرقمي في غرف الأخبار، أخلاقيات الإعلام، أبحاث الجمهور",
+        "coursesEn": "Media Institutions Management, Media Economics, Newsroom Digital Transformation, Media Ethics, Audience Research"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع رام الله",
+        "schoolEn": "Al-Quds Open University — Ramallah Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الإعلام الجديد",
+        "majorEn": "New Media",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "إذاعة ومنصة إعلامية محلية في نابلس",
+        "companyEn": "Local Radio & Digital Media Network in Nablus",
+        "role": "منسق إدارة تحرير ومشاريع إعلامية",
+        "roleEn": "Editorial Operations & Media Projects Coordinator",
+        "city": "رام الله، فلسطين",
+        "cityEn": "Ramallah, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام إدارة غرف الأخبار والفرق التحريرية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات تحليلات الجمهور والمنصات في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core newsroom & editorial operations management workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Audience Analytics Platforms to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة تحول رقمي ونموذج استدامة لإذاعة ومنصة إخبارية محلية",
+        "nameEn": "Digital Transformation & Sustainability Plan for a Local Radio Network",
+        "role": "منسق تحرير",
+        "roleEn": "Editorial Operations",
+        "tech": "Newsroom Management, Audience Analytics, CMS, Strategy",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة تحول رقمي ونموذج استدامة لإذاعة ومنصة إخبارية محلية) باستخدام Newsroom Management, Audience Analytics, CMS, Strategy.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Digital Transformation & Sustainability Plan for a Local Radio Network) leveraging Newsroom Management, Audience Analytics, CMS, Strategy.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إدارة غرف الأخبار والفرق التحريرية، تطوير نماذج الإيرادات والاستدامة الإعلامية، أخلاقيات وتشريعات الإعلام، تحليل بيانات الجمهور، التخطيط الاستراتيجي الإعلامي",
+      "tools": "أدوات تحليلات الجمهور والمنصات، أنظمة إدارة المحتوى (CMS)، Microsoft Excel وPowerPoint",
+      "soft": "القيادة التحريرية، اتخاذ القرار السريع، إدارة الأزمات الإعلامية، التخطيط المالي للمحتوى",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Newsroom & Editorial Operations Management, Media Revenue & Sustainability Models, Media Ethics & Regulation, Audience Analytics, Media Strategy",
+      "tools": "Audience Analytics Platforms, Content Management Systems (CMS), MS Excel & PowerPoint",
+      "soft": "Editorial Leadership, Agile Decision Making, Media Crisis Handling, Content Budgeting",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة إدارة غرف الأخبار الرقمية واقتصاديات الإعلام الحديث",
+        "nameEn": "Digital Newsroom Management & Media Economics Course",
+        "issuer": "معهد الإدارة والتطوير الإعلامي",
+        "issuerEn": "Media Management & Development Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال إدارة المؤسسات الإعلامية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Media Institutions Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_social_work": {
+    "id": "m_social_work",
+    "programId": "M16",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M16",
+      "program_name_ar": "الخدمة الاجتماعية",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "الخدمة الاجتماعية",
+    "majorEn": "Social Work",
+    "nameAr": "حسام فؤاد سليمان",
+    "nameEn": "Hossam Fuad Suleiman",
+    "titleAr": "أخصائي اجتماعي أول ومدير برامج وحالات مجتمعية",
+    "titleEn": "Senior Social Worker & Case Management Supervisor",
+    "email": "m-social-work@example.com",
+    "phone": "0592678187",
+    "cityAr": "الخليل",
+    "cityEn": "Hebron",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-social-work-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في الخدمة الاجتماعية من جامعة القدس المفتوحة، مع خبرة تطبيقية في إدارة الحالات المعقدة و تقييم الاحتياجات المجتمعية. أوظّف أدوات أنظمة إدارة الحالات (CPIMS/Excel) ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Social Work from Al-Quds Open University with applied expertise in Complex Case Management and Community Needs Assessment. Applies Case Management Systems (CPIMS/Excel) and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "الخدمة الاجتماعية",
+        "majorEn": "Social Work",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "الخدمة الاجتماعية الإكلينيكية، السياسات الاجتماعية، الإشراف في الخدمة الاجتماعية، إدارة البرامج الاجتماعية، مناهج البحث الاجتماعي",
+        "coursesEn": "Clinical Social Work, Social Policy, Supervision in Social Work, Social Program Management, Social Research Methods"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع الخليل",
+        "schoolEn": "Al-Quds Open University — Hebron Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الخدمة الاجتماعية",
+        "majorEn": "Social Work",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة حماية اجتماعية وأهلية في الخليل",
+        "companyEn": "Social Protection NGO in Hebron",
+        "role": "أخصائي اجتماعي أول ومشرف حالات",
+        "roleEn": "Senior Social Worker & Case Supervisor",
+        "city": "الخليل، فلسطين",
+        "cityEn": "Hebron, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام إدارة الحالات المعقدة وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة إدارة الحالات (CPIMS/Excel) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core complex case management workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Case Management Systems (CPIMS/Excel) to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وتقييم برنامج دعم وحماية اجتماعية شامل للأسر الهشة في المجتمع المحلي",
+        "nameEn": "Comprehensive Social Support & Protection Program for Vulnerable Families",
+        "role": "أخصائي اجتماعي أول",
+        "roleEn": "Senior Social Worker",
+        "tech": "Case Supervision, Social Protection, M&E, Reporting",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وتقييم برنامج دعم وحماية اجتماعية شامل للأسر الهشة في المجتمع المحلي) باستخدام Case Supervision, Social Protection, M&E, Reporting.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive Social Support & Protection Program for Vulnerable Families) leveraging Case Supervision, Social Protection, M&E, Reporting.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إدارة الحالات المعقدة، تقييم الاحتياجات المجتمعية، الإشراف الميداني على الأخصائيين، كتابة تقارير المتابعة والأثر، تنسيق شبكات الحماية الاجتماعية",
+      "tools": "أنظمة إدارة الحالات (CPIMS/Excel)، أدوات التقييم الاجتماعي، نماذج الإشراف الميداني",
+      "soft": "القيادة الإنسانية، إدارة الأزمات، السرية والأخلاقيات المهنية، بناء الشراكات الأهلية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Complex Case Management, Community Needs Assessment, Field Supervision of Social Workers, Impact Reporting, Social Protection Networks",
+      "tools": "Case Management Systems (CPIMS/Excel), Social Assessment Tools, Field Supervision Logs",
+      "soft": "Humanitarian Leadership, Crisis Management, Ethical Confidentiality, NGO Partnerships",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة الإشراف المهني في إدارة الحالات والحماية الاجتماعية",
+        "nameEn": "Professional Supervision in Case Management & Protection Certificate",
+        "issuer": "مركز الدراسات والخدمات الاجتماعية",
+        "issuerEn": "Social Studies & Services Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الخدمة الاجتماعية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Social Work.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_arabic_lit": {
+    "id": "m_arabic_lit",
+    "programId": "M17",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M17",
+      "program_name_ar": "اللغة العربية وآدابها",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "اللغة العربية وآدابها",
+    "majorEn": "Arabic Language & Literature",
+    "nameAr": "أنس محمود زهران",
+    "nameEn": "Anas Mahmoud Zahran",
+    "titleAr": "محاضر لغة عربية ومحقق نصوص ومدقق لغوي أول",
+    "titleEn": "Arabic Language Lecturer, Textual Editor & Senior Proofreader",
+    "email": "m-arabic-lit@example.com",
+    "phone": "0592686106",
+    "cityAr": "نابلس",
+    "cityEn": "Nablus",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-arabic-lit-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في اللغة العربية وآدابها من جامعة القدس المفتوحة، مع خبرة تطبيقية في تحقيق المخطوطات والنصوص التراثية و النقد الأدبي والتحليل الأسلوبي. أوظّف أدوات المعاجم والمكتبات الرقمية التراثية ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Arabic Language & Literature from Al-Quds Open University with applied expertise in Manuscript & Heritage Text Editing and Literary Criticism & Stylistics. Applies Digital Heritage Libraries & Lexicons and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "اللغة العربية وآدابها",
+        "majorEn": "Arabic Language & Literature",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "مناهج تحقيق النصوص، النقد الأدبي الحديث، الدراسات اللغوية والنحوية العليا، الأدب العربي المقارن",
+        "coursesEn": "Textual Editing Methodology, Modern Literary Criticism, Advanced Arabic Linguistics, Comparative Arabic Literature"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع نابلس",
+        "schoolEn": "Al-Quds Open University — Nablus Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "اللغة العربية وآدابها",
+        "majorEn": "Arabic Language & Literature",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "دار نشر ومركز أبحاث لغوية في رام الله",
+        "companyEn": "Publishing House & Linguistic Center in Ramallah",
+        "role": "محرر لغوي وباحث دراسات عربية",
+        "roleEn": "Senior Arabic Editor & Linguistic Researcher",
+        "city": "نابلس، فلسطين",
+        "cityEn": "Nablus, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تحقيق المخطوطات والنصوص التراثية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف المعاجم والمكتبات الرقمية التراثية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core manuscript & heritage text editing workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Digital Heritage Libraries & Lexicons to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تحقيق ودراسة نص تراثي قصير مع فهارس لغوية وتحليل أسلوبي محكم",
+        "nameEn": "Critical Edition & Stylistic Analysis of a Classical Arabic Manuscript Excerpt",
+        "role": "محاضر لغة عربية",
+        "roleEn": "Arabic Language Lecturer, Textual Editor",
+        "tech": "Manuscript Editing, Literary Criticism, Proofreading",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تحقيق ودراسة نص تراثي قصير مع فهارس لغوية وتحليل أسلوبي محكم) باستخدام Manuscript Editing, Literary Criticism, Proofreading.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Critical Edition & Stylistic Analysis of a Classical Arabic Manuscript Excerpt) leveraging Manuscript Editing, Literary Criticism, Proofreading.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تحقيق المخطوطات والنصوص التراثية، النقد الأدبي والتحليل الأسلوبي، التحرير اللغوي المتقدم، تدريس اللغة العربية للأغراض الأكاديمية، البحث العلمي المحكم",
+      "tools": "المعاجم والمكتبات الرقمية التراثية، Microsoft Word للنشر الأكاديمي، أدوات التوثيق",
+      "soft": "التمكن اللغوي الرفيع، الدقة التوثيقية، الإلقاء الأكاديمي، الإشراف التحريري",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Manuscript & Heritage Text Editing, Literary Criticism & Stylistics, Senior Arabic Copyediting, University Arabic Instruction, Academic Research",
+      "tools": "Digital Heritage Libraries & Lexicons, Academic Publishing in MS Word, Citation Tools",
+      "soft": "Mastery of Arabic, Documentary Precision, Academic Delivery, Editorial Supervision",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة منهجية تحقيق النصوص والنشر الأكاديمي المحكم",
+        "nameEn": "Manuscript Verification & Academic Publishing Course",
+        "issuer": "مجمع الدراسات العربية والتراثية",
+        "issuerEn": "Arabic & Heritage Studies Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال اللغة العربية وآدابها.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Arabic Language & Literature.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_psych_counseling": {
+    "id": "m_psych_counseling",
+    "programId": "M18",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M18",
+      "program_name_ar": "الإرشاد النفسي والتربوي",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "الإرشاد النفسي والتربوي",
+    "majorEn": "Psychological & Educational Counseling",
+    "nameAr": "بيان حسن الزعبي",
+    "nameEn": "Bayan Hasan Al-Zoubi",
+    "titleAr": "مرشدة نفسية أولى ومشرفة برامج وقاية وإرشاد",
+    "titleEn": "Senior Psychological Counselor & Prevention Programs Supervisor",
+    "email": "m-psych-counseling@example.com",
+    "phone": "0592694025",
+    "cityAr": "بيت لحم",
+    "cityEn": "Bethlehem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-psych-counseling-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على درجة الماجستير في الإرشاد النفسي والتربوي من جامعة القدس المفتوحة، مع خبرة تطبيقية في الإرشاد الفردي والجمعي المتقدم و تطبيق وتفسير المقاييس النفسية. أوظّف أدوات المقاييس والاختبارات النفسية المقننة ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Psychological & Educational Counseling from Al-Quds Open University with applied expertise in Advanced Individual & Group Counseling and Psychological Scale Administration. Applies Standardized Psychological Scales and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "الإرشاد النفسي والتربوي",
+        "majorEn": "Psychological & Educational Counseling",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "النظريات الإرشادية المتقدمة، القياس النفسي المقنن، العلاج المعرفي السلوكي، إدارة الأزمات المدرسية، مناهج البحث النفسي",
+        "coursesEn": "Advanced Counseling Theories, Psychometrics, CBT Foundations, School Crisis Management, Psychological Research"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع بيت لحم",
+        "schoolEn": "Al-Quds Open University — Bethlehem Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الإرشاد والصحة النفسية",
+        "majorEn": "Counseling & Mental Health",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز إرشاد نفسي ومديرية تربية في نابلس",
+        "companyEn": "Psychological Counseling & Education Hub in Nablus",
+        "role": "مرشدة نفسية أولى ومنسقة برامج وقائية",
+        "roleEn": "Senior Psychological Counselor & Prevention Coordinator",
+        "city": "بيت لحم، فلسطين",
+        "cityEn": "Bethlehem, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام الإرشاد الفردي والجمعي المتقدم وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف المقاييس والاختبارات النفسية المقننة في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core advanced individual & group counseling workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Standardized Psychological Scales to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وتقييم برنامج وقائي وإرشادي متكامل للحد من التنمر المدرسي",
+        "nameEn": "Comprehensive School Anti-Bullying Prevention & Counseling Program",
+        "role": "مرشدة نفسية أولى",
+        "roleEn": "Senior Psychological Counselor",
+        "tech": "CBT Foundations, Psychometrics, SPSS, Crisis Response",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وتقييم برنامج وقائي وإرشادي متكامل للحد من التنمر المدرسي) باستخدام CBT Foundations, Psychometrics, SPSS, Crisis Response.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive School Anti-Bullying Prevention & Counseling Program) leveraging CBT Foundations, Psychometrics, SPSS, Crisis Response.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الإرشاد الفردي والجمعي المتقدم، تطبيق وتفسير المقاييس النفسية، تصميم برامج الوقاية المدرسية، إدارة الأزمات النفسية والتربوية، الإشراف الإرشادي",
+      "tools": "المقاييس والاختبارات النفسية المقننة، SPSS للتحليل النفسي، سجلات الجلسات السرية",
+      "soft": "الاستبصار المهني، الاحتواء النفسي، السرية الأخلاقية الصارمة، القيادة الإرشادية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Advanced Individual & Group Counseling, Psychological Scale Administration, School Prevention Programs, Crisis Intervention, Counseling Supervision",
+      "tools": "Standardized Psychological Scales, SPSS Psychometrics, Confidential Session Logs",
+      "soft": "Clinical Insight, Psychological Containment, Strict Ethical Confidentiality, Counseling Leadership",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة تطبيق المقاييس النفسية وإدارة الأزمات في البيئة المدرسية",
+        "nameEn": "Psychological Testing & School Crisis Intervention Certificate",
+        "issuer": "معهد الإرشاد النفسي والتربوي",
+        "issuerEn": "Psychological & Educational Counseling Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإرشاد النفسي والتربوي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Psychological & Educational Counseling.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_edu_admin": {
+    "id": "m_edu_admin",
+    "programId": "M19",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M19",
+      "program_name_ar": "الإدارة والإشراف التربوي",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "الإدارة والإشراف التربوي",
+    "majorEn": "Educational Administration & Supervision",
+    "nameAr": "لؤي ناصر كيلاني",
+    "nameEn": "Loay Nasser Kilani",
+    "titleAr": "مشرف تربوي ومنسق قيادة وتطوير مدرسي",
+    "titleEn": "Educational Supervisor & School Development Coordinator",
+    "email": "m-edu-admin@example.com",
+    "phone": "0592701944",
+    "cityAr": "جنين",
+    "cityEn": "Jenin",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-edu-admin-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في الإدارة والإشراف التربوي من جامعة القدس المفتوحة، مع خبرة تطبيقية في القيادة المدرسية الحديثة و التخطيط الاستراتيجي التربوي. أوظّف أدوات أدوات التخطيط التربوي ومؤشرات الأداء ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Educational Administration & Supervision from Al-Quds Open University with applied expertise in Modern School Leadership and Educational Strategic Planning. Applies Educational KPI & Planning Tools and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "الإدارة والإشراف التربوي",
+        "majorEn": "Educational Administration & Supervision",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "القيادة التربوية، الإشراف التربوي المعاصر، التخطيط الاستراتيجي في التعليم، إدارة الجودة المدرسية، تشريعات التعليم",
+        "coursesEn": "Educational Leadership, Contemporary Supervision, Strategic Planning in Education, School Quality Management, Education Law"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع جنين",
+        "schoolEn": "Al-Quds Open University — Jenin Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "المرحلة الأساسية الأولى",
+        "majorEn": "Primary Education",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة تعليمية ومدرسة رائدة في الخليل",
+        "companyEn": "Leading Educational Institution & School in Hebron",
+        "role": "منسق تطوير أكاديمي وإشراف تربوي",
+        "roleEn": "Academic Development & Supervision Coordinator",
+        "city": "جنين، فلسطين",
+        "cityEn": "Jenin, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام القيادة المدرسية الحديثة وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات التخطيط التربوي ومؤشرات الأداء في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core modern school leadership workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Educational KPI & Planning Tools to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة تطوير مدرسية استراتيجية شاملة لرفع جودة التعلم وأداء الهيئات التدريسية",
+        "nameEn": "Comprehensive School Improvement Strategic Plan & Faculty Quality Framework",
+        "role": "مشرف تربوي",
+        "roleEn": "Educational Supervisor",
+        "tech": "School Leadership, Strategic Planning, Teacher Appraisal",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة تطوير مدرسية استراتيجية شاملة لرفع جودة التعلم وأداء الهيئات التدريسية) باستخدام School Leadership, Strategic Planning, Teacher Appraisal.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive School Improvement Strategic Plan & Faculty Quality Framework) leveraging School Leadership, Strategic Planning, Teacher Appraisal.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "القيادة المدرسية الحديثة، التخطيط الاستراتيجي التربوي، تقويم وتطوير أداء المعلمين، ضمان جودة التعليم، إدارة الموارد المدرسية",
+      "tools": "أدوات التخطيط التربوي ومؤشرات الأداء، Microsoft Excel وPowerPoint، أنظمة الإدارة المدرسية",
+      "soft": "القيادة التشاركية، التوجيه والإشراف المهني، حل المشكلات الإدارية، بناء ثقافة الجودة",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Modern School Leadership, Educational Strategic Planning, Teacher Performance Evaluation, Education Quality Assurance, School Resource Management",
+      "tools": "Educational KPI & Planning Tools, MS Excel & PowerPoint, School Management Systems",
+      "soft": "Participatory Leadership, Professional Supervision, Administrative Problem Solving, Quality Culture",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة القيادة المدرسية الفاعلة وضمان الجودة التربوية",
+        "nameEn": "Effective School Leadership & Educational Quality Course",
+        "issuer": "أكاديمية القيادة والإشراف التربوي",
+        "issuerEn": "Educational Leadership & Supervision Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإدارة والإشراف التربوي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Educational Administration & Supervision.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_public_policy": {
+    "id": "m_public_policy",
+    "programId": "M20",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M20",
+      "program_name_ar": "الإدارة والسياسات العامة",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "الإدارة والسياسات العامة",
+    "majorEn": "Public Administration & Public Policy",
+    "nameAr": "وسيم وليد حمدان",
+    "nameEn": "Waseem Walid Hamdan",
+    "titleAr": "محلل سياسات عامة ومنسق تقييم برامج وموازنات",
+    "titleEn": "Public Policy Analyst & Program Evaluation Specialist",
+    "email": "m-public-policy@example.com",
+    "phone": "0592709863",
+    "cityAr": "طولكرم",
+    "cityEn": "Tulkarm",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-public-policy-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في الإدارة والسياسات العامة من جامعة القدس المفتوحة، مع خبرة تطبيقية في تحليل وتصميم السياسات العامة و تحليل الموازنات العامة. أوظّف أدوات أدوات تقييم الأثر والبرامج ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Public Administration & Public Policy from Al-Quds Open University with applied expertise in Public Policy Design & Analysis and Public Budget Analysis. Applies Program Impact Evaluation Tools and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "الإدارة والسياسات العامة",
+        "majorEn": "Public Administration & Public Policy",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "تحليل السياسات العامة المتقدم، الموازنة والمالية العامة، تقييم البرامج العامة، الإصلاح الإداري، مناهج البحث التطبيقي",
+        "coursesEn": "Advanced Public Policy Analysis, Public Finance & Budgeting, Public Program Evaluation, Administrative Reform, Applied Research"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع طولكرم",
+        "schoolEn": "Al-Quds Open University — Tulkarm Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الإدارة والسياسات العامة",
+        "majorEn": "Public Administration & Policy",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "هيئة عامة ومركز أبحاث سياسات في رام الله",
+        "companyEn": "Public Agency & Policy Research Center in Ramallah",
+        "role": "محلل سياسات وتقييم برامج عامة",
+        "roleEn": "Public Policy & Program Evaluation Analyst",
+        "city": "طولكرم، فلسطين",
+        "cityEn": "Tulkarm, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تحليل وتصميم السياسات العامة وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أدوات تقييم الأثر والبرامج في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core public policy design & analysis workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Program Impact Evaluation Tools to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "دراسة تقييمية شاملة لفعالية برنامج خدمات عامة ومؤشرات أدائه المالي والمجتمعي",
+        "nameEn": "Comprehensive Evaluation Study of a Public Service Program & Budget Outcomes",
+        "role": "محلل سياسات عامة",
+        "roleEn": "Public Policy Analyst",
+        "tech": "Policy Evaluation, Public Budgeting, Excel, SPSS",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (دراسة تقييمية شاملة لفعالية برنامج خدمات عامة ومؤشرات أدائه المالي والمجتمعي) باستخدام Policy Evaluation, Public Budgeting, Excel, SPSS.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive Evaluation Study of a Public Service Program & Budget Outcomes) leveraging Policy Evaluation, Public Budgeting, Excel, SPSS.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تحليل وتصميم السياسات العامة، تحليل الموازنات العامة، تقييم البرامج والمشاريع الحكومية والأهلية، الحوكمة الرشيدة، إعداد الأوراق والتوصيات التنفيذية",
+      "tools": "أدوات تقييم الأثر والبرامج، Microsoft Excel، SPSS الأساسي، أدوات إعداد التقارير",
+      "soft": "التفكير المؤسسي الشامل، الموضوعية التحليلية، الصياغة الاستراتيجية، إدارة أصحاب المصلحة",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Public Policy Design & Analysis, Public Budget Analysis, Government & NGO Program Evaluation, Good Governance, Executive Policy Briefs",
+      "tools": "Program Impact Evaluation Tools, MS Excel, Basic SPSS, Executive Reporting Tools",
+      "soft": "Systems-Level Institutional Thinking, Analytical Objectivity, Strategic Drafting, Stakeholder Engagement",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة تقييم البرامج العامة وإعداد الموازنات المستجيبة للأداء",
+        "nameEn": "Public Program Evaluation & Performance Budgeting Certificate",
+        "issuer": "معهد السياسات العامة والحوكمة",
+        "issuerEn": "Institute of Public Policy & Governance",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإدارة والسياسات العامة.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Public Administration & Public Policy.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_strategic_mgmt": {
+    "id": "m_strategic_mgmt",
+    "programId": "M21",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M21",
+      "program_name_ar": "القيادة والإدارة الاستراتيجية",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "القيادة والإدارة الاستراتيجية",
+    "majorEn": "Leadership & Strategic Management",
+    "nameAr": "إياد سمير أبو عيشة",
+    "nameEn": "Eyad Samir Abu Aisha",
+    "titleAr": "أخصائي تخطيط استراتيجي وإدارة عمليات ومؤشرات أداء",
+    "titleEn": "Strategic Planning, Operations & KPI Specialist",
+    "email": "m-strategic-mgmt@example.com",
+    "phone": "0592717782",
+    "cityAr": "قلقيلية",
+    "cityEn": "Qalqilya",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-strategic-mgmt-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في القيادة والإدارة الاستراتيجية من جامعة القدس المفتوحة، مع خبرة تطبيقية في التخطيط الاستراتيجي المؤسسي و تطبيق بطاقة الأداء المتوازن (BSC). أوظّف أدوات بطاقة الأداء المتوازن (BSC) ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Leadership & Strategic Management from Al-Quds Open University with applied expertise in Institutional Strategic Planning and Balanced Scorecard (BSC). Applies Balanced Scorecard (BSC) and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "القيادة والإدارة الاستراتيجية",
+        "majorEn": "Leadership & Strategic Management",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "الإدارة الاستراتيجية المتقدمة، القيادة التنظيمية، إدارة التغيير، بطاقة الأداء المتوازن، حوكمة المؤسسات",
+        "coursesEn": "Advanced Strategic Management, Organizational Leadership, Change Management, Balanced Scorecard, Corporate Governance"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع قلقيلية",
+        "schoolEn": "Al-Quds Open University — Qalqilya Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "إدارة الأعمال",
+        "majorEn": "Business Administration",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة استشارات إدارية وعمليات في رام الله",
+        "companyEn": "Management & Operations Consulting Firm in Ramallah",
+        "role": "منسق تخطيط استراتيجي ومؤشرات أداء",
+        "roleEn": "Strategic Planning & KPI Coordinator",
+        "city": "قلقيلية، فلسطين",
+        "cityEn": "Qalqilya, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام التخطيط الاستراتيجي المؤسسي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف بطاقة الأداء المتوازن (BSC) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core institutional strategic planning workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Balanced Scorecard (BSC) to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "بناء خطة استراتيجية ثلاثية السنوات مع بطاقة أداء متوازن لمؤسسة خدمات محلية",
+        "nameEn": "Three-Year Strategic Plan & Balanced Scorecard for a Local Services Institution",
+        "role": "أخصائي تخطيط استراتيجي",
+        "roleEn": "Strategic Planning, Operations",
+        "tech": "Balanced Scorecard, KPIs, Change Management, Power BI",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (بناء خطة استراتيجية ثلاثية السنوات مع بطاقة أداء متوازن لمؤسسة خدمات محلية) باستخدام Balanced Scorecard, KPIs, Change Management, Power BI.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Three-Year Strategic Plan & Balanced Scorecard for a Local Services Institution) leveraging Balanced Scorecard, KPIs, Change Management, Power BI.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التخطيط الاستراتيجي المؤسسي، تطبيق بطاقة الأداء المتوازن (BSC)، قيادة وإدارة التغيير التنظيمي، تصميم ومراقبة مؤشرات الأداء الرئيسية (KPIs)، تحسين العمليات",
+      "tools": "بطاقة الأداء المتوازن (BSC)، Power BI، Microsoft Excel وProject، أدوات التخطيط الاستراتيجي",
+      "soft": "القيادة التحويلية، اتخاذ القرار الاستراتيجي، إدارة التغيير، العرض التنفيذي أمام الإدارة العليا",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Institutional Strategic Planning, Balanced Scorecard (BSC), Organizational Change Management, KPI Design & Monitoring, Operations Excellence",
+      "tools": "Balanced Scorecard (BSC), Power BI, MS Excel & Project, Strategic Planning Tools",
+      "soft": "Transformational Leadership, Strategic Decision Making, Change Leadership, Executive Presentation",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة التخطيط الاستراتيجي وبطاقة الأداء المتوازن (BSC)",
+        "nameEn": "Strategic Planning & Balanced Scorecard (BSC) Certificate",
+        "issuer": "أكاديمية القيادة والإدارة الاستراتيجية",
+        "issuerEn": "Leadership & Strategic Management Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال القيادة والإدارة الاستراتيجية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Leadership & Strategic Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "m_accounting_finance": {
+    "id": "m_accounting_finance",
+    "programId": "M22",
+    "groupKey": "masters",
+    "level": "master",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "M22",
+      "program_name_ar": "المحاسبة والتمويل",
+      "level": "master",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "المحاسبة والتمويل",
+    "majorEn": "Accounting & Finance",
+    "nameAr": "باسل نبيل درويش",
+    "nameEn": "Basel Nabil Darwish",
+    "titleAr": "محاسب أول ومحلل مالي وتدقيق وفق معايير IFRS",
+    "titleEn": "Senior Accountant, Financial Analyst & IFRS Auditor",
+    "email": "m-accounting-finance@example.com",
+    "phone": "0592725701",
+    "cityAr": "أريحا",
+    "cityEn": "Jericho",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/m-accounting-finance-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على درجة الماجستير في المحاسبة والتمويل من جامعة القدس المفتوحة، مع خبرة تطبيقية في إعداد التقارير المالية وفق المعايير الدولية (IFRS) و التحليل المالي وتقييم الشركات. أوظّف أدوات أنظمة ERP المالية ومنهجيات التحليل المتقدمة لتطوير الأداء المؤسسي وتقديم حلول عملية قابلة للقياس.",
+    "summaryEn": "Master’s graduate in Accounting & Finance from Al-Quds Open University with applied expertise in IFRS Financial Reporting and Financial Analysis & Valuation. Applies Financial ERP Systems and structured analytical frameworks to strengthen institutional outcomes and deliver measurable value.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "المحاسبة والتمويل",
+        "majorEn": "Accounting & Finance",
+        "year": "2023 – 2025",
+        "gpa": "89.5% (ممتاز)",
+        "gpaEn": "89.5% (Excellent)",
+        "courses": "المعايير الدولية لإعداد التقارير المالية IFRS، التدقيق المتقدم، الإدارة المالية الاستراتيجية، تحليل القوائم المالية، حوكمة الشركات",
+        "coursesEn": "International Financial Reporting Standards (IFRS), Advanced Auditing, Strategic Financial Management, Financial Statement Analysis, Corporate Governance"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع أريحا",
+        "schoolEn": "Al-Quds Open University — Jericho Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "المحاسبة",
+        "majorEn": "Accounting",
+        "year": "2018 – 2022",
+        "gpa": "85.2% (جيد جداً)",
+        "gpaEn": "85.2% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مكتب تدقيق حسابات وشركة استشارات مالية في الخليل",
+        "companyEn": "Auditing & Financial Advisory Firm in Hebron",
+        "role": "محاسب أول ومحلل تقارير مالية",
+        "roleEn": "Senior Accountant & Financial Reporting Analyst",
+        "city": "أريحا، فلسطين",
+        "cityEn": "Jericho, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام إعداد التقارير المالية وفق المعايير الدولية (IFRS) وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة ERP المالية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core ifrs financial reporting workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Financial ERP Systems to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تحليل شامل للنسب والأداء المالي وهيكلة الموازنات لشركة صناعية محلية",
+        "nameEn": "Comprehensive Financial Ratio, Valuation & Budgeting Analysis for a Local Firm",
+        "role": "محاسب أول",
+        "roleEn": "Senior Accountant, Financial Analyst",
+        "tech": "IFRS, Financial Modeling, Auditing, ERP, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تحليل شامل للنسب والأداء المالي وهيكلة الموازنات لشركة صناعية محلية) باستخدام IFRS, Financial Modeling, Auditing, ERP, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Comprehensive Financial Ratio, Valuation & Budgeting Analysis for a Local Firm) leveraging IFRS, Financial Modeling, Auditing, ERP, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إعداد التقارير المالية وفق المعايير الدولية (IFRS)، التحليل المالي وتقييم الشركات، التدقيق المالي وإدارة المخاطر، إعداد الموازنات التقديرية والرقابة المالية",
+      "tools": "أنظمة ERP المالية، Microsoft Excel المتقدم للنمذجة المالية، Power BI المالي",
+      "soft": "الدقة التحليلية العالية، القيادة المالية، الحوكمة والأمانة المهنية، تقديم التقارير التنفيذية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "IFRS Financial Reporting, Financial Analysis & Valuation, Financial Auditing & Risk Control, Budgeting & Financial Variance Analysis",
+      "tools": "Financial ERP Systems, Advanced Excel Financial Modeling, Financial Power BI",
+      "soft": "High Analytical Rigor, Financial Stewardship, Governance & Integrity, Executive Reporting",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة متقدمة في المعايير الدولية للتقارير المالية (IFRS) والتحليل المالي",
+        "nameEn": "Advanced IFRS & Financial Analysis Certificate",
+        "issuer": "معهد المحاسبة والتمويل المهني",
+        "issuerEn": "Professional Accounting & Finance Institute",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال المحاسبة والتمويل.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Accounting & Finance.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "phd_cs": {
+    "id": "phd_cs",
+    "programId": "D1",
+    "groupKey": "phd",
+    "level": "phd",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "D1",
+      "program_name_ar": "علم الحاسوب (بالشراكة مع Georgia State University)",
+      "level": "phd",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "علم الحاسوب (بالشراكة مع Georgia State University)",
+    "majorEn": "Computer Science (in partnership with Georgia State University)",
+    "nameAr": "جهاد إبراهيم صباح",
+    "nameEn": "Jihad Ibrahim Sabbah",
+    "titleAr": "باحث دكتوراه ومحاضر في علم الحاسوب والذكاء الاصطناعي",
+    "titleEn": "PhD Researcher & Lecturer in Computer Science and AI",
+    "email": "phd-cs@example.com",
+    "phone": "0592733620",
+    "cityAr": "سلفيت",
+    "cityEn": "Salfit",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/phd-cs-qou",
+    "github": "github.com/phd-cs-qou",
+    "website": "",
+    "summaryAr": "باحث دكتوراه في علم الحاسوب (بالشراكة مع Georgia State University) بجامعة القدس المفتوحة، بخبرة بحثية وتطبيقية في تصميم وتحليل الخوارزميات المتقدمة و تعلم الآلة ومعالجة اللغة العربية الطبيعية (Arabic NLP). أجمع بين المنهجية العلمية الصارمة والتطبيق الميداني باستخدام Python لإنتاج دراسات رصينة وتطوير مبادرات أكاديمية ومؤسسية ذات أثر مستدام.",
+    "summaryEn": "PhD researcher in Computer Science (in partnership with Georgia State University) at Al-Quds Open University with academic and applied focus on Advanced Algorithms Analysis and Machine Learning & Arabic NLP. Combines rigorous research methodology with hands-on proficiency in Python to advance high-impact scholarly and institutional initiatives.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "دكتوراه",
+        "degreeEn": "Doctor of Philosophy (PhD)",
+        "major": "علم الحاسوب (بالشراكة مع Georgia State University)",
+        "majorEn": "Computer Science (in partnership with Georgia State University)",
+        "year": "2023 – 2026",
+        "gpa": "ممتاز",
+        "gpaEn": "Excellent",
+        "courses": "الخوارزميات المتقدمة، تعلم الآلة المتعمق، معالجة اللغات الطبيعية، تصميم التجارب الحاسوبية، مناهج البحث العلمي",
+        "coursesEn": "Advanced Algorithms, Deep Machine Learning, Natural Language Processing, Experimental CS Design, Research Methodology"
+      },
+      {
+        "school": "جامعة القدس المفتوحة",
+        "schoolEn": "Al-Quds Open University",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "تكنولوجيا المعلومات",
+        "majorEn": "Information Technology",
+        "year": "2020 – 2022",
+        "gpa": "90.2% (ممتاز)",
+        "gpaEn": "90.2% (Excellent)",
+        "courses": "",
+        "coursesEn": ""
+      },
+      {
+        "school": "جامعة القدس المفتوحة",
+        "schoolEn": "Al-Quds Open University",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "علم الحاسوب",
+        "majorEn": "Computer Science",
+        "year": "2015 – 2019",
+        "gpa": "87.0% (جيد جداً)",
+        "gpaEn": "87.0% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "قسم الحاسوب والبحث التطبيقي في مؤسسة جامعية في رام الله",
+        "companyEn": "Computer Science & Applied Research Department in Ramallah",
+        "role": "باحث ومحاضر مساعد في علم الحاسوب",
+        "roleEn": "Computer Science Researcher & Teaching Fellow",
+        "city": "سلفيت، فلسطين",
+        "cityEn": "Salfit, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تصميم وتحليل الخوارزميات المتقدمة وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Python في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core advanced algorithms analysis workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Python to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "مقترح أطروحة دكتوراه في نماذج معالجة اللغة العربية الطبيعية وفهم النصوص الأكاديمية",
+        "nameEn": "PhD Dissertation Proposal on Arabic Natural Language Processing & Academic Text Understanding",
+        "role": "باحث دكتوراه",
+        "roleEn": "PhD Researcher",
+        "tech": "Python, PyTorch, Arabic NLP, LaTeX, Algorithms",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (مقترح أطروحة دكتوراه في نماذج معالجة اللغة العربية الطبيعية وفهم النصوص الأكاديمية) باستخدام Python, PyTorch, Arabic NLP, LaTeX, Algorithms.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (PhD Dissertation Proposal on Arabic Natural Language Processing & Academic Text Understanding) leveraging Python, PyTorch, Arabic NLP, LaTeX, Algorithms.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تصميم وتحليل الخوارزميات المتقدمة، تعلم الآلة ومعالجة اللغة العربية الطبيعية (Arabic NLP)، منهجية البحث العلمي التجريبي، الكتابة العلمية المحكمة، التدريس الجامعي",
+      "tools": "Python، PyTorch، TensorFlow، LaTeX، Git، بيئات الحوسبة البحثية (Linux/GPU)",
+      "soft": "القيادة البحثية، النقد العلمي الدقيق، الإشراف على مشاريع التخرج، العرض في المؤتمرات",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Advanced Algorithms Analysis, Machine Learning & Arabic NLP, Experimental Scientific Research Methodology, Peer-Reviewed Academic Writing, University Lecturing",
+      "tools": "Python, PyTorch, TensorFlow, LaTeX, Git, Linux/GPU Research Computing",
+      "soft": "Research Leadership, Scientific Rigor, Capstone Supervision, Conference Presentation",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة متقدمة في منهجيات البحث العلمي والنشر المحكم",
+        "nameEn": "Advanced Scientific Research & Peer-Reviewed Publishing Certificate",
+        "issuer": "أكاديمية البحث العلمي والحوسبة المتقدمة",
+        "issuerEn": "Scientific Research & Advanced Computing Academy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال علم الحاسوب (بالشراكة.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Computer Science (in partnership with Georgia State University).\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "phd_psych_counseling": {
+    "id": "phd_psych_counseling",
+    "programId": "D2",
+    "groupKey": "phd",
+    "level": "phd",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "D2",
+      "program_name_ar": "الإرشاد التربوي والنفسي",
+      "level": "phd",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "الإرشاد التربوي والنفسي",
+    "majorEn": "Educational & Psychological Counseling",
+    "nameAr": "سلمى خليل نصر الله",
+    "nameEn": "Salma Khalil Nasrallah",
+    "titleAr": "باحثة دكتوراه ومحاضرة في الإرشاد النفسي والقياسات السيكومترية",
+    "titleEn": "PhD Researcher & Specialist in Psychological Counseling and Psychometrics",
+    "email": "phd-psych-counseling@example.com",
+    "phone": "0592741539",
+    "cityAr": "طوباس",
+    "cityEn": "Tubas",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/phd-psych-counseling-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "باحثة دكتوراه في الإرشاد التربوي والنفسي بجامعة القدس المفتوحة، بخبرة بحثية وتطبيقية في بناء وتقنين المقاييس النفسية و التحليل الإحصائي المتقدم (SPSS). أجمع بين المنهجية العلمية الصارمة والتطبيق الميداني باستخدام SPSS المتقدم لإنتاج دراسات رصينة وتطوير مبادرات أكاديمية ومؤسسية ذات أثر مستدام.",
+    "summaryEn": "PhD researcher in Educational & Psychological Counseling at Al-Quds Open University with academic and applied focus on Psychological Scale Construction & Validation and Advanced Statistical Analysis (SPSS). Combines rigorous research methodology with hands-on proficiency in Advanced SPSS to advance high-impact scholarly and institutional initiatives.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "دكتوراه",
+        "degreeEn": "Doctor of Philosophy (PhD)",
+        "major": "الإرشاد التربوي والنفسي",
+        "majorEn": "Educational & Psychological Counseling",
+        "year": "2023 – 2026",
+        "gpa": "ممتاز",
+        "gpaEn": "Excellent",
+        "courses": "بناء المقاييس النفسية والتربوية، الإحصاء الاستدلالي المتقدم، تصميم البرامج الإرشادية، الصحة النفسية المعاصرة",
+        "coursesEn": "Psychometric Scale Construction, Advanced Inferential Statistics, Counseling Program Design, Contemporary Mental Health"
+      },
+      {
+        "school": "جامعة القدس المفتوحة",
+        "schoolEn": "Al-Quds Open University",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "الإرشاد النفسي والتربوي",
+        "majorEn": "Psychological & Educational Counseling",
+        "year": "2020 – 2022",
+        "gpa": "90.2% (ممتاز)",
+        "gpaEn": "90.2% (Excellent)",
+        "courses": "",
+        "coursesEn": ""
+      },
+      {
+        "school": "جامعة القدس المفتوحة",
+        "schoolEn": "Al-Quds Open University",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الإرشاد والصحة النفسية",
+        "majorEn": "Counseling & Mental Health",
+        "year": "2015 – 2019",
+        "gpa": "87.0% (جيد جداً)",
+        "gpaEn": "87.0% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز أبحاث وإرشاد نفسي جامعي في نابلس",
+        "companyEn": "University Counseling & Research Center in Nablus",
+        "role": "باحثة ومحاضرة مساعدة في الإرشاد النفسي",
+        "roleEn": "Psychological Counseling Researcher & Adjunct Lecturer",
+        "city": "طوباس، فلسطين",
+        "cityEn": "Tubas, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام بناء وتقنين المقاييس النفسية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف SPSS المتقدم في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core psychological scale construction & validation workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Advanced SPSS to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "مقترح أطروحة دكتوراه حول فاعلية برامج تعزيز الصحة النفسية والمرونة في المدارس",
+        "nameEn": "PhD Dissertation Proposal on School Mental Health & Student Resilience Programs",
+        "role": "باحثة دكتوراه",
+        "roleEn": "PhD Researcher",
+        "tech": "SPSS, Psychometrics, Counseling Programs, Quantitative Research",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (مقترح أطروحة دكتوراه حول فاعلية برامج تعزيز الصحة النفسية والمرونة في المدارس) باستخدام SPSS, Psychometrics, Counseling Programs, Quantitative Research.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (PhD Dissertation Proposal on School Mental Health & Student Resilience Programs) leveraging SPSS, Psychometrics, Counseling Programs, Quantitative Research.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "بناء وتقنين المقاييس النفسية، التحليل الإحصائي المتقدم (SPSS)، تصميم وتقييم البرامج الإرشادية، الإشراف الإكلينيكي والبحثي، الصحة النفسية المدرسية",
+      "tools": "SPSS المتقدم، أدوات التحليل العاملي والسيكومتري، Microsoft Office، قواعد بيانات الأبحاث",
+      "soft": "البحث الأكاديمي الرصين، القيادة الإرشادية، التوجيه والإشراف، أخلاقيات البحث النفسي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Psychological Scale Construction & Validation, Advanced Statistical Analysis (SPSS), Counseling Program Design, Research & Clinical Supervision, School Mental Health",
+      "tools": "Advanced SPSS, Factor & Psychometric Analysis Tools, MS Office, Research Databases",
+      "soft": "Academic Research Rigor, Counseling Leadership, Mentoring & Supervision, Research Ethics",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة التحليل الإحصائي المتقدم وبناء المقاييس النفسية",
+        "nameEn": "Advanced Statistical Analysis & Psychometrics Certificate",
+        "issuer": "مركز القياس النفسي والبحث التربوي",
+        "issuerEn": "Psychometrics & Educational Research Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الإرشاد التربوي والنفسي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Educational & Psychological Counseling.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "phd_edu_leadership": {
+    "id": "phd_edu_leadership",
+    "programId": "D3",
+    "groupKey": "phd",
+    "level": "phd",
+    "status": "unconfirmed",
+    "meta": {
+      "mode": "demo",
+      "program_id": "D3",
+      "program_name_ar": "القيادة التربوية وسياسات التعليم",
+      "level": "phd",
+      "status": "unconfirmed",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects",
+        "research"
+      ],
+      "missing": []
+    },
+    "collegeAr": "عمادة الدراسات العليا والبحث العلمي",
+    "collegeEn": "Deanship of Graduate Studies & Scientific Research",
+    "majorAr": "القيادة التربوية وسياسات التعليم",
+    "majorEn": "Educational Leadership & Education Policy",
+    "nameAr": "علاء جمال منصور",
+    "nameEn": "Alaa Jamal Mansour",
+    "titleAr": "باحث سياسات تعليمية وقائد تطوير وحوكمة مؤسسات تربوية",
+    "titleEn": "Education Policy Researcher & Educational Leadership Specialist",
+    "email": "phd-edu-leadership@example.com",
+    "phone": "0592749458",
+    "cityAr": "القدس",
+    "cityEn": "Jerusalem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/phd-edu-leadership-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "باحث دكتوراه في القيادة التربوية وسياسات التعليم بجامعة القدس المفتوحة، بخبرة بحثية وتطبيقية في تحليل السياسات التعليمية و منهجية البحث المختلط (الكمي والنوعي). أجمع بين المنهجية العلمية الصارمة والتطبيق الميداني باستخدام SPSS لإنتاج دراسات رصينة وتطوير مبادرات أكاديمية ومؤسسية ذات أثر مستدام.",
+    "summaryEn": "PhD researcher in Educational Leadership & Education Policy at Al-Quds Open University with academic and applied focus on Education Policy Analysis and Mixed-Methods Research. Combines rigorous research methodology with hands-on proficiency in SPSS to advance high-impact scholarly and institutional initiatives.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — عمادة الدراسات العليا",
+        "schoolEn": "Al-Quds Open University — Deanship of Graduate Studies",
+        "degree": "دكتوراه",
+        "degreeEn": "Doctor of Philosophy (PhD)",
+        "major": "القيادة التربوية وسياسات التعليم",
+        "majorEn": "Educational Leadership & Education Policy",
+        "year": "2023 – 2026",
+        "gpa": "ممتاز",
+        "gpaEn": "Excellent",
+        "courses": "سياسات التعليم المقارنة، حوكمة المؤسسات التربوية، قيادة التغيير التنظيمي، مناهج البحث المختلطة",
+        "coursesEn": "Comparative Education Policy, Educational Governance, Organizational Change Leadership, Mixed-Methods Research"
+      },
+      {
+        "school": "جامعة القدس المفتوحة",
+        "schoolEn": "Al-Quds Open University",
+        "degree": "ماجستير",
+        "degreeEn": "Master Degree",
+        "major": "الإدارة والإشراف التربوي",
+        "majorEn": "Educational Administration & Supervision",
+        "year": "2020 – 2022",
+        "gpa": "90.2% (ممتاز)",
+        "gpaEn": "90.2% (Excellent)",
+        "courses": "",
+        "coursesEn": ""
+      },
+      {
+        "school": "جامعة القدس المفتوحة",
+        "schoolEn": "Al-Quds Open University",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الإدارة والسياسات العامة",
+        "majorEn": "Public Administration & Policy",
+        "year": "2015 – 2019",
+        "gpa": "87.0% (جيد جداً)",
+        "gpaEn": "87.0% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز دراسات وتطوير سياسات تعليمية في رام الله",
+        "companyEn": "Education Policy & Development Center in Ramallah",
+        "role": "باحث سياسات تعليمية ومستشار تطوير مدرسي",
+        "roleEn": "Education Policy Researcher & School Improvement Advisor",
+        "city": "القدس، فلسطين",
+        "cityEn": "Jerusalem, Palestine",
+        "date": "2022 – 2025",
+        "details": "تنفيذ مهام تحليل السياسات التعليمية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف SPSS في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core education policy analysis workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized SPSS to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "مقترح أطروحة دكتوراه في نماذج حوكمة المدارس وتحسين جودة القيادة التربوية",
+        "nameEn": "PhD Dissertation Proposal on School Governance Models & Educational Leadership Quality",
+        "role": "باحث سياسات تعليمية",
+        "roleEn": "Education Policy Researcher",
+        "tech": "Education Policy, Mixed-Methods Research, Governance, SPSS",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (مقترح أطروحة دكتوراه في نماذج حوكمة المدارس وتحسين جودة القيادة التربوية) باستخدام Education Policy, Mixed-Methods Research, Governance, SPSS.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (PhD Dissertation Proposal on School Governance Models & Educational Leadership Quality) leveraging Education Policy, Mixed-Methods Research, Governance, SPSS.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تحليل السياسات التعليمية، منهجية البحث المختلط (الكمي والنوعي)، قيادة التغيير التربوي، حوكمة المدارس والمؤسسات التعليمية، التخطيط الاستراتيجي للتعليم",
+      "tools": "SPSS، أدوات التحليل النوعي للسياسات، بطاقات الأداء التربوي، Microsoft Office",
+      "soft": "الرؤية القيادية التربوية، التحليل السياساتي العميق، بناء التوافق المؤسسي، الإشراف الأكاديمي",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Education Policy Analysis, Mixed-Methods Research, Educational Change Leadership, School Governance, Strategic Education Planning",
+      "tools": "SPSS, Qualitative Policy Analysis Tools, Educational Scorecards, MS Office",
+      "soft": "Educational Vision, Deep Policy Analysis, Institutional Consensus Building, Academic Supervision",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة تحليل السياسات التعليمية والحوكمة المدرسية",
+        "nameEn": "Education Policy Analysis & School Governance Certificate",
+        "issuer": "معهد القيادة التربوية والسياسات",
+        "issuerEn": "Institute of Educational Leadership & Policy",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال القيادة التربوية وسياسات التعليم.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Educational Leadership & Education Policy.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dq_edu_qual": {
+    "id": "dq_edu_qual",
+    "programId": "DQ1",
+    "groupKey": "qual_diplomas",
+    "level": "qualification-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DQ1",
+      "program_name_ar": "دبلوم التأهيل التربوي",
+      "level": "qualification-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "دبلوم التأهيل التربوي",
+    "majorEn": "Educational Qualification Diploma",
+    "nameAr": "نضال عادل التميمي",
+    "nameEn": "Nidal Adel Al-Tamimi",
+    "titleAr": "معلم مؤهل تربوياً لتخطيط الدروس والتقويم وتكنولوجيا التعليم",
+    "titleEn": "Qualified Educator — Lesson Planning, Assessment & EdTech",
+    "email": "dq-edu-qual@example.com",
+    "phone": "0592757377",
+    "cityAr": "غزة",
+    "cityEn": "Gaza",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dq-edu-qual-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص دبلوم التأهيل التربوي من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في تخطيط الدروس والوحدات التعليمية و القياس والتقويم التربوي. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على PowerPoint التعليمي لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Educational Qualification Diploma from Al-Quds Open University with strong academic and hands-on competence in Lesson & Unit Planning and Educational Measurement & Assessment. Completed an applied capstone project and applies Educational PowerPoint to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — كلية العلوم التربوية",
+        "schoolEn": "Al-Quds Open University — Faculty of Educational Sciences",
+        "degree": "دبلوم تأهيل تربوي",
+        "degreeEn": "Educational Qualification Diploma",
+        "major": "التأهيل التربوي",
+        "majorEn": "Educational Qualification Diploma",
+        "year": "2024 – 2025",
+        "gpa": "88.0% (ممتاز)",
+        "gpaEn": "88.0% (Excellent)",
+        "courses": "طرائق التدريس العامة، القياس والتقويم التربوي، تكنولوجيا التعليم، علم النفس التربوي، التربية العملية الميدانية",
+        "coursesEn": "General Teaching Methods, Educational Assessment, Educational Technology, Educational Psychology, Teaching Practicum"
+      },
+      {
+        "school": "جامعة القدس المفتوحة — فرع غزة",
+        "schoolEn": "Al-Quds Open University — Gaza Branch",
+        "degree": "بكالوريوس",
+        "degreeEn": "Bachelor Degree",
+        "major": "الرياضيات",
+        "majorEn": "Mathematics",
+        "year": "2019 – 2023",
+        "gpa": "84.6% (جيد جداً)",
+        "gpaEn": "84.6% (Very Good)",
+        "courses": "",
+        "coursesEn": ""
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة حكومية أساسية وثانوية في الخليل",
+        "companyEn": "Public School in Hebron",
+        "role": "متدرب تربية عملية وتدريس صفي",
+        "roleEn": "Teaching Practicum & Classroom Intern",
+        "city": "غزة، فلسطين",
+        "cityEn": "Gaza, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تخطيط الدروس والوحدات التعليمية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف PowerPoint التعليمي في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core lesson & unit planning workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Educational PowerPoint to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة درس مصغر وتنفيذ وحدة تدريسية تفاعلية مع تقويم قبلي وبعدي",
+        "nameEn": "Micro-Teaching Lesson Plan & Interactive Instructional Unit with Pre/Post Assessment",
+        "role": "معلم مؤهل تربوياً لتخطيط الدروس",
+        "roleEn": "Qualified Educator — Lesson Planning, Assessment",
+        "tech": "Lesson Planning, Formative Assessment, EdTech",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة درس مصغر وتنفيذ وحدة تدريسية تفاعلية مع تقويم قبلي وبعدي) باستخدام Lesson Planning, Formative Assessment, EdTech.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Micro-Teaching Lesson Plan & Interactive Instructional Unit with Pre/Post Assessment) leveraging Lesson Planning, Formative Assessment, EdTech.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تخطيط الدروس والوحدات التعليمية، القياس والتقويم التربوي، توظيف تكنولوجيا التعليم، إدارة الصف الفاعلة، استراتيجيات التعلم النشط",
+      "tools": "PowerPoint التعليمي، أدوات التقويم التشخيصي، المنصات التعليمية التفاعلية",
+      "soft": "الإلقاء التعليمي الواضح، إدارة الصف بحكمة، التفاعل مع الطلبة، العمل ضمن الهيئة التدريسية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Lesson & Unit Planning, Educational Measurement & Assessment, EdTech Integration, Effective Classroom Management, Active Learning",
+      "tools": "Educational PowerPoint, Diagnostic Assessment Tools, Interactive Learning Platforms",
+      "soft": "Clear Instructional Delivery, Constructive Classroom Management, Student Engagement, Faculty Teamwork",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة استراتيجيات التعليم المصغر والتقويم التكويني",
+        "nameEn": "Micro-Teaching & Formative Assessment Course",
+        "issuer": "مركز التطوير التربوي للمعلمين",
+        "issuerEn": "Teachers Educational Development Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال دبلوم التأهيل التربوي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Educational Qualification Diploma.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dq_special_edu": {
+    "id": "dq_special_edu",
+    "programId": "DQ2",
+    "groupKey": "qual_diplomas",
+    "level": "qualification-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DQ2",
+      "program_name_ar": "دبلوم التأهيل التربوي في مجال التربية الخاصة",
+      "level": "qualification-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "دبلوم التأهيل التربوي في مجال التربية الخاصة",
+    "majorEn": "Educational Qualification Diploma in Special Education",
+    "nameAr": "ندى منير عبيد",
+    "nameEn": "Nada Munir Obeid",
+    "titleAr": "أخصائية تأهيل تربوي لصعوبات التعلم والدمج المدرسي",
+    "titleEn": "Special Education Qualification & Classroom Inclusion Specialist",
+    "email": "dq-special-edu@example.com",
+    "phone": "0592765296",
+    "cityAr": "رام الله",
+    "cityEn": "Ramallah",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dq-special-edu-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص دبلوم التأهيل التربوي في مجال التربية الخاصة من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في التعرف المبكر على صعوبات التعلم و تعديل ومواءمة المناهج الدراسية. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على نماذج الخطط التربوية الفردية (IEP) لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Educational Qualification Diploma in Special Education from Al-Quds Open University with strong academic and hands-on competence in Learning Difficulties Identification and Curriculum Adaptation. Completed an applied capstone project and applies IEP Planning Templates to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — كلية العلوم التربوية",
+        "schoolEn": "Al-Quds Open University — Faculty of Educational Sciences",
+        "degree": "دبلوم تأهيل تربوي",
+        "degreeEn": "Educational Qualification Diploma",
+        "major": "التأهيل التربوي في مجال التربية الخاصة",
+        "majorEn": "Educational Qualification Diploma in Special Education",
+        "year": "2024 – 2025",
+        "gpa": "88.0% (ممتاز)",
+        "gpaEn": "88.0% (Excellent)",
+        "courses": "صعوبات التعلم، مواءمة المناهج، استراتيجيات الدمج التربوي، تعديل السلوك، التدريب العملي في التربية الخاصة",
+        "coursesEn": "Learning Disabilities, Curriculum Modification, Educational Inclusion, Behavior Modification, Special Education Practicum"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة دمج ومركز دعم تربوي في نابلس",
+        "companyEn": "Inclusive School & Learning Support Center in Nablus",
+        "role": "متدربة تربية خاصة ومواءمة مناهج",
+        "roleEn": "Special Education & Curriculum Adaptation Intern",
+        "city": "رام الله، فلسطين",
+        "cityEn": "Ramallah, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التعرف المبكر على صعوبات التعلم وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف نماذج الخطط التربوية الفردية (IEP) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core learning difficulties identification workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized IEP Planning Templates to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة تربوية فردية ومواءمة أنشطة قراءة وحساب لطالب ذي صعوبات تعلم",
+        "nameEn": "Individualized Learning Plan & Adapted Literacy-Numeracy Activities",
+        "role": "أخصائية تأهيل تربوي لصعوبات التعلم",
+        "roleEn": "Special Education Qualification",
+        "tech": "IEP, Curriculum Adaptation, Inclusive Teaching",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة تربوية فردية ومواءمة أنشطة قراءة وحساب لطالب ذي صعوبات تعلم) باستخدام IEP, Curriculum Adaptation, Inclusive Teaching.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Individualized Learning Plan & Adapted Literacy-Numeracy Activities) leveraging IEP, Curriculum Adaptation, Inclusive Teaching.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التعرف المبكر على صعوبات التعلم، تعديل ومواءمة المناهج الدراسية، استراتيجيات الدمج التربوي، إعداد الخطط الفردية، متابعة تقدم الطلبة",
+      "tools": "نماذج الخطط التربوية الفردية (IEP)، وسائل تعليمية مبسطة، سجلات الملاحظة",
+      "soft": "الصبر والتشجيع المستمر، المرونة التربوية، التعاون مع المعلمين والأهالي، الدقة التوثيقية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Learning Difficulties Identification, Curriculum Adaptation, Inclusive Classroom Strategies, Individualized Planning, Student Progress Tracking",
+      "tools": "IEP Planning Templates, Adapted Learning Aids, Observation Records",
+      "soft": "Patience & Encouragement, Pedagogical Flexibility, Teacher-Parent Collaboration, Documentation Accuracy",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة أساليب الدمج المدرسي ومواءمة الأنشطة التعليمية",
+        "nameEn": "School Inclusion & Activity Adaptation Course",
+        "issuer": "مركز التربية الخاصة والتأهيل",
+        "issuerEn": "Special Education & Qualification Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال دبلوم التأهيل التربوي في مجال التربية الخاصة.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Educational Qualification Diploma in Special Education.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dq_psych_counseling": {
+    "id": "dq_psych_counseling",
+    "programId": "DQ3",
+    "groupKey": "qual_diplomas",
+    "level": "qualification-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DQ3",
+      "program_name_ar": "دبلوم التأهيل التربوي في مجال الإرشاد التربوي والنفسي",
+      "level": "qualification-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "دبلوم التأهيل التربوي في مجال الإرشاد التربوي والنفسي",
+    "majorEn": "Educational Qualification Diploma in Educational & Psychological Counseling",
+    "nameAr": "رائد سعيد البيطار",
+    "nameEn": "Raed Saeed Al-Bitar",
+    "titleAr": "مرشد تربوي مؤهل لتنفيذ البرامج المدرسية والمقابلات الإرشادية",
+    "titleEn": "Qualified Educational Counselor — School Programs & Counseling Interviews",
+    "email": "dq-psych-counseling@example.com",
+    "phone": "0592773215",
+    "cityAr": "الخليل",
+    "cityEn": "Hebron",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dq-psych-counseling-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريج في تخصص دبلوم التأهيل التربوي في مجال الإرشاد التربوي والنفسي من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في إجراء المقابلات الإرشادية و آليات الإحالة والمتابعة. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على نماذج المقابلة والإحالة لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Educational Qualification Diploma in Educational & Psychological Counseling from Al-Quds Open University with strong academic and hands-on competence in Counseling Interviewing and Referral & Follow-Up Mechanisms. Completed an applied capstone project and applies Interview & Referral Protocols to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — كلية العلوم التربوية",
+        "schoolEn": "Al-Quds Open University — Faculty of Educational Sciences",
+        "degree": "دبلوم تأهيل تربوي",
+        "degreeEn": "Educational Qualification Diploma",
+        "major": "التأهيل التربوي في مجال الإرشاد التربوي والنفسي",
+        "majorEn": "Educational Qualification Diploma in Educational & Psychological Counseling",
+        "year": "2024 – 2025",
+        "gpa": "88.0% (ممتاز)",
+        "gpaEn": "88.0% (Excellent)",
+        "courses": "مهارات المقابلة الإرشادية، الإرشاد المدرسي، المقاييس التربوية، الإرشاد الجمعي، التدريب الميداني الإرشادي",
+        "coursesEn": "Counseling Interview Skills, School Counseling, Educational Scales, Group Counseling, Counseling Practicum"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة أساسية وثانوية في طولكرم",
+        "companyEn": "Primary & Secondary School in Tulkarm",
+        "role": "متدرب إرشاد تربوي وبرامج طلابية",
+        "roleEn": "Educational Counseling & Student Programs Intern",
+        "city": "الخليل، فلسطين",
+        "cityEn": "Hebron, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إجراء المقابلات الإرشادية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف نماذج المقابلة والإحالة في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core counseling interviewing workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Interview & Referral Protocols to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وتنفيذ برنامج إرشاد جمعي لتعزيز الدافعية والانضباط الإيجابي لدى الطلبة",
+        "nameEn": "Group Counseling Program for Student Motivation & Positive Behavior",
+        "role": "مرشد تربوي مؤهل لتنفيذ البرامج المدرسية",
+        "roleEn": "Qualified Educational Counselor — School Programs",
+        "tech": "Group Counseling, Referral Protocols, Educational Scales",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وتنفيذ برنامج إرشاد جمعي لتعزيز الدافعية والانضباط الإيجابي لدى الطلبة) باستخدام Group Counseling, Referral Protocols, Educational Scales.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Group Counseling Program for Student Motivation & Positive Behavior) leveraging Group Counseling, Referral Protocols, Educational Scales.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إجراء المقابلات الإرشادية، آليات الإحالة والمتابعة، تصميم وتنفيذ البرامج الإرشادية المدرسية، استخدام المقاييس التربوية الأساسية، السرية المهنية",
+      "tools": "نماذج المقابلة والإحالة، المقاييس النفسية التربوية الأساسية، Microsoft Office",
+      "soft": "الإصغاء الفعال، بناء علاقة ثقة آمنة، الاتزان الانفعالي، التعاون مع الإدارة المدرسية والأسر",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Counseling Interviewing, Referral & Follow-Up Mechanisms, School Counseling Programs, Basic Educational Scales, Professional Confidentiality",
+      "tools": "Interview & Referral Protocols, Basic Educational-Psychological Scales, MS Office",
+      "soft": "Active Listening, Safe Trust Building, Emotional Composure, School-Family Coordination",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة مهارات المقابلة الإرشادية والتدخل المدرسي",
+        "nameEn": "Counseling Interview Skills & School Intervention Course",
+        "issuer": "مركز التأهيل الإرشادي والتربوي",
+        "issuerEn": "Counseling & Educational Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال دبلوم التأهيل التربوي في مجال الإرشاد التربوي والنفسي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Educational Qualification Diploma in Educational & Psychological Counseling.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dq_childcare_educators": {
+    "id": "dq_childcare_educators",
+    "programId": "DQ4",
+    "groupKey": "qual_diplomas",
+    "level": "qualification-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DQ4",
+      "program_name_ar": "دبلوم تأهيل مربيات الأطفال",
+      "level": "qualification-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "كلية العلوم التربوية",
+    "collegeEn": "Faculty of Educational Sciences",
+    "majorAr": "دبلوم تأهيل مربيات الأطفال",
+    "majorEn": "Childcare Educators Qualification Diploma",
+    "nameAr": "جنى يوسف جرار",
+    "nameEn": "Jana Yousef Jarrar",
+    "titleAr": "مربية أطفال مؤهلة للتعلم باللعب وتخطيط أنشطة رياض الأطفال",
+    "titleEn": "Qualified Early Childhood Educator — Play-Based Learning & Kindergarten Activities",
+    "email": "dq-childcare-educators@example.com",
+    "phone": "0592781134",
+    "cityAr": "نابلس",
+    "cityEn": "Nablus",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dq-childcare-educators-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "خريجة في تخصص دبلوم تأهيل مربيات الأطفال من جامعة القدس المفتوحة، بأساس أكاديمي وتطبيقي متين في التعلم باللعب والتعلم النشط و تخطيط الأنشطة اليومية والأسبوعية لرياض الأطفال. أنجزت مشروعاً تطبيقياً متخصصاً وأتقن العمل على خطط الأنشطة الأسبوعية لتحقيق نتائج مهنية عملية وقابلة للقياس.",
+    "summaryEn": "Graduate in Childcare Educators Qualification Diploma from Al-Quds Open University with strong academic and hands-on competence in Play-Based & Active Learning and Daily & Weekly Kindergarten Activity Planning. Completed an applied capstone project and applies Weekly Activity Plans to deliver reliable, measurable outcomes.",
+    "education": [
+      {
+        "school": "جامعة القدس المفتوحة — كلية العلوم التربوية",
+        "schoolEn": "Al-Quds Open University — Faculty of Educational Sciences",
+        "degree": "دبلوم تأهيل تربوي",
+        "degreeEn": "Educational Qualification Diploma",
+        "major": "تأهيل مربيات الأطفال",
+        "majorEn": "Childcare Educators Qualification Diploma",
+        "year": "2024 – 2025",
+        "gpa": "88.0% (ممتاز)",
+        "gpaEn": "88.0% (Excellent)",
+        "courses": "تأهيل مربيات الأطفال، التعلم باللعب، تخطيط أنشطة رياض الأطفال، صحة وسلامة الطفل، التواصل مع الأسرة",
+        "coursesEn": "Childcare Educator Training, Play-Based Learning, Kindergarten Activity Planning, Child Health & Safety, Family Communication"
+      }
+    ],
+    "experience": [
+      {
+        "company": "روضة أطفال في بيت لحم",
+        "companyEn": "Kindergarten in Bethlehem",
+        "role": "متدربة مربية رياض أطفال",
+        "roleEn": "Kindergarten Educator Intern",
+        "city": "نابلس، فلسطين",
+        "cityEn": "Nablus, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التعلم باللعب والتعلم النشط وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف خطط الأنشطة الأسبوعية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core play-based & active learning workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Weekly Activity Plans to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة أسبوع نشاط متكاملة بالتعلم باللعب والقصص التفاعلية لروضة أطفال",
+        "nameEn": "Full Weekly Play-Based & Interactive Storytelling Activity Plan for Kindergarten",
+        "role": "مربية أطفال مؤهلة للتعلم باللعب",
+        "roleEn": "Qualified Early Childhood Educator — Play-Based Learning",
+        "tech": "Play-Based Learning, Weekly Planning, Child Safety",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة أسبوع نشاط متكاملة بالتعلم باللعب والقصص التفاعلية لروضة أطفال) باستخدام Play-Based Learning, Weekly Planning, Child Safety.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Full Weekly Play-Based & Interactive Storytelling Activity Plan for Kindergarten) leveraging Play-Based Learning, Weekly Planning, Child Safety.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التعلم باللعب والتعلم النشط، تخطيط الأنشطة اليومية والأسبوعية لرياض الأطفال، التواصل التربوي مع الأهل، رعاية سلامة الأطفال وتنظيم البيئة الصفية",
+      "tools": "خطط الأنشطة الأسبوعية، الوسائل التعليمية اليدوية والحسية، سجلات متابعة الأطفال",
+      "soft": "الحنان والصبر، الإبداع في القصص والألعاب، التنظيم اليومي، التعاون مع أولياء الأمور",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Play-Based & Active Learning, Daily & Weekly Kindergarten Activity Planning, Parent Communication, Child Safety & Classroom Setup",
+      "tools": "Weekly Activity Plans, Handmade & Sensory Teaching Aids, Child Progress Logs",
+      "soft": "Warmth & Patience, Storytelling & Play Creativity, Daily Organization, Parent Partnership",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "دورة الإسعافات الأولية للأطفال وتصميم أركان التعلم في الروضة",
+        "nameEn": "Child First Aid & Kindergarten Learning Corners Course",
+        "issuer": "مركز تأهيل مربيات الطفولة المبكرة",
+        "issuerEn": "Early Childhood Educators Training Center",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال دبلوم تأهيل مربيات الأطفال.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Childcare Educators Qualification Diploma.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_insurance_risk": {
+    "id": "dp_insurance_risk",
+    "programId": "DP1",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP1",
+      "program_name_ar": "الدبلوم المهني في التأمين وإدارة المخاطر",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في التأمين وإدارة المخاطر",
+    "majorEn": "Professional Diploma in Insurance & Risk Management",
+    "nameAr": "وائل كمال صلاح",
+    "nameEn": "Wael Kamal Salah",
+    "titleAr": "فني تأمين وإدارة مخاطر ومعالجة مطالبات",
+    "titleEn": "Insurance, Risk Assessment & Claims Technician",
+    "email": "dp-insurance-risk@example.com",
+    "phone": "0592789053",
+    "cityAr": "بيت لحم",
+    "cityEn": "Bethlehem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-insurance-risk-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على الدبلوم المهني في التأمين وإدارة المخاطر من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في تقييم المخاطر الأساسية و متابعة ومعالجة المطالبات. أتمتّع بكفاءة تطبيقية في استخدام أنظمة وثائق التأمين وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Insurance & Risk Management from the Continuing Education Center at Al-Quds Open University, with practical training in Basic Risk Assessment and Claims Processing & Follow-Up. Skilled in applying Insurance Policy Systems to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "التأمين وإدارة المخاطر",
+        "majorEn": "Insurance & Risk Management",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "مبادئ التأمين، تقييم وإدارة المخاطر، معالجة المطالبات، أساسيات الاكتتاب، خدمة عملاء التأمين",
+        "coursesEn": "Insurance Fundamentals, Risk Evaluation, Claims Processing, Underwriting Basics, Client Service"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مكتب خدمات تأمين محلي في رام الله",
+        "companyEn": "Local Insurance Services Office in Ramallah",
+        "role": "متدرب وثائق ومطالبات تأمين",
+        "roleEn": "Insurance Policies & Claims Trainee",
+        "city": "بيت لحم، فلسطين",
+        "cityEn": "Bethlehem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تقييم المخاطر الأساسية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة وثائق التأمين في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core basic risk assessment workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Insurance Policy Systems to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد تقرير تقييم مخاطر وخطة تغطية تأمينية لمحل تجاري محلي",
+        "nameEn": "Risk Assessment Report & Insurance Coverage Plan for a Local Retail Shop",
+        "role": "فني تأمين",
+        "roleEn": "Insurance, Risk Assessment",
+        "tech": "Risk Assessment, Claims Forms, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد تقرير تقييم مخاطر وخطة تغطية تأمينية لمحل تجاري محلي) باستخدام Risk Assessment, Claims Forms, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Risk Assessment Report & Insurance Coverage Plan for a Local Retail Shop) leveraging Risk Assessment, Claims Forms, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تقييم المخاطر الأساسية، متابعة ومعالجة المطالبات، أساسيات الاكتتاب وتنظيم الوثائق، خدمة العملاء في قطاع التأمين",
+      "tools": "أنظمة وثائق التأمين، Microsoft Excel، نماذج تقييم المخاطر",
+      "soft": "الدقة في مراجعة الوثائق، اللباقة مع العملاء، الأمانة المهنية، التنظيم",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Basic Risk Assessment, Claims Processing & Follow-Up, Basic Underwriting & Policy Documentation, Insurance Customer Service",
+      "tools": "Insurance Policy Systems, Microsoft Excel, Risk Assessment Checklists",
+      "soft": "Document Review Accuracy, Client Courtesy, Professional Integrity, Organization",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة مهارات خدمة العملاء وتنظيم وثائق التأمين",
+        "nameEn": "Customer Service & Insurance Policy Handling Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في التأمين وإدارة المخاطر.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Insurance & Risk Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_ohs": {
+    "id": "dp_ohs",
+    "programId": "DP2",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP2",
+      "program_name_ar": "الدبلوم المهني في الصحة والسلامة المهنية",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في الصحة والسلامة المهنية",
+    "majorEn": "Professional Diploma in Occupational Health & Safety",
+    "nameAr": "يزن مازن بركات",
+    "nameEn": "Yazan Mazen Barakat",
+    "titleAr": "فني صحة وسلامة مهنية وتفتيش مواقع عمل",
+    "titleEn": "Occupational Health & Safety (OHS) Inspector & Technician",
+    "email": "dp-ohs@example.com",
+    "phone": "0592796972",
+    "cityAr": "جنين",
+    "cityEn": "Jenin",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-ohs-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على الدبلوم المهني في الصحة والسلامة المهنية من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في التفتيش الميداني للسلامة المهنية و تحليل مخاطر مواقع العمل. أتمتّع بكفاءة تطبيقية في استخدام قوائم التفتيش المهنية وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Occupational Health & Safety from the Continuing Education Center at Al-Quds Open University, with practical training in Site Safety Inspection and Workplace Hazard & Risk Analysis. Skilled in applying Safety Inspection Checklists to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "الصحة والسلامة المهنية",
+        "majorEn": "Occupational Health & Safety",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "أساسيات الصحة والسلامة المهنية، تقييم مخاطر بيئة العمل، خطط الإخلاء والطوارئ، السلامة الكهربائية والإنشائية",
+        "coursesEn": "OHS Fundamentals, Workplace Risk Assessment, Evacuation & Emergency Plans, Electrical & Site Safety"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مشغل وورشة صناعية في الخليل",
+        "companyEn": "Industrial Workshop & Facility in Hebron",
+        "role": "متدرب فحص سلامة مهنية ووقاية",
+        "roleEn": "Occupational Safety Inspection Trainee",
+        "city": "جنين، فلسطين",
+        "cityEn": "Jenin, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التفتيش الميداني للسلامة المهنية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف قوائم التفتيش المهنية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core site safety inspection workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Safety Inspection Checklists to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة سلامة مهنية وإخلاء طوارئ وسجل تفتيش دوري لورشة عمل",
+        "nameEn": "Workplace Safety, Emergency Evacuation Plan & Periodic Inspection Log",
+        "role": "فني صحة",
+        "roleEn": "Occupational Health",
+        "tech": "JSA Risk Analysis, Evacuation Plans, Safety Checklists",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة سلامة مهنية وإخلاء طوارئ وسجل تفتيش دوري لورشة عمل) باستخدام JSA Risk Analysis, Evacuation Plans, Safety Checklists.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Workplace Safety, Emergency Evacuation Plan & Periodic Inspection Log) leveraging JSA Risk Analysis, Evacuation Plans, Safety Checklists.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التفتيش الميداني للسلامة المهنية، تحليل مخاطر مواقع العمل، إعداد خطط الطوارئ والإخلاء، توثيق سجلات الحوادث والوقاية، التوعية بمعدات الوقاية الشخصية",
+      "tools": "قوائم التفتيش المهنية، نماذج تحليل المخاطر (JSA)، Microsoft Excel، أدوات الإطفاء والإسعاف",
+      "soft": "اليقظة الميدانية، الحزم الإيجابي في تطبيق السلامة، كتابة تقارير التفتيش، سرعة التصرف",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Site Safety Inspection, Workplace Hazard & Risk Analysis, Emergency & Evacuation Planning, Incident Log Management, PPE Awareness",
+      "tools": "Safety Inspection Checklists, Job Safety Analysis (JSA) Forms, MS Excel, Emergency Equipment",
+      "soft": "Field Vigilance, Positive Safety Enforcement, Inspection Reporting, Quick Response",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة الإسعاف الأولي ومكافحة الحرائق والسلامة المهنية",
+        "nameEn": "First Aid, Fire Safety & OHS Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في الصحة والسلامة المهنية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Occupational Health & Safety.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_elearning_design": {
+    "id": "dp_elearning_design",
+    "programId": "DP3",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP3",
+      "program_name_ar": "الدبلوم المهني في التعلم الإلكتروني وتصميم التعليم",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في التعلم الإلكتروني وتصميم التعليم",
+    "majorEn": "Professional Diploma in E-Learning & Instructional Design",
+    "nameAr": "قيس فؤاد الشريف",
+    "nameEn": "Qais Fuad Al-Sharif",
+    "titleAr": "فني تصميم محتوى تعليمي إلكتروني وإدارة Moodle",
+    "titleEn": "E-Learning Content Designer & Moodle Technician",
+    "email": "dp-elearning-design@example.com",
+    "phone": "0592804891",
+    "cityAr": "طولكرم",
+    "cityEn": "Tulkarm",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-elearning-design-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على الدبلوم المهني في التعلم الإلكتروني وتصميم التعليم من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في إدارة مقررات Moodle و تصميم المحتوى التعليمي الرقمي. أتمتّع بكفاءة تطبيقية في استخدام Moodle وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in E-Learning & Instructional Design from the Continuing Education Center at Al-Quds Open University, with practical training in Moodle Course Administration and Digital Learning Content Design. Skilled in applying Moodle to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "التعلم الإلكتروني وتصميم التعليم",
+        "majorEn": "E-Learning & Instructional Design",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "أساسيات التصميم التعليمي، إدارة منصة Moodle، إنتاج الفيديو التعليمي، بناء الاختبارات الرقمية",
+        "coursesEn": "Instructional Design Basics, Moodle Administration, Educational Video Production, Digital Testing"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز تدريب وتعلم رقمي في نابلس",
+        "companyEn": "Digital Training Center in Nablus",
+        "role": "متدرب إنتاج محتوى تعلم إلكتروني",
+        "roleEn": "E-Learning Content Production Trainee",
+        "city": "طولكرم، فلسطين",
+        "cityEn": "Tulkarm, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إدارة مقررات Moodle وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Moodle في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core moodle course administration workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Moodle to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وبناء وحدة تعلم إلكتروني قصيرة تضم فيديوهات تعليمية واختبارات تفاعلية",
+        "nameEn": "Short E-Learning Module with Instructional Videos & Interactive Quizzes",
+        "role": "فني تصميم محتوى تعليمي إلكتروني",
+        "roleEn": "E-Learning Content Designer",
+        "tech": "Moodle, H5P, OBS, Canva",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وبناء وحدة تعلم إلكتروني قصيرة تضم فيديوهات تعليمية واختبارات تفاعلية) باستخدام Moodle, H5P, OBS, Canva.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Short E-Learning Module with Instructional Videos & Interactive Quizzes) leveraging Moodle, H5P, OBS, Canva.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إدارة مقررات Moodle، تصميم المحتوى التعليمي الرقمي، إنتاج وتعديل الفيديو التعليمي، بناء الاختبارات الإلكترونية التفاعلية",
+      "tools": "Moodle، Canva، CapCut / OBS لتسجيل الدروس، H5P، Google Forms",
+      "soft": "التنظيم البصري، الدقة التقنية، دعم المتعلمين والمدربين، سرعة التنفيذ",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Moodle Course Administration, Digital Learning Content Design, Educational Video Production, Interactive Online Assessments",
+      "tools": "Moodle, Canva, CapCut / OBS Studio, H5P, Google Forms",
+      "soft": "Visual Organization, Technical Accuracy, Learner & Trainer Support, Fast Execution",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة تطبيقية في إنتاج الوسائط التعليمية الرقمية",
+        "nameEn": "Applied Digital Educational Media Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في التعلم الإلكتروني وتصميم التعليم.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in E-Learning & Instructional Design.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_secretarial": {
+    "id": "dp_secretarial",
+    "programId": "DP4",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP4",
+      "program_name_ar": "الدبلوم المهني في السكرتاريا الحديثة وإدارة المكاتب",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في السكرتاريا الحديثة وإدارة المكاتب",
+    "majorEn": "Professional Diploma in Modern Secretarial & Office Management",
+    "nameAr": "سارة محمود عودة",
+    "nameEn": "Sara Mahmoud Odeh",
+    "titleAr": "سكرتيرة تنفيذية ومنسقة إدارة مكاتب وأرشفة",
+    "titleEn": "Executive Secretary & Office Administration Coordinator",
+    "email": "dp-secretarial@example.com",
+    "phone": "0592812810",
+    "cityAr": "قلقيلية",
+    "cityEn": "Qalqilya",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-secretarial-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على الدبلوم المهني في السكرتاريا الحديثة وإدارة المكاتب من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في إتقان برامج Microsoft Office و تنظيم المواعيد والاجتماعات. أتمتّع بكفاءة تطبيقية في استخدام Microsoft Word وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Modern Secretarial & Office Management from the Continuing Education Center at Al-Quds Open University, with practical training in Microsoft Office Proficiency and Scheduling & Meeting Coordination. Skilled in applying Microsoft Word to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "السكرتاريا الحديثة وإدارة المكاتب",
+        "majorEn": "Modern Secretarial & Office Management",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "إدارة المكاتب الحديثة، المراسلات الإدارية، الأرشفة والتوثيق، تطبيقات الحاسوب المكتبية، تنظيم الاجتماعات",
+        "coursesEn": "Modern Office Management, Business Correspondence, Archiving, Office Computing, Meeting Coordination"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مكتب إداري وخدمات مؤسسية في رام الله",
+        "companyEn": "Corporate Administrative Office in Ramallah",
+        "role": "متدربة سكرتاريا وإدارة مكتب",
+        "roleEn": "Secretarial & Office Administration Trainee",
+        "city": "قلقيلية، فلسطين",
+        "cityEn": "Qalqilya, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إتقان برامج Microsoft Office وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Microsoft Word في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core microsoft office proficiency workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Microsoft Word to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تنظيم نظام أرشفة إلكتروني وورقي ونماذج مراسلات رسمية لمكتب خدمات محلي",
+        "nameEn": "Digital & Physical Filing System and Formal Correspondence Templates",
+        "role": "سكرتيرة تنفيذية",
+        "roleEn": "Executive Secretary",
+        "tech": "MS Office, Outlook, Digital Archiving, Minutes",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تنظيم نظام أرشفة إلكتروني وورقي ونماذج مراسلات رسمية لمكتب خدمات محلي) باستخدام MS Office, Outlook, Digital Archiving, Minutes.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Digital & Physical Filing System and Formal Correspondence Templates) leveraging MS Office, Outlook, Digital Archiving, Minutes.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إتقان برامج Microsoft Office، تنظيم المواعيد والاجتماعات، الأرشفة الورقية والإلكترونية، صياغة المراسلات الرسمية والمحاضر، استقبال المراجعين والاتصالات",
+      "tools": "Microsoft Word، Excel، PowerPoint، Outlook، أنظمة الأرشفة المكتبية",
+      "soft": "اللباقة وحسن الاستقبال، السرية المكتبية، الترتيب وتعدد المهام، الالتزام بالمواعيد",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Microsoft Office Proficiency, Scheduling & Meeting Coordination, Physical & Digital Archiving, Formal Correspondence & Minutes, Front-Desk Reception",
+      "tools": "Microsoft Word, Excel, PowerPoint, Outlook, Office Filing Systems",
+      "soft": "Professional Reception, Office Confidentiality, Multitasking & Order, Punctuality",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة المهارات المكتبية المتقدمة وإدارة المراسلات",
+        "nameEn": "Advanced Office Skills & Correspondence Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في السكرتاريا الحديثة وإدارة المكاتب.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Modern Secretarial & Office Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_hospitality": {
+    "id": "dp_hospitality",
+    "programId": "DP5",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP5",
+      "program_name_ar": "الدبلوم المهني في الفندقة",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في الفندقة",
+    "majorEn": "Professional Diploma in Hospitality & Hotel Operations",
+    "nameAr": "محمود حسن الخطيب",
+    "nameEn": "Mahmoud Hasan Al-Khatib",
+    "titleAr": "موظف استقبال وحجوزات وخدمات ضيافة فندقية",
+    "titleEn": "Hotel Front-Desk, Reservations & Guest Services Officer",
+    "email": "dp-hospitality@example.com",
+    "phone": "0592820729",
+    "cityAr": "أريحا",
+    "cityEn": "Jericho",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-hospitality-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على الدبلوم المهني في الفندقة من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في عمليات الاستقبال الفندقي (Check-in/Check-out) و إدارة الحجوزات. أتمتّع بكفاءة تطبيقية في استخدام أنظمة إدارة الفنادق (PMS) وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Hospitality & Hotel Operations from the Continuing Education Center at Al-Quds Open University, with practical training in Hotel Front-Desk Operations (Check-in/Check-out) and Reservations Handling. Skilled in applying Hotel Property Management Systems (PMS) to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "الفندقة",
+        "majorEn": "Hospitality & Hotel Operations",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "عمليات الاستقبال الفندقي، إدارة الحجوزات، خدمة النزلاء، إدارة الإشراف الداخلي، آداب الضيافة والاتصال",
+        "coursesEn": "Front-Office Operations, Reservations, Guest Relations, Housekeeping Supervision, Hospitality Etiquette"
+      }
+    ],
+    "experience": [
+      {
+        "company": "فندق ودار ضيافة محلية في بيت لحم",
+        "companyEn": "Local Boutique Hotel & Guesthouse in Bethlehem",
+        "role": "متدرب استقبال وحجوزات وخدمة نزلاء",
+        "roleEn": "Front-Desk & Guest Services Trainee",
+        "city": "أريحا، فلسطين",
+        "cityEn": "Jericho, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام عمليات الاستقبال الفندقي (Check-in/Check-out) وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة إدارة الفنادق (PMS) في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core hotel front-desk operations (check-in/check-out) workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Hotel Property Management Systems (PMS) to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد دليل إجراءات استقبال وخدمة نزلاء وجدولة حجوزات لفندق محلي",
+        "nameEn": "Front-Desk Guest Service SOP & Reservations Workflow for a Local Hotel",
+        "role": "موظف استقبال",
+        "roleEn": "Hotel Front-Desk, Reservations",
+        "tech": "Hotel PMS, Guest Relations, Reservations, Floor Ops",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد دليل إجراءات استقبال وخدمة نزلاء وجدولة حجوزات لفندق محلي) باستخدام Hotel PMS, Guest Relations, Reservations, Floor Ops.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Front-Desk Guest Service SOP & Reservations Workflow for a Local Hotel) leveraging Hotel PMS, Guest Relations, Reservations, Floor Ops.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "عمليات الاستقبال الفندقي (Check-in/Check-out)، إدارة الحجوزات، خدمة النزلاء والضيافة، تنظيم وإدارة الطوابق والغرف، معايير الجودة الفندقية",
+      "tools": "أنظمة إدارة الفنادق (PMS)، Microsoft Office، أدوات متابعة الحجوزات",
+      "soft": "الابتسامة واللباقة العالية، حل شكاوى النزلاء بهدوء، الانضباط في المظهر والمواعيد، العمل ضمن فريق",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Hotel Front-Desk Operations (Check-in/Check-out), Reservations Handling, Guest Hospitality Services, Housekeeping & Floor Coordination, Hospitality Standards",
+      "tools": "Hotel Property Management Systems (PMS), MS Office, Booking Coordination Tools",
+      "soft": "Warm Hospitality, Calm Guest Issue Resolution, Professional Presentation, Teamwork",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة إتيكيت الضيافة وخدمة النزلاء الفندقية",
+        "nameEn": "Hospitality Etiquette & Guest Service Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في الفندقة.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Hospitality & Hotel Operations.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_admin_skills": {
+    "id": "dp_admin_skills",
+    "programId": "DP6",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP6",
+      "program_name_ar": "الدبلوم المهني في المهارات الإدارية",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في المهارات الإدارية",
+    "majorEn": "Professional Diploma in Administrative Skills",
+    "nameAr": "خالد ناصر النجار",
+    "nameEn": "Khaled Nasser Al-Najjar",
+    "titleAr": "منسق إداري ومساعد تخطيط وتنظيم عمل الأقسام",
+    "titleEn": "Administrative Coordinator & Department Operations Assistant",
+    "email": "dp-admin-skills@example.com",
+    "phone": "0592828648",
+    "cityAr": "سلفيت",
+    "cityEn": "Salfit",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-admin-skills-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على الدبلوم المهني في المهارات الإدارية من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في التخطيط التشغيلي و تنسيق وقيادة فرق العمل الصغيرة. أتمتّع بكفاءة تطبيقية في استخدام Microsoft Office (Word وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Administrative Skills from the Continuing Education Center at Al-Quds Open University, with practical training in Operational Planning and Small-Team Coordination. Skilled in applying Microsoft Office (Word to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "المهارات الإدارية",
+        "majorEn": "Administrative Skills",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "مهارات التخطيط والتنظيم، قيادة فرق العمل، إدارة الاجتماعات، إدارة الوقت، مهارات الاتصال الإداري",
+        "coursesEn": "Planning & Organization, Team Leadership, Meeting Management, Time Management, Business Communication"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة خدمات تجارية في جنين",
+        "companyEn": "Commercial Services Company in Jenin",
+        "role": "متدرب تنسيق إداري ومتابعة عمليات",
+        "roleEn": "Administrative Operations Trainee",
+        "city": "سلفيت، فلسطين",
+        "cityEn": "Salfit, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام التخطيط التشغيلي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف Microsoft Office (Word في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core operational planning workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Microsoft Office (Word to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة تحسين إجراءات العمل اليومي وتوزيع المهام لقسم خدمات إدارية",
+        "nameEn": "Departmental Workflow Improvement & Task Scheduling Plan",
+        "role": "منسق إداري",
+        "roleEn": "Administrative Coordinator",
+        "tech": "Operational Planning, MS Excel, Task Tracking",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة تحسين إجراءات العمل اليومي وتوزيع المهام لقسم خدمات إدارية) باستخدام Operational Planning, MS Excel, Task Tracking.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Departmental Workflow Improvement & Task Scheduling Plan) leveraging Operational Planning, MS Excel, Task Tracking.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "التخطيط التشغيلي، تنسيق وقيادة فرق العمل الصغيرة، تنظيم الاجتماعات ومتابعة قراراتها، إدارة الوقت والأولويات، إعداد التقارير الإدارية اليومية",
+      "tools": "Microsoft Office (Word، Excel، PowerPoint)، أدوات تنظيم المهام والجدولة",
+      "soft": "التنظيم والانضباط، التواصل الإداري الواضح، حل المشكلات اليومية، المبادرة",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Operational Planning, Small-Team Coordination, Meeting Organization & Action Tracking, Time & Priority Management, Daily Administrative Reporting",
+      "tools": "Microsoft Office (Word, Excel, PowerPoint), Task & Schedule Management Tools",
+      "soft": "Organization & Discipline, Clear Admin Communication, Day-to-Day Problem Solving, Initiative",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة المهارات الإدارية والاتصال المؤسسي",
+        "nameEn": "Administrative & Institutional Communication Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في المهارات الإدارية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Administrative Skills.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_hebrew": {
+    "id": "dp_hebrew",
+    "programId": "DP7",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP7",
+      "program_name_ar": "الدبلوم المهني في اللغة العبرية",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في اللغة العبرية",
+    "majorEn": "Professional Diploma in Hebrew Language",
+    "nameAr": "عمر وليد العملة",
+    "nameEn": "Omar Walid Al-Amleh",
+    "titleAr": "منسق تواصل ومراسلات وترجمة عملية باللغة العبرية",
+    "titleEn": "Practical Hebrew Communication, Correspondence & Translation Coordinator",
+    "email": "dp-hebrew@example.com",
+    "phone": "0592836567",
+    "cityAr": "طوباس",
+    "cityEn": "Tubas",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-hebrew-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على الدبلوم المهني في اللغة العبرية من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في قراءة وكتابة اللغة العبرية و الترجمة العملية البسيطة بين العبرية والعربية. أتمتّع بكفاءة تطبيقية في استخدام القواميس العبرية العملية وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Hebrew Language from the Continuing Education Center at Al-Quds Open University, with practical training in Hebrew Reading & Writing and Practical Arabic–Hebrew Translation. Skilled in applying Practical Hebrew Dictionaries to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "اللغة العبرية",
+        "majorEn": "Hebrew Language",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "أساسيات قواعد اللغة العبرية، المحادثة المهنية، القراءة والكتابة العملية، المراسلات التجارية باللغة العبرية",
+        "coursesEn": "Hebrew Grammar Basics, Workplace Conversation, Practical Reading & Writing, Business Hebrew Correspondence"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مؤسسة تجارية وخدماتية في طولكرم",
+        "companyEn": "Commercial & Services Establishment in Tulkarm",
+        "role": "متدرب تواصل ومراسلات باللغة العبرية",
+        "roleEn": "Hebrew Workplace Communication Trainee",
+        "city": "طوباس، فلسطين",
+        "cityEn": "Tubas, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام قراءة وكتابة اللغة العبرية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف القواميس العبرية العملية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core hebrew reading & writing workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Practical Hebrew Dictionaries to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد قاموس مصطلحات عمل ومجموعة نماذج مراسلات تجارية عربي–عبري",
+        "nameEn": "Workplace Terminology Glossary & Bilingual Arabic–Hebrew Business Templates",
+        "role": "منسق تواصل",
+        "roleEn": "Practical Hebrew Communication, Correspondence",
+        "tech": "Hebrew Correspondence, Practical Translation, MS Word",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد قاموس مصطلحات عمل ومجموعة نماذج مراسلات تجارية عربي–عبري) باستخدام Hebrew Correspondence, Practical Translation, MS Word.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Workplace Terminology Glossary & Bilingual Arabic–Hebrew Business Templates) leveraging Hebrew Correspondence, Practical Translation, MS Word.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "قراءة وكتابة اللغة العبرية، الترجمة العملية البسيطة بين العبرية والعربية، صياغة المراسلات التجارية والمهنية الأساسية، التواصل الشفوي في بيئة العمل",
+      "tools": "القواميس العبرية العملية، Microsoft Word، أدوات تنسيق المراسلات ثنائية اللغة",
+      "soft": "اللباقة التواصلية، الدقة في المصطلحات العملية، سرعة الاستجابة، التنظيم",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)، العبرية (متقدم)"
+    },
+    "skillsEn": {
+      "technical": "Hebrew Reading & Writing, Practical Arabic–Hebrew Translation, Basic Commercial Correspondence, Workplace Oral Hebrew Communication",
+      "tools": "Practical Hebrew Dictionaries, MS Word, Bilingual Correspondence Templates",
+      "soft": "Communicative Tact, Practical Terminology Accuracy, Responsiveness, Organization",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency), Hebrew (Advanced)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة المحادثة المهنية والمراسلات العملية باللغة العبرية",
+        "nameEn": "Workplace Hebrew Conversation & Correspondence Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في اللغة العبرية.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Hebrew Language.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_animal_poultry": {
+    "id": "dp_animal_poultry",
+    "programId": "DP8",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP8",
+      "program_name_ar": "الدبلوم المهني في تكنولوجيا الإنتاج الحيواني والدواجن",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في تكنولوجيا الإنتاج الحيواني والدواجن",
+    "majorEn": "Professional Diploma in Animal & Poultry Production Technology",
+    "nameAr": "طارق سمير موسى",
+    "nameEn": "Tariq Samir Mousa",
+    "titleAr": "فني إدارة مزارع دواجن ورعاية قطعان وإنتاج حيواني",
+    "titleEn": "Poultry Farm Operations & Livestock Care Technician",
+    "email": "dp-animal-poultry@example.com",
+    "phone": "0592844486",
+    "cityAr": "القدس",
+    "cityEn": "Jerusalem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-animal-poultry-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على الدبلوم المهني في تكنولوجيا الإنتاج الحيواني والدواجن من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في رعاية القطيع اليومية و تطبيق برامج التغذية والأعلاف. أتمتّع بكفاءة تطبيقية في استخدام سجلات الإنتاج اليومية وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Animal & Poultry Production Technology from the Continuing Education Center at Al-Quds Open University, with practical training in Daily Herd & Flock Care and Feeding & Ration Schedules. Skilled in applying Daily Production Logs to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "تكنولوجيا الإنتاج الحيواني والدواجن",
+        "majorEn": "Animal & Poultry Production Technology",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "تكنولوجيا تربية الدواجن، تغذية الحيوان، الوقاية والأمن الحيوي في المزارع، إدارة سجلات الإنتاج",
+        "coursesEn": "Poultry Farming Technology, Animal Feeding, Farm Biosecurity, Production Recordkeeping"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مزرعة دواجن وإنتاج حيواني في الخليل",
+        "companyEn": "Poultry & Livestock Farm in Hebron",
+        "role": "متدرب إدارة وتشغيل مزرعة دواجن",
+        "roleEn": "Poultry Farm Operations Trainee",
+        "city": "القدس، فلسطين",
+        "cityEn": "Jerusalem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام رعاية القطيع اليومية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف سجلات الإنتاج اليومية في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core daily herd & flock care workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Daily Production Logs to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة تشغيل وجدول تغذية وسجلات متابعة يومية لقن دواجن محلي",
+        "nameEn": "Operational Plan, Feeding Schedule & Daily Tracking Logs for a Local Poultry Coop",
+        "role": "فني إدارة مزارع دواجن",
+        "roleEn": "Poultry Farm Operations",
+        "tech": "Poultry Operations, Biosecurity, Production Logs, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة تشغيل وجدول تغذية وسجلات متابعة يومية لقن دواجن محلي) باستخدام Poultry Operations, Biosecurity, Production Logs, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Operational Plan, Feeding Schedule & Daily Tracking Logs for a Local Poultry Coop) leveraging Poultry Operations, Biosecurity, Production Logs, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "رعاية القطيع اليومية، تطبيق برامج التغذية والأعلاف، إدارة مزارع الدواجن والتحكم بالبيئة الداخلية، توثيق سجلات الإنتاج والنفوق والتحصينات",
+      "tools": "سجلات الإنتاج اليومية، Microsoft Excel، أجهزة قياس الحرارة والتهوية في الحظائر",
+      "soft": "الالتزام الميداني اليومي، الدقة في مواعيد التغذية والوقاية، تحمل ظروف العمل الزراعي، الأمانة",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Daily Herd & Flock Care, Feeding & Ration Schedules, Poultry House Climate & Operations, Production, Mortality & Vaccination Recordkeeping",
+      "tools": "Daily Production Logs, MS Excel, Poultry House Climate & Ventilation Monitors",
+      "soft": "Daily Field Commitment, Feeding & Biosecurity Punctuality, Farm Resilience, Accountability",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة الأمن الحيوي وإدارة مزارع الدواجن الحديثة",
+        "nameEn": "Farm Biosecurity & Modern Poultry Management Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في تكنولوجيا الإنتاج الحيواني والدواجن.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Animal & Poultry Production Technology.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_plant_tech": {
+    "id": "dp_plant_tech",
+    "programId": "DP9",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP9",
+      "program_name_ar": "الدبلوم المهني في تكنولوجيا الإنتاج النباتي",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في تكنولوجيا الإنتاج النباتي",
+    "majorEn": "Professional Diploma in Plant Production Technology",
+    "nameAr": "يوسف نبيل الريماوي",
+    "nameEn": "Yousef Nabil Al-Rimawi",
+    "titleAr": "فني زراعة محمية وري حديث وإنتاج نباتي",
+    "titleEn": "Protected Agriculture, Irrigation & Plant Production Technician",
+    "email": "dp-plant-tech@example.com",
+    "phone": "0592852405",
+    "cityAr": "غزة",
+    "cityEn": "Gaza",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-plant-tech-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على الدبلوم المهني في تكنولوجيا الإنتاج النباتي من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في إدارة الزراعة المحمية والبيوت البلاستيكية و تشغيل وصيانة شبكات الري بالتنقيط. أتمتّع بكفاءة تطبيقية في استخدام أنظمة الري بالتنقيط وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Plant Production Technology from the Continuing Education Center at Al-Quds Open University, with practical training in Greenhouse & Protected Farming and Drip Irrigation Operation & Maintenance. Skilled in applying Drip Irrigation Systems to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "تكنولوجيا الإنتاج النباتي",
+        "majorEn": "Plant Production Technology",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "تكنولوجيا الزراعة المحمية، شبكات الري الحديث، وقاية المزروعات، تخطيط المواسم الزراعية",
+        "coursesEn": "Protected Agriculture Tech, Modern Irrigation Networks, Crop Protection, Seasonal Crop Planning"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مشتل ومزرعة بيوت محمية في أريحا",
+        "companyEn": "Nursery & Greenhouse Farm in Jericho",
+        "role": "متدرب تشغيل بيوت محمية وري حديث",
+        "roleEn": "Greenhouse & Irrigation Operations Trainee",
+        "city": "غزة، فلسطين",
+        "cityEn": "Gaza, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إدارة الزراعة المحمية والبيوت البلاستيكية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة الري بالتنقيط في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core greenhouse & protected farming workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Drip Irrigation Systems to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد خطة زراعة موسمية وبرنامج ري وتسميد لبيت بلاستيكي منتج",
+        "nameEn": "Seasonal Planting, Drip Irrigation & Fertilization Plan for a Productive Greenhouse",
+        "role": "فني زراعة محمية",
+        "roleEn": "Protected Agriculture, Irrigation",
+        "tech": "Greenhouse Farming, Drip Irrigation, Pest Control",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد خطة زراعة موسمية وبرنامج ري وتسميد لبيت بلاستيكي منتج) باستخدام Greenhouse Farming, Drip Irrigation, Pest Control.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Seasonal Planting, Drip Irrigation & Fertilization Plan for a Productive Greenhouse) leveraging Greenhouse Farming, Drip Irrigation, Pest Control.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إدارة الزراعة المحمية والبيوت البلاستيكية، تشغيل وصيانة شبكات الري بالتنقيط، متابعة مكافحة الآفات الزراعية، تخطيط المواسم الزراعية والتسميد",
+      "tools": "أنظمة الري بالتنقيط، جداول التسميد والمواسم، Microsoft Excel",
+      "soft": "الجدية في العمل الميداني، الملاحظة المبكرة لصحة النبات، التنظيم الموسمي، التعاون",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Greenhouse & Protected Farming, Drip Irrigation Operation & Maintenance, Pest Monitoring & Control, Seasonal Crop & Fertilization Planning",
+      "tools": "Drip Irrigation Systems, Seasonal Fertilization Charts, MS Excel",
+      "soft": "Dedicated Fieldwork, Early Plant Health Observation, Seasonal Organization, Teamwork",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة إدارة البيوت المحمية وشبكات الري الحديثة",
+        "nameEn": "Greenhouse Management & Modern Irrigation Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في تكنولوجيا الإنتاج النباتي.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Plant Production Technology.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_social_youth": {
+    "id": "dp_social_youth",
+    "programId": "DP10",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP10",
+      "program_name_ar": "الدبلوم المهني في الإرشاد والخدمة الاجتماعية (الأطفال والمراهقون)",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في الإرشاد والخدمة الاجتماعية (الأطفال والمراهقون)",
+    "majorEn": "Professional Diploma in Counseling & Social Work (Children & Adolescents)",
+    "nameAr": "آية إبراهيم عوض",
+    "nameEn": "Aya Ibrahim Awad",
+    "titleAr": "منسقة أنشطة دعم نفسي وإرشاد للأطفال والمراهقين",
+    "titleEn": "Child & Adolescent Psychosocial Support and Activities Coordinator",
+    "email": "dp-social-youth@example.com",
+    "phone": "0592860324",
+    "cityAr": "رام الله",
+    "cityEn": "Ramallah",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-social-youth-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على الدبلوم المهني في الإرشاد والخدمة الاجتماعية (الأطفال والمراهقون) من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في مهارات مقابلة الأطفال والمراهقين و تنفيذ أنشطة الدعم النفسي والاجتماعي. أتمتّع بكفاءة تطبيقية في استخدام حقائب الأنشطة التفاعلية للشباب وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Counseling & Social Work (Children & Adolescents) from the Continuing Education Center at Al-Quds Open University, with practical training in Child & Adolescent Interviewing and Psychosocial Support Activities. Skilled in applying Youth Interactive Activity Kits to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "الإرشاد والخدمة الاجتماعية (الأطفال والمراهقون)",
+        "majorEn": "Counseling & Social Work (Children & Adolescents)",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "خصائص نمو الأطفال والمراهقين، مهارات المقابلة، أنشطة الدعم النفسي، التواصل الأسري وحماية اليافعين",
+        "coursesEn": "Child & Adolescent Development, Interviewing Skills, Psychosocial Activities, Family Liaison & Protection"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مركز شبابي ومؤسسة رعاية في قلقيلية",
+        "companyEn": "Youth & Community Care Center in Qalqilya",
+        "role": "متدربة أنشطة دعم نفسي للمراهقين",
+        "roleEn": "Adolescent Psychosocial Activities Trainee",
+        "city": "رام الله، فلسطين",
+        "cityEn": "Ramallah, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام مهارات مقابلة الأطفال والمراهقين وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف حقائب الأنشطة التفاعلية للشباب في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core child & adolescent interviewing workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Youth Interactive Activity Kits to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم وتنفيذ برنامج أنشطة دعم نفسي ومهارات حياتية لمجموعة من المراهقين",
+        "nameEn": "Psychosocial Support & Life-Skills Activity Program for Adolescents",
+        "role": "منسقة أنشطة دعم نفسي",
+        "roleEn": "Child",
+        "tech": "Youth Facilitation, Psychosocial Support, Family Outreach",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم وتنفيذ برنامج أنشطة دعم نفسي ومهارات حياتية لمجموعة من المراهقين) باستخدام Youth Facilitation, Psychosocial Support, Family Outreach.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Psychosocial Support & Life-Skills Activity Program for Adolescents) leveraging Youth Facilitation, Psychosocial Support, Family Outreach.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "مهارات مقابلة الأطفال والمراهقين، تنفيذ أنشطة الدعم النفسي والاجتماعي، التواصل الإيجابي مع الأسر، رصد السلوكيات والإحالة الأولية",
+      "tools": "حقائب الأنشطة التفاعلية للشباب، نماذج الملاحظة والمتابعة، Microsoft Office",
+      "soft": "القدرة على كسب ثقة اليافعين، الإصغاء والتفهم، السرية المهنية، العمل الميداني",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Child & Adolescent Interviewing, Psychosocial Support Activities, Positive Family Engagement, Behavioral Observation & Initial Referrals",
+      "tools": "Youth Interactive Activity Kits, Observation & Follow-Up Forms, MS Office",
+      "soft": "Youth Rapport Building, Empathetic Listening, Confidentiality, Field Readiness",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة الدعم النفسي الاجتماعي وحماية الأطفال والمراهقين",
+        "nameEn": "Psychosocial Support & Child-Youth Protection Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في الإرشاد والخدمة الاجتماعية (الأطفال والمراهقون).\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Counseling & Social Work (Children & Adolescents).\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_school_social": {
+    "id": "dp_school_social",
+    "programId": "DP11",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP11",
+      "program_name_ar": "الدبلوم المهني في الإرشاد والخدمة الاجتماعية (الخدمة الاجتماعية المدرسية)",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في الإرشاد والخدمة الاجتماعية (الخدمة الاجتماعية المدرسية)",
+    "majorEn": "Professional Diploma in Counseling & Social Work (School Social Work)",
+    "nameAr": "رامي خليل سليمان",
+    "nameEn": "Rami Khalil Suleiman",
+    "titleAr": "مساعد خدمة اجتماعية مدرسية ومتابعة حالات طلبة",
+    "titleEn": "School Social Work Assistant & Student Case Coordinator",
+    "email": "dp-school-social@example.com",
+    "phone": "0592868243",
+    "cityAr": "الخليل",
+    "cityEn": "Hebron",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-school-social-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على الدبلوم المهني في الإرشاد والخدمة الاجتماعية (الخدمة الاجتماعية المدرسية) من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في متابعة حالات الطلبة الاجتماعية والدراسية و التعاون والتنسيق مع المعلمين والأسر. أتمتّع بكفاءة تطبيقية في استخدام سجلات متابعة الطلبة وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Counseling & Social Work (School Social Work) from the Continuing Education Center at Al-Quds Open University, with practical training in Student Social & Academic Case Follow-Up and Teacher & Parent Coordination. Skilled in applying Student Follow-Up Logs to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "الإرشاد والخدمة الاجتماعية (الخدمة الاجتماعية المدرسية)",
+        "majorEn": "Counseling & Social Work (School Social Work)",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "الخدمة الاجتماعية المدرسية، متابعة حالات الطلبة، الحد من التسرب المدرسي، التنسيق بين المدرسة والأسرة",
+        "coursesEn": "School Social Work, Student Case Follow-Up, Dropout Prevention, School-Family Coordination"
+      }
+    ],
+    "experience": [
+      {
+        "company": "مدرسة أساسية في سلفيت",
+        "companyEn": "Primary School in Salfit",
+        "role": "متدرب خدمة اجتماعية مدرسية",
+        "roleEn": "School Social Work Trainee",
+        "city": "الخليل، فلسطين",
+        "cityEn": "Hebron, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام متابعة حالات الطلبة الاجتماعية والدراسية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف سجلات متابعة الطلبة في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core student social & academic case follow-up workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Student Follow-Up Logs to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم برنامج توعية ومتابعة للحد من التسرب المدرسي ودعم انتظام الطلبة",
+        "nameEn": "School Attendance Support & Dropout Prevention Awareness Program",
+        "role": "مساعد خدمة اجتماعية مدرسية",
+        "roleEn": "School Social Work Assistant",
+        "tech": "Student Case Tracking, School Liaison, Reporting",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم برنامج توعية ومتابعة للحد من التسرب المدرسي ودعم انتظام الطلبة) باستخدام Student Case Tracking, School Liaison, Reporting.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (School Attendance Support & Dropout Prevention Awareness Program) leveraging Student Case Tracking, School Liaison, Reporting.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "متابعة حالات الطلبة الاجتماعية والدراسية، التعاون والتنسيق مع المعلمين والأسر، كتابة التقارير الاجتماعية المدرسية، تنفيذ مبادرات الحد من التسرب المدرسي",
+      "tools": "سجلات متابعة الطلبة، نماذج دراسة الحالة المدرسية، Microsoft Word وExcel",
+      "soft": "التواصل المدرسي الداعم، السرية التامة، الملاحظة التربوية، العمل ضمن فريق المدرسة",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Student Social & Academic Case Follow-Up, Teacher & Parent Coordination, School Social Reporting, School Dropout Prevention Initiatives",
+      "tools": "Student Follow-Up Logs, School Case Forms, MS Word & Excel",
+      "soft": "Supportive School Liaison, Strict Confidentiality, Pedagogical Observation, School Teamwork",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة مهارات الخدمة الاجتماعية المدرسية ومتابعة الحالات",
+        "nameEn": "School Social Work & Case Tracking Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في الإرشاد والخدمة الاجتماعية (الخدمة الاجتماعية المدرسية).\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Counseling & Social Work (School Social Work).\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_warehouse_mgmt": {
+    "id": "dp_warehouse_mgmt",
+    "programId": "DP12",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP12",
+      "program_name_ar": "الدبلوم المهني في إدارة المخازن والمستودعات",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في إدارة المخازن والمستودعات",
+    "majorEn": "Professional Diploma in Warehouse & Inventory Management",
+    "nameAr": "سامي جمال زهران",
+    "nameEn": "Sami Jamal Zahran",
+    "titleAr": "أمين مستودع وفني جرد وإدارة مخزون",
+    "titleEn": "Warehouse Keeper & Inventory Control Technician",
+    "email": "dp-warehouse-mgmt@example.com",
+    "phone": "0592876162",
+    "cityAr": "نابلس",
+    "cityEn": "Nablus",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-warehouse-mgmt-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصل على الدبلوم المهني في إدارة المخازن والمستودعات من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في إجراء الجرد الدوري والسنوي و إدارة مستويات المخزون. أتمتّع بكفاءة تطبيقية في استخدام أنظمة إدارة المخازن والجرد وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Warehouse & Inventory Management from the Continuing Education Center at Al-Quds Open University, with practical training in Periodic & Annual Stocktaking and Inventory Level Control. Skilled in applying Inventory Management Systems to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "إدارة المخازن والمستودعات",
+        "majorEn": "Warehouse & Inventory Management",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "إدارة المخازن والمستودعات، الرقابة على المخزون، إجراءات الجرد والترميز، السلامة المهنية في المستودعات",
+        "coursesEn": "Warehouse Operations, Inventory Control, Stocktaking & Coding, Warehouse Safety"
+      }
+    ],
+    "experience": [
+      {
+        "company": "شركة توزيع وتوريد تجاري في الخليل",
+        "companyEn": "Commercial Distribution & Supply Company in Hebron",
+        "role": "متدرب أمانة مستودع وإدارة مخزون",
+        "roleEn": "Warehouse & Inventory Operations Trainee",
+        "city": "نابلس، فلسطين",
+        "cityEn": "Nablus, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام إجراء الجرد الدوري والسنوي وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف أنظمة إدارة المخازن والجرد في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core periodic & annual stocktaking workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Inventory Management Systems to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "بناء نظام ترميز أصناف وسجل حركة مخزون رقمي لتقليل أخطاء الجرد في مستودع تجاري",
+        "nameEn": "Item Coding System & Digital Stock Movement Ledger for a Commercial Warehouse",
+        "role": "أمين مستودع",
+        "roleEn": "Warehouse Keeper",
+        "tech": "Inventory Control, Stocktaking, Item Coding, Excel",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (بناء نظام ترميز أصناف وسجل حركة مخزون رقمي لتقليل أخطاء الجرد في مستودع تجاري) باستخدام Inventory Control, Stocktaking, Item Coding, Excel.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Item Coding System & Digital Stock Movement Ledger for a Commercial Warehouse) leveraging Inventory Control, Stocktaking, Item Coding, Excel.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "إجراء الجرد الدوري والسنوي، إدارة مستويات المخزون، توثيق سجلات حركة الإدخال والإخراج، تطبيق معايير سلامة وتنظيم المستودعات، ترميز الأصناف",
+      "tools": "أنظمة إدارة المخازن والجرد، Microsoft Excel، أدوات ترميز الأصناف والباركود",
+      "soft": "الأمانة والدقة الرقمية، التنظيم اللوجستي، الانضباط في التسليم والاستلام، الالتزام بالسلامة",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Periodic & Annual Stocktaking, Inventory Level Control, Inbound/Outbound Movement Logs, Warehouse Safety & Layout, Item Coding",
+      "tools": "Inventory Management Systems, MS Excel, Item Coding & Barcode Tools",
+      "soft": "Accountability & Numerical Precision, Logistics Organization, Dispatch Discipline, Safety Compliance",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة إدارة المخزون والسلامة اللوجستية في المستودعات",
+        "nameEn": "Inventory Control & Warehouse Safety Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في إدارة المخازن والمستودعات.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Warehouse & Inventory Management.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_child_nurseries": {
+    "id": "dp_child_nurseries",
+    "programId": "DP13",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP13",
+      "program_name_ar": "الدبلوم المهني في حاضنات الأطفال",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في حاضنات الأطفال",
+    "majorEn": "Professional Diploma in Child Daycare & Nurseries",
+    "nameAr": "تالا عادل الزعبي",
+    "nameEn": "Tala Adel Al-Zoubi",
+    "titleAr": "حاضنة أطفال ومشرفة رعاية رضع وسلامة حضانة",
+    "titleEn": "Infant & Toddler Daycare Specialist",
+    "email": "dp-child-nurseries@example.com",
+    "phone": "0592884081",
+    "cityAr": "بيت لحم",
+    "cityEn": "Bethlehem",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-child-nurseries-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على الدبلوم المهني في حاضنات الأطفال من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في الرعاية اليومية الآمنة للرضع والأطفال الصغار و تطبيق معايير النظافة والسلامة الصحية. أتمتّع بكفاءة تطبيقية في استخدام سجلات المتابعة اليومية للرضع وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Child Daycare & Nurseries from the Continuing Education Center at Al-Quds Open University, with practical training in Safe Daily Infant & Toddler Care and Hygiene & Health Safety Standards. Skilled in applying Daily Infant Care Logs to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "حاضنات الأطفال",
+        "majorEn": "Child Daycare & Nurseries",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "رعاية الرضع والأطفال الصغار، السلامة والوقاية في الحضانات، تغذية الأطفال، الأنشطة الحسية المبكرة",
+        "coursesEn": "Infant & Toddler Care, Nursery Safety & Hygiene, Child Nutrition, Early Sensory Activities"
+      }
+    ],
+    "experience": [
+      {
+        "company": "حضانة أطفال معتمدة في طوباس",
+        "companyEn": "Licensed Child Nursery in Tubas",
+        "role": "متدربة رعاية أطفال وحضانة",
+        "roleEn": "Daycare & Infant Care Trainee",
+        "city": "بيت لحم، فلسطين",
+        "cityEn": "Bethlehem, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام الرعاية اليومية الآمنة للرضع والأطفال الصغار وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف سجلات المتابعة اليومية للرضع في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core safe daily infant & toddler care workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Daily Infant Care Logs to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "إعداد جدول رعاية يومي وقائمة فحص سلامة ونظافة لغرف حاضنات الأطفال",
+        "nameEn": "Daily Infant Care Schedule & Nursery Safety-Hygiene Checklist",
+        "role": "حاضنة أطفال",
+        "roleEn": "Infant",
+        "tech": "Infant Care, Nursery Safety, Sensory Play, Parent Logs",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (إعداد جدول رعاية يومي وقائمة فحص سلامة ونظافة لغرف حاضنات الأطفال) باستخدام Infant Care, Nursery Safety, Sensory Play, Parent Logs.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Daily Infant Care Schedule & Nursery Safety-Hygiene Checklist) leveraging Infant Care, Nursery Safety, Sensory Play, Parent Logs.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "الرعاية اليومية الآمنة للرضع والأطفال الصغار، تطبيق معايير النظافة والسلامة الصحية، تنظيم أوقات التغذية والنوم واللعب الحسي، التواصل اليومي مع الأهل",
+      "tools": "سجلات المتابعة اليومية للرضع، قوائم السلامة والنظافة، ألعاب وأنشطة حسية آمنة",
+      "soft": "الحنان والانتباه المستمر، الصبر العالي، النظافة والتنظيم، الأمانة التامة في الرعاية",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Safe Daily Infant & Toddler Care, Hygiene & Health Safety Standards, Feeding, Nap & Sensory Play Routines, Daily Parent Updates",
+      "tools": "Daily Infant Care Logs, Safety & Hygiene Checklists, Safe Sensory Toys & Activities",
+      "soft": "Warmth & Attentiveness, High Patience, Cleanliness & Order, Trustworthy Care",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة الإسعافات الأولية للرضع وسلامة الحضانات",
+        "nameEn": "Infant First Aid & Nursery Safety Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في حاضنات الأطفال.\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Child Daycare & Nurseries.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  },
+  "dp_kg_educators": {
+    "id": "dp_kg_educators",
+    "programId": "DP14",
+    "groupKey": "prof_diplomas",
+    "level": "professional-diploma",
+    "status": "live",
+    "meta": {
+      "mode": "demo",
+      "program_id": "DP14",
+      "program_name_ar": "الدبلوم المهني في إعداد مربيات رياض الأطفال (ما قبل الخدمة)",
+      "level": "professional-diploma",
+      "status": "live",
+      "demo_notice": "نموذج افتراضي استرشادي لجامعة القدس المفتوحة",
+      "fabricated": [
+        "name",
+        "phone",
+        "email",
+        "experience",
+        "projects"
+      ],
+      "missing": []
+    },
+    "collegeAr": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+    "collegeEn": "Continuing Education Center — Al-Quds Open University",
+    "majorAr": "الدبلوم المهني في إعداد مربيات رياض الأطفال (ما قبل الخدمة)",
+    "majorEn": "Professional Diploma in Pre-Service Kindergarten Educators Preparation",
+    "nameAr": "حنين منير كيلاني",
+    "nameEn": "Haneen Munir Kilani",
+    "titleAr": "مربية رياض أطفال (ما قبل الخدمة) وتخطيط أنشطة تعلم باللعب",
+    "titleEn": "Pre-Service Kindergarten Educator — Play-Based Learning",
+    "email": "dp-kg-educators@example.com",
+    "phone": "0592892000",
+    "cityAr": "جنين",
+    "cityEn": "Jenin",
+    "countryAr": "فلسطين",
+    "countryEn": "Palestine",
+    "linkedin": "linkedin.com/in/dp-kg-educators-qou",
+    "github": "",
+    "website": "",
+    "summaryAr": "حاصلة على الدبلوم المهني في إعداد مربيات رياض الأطفال (ما قبل الخدمة) من مركز التعليم المستمر في جامعة القدس المفتوحة، مع تدريب عملي مباشر في تخطيط الأنشطة اليومية والأركان التعليمية و التعلم باللعب. أتمتّع بكفاءة تطبيقية في استخدام بطاقات الأنشطة والقصص وتنفيذ المهام اليومية بدقة والتزام مهني لخدمة فرق العمل والمؤسسات المحلية.",
+    "summaryEn": "Holder of a Professional Diploma in Pre-Service Kindergarten Educators Preparation from the Continuing Education Center at Al-Quds Open University, with practical training in Daily Activity & Learning Corner Planning and Play-Based Learning. Skilled in applying Activity & Story Cards to deliver accurate, organized day-to-day operational support for local institutions.",
+    "education": [
+      {
+        "school": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "schoolEn": "Continuing Education Center — Al-Quds Open University",
+        "degree": "دبلوم مهني",
+        "degreeEn": "Professional Diploma",
+        "major": "إعداد مربيات رياض الأطفال (ما قبل الخدمة)",
+        "majorEn": "Pre-Service Kindergarten Educators Preparation",
+        "year": "2025 – 2026",
+        "gpa": "جيد جداً",
+        "gpaEn": "Very Good",
+        "courses": "أساليب التعلم باللعب، إدارة مجموعة الأطفال، تخطيط أنشطة رياض الأطفال، النمو اللغوي والاجتماعي للطفل",
+        "coursesEn": "Play-Based Learning Methods, Group Management, Kindergarten Activity Planning, Early Social & Language Growth"
+      }
+    ],
+    "experience": [
+      {
+        "company": "روضة أطفال محلية في رام الله",
+        "companyEn": "Local Kindergarten in Ramallah",
+        "role": "متدربة مربية رياض أطفال",
+        "roleEn": "Pre-Service Kindergarten Educator Trainee",
+        "city": "جنين، فلسطين",
+        "cityEn": "Jenin, Palestine",
+        "date": "06/2025 – 09/2025",
+        "details": "تنفيذ مهام تخطيط الأنشطة اليومية والأركان التعليمية وتوثيق إجراءات العمل اليومية وفق المعايير المهنية المعتمدة مما رفع كفاءة الإنجاز بنسبة 25%.\nتوظيف بطاقات الأنشطة والقصص في تنظيم السجلات وتحليل البيانات وإعداد أكثر من 30 تقريراً دورياً بدقة عالية.\nالتعاون المستمر مع فريق العمل لمتابعة جودة المخرجات وتسليم المهام ضمن الجداول الزمنية المحددة.",
+        "detailsEn": "Executed core daily activity & learning corner planning workflows and standardized daily documentation, improving task turnaround by 25%.\nUtilized Activity & Story Cards to organize records, analyze operational data, and deliver 30+ structured periodic reports.\nCollaborated closely across team members to verify deliverable quality and meet all scheduled milestones."
+      }
+    ],
+    "projects": [
+      {
+        "name": "تصميم حقيبة أنشطة يومية لتنمية المهارات الحركية والتعاونية لأطفال الروضة",
+        "nameEn": "Daily Activity Kit for Motor & Cooperative Skill Development in Kindergarten",
+        "role": "مربية رياض أطفال (ما قبل الخدمة)",
+        "roleEn": "Pre-Service Kindergarten Educator — Play-Based Learning",
+        "tech": "Play-Based Learning, Group Management, Activity Design",
+        "details": "تحليل المتطلبات وإعداد خطة تنفيذ متكاملة لمشروع (تصميم حقيبة أنشطة يومية لتنمية المهارات الحركية والتعاونية لأطفال الروضة) باستخدام Play-Based Learning, Group Management, Activity Design.\nتطبيق المنهجية التخصصية ومراجعة المخرجات عبر اختبارات جودة لضمان قابلية التطبيق العملي في البيئة المحلية.\nتوثيق كامل النتائج والتوصيات في تقرير فني منظم قابل للاستخدام المباشر.",
+        "detailsEn": "Analyzed requirements and structured an end-to-end execution plan for (Daily Activity Kit for Motor & Cooperative Skill Development in Kindergarten) leveraging Play-Based Learning, Group Management, Activity Design.\nApplied domain best practices and quality checks to ensure practical applicability in local institutional settings.\nDocumented all findings, deliverables, and recommendations in a clear technical report."
+      }
+    ],
+    "skills": {
+      "technical": "تخطيط الأنشطة اليومية والأركان التعليمية، التعلم باللعب، إدارة مجموعات الأطفال بإيجابية، تنمية المهارات اللغوية والاجتماعية المبكرة، التواصل مع أولياء الأمور",
+      "tools": "بطاقات الأنشطة والقصص، الوسائل اليدوية التعليمية، جداول الروتين اليومي للروضة",
+      "soft": "الإبداع والحيوية، الصبر والاحتواء، التنظيم الصفي، العمل بروح الفريق في الروضة",
+      "languages": "العربية (اللغة الأم)، الإنجليزية (جيد جداً قراءة وكتابة وتواصلاً مهنياً)"
+    },
+    "skillsEn": {
+      "technical": "Daily Activity & Learning Corner Planning, Play-Based Learning, Positive Group Management, Early Language & Social Skills, Parent Communication",
+      "tools": "Activity & Story Cards, Handmade Teaching Aids, Kindergarten Daily Routine Charts",
+      "soft": "Creativity & Energy, Patience & Warmth, Classroom Organization, Kindergarten Teamwork",
+      "languages": "Arabic (Native), English (Upper-Intermediate Professional Proficiency)"
+    },
+    "certifications": [
+      {
+        "name": "شهادة إعداد مربيات رياض الأطفال وأساليب التعلم النشط",
+        "nameEn": "Kindergarten Educator Preparation & Active Learning Certificate",
+        "issuer": "مركز التعليم المستمر — جامعة القدس المفتوحة",
+        "issuerEn": "Continuing Education Center — Al-Quds Open University",
+        "year": "2025"
+      }
+    ],
+    "achievementsAr": "المشاركة الفاعلة في ورشات تخصصية وتدريب تطبيقي في مجال الدبلوم المهني في إعداد مربيات رياض الأطفال (ما قبل الخدمة).\nإنجاز وتسليم مشروع تطبيقي متكامل بتقييم مرتفع وتوثيق كامل لمراحله.\nتنظيم ومساعدة الزملاء في جلسات المراجعة والتطبيق العملي للمهارات الأساسية.",
+    "achievementsEn": "Actively participated in specialized applied workshops in Professional Diploma in Pre-Service Kindergarten Educators Preparation.\nDelivered an applied capstone project with strong evaluation and full technical documentation.\nSupported peer study and practical skill-building sessions across core domain tools."
+  }
 };
+
+  const LEGACY_ALIASES = {"cs_ai": "ai_apps", "cyber": "minor_cybersecurity", "english_trans": "minor_eng_trans", "arabic_lang": "arabic_lang", "turkish": "turkish", "hebrew": "hebrew", "digital_diplomacy": "digital_diplomacy"};
+  Object.entries(LEGACY_ALIASES).forEach(([alias, target]) => {
+    if (!CATALOG[alias] && CATALOG[target]) {
+      Object.defineProperty(CATALOG, alias, { value: CATALOG[target], enumerable: false, configurable: true });
+    }
+  });
+
+  const GROUPS = [["bac_tech", "كلية التكنولوجيا والعلوم التطبيقية (بكالوريوس قائم — 6)"], ["bac_agri", "كلية الزراعة (بكالوريوس قائم — 3)"], ["bac_social", "كلية التنمية الاجتماعية والأسرية (بكالوريوس قائم — 3)"], ["bac_admin", "كلية العلوم الإدارية والاقتصادية (بكالوريوس قائم — 9)"], ["bac_edu", "كلية العلوم التربوية (بكالوريوس قائم — 7)"], ["bac_media", "كلية الإعلام (بكالوريوس قائم — 2)"], ["bac_arts", "كلية الآداب (بكالوريوس قائم — 5)"], ["minors", "التخصصات الفرعية — تُدرس مع تخصص رئيسي (14)"], ["frozen", "تخصصات البكالوريوس المجمدة — نموذج خريج سابق فقط (9)"], ["masters", "برامج الماجستير — الدراسات العليا (22)"], ["phd", "برامج الدكتوراه — الدراسات العليا (3)"], ["qual_diplomas", "دبلومات التأهيل التربوي — كلية العلوم التربوية (4)"], ["prof_diplomas", "الدبلومات المهنية — مركز التعليم المستمر (14)"]];
+  Object.defineProperty(CATALOG, '__GROUPS__', { value: GROUPS, enumerable: false });
+  Object.defineProperty(CATALOG, '__COUNT__', { value: 101, enumerable: false });
+
   return CATALOG;
 });
