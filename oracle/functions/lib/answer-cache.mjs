@@ -30,6 +30,8 @@ export function cacheGet(key, now = Date.now()) {
 export function cachePut(key, body, ttlMs, now = Date.now()) {
   let d; try { d = JSON.parse(body); } catch { return false; }
   if (!d || d.error || typeof d.reply !== 'string' || d.reply.length < 40) return false;
+  const NO_CACHE_FAIL_RE = /(?:لم تظهر في نتائج البحث|الخدمة ما استجابت|تعذ[ّ]?ر الوصول|لا توجد معلومات موث|لم أستطع الوصول)/;
+  if (NO_CACHE_FAIL_RE.test(d.reply)) return false;
   // FIX119b: agent-loop answers are cached (that is where the tokens go); the only attachment allowed is the Google AI-overview snapshot; any file/media attachment is never cached.
   if ((d.attachments || []).some(x => !(x && x.kind === 'screenshot' && x.from === 'google'))) return false;
   if ((d.images || []).length || (d.diagnostics || []).length || (d.searchDiagnostics || []).length || (d.agent && d.agent.steps && d.agent.steps.some(x => x && x.status && x.status !== 'ok')) || /(تعذر|لم أتمكن|لم اتمكن|حدث خطأ|غير متاح|مؤقتا|مؤقتاً|حظر|captcha)/.test(d.reply.slice(0, 300))) return false; // FIX119: no file/media/error/blocked answers // screenshots and agent runs are not cached

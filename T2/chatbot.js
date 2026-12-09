@@ -166,11 +166,20 @@
       const preview = mk('معاينة', async () => {
         const f = await getFile();
         const title = f.title || 'معاينة الملف';
-        if (f.ext === 'pdf') { openPdfModal(f.url, title, f.url, f.url); return; }
+        const inlineUrl = id ? ('/api/university-assistant?zamaylFile=' + encodeURIComponent(id) + '&mode=inline') : f.url;
+        const attUrl = id ? ('/api/university-assistant?zamaylFile=' + encodeURIComponent(id) + '&mode=attachment') : f.url;
+        if (f.ext === 'pdf' || !f.ext) { openPdfModal(inlineUrl, title, attUrl, hrefAttr || f.url); return; }
         if (['doc', 'docx'].includes(f.ext)) { openPdfModal('https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(f.url), title, f.url, f.url); return; }
         window.open(f.url, '_blank', 'noopener,noreferrer');
       });
       const dl = mk('تنزيل', async () => {
+        if (id) {
+          const a = document.createElement('a');
+          a.href = '/api/university-assistant?zamaylFile=' + encodeURIComponent(id) + '&mode=attachment';
+          a.setAttribute('download', '');
+          document.body.appendChild(a); a.click(); a.remove();
+          return;
+        }
         const f = await getFile();
         const link = document.createElement('a');
         link.href = f.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.setAttribute('download', '');
@@ -256,7 +265,7 @@
             }
             const f = await resolveZamaylFile(id);
             const title = f.title || name;
-            if (f.ext === 'pdf') { openPdfModal(f.url, title, f.url, f.url); return; }
+            if (f.ext === 'pdf' || !f.ext) { const zBase = '/api/university-assistant?zamaylFile=' + encodeURIComponent(id); openPdfModal(zBase + '&mode=inline', title, zBase + '&mode=attachment', link.getAttribute('href') || f.url); return; }
             if (['doc', 'docx'].includes(f.ext)) { openPdfModal('https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(f.url), title, f.url, f.url); return; }
             window.open(f.url, '_blank', 'noopener,noreferrer');
           }),
@@ -1299,7 +1308,7 @@
     if (JISR_GRAD_RE.test(String(text || '')) && !jisrSmallTalk) { try { pending.before(renderGradCard()); } catch {} } // JISR_GRADCARD
     const jisrEarlyImg = (!jisrSmallTalk && /(?:صورة|صوره|صور)/.test(String(text || ''))) ? fetch('/api/university-assistant', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-jisr-img': '1' }, body: JSON.stringify({ question: text }) }) : null; // JISR_EARLYIMG: image grid runs in parallel with the answer
     let jisrEarlyCard = null; /* JISR_TWOSTAGE: first answer (Wikipedia card) in ~1s; the full Google answer replaces it */
-    if (!jisrSmallTalk && !/(?:صورة|صوره|صور)/.test(String(text || ''))) { fetch('/api/university-assistant', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-jisr-wiki': '1' }, body: JSON.stringify({ question: text }) }).then(r => r.json()).then(j => { const c = j && j.card; if (!c || !pending.isConnected || jisrEarlyCard) return; const d = document.createElement('div'); d.className = 'jisr-early-card'; d.style.cssText = 'direction:rtl;margin:8px 0;padding:10px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0d1712;color:inherit'; const h = document.createElement('strong'); h.textContent = 'ملخص ويكيبيديا (جواب أولي، جوجل يكمل بعده)'; d.appendChild(h); if (c.img) { const im = document.createElement('img'); im.src = c.img; im.alt = c.title || ''; im.style.cssText = 'display:block;width:100%;height:auto;max-height:480px;object-fit:contain;margin:8px 0;border-radius:8px'; d.appendChild(im); } const p = document.createElement('div'); p.style.cssText = 'font-size:14px;line-height:1.7;white-space:pre-wrap'; p.textContent = String(c.text || '').replace(/\n+\s*\[ويكيبيديا:[^\n]*$/, ''); d.appendChild(p); pending.before(d); jisrEarlyCard = d; }).catch(() => {}); }
+    if (false /* JISR_TWOSTAGE_DISABLED */ && !jisrSmallTalk && !/(?:صورة|صوره|صور)/.test(String(text || ''))) { fetch('/api/university-assistant', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-jisr-wiki': '1' }, body: JSON.stringify({ question: text }) }).then(r => r.json()).then(j => { const c = j && j.card; if (!c || !pending.isConnected || jisrEarlyCard) return; const d = document.createElement('div'); d.className = 'jisr-early-card'; d.style.cssText = 'direction:rtl;margin:8px 0;padding:10px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0d1712;color:inherit'; const h = document.createElement('strong'); h.textContent = 'ملخص ويكيبيديا (جواب أولي، جوجل يكمل بعده)'; d.appendChild(h); if (c.img) { const im = document.createElement('img'); im.src = c.img; im.alt = c.title || ''; im.style.cssText = 'display:block;width:100%;height:auto;max-height:480px;object-fit:contain;margin:8px 0;border-radius:8px'; d.appendChild(im); } const p = document.createElement('div'); p.style.cssText = 'font-size:14px;line-height:1.7;white-space:pre-wrap'; p.textContent = String(c.text || '').replace(/\n+\s*\[ويكيبيديا:[^\n]*$/, ''); d.appendChild(p); pending.before(d); jisrEarlyCard = d; }).catch(() => {}); }
     const timerInterval = setInterval(() => {
       const elapsed = ((performance.now() - startTime) / 1000).toFixed(1);
       const valEl = pending.querySelector('.timer-value');
@@ -1398,7 +1407,20 @@
       const hasNewsData = Array.isArray(data.newsGroups) && data.newsGroups.some(g => Array.isArray(g?.items) && g.items.length);
       const hasNewsCards = (isNewsQuestion(text) || hasNewsData) && renderNewsGroups(data.newsGroups);
       pendingP.className = '';
-      if (data.servicesCard && Array.isArray(data.servicesCard.sections)) {
+      if (data.jisrCard && data.jisrCard.title) { /* JISR_ABOUT */
+        const jc = data.jisrCard, wrap = document.createElement('div'); wrap.className = 'jisr-about-wrap';
+        const hero = document.createElement('section'); hero.className = 'jisr-about-card';
+        if (jc.banner) { const bn = document.createElement('img'); bn.className = 'jisr-about-banner'; bn.src = jc.banner; bn.alt = jc.title; bn.loading = 'lazy'; hero.append(bn); }
+        const hd = document.createElement('div'); hd.className = 'jisr-about-head';
+        
+        const ht = document.createElement('div'); const h1 = document.createElement('strong'); h1.textContent = jc.title; const sm = document.createElement('small'); sm.textContent = jc.tagline || ''; ht.append(h1, sm); hd.append(ht); hero.append(hd);
+        if (jc.summary) { const pp = document.createElement('p'); pp.textContent = jc.summary; hero.append(pp); }
+        const fg = document.createElement('div'); fg.className = 'jisr-about-features';
+        (jc.features || []).forEach(f => { const it = document.createElement('div'); const a1 = document.createElement('b'); a1.textContent = f[0]; const a2 = document.createElement('span'); a2.textContent = f[1]; it.append(a1, a2); fg.append(it); });
+        hero.append(fg); wrap.append(hero);
+        if (data.personCard && (data.personCard.name || data.personCard.title)) wrap.append(renderPersonCard(data.personCard));
+        pendingP.replaceWith(wrap);
+      } else if (data.servicesCard && Array.isArray(data.servicesCard.sections)) {
         pendingP.replaceWith(renderServicesCard(data.servicesCard));
       } else if (data.personCard && (data.personCard.name || data.personCard.title)) {
         pendingP.replaceWith(renderPersonCard(data.personCard));
@@ -1450,7 +1472,7 @@
         pending.append(stepsDetails);
       }
 
-      const ovNorm = String(data.aiOverview || '').replace(/\s+/g, ' ').trim();
+      const ovNorm = (data.jisrCard || (String(data.reply || "").trim().length > 20 && !/جوجل|Google|google/.test(String(data.reply || "")) && data.scope === "general")) ? "" : String(data.aiOverview || '').replace(/\s+/g, ' ').trim();
       const repNorm = String(data.reply || '').replace(/\s+/g, ' ').trim();
       if (ovNorm && (hasNewsCards || ovNorm !== repNorm)) {
         const ovCard = document.createElement('div');
@@ -1695,7 +1717,12 @@
           inner.append(actions);
           attGrid.append(card);
         });
-        if (attGrid.childElementCount) { attSec.append(attHeading, attGrid); pending.append(attSec); }
+        if (attGrid.childElementCount) { /* JISR_ATT_LAYOUT: attachments always sit BELOW the answer/cards, and the cards fit the panel (wrapped titles, wrapped buttons) on desktop and mobile */
+          if (!document.getElementById('jisr-att-style')) { const sa = document.createElement('style'); sa.id = 'jisr-att-style'; sa.textContent = '.public-chat-message .public-chat-media-section{max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;margin-top:12px}.public-chat-media-section .public-chat-files-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:100%;min-width:0}.public-chat-media-section .public-chat-file-card{box-sizing:border-box;max-width:100%;min-width:0;overflow:hidden;padding:8px 10px}.public-chat-media-section .public-chat-file-meta{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;min-width:0;max-width:100%}.public-chat-media-section .public-chat-file-title{flex:1 1 0;min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;word-break:break-word;line-height:1.5;text-align:right}.public-chat-media-section .public-chat-file-badge{flex:none}.public-chat-media-section .public-chat-file-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;max-width:100%;min-width:0}.public-chat-media-section .public-chat-file-btn{box-sizing:border-box;max-width:100%;white-space:normal;text-align:center}'; document.head.appendChild(sa); }
+          attSec.append(attHeading, attGrid); pending.append(attSec);
+          const jisrAttLast = () => { try { if (pending.lastElementChild !== attSec) pending.append(attSec); } catch {} };
+          try { const mo = new MutationObserver(jisrAttLast); mo.observe(pending, { childList: true }); setTimeout(() => { try { mo.disconnect(); } catch {} }, 90000); } catch {}
+        }
       }
 
       if (Array.isArray(data.files) && data.files.length) {
@@ -1812,10 +1839,11 @@
           card.append(imgBtn, details);
           team.append(card);
         });
+        if (data.jisrCard) { team.classList.add('is-large'); const th = document.createElement('div'); th.className = 'public-chat-media-heading'; th.textContent = 'فريق التطوير'; pending.append(th); }
         pending.append(team);
       }
       const allSources = presentableSources(
-        [...(Array.isArray(data.sources) ? data.sources : []), ...browserSources],
+        [...(Array.isArray(data.sources) ? data.sources : []), ...(data.jisrCard ? [] : browserSources)],
         isNewsQuestion(text),
         data.scope === 'general'
       );
@@ -1900,8 +1928,9 @@
     else t.style.background = 'linear-gradient(135deg,#1c2b24,#0e1612)';
     t.append(mk('span', 'jv-play', '▶'));
     const bar = mk('div', 'jv-bar'); const a = mk('a', '', `فتح على ${v.p}`); a.href = v.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    bar.append(mk('span', '', `${v.p}: اضغط للتشغيل داخل الشات`), a);
+    bar.append(mk('span', '', v.linkOnly ? (v.label || `فتح على ${v.p}`) : `${v.p}: اضغط للتشغيل داخل الشات`), a);
     t.addEventListener('click', () => {
+      if (v.linkOnly) { window.open(v.url.replace(/#jisr-social$/, ''), '_blank', 'noopener,noreferrer'); return; }
       if (v.p === 'Instagram' && !v.__tried) { v.__tried = true; t.style.opacity = '.6'; window.__jisrGetMp4(v.id).then(mp4 => { t.style.opacity = ''; if (mp4) { const vd = document.createElement('video'); vd.src = mp4; vd.controls = true; vd.autoplay = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.preload = 'auto'; vd.style.cssText = 'width:100%;max-height:70vh;background:#000;display:block'; vd.addEventListener('error', () => { vd.replaceWith(mk('div', 'jv-bar', 'تعذر التشغيل هنا، افتح الرابط')); }); t.replaceWith(vd); const pr = vd.play(); if (pr && pr.catch) pr.catch(() => {}); } else t.click(); }); return; }
       if (v.p === 'TikTok' && /^\d{8,25}$/.test(String(v.id || ''))) {
         fetch('/api/university-assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tkVideo: v.id }) })

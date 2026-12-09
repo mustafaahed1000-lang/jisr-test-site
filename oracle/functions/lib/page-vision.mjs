@@ -3,7 +3,7 @@
 // Never sends credentials, never touches downloads: Zamayl data is names, exam dates, file COUNTS and public page URLs.
 const FETCH_BASE = () => (process.env.JISR_AGENT_FETCH_URL || process.env.JISR_ZDFETCH_URL) || 'http://127.0.0.1:8005';
 const SEE_RE = /(?:صور[ةه]|لقط[ةه]|سكرين|screenshot|شاشة|اعرض|أعرض|اعرضلي|شوف|ورجين|وريني|أرني|ارني|show\s*me|صفحة)/i;
-const ZAM_RE = /(?:زمايل|زمايـل|zamayl)/i;
+const ZAM_RE = /(?:زمايل|زمايـل|زملاي|zamayl)/i;
 const URL_RE = /https:\/\/[^\s<>"')\u060c]+/i;
 export async function questionOf(request) {
   try { const b = await request.clone().json(); const ms = Array.isArray(b?.messages) ? b.messages : []; return String([...ms].reverse().find(m => m?.role === 'user')?.content || '').slice(0, 600); } catch { return ''; }
@@ -12,12 +12,24 @@ export async function questionOf(request) {
 const TYPE_WORDS = /(?:كتاب|كتب|الكتاب|ملخص(?:ات)?|ملخصات|امتحان(?:ات)?\s*سابق[ةه]|اسئل[ةه]\s*سنوات|أسئل[ةه]\s*سنوات|سنوات\s*سابق[ةه]|اسئل[ةه]\s*سابق[ةه]|أسئل[ةه]\s*سابق[ةه]|نصفي|نهائي|ميد|فاينل)/gi;
 export function zamaylIntent(question) {
   const q = String(question || '');
+  if (/(?:وين\s*ما\s*كانت|اي\s*ماد[ةه]|أي\s*ماد[ةه]|اي\s*مقرر|أي\s*مقرر)/i.test(q)) {
+    return { types: [], term: null, course: '' };
+  }
   const types = [];
   if (/(?:كتاب|كتب)/i.test(q)) types.push('book');
   if (/ملخص/i.test(q)) types.push('summary');
-  if (/(?:امتحان(?:ات)?\s*سابق|[اأ]سئل[ةه]\s*(?:سنوات|سابق)|سنوات\s*سابق|اختبار(?:ات)?\s*سابق)/i.test(q)) types.push('pastexam');
+  if (/(?:امتحان(?:ات)?\s*سابق|[اأ]سئل[ةه]\s*(?:سنوات|سابق)|سنوات\s*سابق|اختبار(?:ات)?\s*سابق)/i.test(q) || (types.length && /امتحان/i.test(q))) types.push('pastexam');
+  if (!types.length && /(?:ملفات|الملفات)/i.test(q) && /(?:ماد[ةه]|مقرر|مساق|زمايل|زملاي|zamayl)/i.test(q)) {
+    types.push('book', 'summary', 'pastexam');
+  }
   const term = /(?:نصفي|ميد)/i.test(q) && !/(?:نهائي|فاينل)/i.test(q) ? 'mid' : /(?:نهائي|فاينل)/i.test(q) && !/(?:نصفي|ميد)/i.test(q) ? 'final' : null;
-  const course = q.replace(TYPE_WORDS, ' ').replace(/(?:زمايل|zamayl|في|لي|اعطني|أعطني|بدي|اريد|أريد|ابي|أبي|هات|ممكن|من|عن|مادة|مقرر|مساق|ملفات|ملف|كل|جميع|ال(?=\s))/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
+  const course = q
+    .replace(TYPE_WORDS, ' ')
+    .replace(/[،,.;:!?؟()«»"']/g, ' ')
+    .replace(/(?:زمايل|زملاي|zamayl|دورلي|دور|ابحث|اعرضها|عرضها|اعرض|أعرض|جيب|شو|ما\s*هي|المتاح[ةه]?|متاح[ةه]?|مرتب[ةه]?|حسب|السن[ةه]|سنوات|سابق[ةه]?|معاين[ةه]|وتنزيل|تنزيل|تحميل|رابط|مع|على|في|لي|اعطني|أعطني|بدي|اريد|أريد|ابي|أبي|هات|ممكن|من|عن|ماد[ةه]|مقرر|مساق|ملفات|الملفات|ملف|كل|جميع|امتحانات|الامتحانات|ال(?=\s))/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 100);
   return { types, term, course };
 }
 const TYPE_AR = { book: 'كتاب', summary: 'ملخص', pastexam: 'امتحان سابق', practical: 'عملي', task: 'نشاط', other: 'أخرى' };
@@ -40,7 +52,9 @@ export function planVision(question) {
   const zam = ZAM_RE.test(q) || /zamayl\.com/i.test(url);
   if (zam && !/\/(?:login|profile)/i.test(url)) return { zamayl: true, url: /zamayl\.com/i.test(url) ? url : '', see: true };
   if (url && wantsSee) return { zamayl: false, url, see: true };
-  if (zamaylIntent(q).types.length && !zam) return { zamayl: false, url: '', see: false, filesOnly: true };
+  const isExternalOrSocial = /(?:youtube|يوتيوب|tiktok|تيك\s*توك|facebook|فيس\s*بوك|instagram|انستغرام|إنستغرام|انستا|twitter|x\.com|فيديو|فيديوهات|موقع|صفح[ةه]\s*(?:فيس|رسمي)|منشور)/i.test(q) || Boolean(url);
+  const hasAcademicContext = /(?:ماد[ةه]|مقرر|مساق|القدس\s*المفتوح|qou|امتحان|سنوات|نصفي|نهائي|ميد|فاينل|كتاب|كتب|تخصص|كلية|ملفات)/i.test(q);
+  if (zamaylIntent(q).types.length && !zam && !isExternalOrSocial && hasAcademicContext) return { zamayl: false, url: '', see: false, filesOnly: true };
   return null;
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

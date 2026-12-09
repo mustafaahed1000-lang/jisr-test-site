@@ -1,7 +1,7 @@
 // JISR_CB_FIX98: video discovery through the keyless SearXNG "videos" category (YouTube, Brave, Bing, Dailymotion engines). Every URL comes from the engines' result list; the media guard probes them afterwards.
 export async function searchSearxngVideos(query, { maxResults = 5, base = process.env.SEARXNG_BASE_URL || 'http://127.0.0.1:8091', fetchImpl = fetch } = {}) {
   try {
-    const r = await fetchImpl(`${base.replace(/\/+$/, '')}/search?format=json&categories=videos&q=${encodeURIComponent(query)}`, { signal: AbortSignal.timeout(20000) });
+    const r = await fetchImpl(`${base.replace(/\/+$/, '')}/search?format=json&engines=youtube&q=${encodeURIComponent(query)}`, { signal: AbortSignal.timeout(12000) });
     if (!r.ok) return [];
     const d = await r.json(); const seen = new Set(); const out = [];
     for (const it of d.results || []) {

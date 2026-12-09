@@ -122,12 +122,12 @@ async function model(messages, fetchImpl, withTools) {
   const m = (process.env.TOGETHER_COMPLEX_MODEL || process.env.TOGETHER_MODEL || '').trim();
   if (!process.env.TOGETHER_API_KEY || !m) return null;
   const r = await fetchImpl(base, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.TOGETHER_API_KEY}` }, body: JSON.stringify({ model: m, messages, temperature: 0.2, max_tokens: 900, ...(withTools ? { tools: TOOLS, tool_choice: 'auto' } : {}) }), signal: AbortSignal.timeout(30000) });
-  if (!r.ok) return { md: items.slice(0, 4).map(x => `- **${String(x.title).slice(0, 70)}:** ${String(x.snippet || '').slice(0, 140)}`).join('\n'), links: items.slice(0, 4).map(x => ({ title: String(x.title).slice(0, 80), url: x.url })), shot: '', imgs: [], vids: [] }; const d = await r.json(); const mm = d?.choices?.[0]?.message || null; if (mm) mm.usage = d.usage; return mm;
+  if (!r.ok) return null; const d = await r.json(); const mm = d?.choices?.[0]?.message || null; if (mm) mm.usage = d.usage; return mm;
 }
 const SYSTEM = 'أنت جسر، مساعد جامعة القدس المفتوحة. أجب بالعربية وبشكل موجز ودقيق اعتماداً على ما تقرؤه فقط. لديك أدوات: web_search (جوجل ثم محركات أخرى)، fetch_page لقراءة صفحة عامة، screenshot لعرض صفحة للطالب، zamayl_files لملفات زمايل. قرّر بنفسك عدد الخطوات حسب السؤال: سؤال بسيط يكفيه خطوة أو خطوتان، وطلب مفصّل قد يحتاج حتى 7 خطوات. توقف فور حصولك على الجواب ولا تكرر البحث بلا حاجة. لا تطلب تسجيل دخول ولا تذكر أرقام هواتف أشخاص عاديين؛ فقط وسائل التواصل الرسمية للجامعة. إن لم تجد الجواب قل ذلك صراحة.  إن أعطتك fetch_page قائمة file_links فاذكر الرابط الكامل للملف المطلوب كما هو في ردك ليظهر للطالب كبطاقة ملف. عند طلب نموذج أو ملف رسمي: صفحات النماذج الرسمية المعروفة هي https://www.qou.edu/ar/faculties/hstdy/forms.jsp (الدراسات العليا) و https://www.qou.edu/ar/sciResearch/srForms.jsp (البحث العلمي)؛ افتح الأنسب منها واختر من file_links. لا تخمّن روابط؛ افتح فقط روابط ظهرت في نتائج البحث أو في المعلومات الرسمية المرفقة. لا تكتب عنوان "ملخص من جوجل" أبداً بنفسك؛ النظام يضيفه تلقائياً عندما يظهر ملخص جوجل فعلاً. الملفات التي تجدها تظهر للطالب تلقائياً كبطاقات معاينة وتنزيل؛ لا تكتب أبداً أنك لا تستطيع إرفاق ملف، بل اذكر اسم الملف وأنه معروض أدناه. قواعد صارمة للأرقام والمصادر: لا تحوّل العملات ولا تخترع مبالغ بالشيكل؛ رسوم جامعة القدس المفتوحة بالدينار الأردني (JOD) فقط. لا تنسب سعراً أو رقماً لتخصص آخر. لا تذكر تاريخاً إلا إن ورد في التقويم الرسمي للجامعة؛ وإلا قل: لا يوجد تاريخ موثّق. لا تعرض أرقام منشورات تسويقية أو ملخصات جوجل كأنها رسمية، وإن ذكرتها فاذكر أنها غير رسمية. لا تكتب عبارة (مصدر رسمي) إلا إذا كان الرقم موجوداً فعلاً في صفحة رسمية فتحتها. إن لم يحدد الطالب جامعة فاسأله أي جامعة يقصد قبل الإجابة. إن فشل البحث فأعد المحاولة بكلمات أقصر أو استخدم محركاً آخر بدل قول (حاول مرة أخرى). إن لم تجد معلومة موثّقة فقل: لا توجد معلومة موثّقة، ولا تخمّن. خاطب الطالب بصيغة المذكر دائماً.';
 export async function runAgent(question, { fetchImpl = fetch, token = (process.env.JISR_AGENT_FETCH_TOKEN || process.env.JISR_ZDFETCH_TOKEN), modelImpl = model, seed = '' } = {}) {
   const t0 = Date.now(); const limitMs = timeLimit(question); const usage = { prompt: 0, completion: 0 }; const ctx = { fetchImpl, token, sources: [], attachments: [], files: [], googleSummary: '' }; const steps = [];
-  question = normQ(question); const NAME_NOTE = ' إن سأل الطالب عن شخص فابحث عن الاسم بصيغ إملائية متقاربة (ة/ه، ي/ى، بدون تشكيل) وإن وجدته في جامعة أخرى أو غير جامعة القدس المفتوحة فاذكر ذلك صراحة. اذكر أن ملخص جوجل للتحقق وليس مصدراً رسمياً.';
+  question = normQ(question); const NAME_NOTE = ' إن سأل الطالب عن شخص فابحث عن الاسم بصيغ إملائية متقاربة (ة/ه، ي/ى، بدون تشكيل) وإن وجدته في جامعة أخرى أو غير جامعة القدس المفتوحة فاذكر ذلك صراحة. اذكر أن ملخص جوجل للتحقق وليس مصدراً رسمياً. اللهجة: اكتب بالعربية الفصحى المبسطة أو بلهجة شامية/فلسطينية خفيفة، ولا تستخدم اللهجة المصرية أو الخليجية أبداً، وبصيغة المذكر المحايد ما لم يُعرف جنس الطالب. لغة الجواب: إن كان سؤال الطالب مكتوباً بالإنجليزية أو لغة أخرى فأجب بنفس لغته (مع إبقاء أسماء الأنظمة كما هي)، وإلا فبالعربية.';
   const jisrGen = classifyIntent(question).route === 'general'; /* JISR_ROUTER: general questions get a general prompt, no university seed */ const SYS_G = 'أنت جسر، مساعد عام. السؤال ليس عن جامعة القدس المفتوحة: لا تبحث في موقعها ولا تذكرها. أجب بإيجاز من نتائج جوجل ' + SYSTEM.slice(SYSTEM.indexOf('أجب بالعربية')); const messages = [{ role: 'system', content: (jisrGen ? SYS_G : SYSTEM) + NAME_NOTE }, { role: 'user', content: String(question).slice(0, 600) + (seed && !jisrGen ? '\n\n[معلومات رسمية استرجعها نظام الجامعة مسبقاً، موثوقة، استخدمها وابنِ عليها]\n' + String(seed).slice(0, 2500) : '') }];
   let calls = 0, toolSteps = 0, forced = false;
   const fast = process.env.JISR_AGENT_FAST !== '0' && !DEEP_RE.test(String(question)) && !wantsFileRoute(question);
@@ -165,8 +165,10 @@ export async function agentResponse(response, question, opts = {}) {
     const base = JSON.parse(await response.clone().text());
     if (/admission_Reg\/bachelor\.jsp/.test(JSON.stringify(base.sources||[]))) return response; // FIX125 live official programs list wins over agent loop
     if (/\u062F\u0644\u064A\u0644\u0643 \u0627\u0644\u0643\u0627\u0645\u0644 \u0628\u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0631\u0633\u0645\u064A\u0629/.test(String(base.reply||''))) return response; // FIX151 deterministic services-directory answer wins over agent loop
-    if (/بطاقة تعريفية موثقة/.test(String(base.reply||''))) return response; // FIX154 deterministic person card wins over agent loop
+    if (/بطاقة تعريفية موثقة/.test(String(base.reply||''))) return response;
+    if (base.jisrCard || (Array.isArray(base.developers) && base.developers.length) || base.deterministicFollowUp) return response; // JISR_CARD_GUARD // FIX154 deterministic person card wins over agent loop
     if (/(?:امتحان|الامتحانات|نصفي|نهائي|التقويم الأكاديمي|بداية الفصل|نهاية الفصل|موعد|midterm|final exam|academic calendar)/i.test(String(question||'')) && /(?:فصل|term|semester|12\d\d|11\d\d|الامتحان|التقويم)/i.test(String(question||'')) && /(?:calendarProposed|التقويم الأكاديمي|portal\.qou\.edu)/i.test(JSON.stringify(base.sources||[])+String(base.reply||''))) return response; // FIX122 deterministic calendar answer wins over agent loop
+    if (!TRIGGER_RE.test(String(question||'')) && /zamayl\.com/i.test(JSON.stringify(base.sources||[]))) return response; // JISR_ZAM_GUARD: preserve verified Zamayl course/file results
     if (!TRIGGER_RE.test(String(question||'')) && Array.isArray(base.files) && base.files.length) return response; // plain file question and the normal pipeline already has real files
     const seed = [base.reply, ...(Array.isArray(base.sources) ? base.sources.slice(0, 4).map(x => x.url) : [])].filter(Boolean).join('\n');
     const r = await runAgent(question, { ...opts, seed }); const gimgs = []; if (!r.ok || !r.reply) return response;
@@ -240,6 +242,7 @@ async function googleOverviewEvery0(response, question, { isNews = false, isGree
     if (q.length < 4 || isGreeting) return response;
     const data = JSON.parse(await response.clone().text());
     if (data.personCard) return response;
+      if (/zamayl\.com/i.test(JSON.stringify(data.sources || [])) || (Array.isArray(data.files) && data.files.length > 0)) return response; // JISR_FAST_ZAMAYL_SKIP
     const hasNews = Array.isArray(data.newsGroups) && data.newsGroups.length > 0;
     if (isNews || hasNews) {
       if (data.aiOverview || data.aiOverviewShot || data.aiOverviewTitle) {
@@ -384,4 +387,38 @@ export async function googleOverviewEvery(response, question, opts = {}) {
     const h = new Headers(out.headers); h.delete('content-length');
     return new Response(JSON.stringify(data), { status: out.status, headers: h });
   } catch { return out; }
+}
+
+
+export async function answerFromHistory(priorMessages, question) {
+  try {
+    const base = process.env.TOGETHER_BASE_URL || 'https://api.together.ai/v1/chat/completions';
+    const m = (process.env.TOGETHER_COMPLEX_MODEL || process.env.TOGETHER_MODEL || '').trim();
+    if (!process.env.TOGETHER_API_KEY || !m) return null;
+    const hist = (Array.isArray(priorMessages) ? priorMessages : [])
+      .slice(-6)
+      .filter(x => x && (x.role === 'user' || x.role === 'assistant') && typeof x.content === 'string')
+      .map(x => ({ role: x.role, content: x.content.slice(0, 1800) }));
+    const msgs = [
+      {
+        role: 'system',
+        content: 'أنت مساعد ذكي دقيق لمنصة جسر. أجب عن سؤال المتابعة أو المقارنة بالعربية مباشرة وبإيجاز، بالاعتماد حصراً على المعلومات والأرقام الواردة في الرسائل السابقة من هذه المحادثة. إذا سأل المستخدم "أيهم أرخص" أو "قارن بينهم"، قارن بوضوح بين الخيارات/الجامعات/التخصصات التي وردت في المحادثة السابقة وحدد الأرخص بدقة (مع توضيح اختلاف العملة أو رسمية المصدر إن وُجد). لا تخترع أي أرقام أو عملات غير مذكورة سابقاً. إذا لم تتضمن المحادثة السابقة أصلاً أي خيارات أو أرقام يمكن المقارنة بينها، أجب حرفياً فقط بكلمة: NO_HISTORY_MATCH'
+      },
+      ...hist,
+      { role: 'user', content: String(question || '') }
+    ];
+    const r = await fetch(base, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.TOGETHER_API_KEY}` },
+      body: JSON.stringify({ model: m, messages: msgs, temperature: 0.2, max_tokens: 2200 }),
+      signal: AbortSignal.timeout(30000)
+    });
+    if (!r.ok) return null;
+    const d = await r.json();
+    const reply = String(d?.choices?.[0]?.message?.content || '').trim();
+    if (!reply || /^NO_HISTORY_MATCH$/i.test(reply)) return null;
+    return reply;
+  } catch {
+    return null;
+  }
 }

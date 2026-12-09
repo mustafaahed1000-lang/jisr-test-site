@@ -55,39 +55,76 @@ export async function searchIndexedWeb(searchQuery, categories = 'general', engi
   const keep = []; r0.cards.forEach((c, i) => { if (hostInDomain(c.url, sm[1])) keep.push(i); });
   return { lines: keep.map(i => r0.lines[i]).filter(Boolean), cards: keep.map(i => r0.cards[i]) };
 }
+
+function _stripPromptNoise(s) {
+  const cleaned = String(s || '')
+    .replace(/(?:أعطني|اعطني|أعطيني|اعطيني|ملخص[اًًا]?|نبذ[ةه]|و?رابط\s*المصدر|رابطها|الرابط|المصدر|فيديو(?:هات)?|مجاني[ةه]?|تعليمي[ةه]?|عام[ةه]?|يشرح|توضح|ابحث\s*عن|افتح|منشورات|المنشورات|العامة|الصفحة\s*الرسمية)/gi, ' ')
+    .replace(/[،,.;:!?()«»"']/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned.length >= 2 ? cleaned : String(s || '').trim();
+}
+
+async function _fetchViaLocal8013(url, timeoutMs = 8000) {
+  try {
+    const fBase = (process.env.JISR_AGENT_FETCH_URL || 'http://127.0.0.1:8013').replace(/\/+$/, '');
+    const fTok = process.env.JISR_AGENT_FETCH_TOKEN || process.env.FETCHER_TOKEN || '';
+    const hdrs = { 'Content-Type': 'application/json' };
+    if (fTok) hdrs['Authorization'] = `Bearer ${fTok}`;
+    const fr = await fetch(`${fBase}/fetch`, {
+      method: 'POST',
+      headers: hdrs,
+      body: JSON.stringify({ url }),
+      signal: AbortSignal.timeout(timeoutMs)
+    });
+    if (!fr.ok) return null;
+    return await fr.json();
+  } catch { return null; }
+}
+
 async function searchIndexedWeb0(searchQuery, categories = 'general', engines = '') {
   const lines = [];
   const cards = [];
+  const seen = new Set();
+  const targetEngines = engines || (categories === 'videos' ? 'youtube' : 'yandex');
+
+  // 1. SearXNG FIRST with verified non-blocked engines (youtube for videos, yandex for web/social)
   try {
-    const osr = await fetch(`${HOST}:7000/mega/search?engines=google,bing,duckduckgo&limit=6&text=${encodeURIComponent(searchQuery)}`, { signal: AbortSignal.timeout(8000) });
-    if (osr.ok) {
-      const oj = await osr.json();
-      for (const item of (oj?.results || []).slice(0, 6)) {
-        if (item.title || item.description || item.snippet) {
-          lines.push(`- ${item.title}: ${item.description || item.snippet || ''} (${item.url})`);
-          cards.push({ title: item.title || '', content: item.description || item.snippet || '', url: item.url || '', image: '', platform: '' });
+    const params = new URLSearchParams({ q: searchQuery, format: 'json', engines: targetEngines });
+    if (categories && categories !== 'general' && targetEngines !== 'youtube') params.set('categories', categories);
+    const sx = await fetch(`${HOST}:8091/search`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: params,
+      signal: AbortSignal.timeout(10000)
+    });
+    if (sx.ok) {
+      const sj = await sx.json();
+      for (const item of (sj?.results || []).slice(0, 8)) {
+        const u = String(item.url || '').trim();
+        if (!u || seen.has(u)) continue;
+        if (item.title || item.content) {
+          seen.add(u);
+          lines.push(`- ${item.title}: ${item.content || ''} (${u})`);
+          cards.push({ title: item.title || '', content: item.content || '', url: u, image: item.thumbnail || item.img_src || '', videoUrl: categories === 'videos' ? u : '', platform: '' });
         }
       }
     }
   } catch {}
 
-  if (lines.length < 2) {
+  // 2. Fallback to OpenSERP (yandex, duckduckgo only - skip poisoned bing/baidu)
+  if (lines.length < 2 && targetEngines !== 'youtube') {
     try {
-      const params = new URLSearchParams({ q: searchQuery, format: 'json' });
-      if (categories && categories !== 'general') params.set('categories', categories);
-      if (engines) params.set('engines', engines);
-      const sx = await fetch(`${HOST}:8091/search`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params,
-        signal: AbortSignal.timeout(8000)
-      });
-      if (sx.ok) {
-        const sj = await sx.json();
-        for (const item of (sj?.results || []).slice(0, 6)) {
-          if (item.title || item.content) {
-            lines.push(`- ${item.title}: ${item.content || ''} (${item.url})`);
-            cards.push({ title: item.title || '', content: item.content || '', url: item.url || '', image: item.thumbnail || item.img_src || '', videoUrl: categories === 'videos' ? (item.url || '') : '', platform: '' });
+      const osr = await fetch(`${HOST}:7000/mega/search?engines=yandex,duckduckgo&limit=6&text=${encodeURIComponent(searchQuery)}`, { signal: AbortSignal.timeout(9000) });
+      if (osr.ok) {
+        const oj = await osr.json();
+        for (const item of (oj?.results || []).slice(0, 6)) {
+          const u = String(item.url || '').trim();
+          if (!u || seen.has(u) || /baidu\.com/i.test(u)) continue;
+          if (item.title || item.description || item.snippet) {
+            seen.add(u);
+            lines.push(`- ${item.title}: ${item.description || item.snippet || ''} (${u})`);
+            cards.push({ title: item.title || '', content: item.description || item.snippet || '', url: u, image: '', platform: '' });
           }
         }
       }
@@ -123,17 +160,23 @@ async function fetchRssHubItems(routePath, platformLabel) {
 export async function smartReadSocialMedia(dom, q, fullQuestion = '') {
   const analyzed = await analyzeUserQuery(fullQuestion || q).catch(() => ({ handle: '', cleanQuery: q }));
   let handle = analyzed.handle || '';
-  const cleanQ = analyzed.cleanQuery || q || '';
+  const cleanQ = _stripPromptNoise(analyzed.cleanQuery || q || '');
 
   if (/x\.com|twitter\.com/i.test(dom)) {
     let xNote = '';
-    if (!handle) {
+    const asksQou = /القدس\s*المفتوحة|qou/i.test(fullQuestion || q || '');
+    if (!handle && asksQou) {
       handle = 'qou_edu';
-      xNote = ' (ملاحظة: لم تحدد اسم حساب، فعرضت آخر تغريدات الحساب الرسمي لجامعة القدس المفتوحة @qou_edu؛ اذكر @اسم_الحساب لأي حساب آخر)';
+      xNote = ' (الحساب الرسمي لجامعة القدس المفتوحة @qou_edu)';
     }
     if (handle) {
       const rh = await fetchRssHubItems(`/twitter/user/${handle}`, `X (@${handle})`);
       if (rh) return rh;
+      const fd = await _fetchViaLocal8013(`https://x.com/${handle}`, 8000);
+      if (fd?.status === 'success' && fd.text && fd.text.length > 180) {
+        const xCards = (fd.images || []).slice(0, 4).map(im => ({ title: fd.title || `X (@${handle})`, content: String(fd.text).slice(0, 260), url: `https://x.com/${handle}`, image: im.url || '', platform: 'X' }));
+        return { text: `أحدث منشورات حساب @${handle} على منصة X${xNote}:\n` + String(fd.text).slice(0, 3500), cards: xCards };
+      }
       for (const mirror of [['https:/', 'xcancel.com', handle].join('/'), ['https:/', 'nitter.net', handle].join('/')]) {
         const txt = await readViaJreader(mirror, 8000);
         if (txt && txt.length > 500 && !WALL.test(txt)) {
@@ -141,9 +184,10 @@ export async function smartReadSocialMedia(dom, q, fullQuestion = '') {
         }
       }
     }
-    const idx = await searchIndexedWeb(`site:x.com ${handle || cleanQ || 'جامعة القدس المفتوحة'}`);
+    const xQuery = handle || cleanQ || _stripPromptNoise(fullQuestion) || 'news';
+    const idx = await searchIndexedWeb(`site:x.com ${xQuery}`);
     if (idx.lines.length) {
-      return { text: `نتائج عامة من منصة X:\n` + idx.lines.join('\n'), cards: idx.cards.map(c => ({ ...c, platform: 'X' })) };
+      return { text: `نتائج عامة من منصة X حول "${xQuery}":\n` + idx.lines.join('\n'), cards: idx.cards.map(c => ({ ...c, platform: 'X' })) };
     }
   }
 
@@ -213,7 +257,29 @@ export async function smartReadSocialMedia(dom, q, fullQuestion = '') {
     const queryTerm = handle || cleanQ || 'جامعة القدس المفتوحة';
     const idx = await searchIndexedWeb(queryTerm, 'videos', 'youtube');
     if (idx.lines.length) {
-      return { text: `نتائج يوتيوب حول "${queryTerm}":\n` + idx.lines.join('\n'), cards: idx.cards.map(c => ({ ...c, platform: 'YouTube' })) };
+      let extraDetail = '';
+      const firstVid = idx.cards.find(c => /youtube\.com\/watch\?v=/i.test(c.url || ''));
+      if (firstVid) {
+        try {
+          const fBase = (process.env.JISR_AGENT_FETCH_URL || 'http://127.0.0.1:8013').replace(/\/+$/, '');
+          const fTok = process.env.JISR_AGENT_FETCH_TOKEN || process.env.FETCHER_TOKEN || '';
+          const hdrs = { 'Content-Type': 'application/json' };
+          if (fTok) hdrs['Authorization'] = `Bearer ${fTok}`;
+          const fr = await fetch(`${fBase}/fetch`, {
+            method: 'POST',
+            headers: hdrs,
+            body: JSON.stringify({ url: firstVid.url }),
+            signal: AbortSignal.timeout(6000)
+          });
+          if (fr.ok) {
+            const fd = await fr.json();
+            if (fd?.status === 'success' && fd.text) {
+              extraDetail = `\n\nتفاصيل ووصف الفيديو الأول المتحقق منه (${firstVid.url}):\n${String(fd.text).slice(0, 1800)}`;
+            }
+          }
+        } catch {}
+      }
+      return { text: `نتائج يوتيوب حول "${queryTerm}":\n` + idx.lines.join('\n') + extraDetail, cards: idx.cards.map(c => ({ ...c, platform: 'YouTube' })) };
     }
   }
 

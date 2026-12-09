@@ -94,9 +94,31 @@ export async function searchWithSerper(query, { apiKey = process.env.SERPER_API_
 }
 
 export async function searchWithDDG(query, { maxResults = 8 } = {}) {
+  // 0. الاستعلام المباشر من SearXNG المحلي بمحركات غير محظورة (youtube / yandex / wikipedia)
+  try {
+    const isYt = /(?:youtube|يوتيوب|site:youtube\.com)/i.test(query);
+    const eng = isYt ? 'youtube,yandex' : 'yandex,wikipedia';
+    const sx0 = await fetch('http://127.0.0.1:8091/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ q: query, format: 'json', engines: eng }),
+      signal: AbortSignal.timeout(9000)
+    });
+    if (sx0.ok) {
+      const sj0 = await sx0.json();
+      const sources = (sj0?.results || []).slice(0, maxResults).map(it => ({
+        title: String(it.title || '').trim(),
+        url: String(it.url || '').trim(),
+        content: String(it.content || it.title || '').trim().slice(0, 800),
+        sourceType: /youtube\.com/i.test(String(it.url || '')) ? 'YouTube' : 'Web'
+      })).filter(s => s.url && s.content);
+      if (sources.length) return { sources, query, provider: 'SearXNG-Clean' };
+    }
+  } catch {}
+
   // 1. الاستعلام من OpenSERP المحلي (:7000) لجلب نتائج Google + Bing + DuckDuckGo مجاناً بدون مفاتيح
   try {
-    const osr = await fetch('http://127.0.0.1:7000/mega/search?engines=google,bing,duckduckgo&limit=' + maxResults + '&text=' + encodeURIComponent(query), {
+    const osr = await fetch('http://127.0.0.1:7000/mega/search?engines=yandex,duckduckgo&limit=' + maxResults + '&text=' + encodeURIComponent(query), {
       signal: AbortSignal.timeout(9000)
     });
     if (osr.ok) {
@@ -117,7 +139,7 @@ export async function searchWithDDG(query, { maxResults = 8 } = {}) {
     const sx = await fetch('http://127.0.0.1:8091/search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ q: query, format: 'json' }),
+      body: new URLSearchParams({ q: query, format: 'json', engines: 'yandex,wikipedia' }),
       signal: AbortSignal.timeout(8000)
     });
     if (sx.ok) {

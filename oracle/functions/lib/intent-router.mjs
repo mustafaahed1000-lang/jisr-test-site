@@ -15,6 +15,10 @@ const U = UNI_EX.map(vec), G = GEN_EX.map(vec);
 const topK = (v, set, k = 2) => set.map(x => cos(v, x)).sort((a, b) => b - a).slice(0, k).reduce((a, b) => a + b, 0) / k;
 export function classifyIntent(question, prior = []) {
   const q = norm(question);
+  const priorZamayl = (Array.isArray(prior) ? prior : []).slice(-6).some(m => /(?:zamayl|زمايل|زملاي)/i.test(String(m?.content || '')));
+  if (priorZamayl && /(?:ملف|نتائج|النتائج|رابط|تنزيل|تحميل|حجم|معاين|افتح|اول|ثاني)/.test(q)) {
+    return { route: 'university', image: false, heavy: false, conf: 0.92, layer: 1 };
+  }
   const image = IMG.test(q) && !VID.test(q), heavy = HEAVY.test(q);
   let route, conf, layer;
   if (STRONG_UNI.test(q)) { route = 'university'; conf = 0.95; layer = 1; }
